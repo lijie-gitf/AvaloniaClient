@@ -4,9 +4,9 @@ using Avalonia.Markup.Xaml;
 
 namespace AvaloniaClinet;
 
-public partial class ChatControl : UserControl
+public partial class ChatControlView : UserControl
 {
-    public ChatControl()
+    public ChatControlView()
     {
         InitializeComponent();
     }

@@ -5,8 +5,8 @@
              xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="AvaloniaClinet.Views.MainView"
-			 xmlns:views="clr-namespace：AvaloniaClinet"
-             x:DataType="vm:MainViewModel">
+             xmlns:views="clr-namespace:AvaloniaClinet"
+			 x:DataType="vm:MainViewModel">
   <Design.DataContext>
     <!-- This only sets the DataContext for the previewer in an IDE,
          to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
@@ -28,7 +28,6 @@
 		</Border>
 		<!--最右边-->
 		<Border Grid.Column="2">
-		
 			<views:ChatControlView />
 		</Border>
 	</Grid>
