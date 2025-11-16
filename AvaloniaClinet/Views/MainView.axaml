@@ -1,0 +1,37 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AvaloniaClinet.Views.MainView"
+			 xmlns:views="clr-namespace：AvaloniaClinet"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+ <Border CornerRadius="10,10,10,10"  Background="White" BorderBrush="Gray" BorderThickness="1,1,1,1">
+  <!--最左边蓝色边框-->
+	<Grid ColumnDefinitions="65,150,*">
+		<Border Grid.Column="0" CornerRadius="10,0,0,10" Background="#2975CC">
+			<DockPanel LastChildFill="True">
+				
+			</DockPanel>
+		</Border>
+		
+		<!--左边联系人列表-->
+		<Border Grid.Column="1" BorderBrush="Gray" BorderThickness="0,0,1,0">
+			
+		</Border>
+		<!--最右边-->
+		<Border Grid.Column="2">
+		
+			<views:ChatControlView />
+		</Border>
+	</Grid>
+
+</Border>
+</UserControl>

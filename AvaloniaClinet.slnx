@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AvaloniaClinet.Desktop/AvaloniaClinet.Desktop.csproj" />
+  <Project Path="AvaloniaClinet/AvaloniaClinet.csproj" />
+</Solution>

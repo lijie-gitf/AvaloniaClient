@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+		     xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
+		     x:DataType="vm:MainViewModel"
+             x:Class="AvaloniaClinet.ChatControl">
+  	<DockPanel LastChildFill="True">
+			<!--顶部标题-->
+				<Border DockPanel.Dock="Top" Height="50">
+					<TextBlock VerticalAlignment="Center" FontFamily="{StaticResource NunitoFont}"   HorizontalAlignment="Center">顶部</TextBlock>
+				</Border>
+
+			
+				<!--右边信息-->
+				<Border DockPanel.Dock="Right" Width="180">
+					<TextBlock VerticalAlignment="Center"  HorizontalAlignment="Center">右边</TextBlock>
+				</Border>
+
+					<!--中间聊天区域-->
+				<Border BorderBrush="Gray" DockPanel.Dock="Left" BorderThickness="0,1,1,0">
+					<TextBlock VerticalAlignment="Center" HorizontalAlignment="Center">2</TextBlock>
+				</Border>
+			</DockPanel>
+
+</UserControl>

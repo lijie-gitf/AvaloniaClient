@@ -1,0 +1,24 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaClinet.App"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Styles>
+      <FluentTheme />
+     <Style Selector="Window">
+	 <Setter Property="ExtendClientAreaToDecorationsHint" Value="False"></Setter>
+	<Setter Property="ExtendClientAreaChromeHints" Value="NoChrome"></Setter>
+	<Setter Property="ExtendClientAreaTitleBarHeightHint" Value="-1"></Setter>
+	<Setter Property="SystemDecorations" Value="None"></Setter>
+	<Setter Property="CanResize" Value="False"></Setter>
+	<Setter Property="CornerRadius" Value="15"></Setter>
+	
+	<Setter Property="Background">
+		<Setter.Value>
+			<SolidColorBrush Color="White" Opacity="0"></SolidColorBrush>
+		</Setter.Value>
+	</Setter>
+</Style>
+    </Application.Styles>
+</Application>
