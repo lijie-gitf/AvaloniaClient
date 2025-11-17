@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 xmlns:views="clr-namespace:AvaloniaClinet"
+             xmlns:vm="using:AvaloniaClinet.ViewModels"
+			 x:Class="AvaloniaClinet.TopBorderControlView">
+	<!--顶部标题-->
+	<Border DockPanel.Dock="Top"   x:Name="topPanel" Height="50">
+		<StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Top">
+			<TextBlock Text="{Binding Teststr}"></TextBlock>
+			<Button x:Name="MinimizeButton" 
+                        Classes="TitleBarButton"
+                        Content="─"
+                        ToolTip.Tip="最小化"
+						 Command="{Binding MinimizeCommand}" 
+                       />
+			 <Button x:Name="MaximizeButton" 
+                        Classes="TitleBarButton"
+                        Content="□"
+						Command="{Binding MaximizeCommand}" 
+                        ToolTip.Tip="最大化"
+                       />
+			<Button x:Name="CloseButton" 
+                        Classes="TitleBarButton,CloseButton"
+                        Content="×"
+						Command="{Binding CloseCommand}" 
+                        ToolTip.Tip="关闭"
+                       />
+		</StackPanel>
+	</Border>
+</UserControl>

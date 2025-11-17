@@ -1,25 +1,89 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="AvaloniaClinet.ChatControlView">
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="AvaloniaClinet.ChatControlView">
 
-			<DockPanel LastChildFill="True">
-				<!--��������-->
-				<Border DockPanel.Dock="Top" Height="50">
-					<TextBlock VerticalAlignment="Center" FontFamily="{StaticResource NunitoFont}"   HorizontalAlignment="Center">����</TextBlock>
-				</Border>
+	<DockPanel LastChildFill="True">
+	
 
 
-				<!--�ұ���Ϣ-->
-				<Border DockPanel.Dock="Right" Width="180">
-					<TextBlock VerticalAlignment="Center"  HorizontalAlignment="Center">�ұ�</TextBlock>
-				</Border>
+		<!--右边信息-->
+		<Border DockPanel.Dock="Right" Width="180">
+			<TextBlock VerticalAlignment="Center"  HorizontalAlignment="Center">右边</TextBlock>
+		</Border>
 
-				<!--�м���������-->
-				<Border BorderBrush="Gray" DockPanel.Dock="Left" BorderThickness="0,1,1,0">
-					<TextBlock VerticalAlignment="Center" HorizontalAlignment="Center">2</TextBlock>
-				</Border>
-			</DockPanel>
+		<!--中间聊天区域-->
+		<Border BorderBrush="Gray" DockPanel.Dock="Left" BorderThickness="0,1,1,0">
+			
+			  <Grid RowDefinitions="*,140" Background="White">
+			  <!--历史消息记录-->
+			  <ScrollViewer Grid.Row="0" Background="#F7F7F7">
+				<StackPanel Margin="20,10">
+					<!-- 系统消息 -->
+					<Border Background="#F0F0F0" CornerRadius="4" Padding="10,5"
+							HorizontalAlignment="Center" Margin="0,10">
+						<TextBlock Text="2023年11月17日" FontSize="12" Foreground="#999999"/>
+					</Border>
+
+					<!-- 收到的消息 -->
+					<Grid Margin="0,10" ColumnDefinitions="40,*">
+						<Border Grid.Column="0" Width="32" Height="32"
+								Background="#25C780" CornerRadius="4">
+							<TextBlock Text="企" Foreground="White" FontSize="12"
+									   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<Border Grid.Column="1" MaxWidth="400" Background="White"
+								CornerRadius="4" Margin="10,0,0,0" BorderThickness="1"
+								BorderBrush="#E6E6E6">
+							<TextBlock Text="欢迎使用企业微信" Padding="12,8"
+									   FontSize="14" Foreground="#1A1A1A" TextWrapping="Wrap"/>
+						</Border>
+					</Grid>
+
+					<!-- 发送的消息 -->
+					<Grid Margin="0,10" ColumnDefinitions="*,40" HorizontalAlignment="Right">
+						<Border Grid.Column="0" MaxWidth="400" Background="#95EC69"
+								CornerRadius="4" Margin="0,0,10,0">
+							<TextBlock Text="你好，这是一个测试消息" Padding="12,8"
+									   FontSize="14" Foreground="#1A1A1A" TextWrapping="Wrap"/>
+						</Border>
+						<Border Grid.Column="1" Width="32" Height="32"
+								Background="#FFB700" CornerRadius="4">
+							<TextBlock Text="我" Foreground="White" FontSize="12"
+									   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+					</Grid>
+				</StackPanel>
+			</ScrollViewer>
+			 <!-- 输入区域 -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E6E6E6" BorderThickness="0,1,0,0">
+            <Grid RowDefinitions="30,*,30" Margin="15,10,0,0">
+                  <!-- 工具栏 -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left"  Spacing="15" Margin="0,0,0,0">
+                    <Button Content="😊" Background="Transparent" BorderThickness="0"/>
+                    <Button Content="📎" Background="Transparent" BorderThickness="0"/>
+                    <Button Content="📷" Background="Transparent" BorderThickness="0"/>
+                    <Button Content="📄" Background="Transparent" BorderThickness="0"/>
+                    
+                    
+                </StackPanel>
+				<!-- 输入框 -->
+                <TextBox Grid.Row="1" AcceptsReturn="True" BorderThickness="0"
+                         Watermark="输入消息..." FontSize="14" Background="Transparent"/>
+                
+				<Button Content="发送" Grid.Row="2" Background="#07C160" Foreground="White" 
+                            BorderThickness="0" Padding="20,5" CornerRadius="4"
+                            HorizontalAlignment="Right" Margin="0,0,0,0"/>
+              
+            </Grid>
+        </Border>
+			  </Grid>
+			
+
+		    <!--输入框-->
+				
+		</Border>
+	</DockPanel>
 </UserControl>
