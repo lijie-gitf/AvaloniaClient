@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:converters="using:AvaloniaClinet"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 xmlns:vm="using:AvaloniaClinet.ViewModels.TextMessageViewModel"
+			 x:Class="AvaloniaClinet.TextMessageView">
+
+	<Border CornerRadius="8"
+			Background="{Binding IsSelf, Converter={x:Static converters:SelfMessageBackgroundConverter.Instance}}"
+			HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}}"
+			MaxWidth="400"
+			Margin="10,2">
+
+		<StackPanel Margin="10" Spacing="4">
+			<!-- 对方消息显示发送者 -->
+			<TextBlock Text="{Binding SenderName}"
+					   FontSize="11" Foreground="Gray"
+					   IsVisible="{Binding IsSelf, Converter={x:Static converters:InverseBoolConverter.Instance}}"/>
+
+			<!-- 消息内容 -->
+			<TextBlock Text="{Binding Text}"
+					   TextWrapping="Wrap"
+					   Foreground="{Binding IsSelf, Converter={x:Static converters:SelfMessageForegroundConverter.Instance}}"/>
+
+			<!-- 时间戳和状态 -->
+			<StackPanel Orientation="Horizontal" Spacing="8">
+				<TextBlock Text="{Binding Timestamp, StringFormat='HH:mm'}"
+						   FontSize="10" Foreground="Gray"/>
+
+				<TextBlock Text="{Binding Status, Converter={x:Static converters:MessageStatusConverter.Instance}}"
+						   FontSize="10" Foreground="Gray"
+						   IsVisible="{Binding IsSelf}"/>
+			</StackPanel>
+		</StackPanel>
+	</Border>
+</UserControl>

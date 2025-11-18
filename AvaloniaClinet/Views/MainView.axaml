@@ -1,13 +1,17 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:AvaloniaClinet"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 x:Class="AvaloniaClinet.Views.MainView"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
->
-
+			 >
+	<UserControl.Resources>
+    <local:VisibilityToCornerRadiusConverter x:Key="VisibilityToCornerRadiusConverter"/>
+	<local:VisibilityToBorderThicknessConverter x:Key="VisibilityToBorderThicknessConverter"/>
+</UserControl.Resources>
 	<Border CornerRadius="10,10,10,10"  Name="manViewBorder" Background="White" BorderBrush="Gray" BorderThickness="1,1,1,1">
 		<!--最左边蓝色边框-->
 		<Grid ColumnDefinitions="65,150,*">
@@ -25,10 +29,19 @@
 			<Border Grid.Column="2">
 				<Grid RowDefinitions="50,*">
 					<Border Grid.Row="0">
-					<views:TopBorderControlView Name="TopBorderControlView"/>
+						<views:TopBorderControlView Name="TopBorderControlView"/>
 					</Border>
 					<Border Grid.Row="1">
-						<views:ChatControlView Name="ChatControlView"/>
+						<DockPanel LastChildFill="True">
+							<Border DockPanel.Dock="Right" x:Name="RightPanel" Width="180" IsVisible="False" >
+								<views:GroupMbControlView Name="GroupMbControlView"/>
+							</Border>
+							<!--中间聊天区域-->
+							<Border BorderBrush="Gray" DockPanel.Dock="Left" BorderThickness="{Binding ElementName=RightPanel,Path=IsVisible,, Converter={StaticResource VisibilityToCornerRadiusConverter}}"  CornerRadius="{Binding ElementName=RightPanel, Path=IsVisible, Converter={StaticResource VisibilityToCornerRadiusConverter}}">
+
+								<views:ChatControlView Name="ChatControlView"/>
+							</Border>
+					</DockPanel>
 					</Border>
 
 				</Grid>

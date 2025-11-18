@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls;
+﻿using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Interactivity;
 using AvaloniaClinet.ViewModels;
 
@@ -7,14 +8,15 @@ namespace AvaloniaClinet.Views;
 public partial class MainView : UserControl
 {
 
+
     public MainView()
     {
         InitializeComponent();
 
-       
+    
 
-      
-       
+
+
         this.manViewBorder.PointerPressed += MainWindow_PointerPressed;
         this.leftBorder.PointerPressed += MainWindow_PointerPressed;
     }

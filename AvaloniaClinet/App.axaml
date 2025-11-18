@@ -1,24 +1,88 @@
 <Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="AvaloniaClinet.App"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:converters="using:AvaloniaClinet"
+              xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
+			 x:Class="AvaloniaClinet.App"
+             xmlns:local="clr-namespace:AvaloniaClinet"
+			 RequestedThemeVariant="Default">
+	<!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
-    <Application.Styles>
-      <FluentTheme />
-     <Style Selector="Window">
-	 <Setter Property="ExtendClientAreaToDecorationsHint" Value="False"></Setter>
-	<Setter Property="ExtendClientAreaChromeHints" Value="NoChrome"></Setter>
-	<Setter Property="ExtendClientAreaTitleBarHeightHint" Value="-1"></Setter>
-	<Setter Property="SystemDecorations" Value="None"></Setter>
-	<Setter Property="CanResize" Value="False"></Setter>
-	<Setter Property="CornerRadius" Value="15"></Setter>
-	
-	<Setter Property="Background">
-		<Setter.Value>
-			<SolidColorBrush Color="White" Opacity="0"></SolidColorBrush>
-		</Setter.Value>
-	</Setter>
-</Style>
-    </Application.Styles>
+	<Application.Styles>
+		<FluentTheme />
+		<Style Selector="Window">
+			<Setter Property="ExtendClientAreaToDecorationsHint" Value="False"></Setter>
+			<Setter Property="ExtendClientAreaChromeHints" Value="NoChrome"></Setter>
+			<Setter Property="ExtendClientAreaTitleBarHeightHint" Value="-1"></Setter>
+			<Setter Property="SystemDecorations" Value="None"></Setter>
+			<Setter Property="CanResize" Value="False"></Setter>
+			<Setter Property="CornerRadius" Value="15"></Setter>
+
+			<Setter Property="Background">
+				<Setter.Value>
+					<SolidColorBrush Color="White" Opacity="0"></SolidColorBrush>
+				</Setter.Value>
+			</Setter>
+		</Style>
+	</Application.Styles>
+	<Application.Resources>
+		<converters:SelfMessageAlignmentConverter x:Key="SelfMessageAlignmentConverter"/>
+		<converters:SelfMessageBackgroundConverter x:Key="SelfMessageBackgroundConverter"/>
+		<converters:SelfMessageForegroundConverter x:Key="SelfMessageForegroundConverter"/>
+		<converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+		<converters:MessageStatusConverter x:Key="MessageStatusConverter"/>
+	</Application.Resources>
+	<Application.DataTemplates>
+        <!-- 文本消息模板 -->
+        <DataTemplate DataType="vm:TextMessageViewModel">
+            <local:TextMessageView />
+        </DataTemplate>
+        
+        <!-- 图片消息模板 -->
+        <DataTemplate DataType="vm:ImageMessageViewModel">
+            <Border CornerRadius="8" 
+                    HorizontalAlignment="{Binding IsSelf, Converter={StaticResource SelfMessageAlignmentConverter}}"
+                    MaxWidth="300"
+                    Margin="15,4">
+                
+                <StackPanel Spacing="6">
+                    <!-- 对方消息显示发送者名称 -->
+                    <TextBlock Text="{Binding SenderName}" 
+                               FontSize="12" 
+                               Foreground="#666666"
+                               IsVisible="{Binding IsSelf, Converter={StaticResource InverseBoolConverter}}"/>
+                    
+                    <!-- 图片预览 -->
+                    <Border BorderBrush="#E0E0E0" 
+                            BorderThickness="1" 
+                            CornerRadius="6"
+                            Background="#F5F5F5">
+                        <Image Source="{Binding ImageUrl}" 
+                               MaxWidth="280"
+                               MaxHeight="200"
+                               Stretch="Uniform"/>
+                    </Border>
+                    
+                    <!-- 图片描述（如果有） -->
+                    <TextBlock Text="{Binding Caption}" 
+                               TextWrapping="Wrap"
+                               FontSize="13"
+                               Foreground="#333333"
+                               MaxWidth="280"
+                               IsVisible="{Binding HasCaption}"/>
+                    
+                    <!-- 时间戳和状态 -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                        <TextBlock Text="{Binding Timestamp, Converter={StaticResource TimestampConverter}}"
+                                   FontSize="11" 
+                                   Foreground="#999999"/>
+                        
+                        <TextBlock Text="{Binding Status, Converter={StaticResource MessageStatusConverter}}"
+                                   FontSize="11" 
+                                   Foreground="#999999"
+                                   IsVisible="{Binding IsSelf}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Application.DataTemplates>
 </Application>
