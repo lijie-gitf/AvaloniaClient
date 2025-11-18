@@ -17,7 +17,7 @@
 		<Grid ColumnDefinitions="65,150,*">
 			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="10,0,0,10" Background="#2975CC">
 				<DockPanel LastChildFill="True">
-					<TextBlock Text="{Binding Teststr}"></TextBlock>
+					
 				</DockPanel>
 			</Border>
 

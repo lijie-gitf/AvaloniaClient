@@ -9,23 +9,23 @@
 	<!--顶部标题-->
 	<Border DockPanel.Dock="Top"   x:Name="topPanel" Height="50">
 		<StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Top">
-			<TextBlock Text="{Binding Teststr}"></TextBlock>
+		
 			<Button x:Name="MinimizeButton" 
                         Classes="TitleBarButton"
                         Content="─"
                         ToolTip.Tip="最小化"
-						 Command="{Binding MinimizeCommand}" 
+						 Click="ToggleMinWindow"
                        />
 			 <Button x:Name="MaximizeButton" 
                         Classes="TitleBarButton"
                         Content="□"
-						Command="{Binding MaximizeCommand}" 
+						 Click="ToggleMaximizeWindow"
                         ToolTip.Tip="最大化"
                        />
 			<Button x:Name="CloseButton" 
                         Classes="TitleBarButton,CloseButton"
                         Content="×"
-						Command="{Binding CloseCommand}" 
+						Click="CloseWindow"
                         ToolTip.Tip="关闭"
                        />
 		</StackPanel>

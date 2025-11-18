@@ -20,15 +20,14 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            var model = new MainViewModel();
-            model.Teststr = "hello www";
+          
           
             desktop.MainWindow = new MainWindow
             {
                 
-                DataContext = model
+                DataContext = new MainViewModel()
             };
-            model.SetWindow(desktop.MainWindow);
+        
         }
         else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
         {
