@@ -1,7 +1,7 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="using:AvaloniaClinet"
+			 xmlns:local="using:AvaloniaClinet"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -9,21 +9,61 @@
 			 xmlns:views="clr-namespace:AvaloniaClinet"
 			 >
 	<UserControl.Resources>
-    <local:VisibilityToCornerRadiusConverter x:Key="VisibilityToCornerRadiusConverter"/>
-	<local:VisibilityToBorderThicknessConverter x:Key="VisibilityToBorderThicknessConverter"/>
-</UserControl.Resources>
-	<Border CornerRadius="10,10,10,10"  Name="manViewBorder" Background="White" BorderBrush="Gray" BorderThickness="1,1,1,1">
+		<local:VisibilityToCornerRadiusConverter x:Key="VisibilityToCornerRadiusConverter"/>
+		<local:VisibilityToBorderThicknessConverter x:Key="VisibilityToBorderThicknessConverter"/>
+	</UserControl.Resources>
+	<Border    CornerRadius="{Binding BorderCornerRadius}"  Name="manViewBorder" Margin="1,1,1,1" Background="White" BorderBrush="Gray" BorderThickness="1,1,1,1">
 		<!--最左边蓝色边框-->
 		<Grid ColumnDefinitions="65,150,*">
-			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="10,0,0,10" Background="#2975CC">
+			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="{Binding RightBorderCornerRadius}" Background="#2975CC">
 				<DockPanel LastChildFill="True">
-					
+
 				</DockPanel>
 			</Border>
 
 			<!--左边联系人列表-->
 			<Border Grid.Column="1" BorderBrush="Gray" BorderThickness="0,0,1,0">
+				<ListBox ItemsSource="{Binding ConversationsMessages}"
+						 SelectionChanged="OnSelectionChanged"
+						 BorderThickness="0"
+						 Background="Transparent"
+						 Name="ConversationsListBox"
+						 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+						 ScrollViewer.VerticalScrollBarVisibility="Auto">
 
+					<!-- 使用虚拟化面板提升性能 -->
+					<ListBox.ItemsPanel>
+						<ItemsPanelTemplate>
+							<VirtualizingStackPanel/>
+						</ItemsPanelTemplate>
+					</ListBox.ItemsPanel>
+					
+
+					<!-- 列表项样式 -->
+					<ListBox.Styles>
+						<Style Selector="ListBoxItem.contactItem">
+							<Setter Property="Cursor" Value="Hand"/>
+							<Style.Animations>
+								<Animation Duration="0:0:0.1">
+									<KeyFrame Cue="0%">
+										<Setter Property="Background" Value="Transparent"/>
+									</KeyFrame>
+									<KeyFrame Cue="100%">
+										<Setter Property="Background" Value="#F3F3F3"/>
+									</KeyFrame>
+								</Animation>
+							</Style.Animations>
+						</Style>
+
+						<!-- 选中状态样式 -->
+						<Style Selector="ListBoxItem.contactItem:selected">
+							<Setter Property="Background" Value="#E6F3FF"/>
+							<Setter Property="BorderBrush" Value="#1AAD19"/>
+							<Setter Property="BorderThickness" Value="0,0,3,0"/>
+						</Style>
+					</ListBox.Styles>
+
+				</ListBox>
 			</Border>
 			<!--最右边-->
 			<Border Grid.Column="2">
@@ -41,7 +81,7 @@
 
 								<views:ChatControlView Name="ChatControlView"/>
 							</Border>
-					</DockPanel>
+						</DockPanel>
 					</Border>
 
 				</Grid>
