@@ -19,11 +19,13 @@ public partial class MainView : UserControl
     {
         InitializeComponent();
 
-        this.DataContext = new MainViewModel();
+        //this.DataContext = new MainViewModel();
+     
+       
         this.AttachedToVisualTree += OnAttachedToVisualTree;
-        _chatControlView= this.FindControl<ChatControlView>("ChatControlView");
+        _chatControlView = this.FindControl<ChatControlView>("ChatControlView");
 
-        keyValuePairs.Add(0,new List<TextMessageViewModel>() { 
+        keyValuePairs.Add(0, new List<TextMessageViewModel>() {
         new TextMessageViewModel{Text="张三消息1",SenderName="张三",Status=MessageStatus.Sent,Type=MessageType.Text },
          new TextMessageViewModel{Text="张三消息2",SenderName="张三",Status=MessageStatus.Sent,Type=MessageType.Text },
           new TextMessageViewModel{Text="张三消息3",SenderName="张三",Status=MessageStatus.Sent,Type=MessageType.Text }
@@ -57,7 +59,7 @@ public partial class MainView : UserControl
                     // 延迟执行以确保UI已更新
                     Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                     {
-                      
+
                     }, Avalonia.Threading.DispatcherPriority.Background);
                 }
             };
@@ -74,11 +76,12 @@ public partial class MainView : UserControl
             var chatViewModel = _chatControlView.DataContext as ChatViewModel;
             chatViewModel.Messages.Clear();
             chatViewModel.Messages.AddRange(messages);
+    
         }
     }
     public void SwitchConvers(long userId)
     {
-      
+
     }
 
 

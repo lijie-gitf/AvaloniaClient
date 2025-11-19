@@ -76,56 +76,10 @@
 		<!-- 会话列表 -->
 
 		<DataTemplate DataType="vm:ConversationListViewModel">
-	  <Border Padding="15,10"
-                            Background="Transparent"
-                            Classes="contactItem">
-                        
-                        <Grid ColumnDefinitions="40,*,20" 
-                              VerticalAlignment="Center">
-                            
-                            <!-- 头像 -->
-                            <Border Grid.Column="0"
-                                    Width="40" Height="40"
-                                    Background="#1AAD19"
-                                    CornerRadius="4"
-                                    Margin="0,0,12,0">
-                                <TextBlock Text="{Binding AvatarText}"
-                                           Foreground="White"
-                                           FontSize="16"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center"/>
-                            </Border>
-                            
-                            <!-- 联系人信息 -->
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Name}"
-                                           FontSize="14"
-                                           Foreground="Red"
-                                           FontWeight="SemiBold"/>
-                                <TextBlock Text="{Binding LastMessage}"
-                                           FontSize="12"
-                                           Foreground="Red"
-                                           Margin="0,2,0,0"
-                                           TextTrimming="CharacterEllipsis"/>
-                            </StackPanel>
-                            
-                            <!-- 时间和状态 -->
-                            <StackPanel Grid.Column="2" 
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center">
-                                <TextBlock Text="{Binding LastTime}"
-                                           FontSize="11"
-                                           Foreground="#CCCCCC"/>
-                                <Border Width="8" Height="8"
-                                        Background="#FA5151"
-                                        CornerRadius="4"
-                                        Margin="0,4,0,0"
-                                        HorizontalAlignment="Right"
-                                        IsVisible="{Binding HasUnread}"/>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
+			<local:ConversationListView />
 
 		</DataTemplate>
+
+
 	</Application.DataTemplates>
 </Application>

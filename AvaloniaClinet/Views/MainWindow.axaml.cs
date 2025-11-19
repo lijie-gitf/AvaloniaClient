@@ -134,6 +134,7 @@ public partial class MainWindow : Window
         }
         else
         {
+            _resizeDrag = false;
             // 不在边缘，恢复默认光标
             SetCursor(StandardCursorType.Arrow, WindowEdge.NorthWest);
         }

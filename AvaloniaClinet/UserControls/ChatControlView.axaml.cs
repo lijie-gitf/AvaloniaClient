@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using AvaloniaClinet.ViewModels;
+using System.Threading;
 
 namespace AvaloniaClinet;
 

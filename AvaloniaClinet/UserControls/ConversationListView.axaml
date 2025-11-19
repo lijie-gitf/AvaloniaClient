@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="AvaloniaClinet.ConversationListView">
+	<Border  Padding="15,10"
+			Background="Transparent"
+			Classes="contactItem">
+		
+		<Grid ColumnDefinitions="40,*,20"
+			  VerticalAlignment="Center">
+		
+			<!-- 头像 -->
+			<Border Grid.Column="0"
+					Width="40" Height="40"
+					Background="#1AAD19"
+					CornerRadius="4"
+					Margin="0,0,12,0">
+				<TextBlock Text="{Binding AvatarText}"
+						   Foreground="White"
+						   FontSize="16"
+						   HorizontalAlignment="Center"
+						   VerticalAlignment="Center"/>
+			</Border>
+
+			<!-- 联系人信息 -->
+			<StackPanel Grid.Column="1" VerticalAlignment="Center">
+				
+				<TextBlock Text="{Binding Name}"
+						   FontSize="14"
+						   Foreground="#000000"
+						   FontWeight="SemiBold"/>
+				<TextBlock Text="{Binding LastMessage}"
+						   FontSize="12"
+						   Foreground="#4B4B4B"
+						   Margin="0,2,0,0"
+						   TextTrimming="CharacterEllipsis"/>
+			</StackPanel>
+		
+			<!-- 时间和状态 -->
+			<StackPanel Grid.Column="2"
+						HorizontalAlignment="Right"
+						VerticalAlignment="Center">
+				<TextBlock Text="{Binding LastTime , StringFormat='HH:mm'}"
+						   FontSize="11"
+						   Foreground="#CCCCCC"/>
+				<Border Width="8" Height="8"
+						Background="#FA5151"
+						CornerRadius="4"
+						Margin="0,4,0,0"
+						HorizontalAlignment="Right"
+						IsVisible="{Binding HasUnread}"/>
+			</StackPanel>
+		</Grid>
+	</Border>
+</UserControl>

@@ -8,6 +8,7 @@
 			 x:Class="AvaloniaClinet.Views.MainView"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
 			 >
+
 	<UserControl.Resources>
 		<local:VisibilityToCornerRadiusConverter x:Key="VisibilityToCornerRadiusConverter"/>
 		<local:VisibilityToBorderThicknessConverter x:Key="VisibilityToBorderThicknessConverter"/>
@@ -17,7 +18,9 @@
 		<Grid ColumnDefinitions="65,150,*">
 			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="{Binding RightBorderCornerRadius}" Background="#2975CC">
 				<DockPanel LastChildFill="True">
-
+					<!--<Button Content="首页" Command="{Binding NavigateToHomeCommand}"/>-->
+					<!--<Button Content="设置" Command="{Binding NavigateToSettingsCommand}"/>-->
+					
 				</DockPanel>
 			</Border>
 
@@ -37,7 +40,7 @@
 							<VirtualizingStackPanel/>
 						</ItemsPanelTemplate>
 					</ListBox.ItemsPanel>
-					
+
 
 					<!-- 列表项样式 -->
 					<ListBox.Styles>
@@ -67,6 +70,8 @@
 			</Border>
 			<!--最右边-->
 			<Border Grid.Column="2">
+
+				<!-- <ContentControl Name="MainContent"/>-->
 				<Grid RowDefinitions="50,*">
 					<Border Grid.Row="0">
 						<views:TopBorderControlView Name="TopBorderControlView"/>
@@ -82,10 +87,10 @@
 								<views:ChatControlView Name="ChatControlView"/>
 							</Border>
 						</DockPanel>
+
 					</Border>
 
 				</Grid>
-
 			</Border>
 		</Grid>
 
