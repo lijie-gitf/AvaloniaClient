@@ -1,5 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:converters="using:AvaloniaClinet"
+			 xmlns:converters="using:AvaloniaClinet"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -7,32 +7,55 @@
 			 xmlns:vm="using:AvaloniaClinet.ViewModels.TextMessageViewModel"
 			 x:Class="AvaloniaClinet.TextMessageView">
 
-	<Border CornerRadius="8"
-			Background="{Binding IsSelf, Converter={x:Static converters:SelfMessageBackgroundConverter.Instance}}"
-			HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}}"
-			MaxWidth="400"
-			Margin="10,2">
+	<DockPanel>
+		<Border DockPanel.Dock="Top" Height="15"
+				HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}}"
+				Margin="10,2">
+			<StackPanel Orientation="Horizontal">
+				<!-- 对方消息显示发送者 -->
+				<TextBlock Text="{Binding SenderName}"
+						   FontSize="11" Foreground="Gray"
 
-		<StackPanel Margin="10" Spacing="4">
-			<!-- 对方消息显示发送者 -->
-			<TextBlock Text="{Binding SenderName}"
-					   FontSize="11" Foreground="Gray"
-					   IsVisible="{Binding IsSelf, Converter={x:Static converters:InverseBoolConverter.Instance}}"/>
-
-			<!-- 消息内容 -->
-			<TextBlock Text="{Binding Text}"
-					   TextWrapping="Wrap"
-					   Foreground="{Binding IsSelf, Converter={x:Static converters:SelfMessageForegroundConverter.Instance}}"/>
-
-			<!-- 时间戳和状态 -->
-			<StackPanel Orientation="Horizontal" Spacing="8">
-				<TextBlock Text="{Binding Timestamp, StringFormat='HH:mm'}"
-						   FontSize="10" Foreground="Gray"/>
-
-				<TextBlock Text="{Binding Status, Converter={x:Static converters:MessageStatusConverter.Instance}}"
+						   IsVisible="{Binding IsSelf, Converter={x:Static converters:InverseBoolConverter.Instance}}"/>
+				<TextBlock Text="{Binding Timestamp, StringFormat='MM/dd HH:mm:ss'}"
 						   FontSize="10" Foreground="Gray"
-						   IsVisible="{Binding IsSelf}"/>
+	
+						   IsVisible="{Binding IstVisibleTimestamp}"/>
 			</StackPanel>
+
+		</Border>
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}}">
+
+			<!-- 自己消息显示发送状态 -->
+			<TextBlock VerticalAlignment="Center"  Text="{Binding Status, Converter={x:Static converters:MessageStatusConverter.Instance}}"
+					   FontSize="10" Foreground="Gray"
+					   IsVisible="{Binding IsSelf}"
+					   />
+
+
+			<Border DockPanel.Dock="Bottom" CornerRadius="8"
+					Background="{Binding IsSelf, Converter={x:Static converters:SelfMessageBackgroundConverter.Instance}}"
+					
+					Margin="10,2"
+					Name="MessageBorder">
+
+				<StackPanel Margin="10" Spacing="4">
+
+
+
+					<!-- 消息内容 -->
+					<TextBlock Text="{Binding Text}"
+							   TextWrapping="Wrap"
+							   	MaxWidth="400"
+
+							   Foreground="{Binding IsSelf, Converter={x:Static converters:SelfMessageForegroundConverter.Instance}}"/>
+
+				</StackPanel>
+			</Border>
 		</StackPanel>
-	</Border>
+
+
+
+	</DockPanel>
+
 </UserControl>
