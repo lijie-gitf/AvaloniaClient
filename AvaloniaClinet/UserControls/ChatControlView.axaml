@@ -19,7 +19,7 @@
                 <!-- 使用虚拟化面板提升性能 -->
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <VirtualizingStackPanel />
+                        <VirtualizingStackPanel/>
                     </ItemsPanelTemplate>
                 </ListBox.ItemsPanel>
                 
@@ -58,6 +58,7 @@
 				<!-- 输入框 -->
 				<TextBox Grid.Row="1" AcceptsReturn="True" BorderThickness="0"
 						 Text="{Binding InputText}"  CornerRadius="10,10,10,10"
+                         TextWrapping="Wrap"
 						 Watermark="输入消息..." FontSize="14" Background="Transparent" x:Name="mesText"/>
 
 				<Button Content="发送"  Grid.Row="2" Background="#07C160" Foreground="White"
