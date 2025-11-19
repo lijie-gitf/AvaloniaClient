@@ -1,4 +1,4 @@
-﻿using Avalonia.Data.Converters;
+using Avalonia.Data.Converters;
 using Avalonia.Media;
 using System;
 using System.Collections.Generic;
@@ -19,7 +19,7 @@ namespace AvaloniaClinet
             {
                 // 根据主题调整颜色
                 return isSelf ?
-                    new SolidColorBrush(Color.FromRgb(0, 120, 215)) : // 蓝色背景（自己）
+                    new SolidColorBrush(Color.FromRgb(204, 228, 255)) : // 蓝色背景（自己）
                     new SolidColorBrush(Color.FromRgb(240, 240, 240)); // 灰色背景（对方）
             }
             return new SolidColorBrush(Color.FromRgb(240, 240, 240));
