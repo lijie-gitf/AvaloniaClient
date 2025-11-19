@@ -1,9 +1,9 @@
 <Application xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:converters="using:AvaloniaClinet"
-              xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
+			 xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
 			 x:Class="AvaloniaClinet.App"
-             xmlns:local="clr-namespace:AvaloniaClinet"
+			 xmlns:local="clr-namespace:AvaloniaClinet"
 			 RequestedThemeVariant="Default">
 	<!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
@@ -14,9 +14,8 @@
 			<Setter Property="ExtendClientAreaChromeHints" Value="NoChrome"></Setter>
 			<Setter Property="ExtendClientAreaTitleBarHeightHint" Value="-1"></Setter>
 			<Setter Property="SystemDecorations" Value="None"></Setter>
-			<Setter Property="CanResize" Value="False"></Setter>
+			<!--<Setter Property="CanResize" Value="False"></Setter>-->
 			<Setter Property="CornerRadius" Value="15"></Setter>
-
 			<Setter Property="Background">
 				<Setter.Value>
 					<SolidColorBrush Color="White" Opacity="0"></SolidColorBrush>
@@ -32,57 +31,101 @@
 		<converters:MessageStatusConverter x:Key="MessageStatusConverter"/>
 	</Application.Resources>
 	<Application.DataTemplates>
-        <!-- 文本消息模板 -->
-        <DataTemplate DataType="vm:TextMessageViewModel">
-            <local:TextMessageView />
-        </DataTemplate>
-        
-        <!-- 图片消息模板 -->
-        <DataTemplate DataType="vm:ImageMessageViewModel">
-            <Border CornerRadius="8" 
-                    HorizontalAlignment="{Binding IsSelf, Converter={StaticResource SelfMessageAlignmentConverter}}"
-                    MaxWidth="300"
-                    Margin="15,4">
-                
-                <StackPanel Spacing="6">
-                    <!-- 对方消息显示发送者名称 -->
-                    <TextBlock Text="{Binding SenderName}" 
-                               FontSize="12" 
-                               Foreground="#666666"
-                               IsVisible="{Binding IsSelf, Converter={StaticResource InverseBoolConverter}}"/>
-                    
-                    <!-- 图片预览 -->
-                    <Border BorderBrush="#E0E0E0" 
-                            BorderThickness="1" 
-                            CornerRadius="6"
-                            Background="#F5F5F5">
-                        <Image Source="{Binding ImageUrl}" 
-                               MaxWidth="280"
-                               MaxHeight="200"
-                               Stretch="Uniform"/>
-                    </Border>
-                    
-                    <!-- 图片描述（如果有） -->
-                    <TextBlock Text="{Binding Caption}" 
-                               TextWrapping="Wrap"
-                               FontSize="13"
-                               Foreground="#333333"
-                               MaxWidth="280"
-                               IsVisible="{Binding HasCaption}"/>
-                    
-                    <!-- 时间戳和状态 -->
-                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-                        <TextBlock Text="{Binding Timestamp, Converter={StaticResource TimestampConverter}}"
-                                   FontSize="11" 
-                                   Foreground="#999999"/>
+		<!-- 文本消息模板 -->
+		<DataTemplate DataType="vm:TextMessageViewModel">
+			<local:TextMessageView />
+		</DataTemplate>
+
+		<!-- 图片消息模板 -->
+		<DataTemplate DataType="vm:ImageMessageViewModel">
+			<Border CornerRadius="8"
+					HorizontalAlignment="{Binding IsSelf, Converter={StaticResource SelfMessageAlignmentConverter}}"
+					MaxWidth="300"
+					Margin="15,4">
+
+				<StackPanel Spacing="6">
+					<!-- 对方消息显示发送者名称 -->
+					<TextBlock Text="{Binding SenderName}"
+							   FontSize="12"
+							   Foreground="#666666"
+							   IsVisible="{Binding IsSelf, Converter={StaticResource InverseBoolConverter}}"/>
+
+					<!-- 图片预览 -->
+					<Border BorderBrush="#E0E0E0"
+							BorderThickness="1"
+							CornerRadius="6"
+							Background="#F5F5F5">
+						<Image Source="{Binding ImageUrl}"
+							   MaxWidth="280"
+							   MaxHeight="200"
+							   Stretch="Uniform"/>
+					</Border>
+
+					<!-- 图片描述（如果有） -->
+					<TextBlock Text="{Binding Caption}"
+							   TextWrapping="Wrap"
+							   FontSize="13"
+							   Foreground="#333333"
+							   MaxWidth="280"
+							   IsVisible="{Binding HasCaption}"/>
+
+
+				</StackPanel>
+			</Border>
+		</DataTemplate>
+		<!-- 会话列表 -->
+
+		<DataTemplate DataType="vm:ConversationListViewModel">
+	  <Border Padding="15,10"
+                            Background="Transparent"
+                            Classes="contactItem">
                         
-                        <TextBlock Text="{Binding Status, Converter={StaticResource MessageStatusConverter}}"
-                                   FontSize="11" 
-                                   Foreground="#999999"
-                                   IsVisible="{Binding IsSelf}"/>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-        </DataTemplate>
-    </Application.DataTemplates>
+                        <Grid ColumnDefinitions="40,*,20" 
+                              VerticalAlignment="Center">
+                            
+                            <!-- 头像 -->
+                            <Border Grid.Column="0"
+                                    Width="40" Height="40"
+                                    Background="#1AAD19"
+                                    CornerRadius="4"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="{Binding AvatarText}"
+                                           Foreground="White"
+                                           FontSize="16"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            
+                            <!-- 联系人信息 -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}"
+                                           FontSize="14"
+                                           Foreground="Red"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding LastMessage}"
+                                           FontSize="12"
+                                           Foreground="Red"
+                                           Margin="0,2,0,0"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            
+                            <!-- 时间和状态 -->
+                            <StackPanel Grid.Column="2" 
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="{Binding LastTime}"
+                                           FontSize="11"
+                                           Foreground="#CCCCCC"/>
+                                <Border Width="8" Height="8"
+                                        Background="#FA5151"
+                                        CornerRadius="4"
+                                        Margin="0,4,0,0"
+                                        HorizontalAlignment="Right"
+                                        IsVisible="{Binding HasUnread}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+		</DataTemplate>
+	</Application.DataTemplates>
 </Application>
