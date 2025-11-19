@@ -1,4 +1,4 @@
-﻿using Avalonia.Data.Converters;
+using Avalonia.Data.Converters;
 using Avalonia.Media;
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ namespace AvaloniaClinet
         {
             if (value is bool isSelf)
             {
-                return isSelf ? Brushes.White : Brushes.Black;
+                return isSelf ? Brushes.Black : Brushes.Black;
             }
             return Brushes.Black;
         }
