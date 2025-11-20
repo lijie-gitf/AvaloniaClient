@@ -1,3 +1,4 @@
+using DynamicData;
 using ReactiveUI;
 using System;
 using System.Collections.Generic;
@@ -64,6 +65,12 @@ namespace AvaloniaClinet.ViewModels
                 message.Status = MessageStatus.Failed;
                 // 显示错误提示
             }
+        }
+
+        public void SwitchSessions(List<TextMessageViewModel> messages)
+        {
+            this.Messages.Clear();
+            this.Messages.AddRange(messages);
         }
 
         /// <summary>
