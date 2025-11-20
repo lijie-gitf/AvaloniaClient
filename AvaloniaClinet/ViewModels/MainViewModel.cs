@@ -4,6 +4,7 @@ using AvaloniaClinet.Service;
 using ReactiveUI;
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Reactive;
 
 
@@ -44,40 +45,48 @@ public  class MainViewModel : ViewModelBase
     }
 
 
-    public ReactiveCommand<Unit,Unit> NavigateToHomeCommand { get; }
-    public ReactiveCommand<Unit,Unit> NavigateToSettingsCommand { get; }
 
-    /// <summary>
-    /// 会话列表集合
-    /// </summary>
-    public ObservableCollection<ConversationListViewModel> ConversationsMessages { get; } = new ObservableCollection<ConversationListViewModel>();
 
-    public ContentControl ContentControl { get; set; }
+
+    public ReactiveCommand<Unit, Unit> NavigateToEmailCommand { get; }
+
+    public ReactiveCommand<Unit, Unit> NavigateToFileCommand { get; }
+
+    public ReactiveCommand<Unit, Unit> NavigateToChatCommand { get; }
+
+    private ViewModelBase _currentPgae;
+    public ViewModelBase CurrentPage 
+    {
+        get => _currentPgae;
+
+        set => this.RaiseAndSetIfChanged(ref _currentPgae, value);
+
+    }
 
 
     readonly INavigationService _navigationService;
     public MainViewModel(INavigationService navigationService)
     {
         _navigationService= navigationService;
+        CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
 
 
+        NavigateToEmailCommand = ReactiveCommand.Create(() => {
 
-        NavigateToHomeCommand = ReactiveCommand.Create(() => {
-            _navigationService._contentHost = ContentControl;
-            _navigationService.NavigateTo<Page1>();
+            CurrentPage= _navigationService.NavigateTo<Page1Model>();
         });
-        NavigateToSettingsCommand = ReactiveCommand.Create(() =>
+        NavigateToFileCommand = ReactiveCommand.Create(() =>
         {
-            _navigationService._contentHost = ContentControl;
-            _navigationService.NavigateTo<Page2>();
+
+            CurrentPage = _navigationService.NavigateTo<Page1Mode2>();
         });
-        ConversationsMessages.Add(new ConversationListViewModel { UserId = 0, Name = "张三", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
+        NavigateToChatCommand = ReactiveCommand.Create(() =>
+        {
 
-        ConversationsMessages.Add(new ConversationListViewModel { UserId = 1, Name = "李四", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
+            CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
+        });
 
-        ConversationsMessages.Add(new ConversationListViewModel { UserId = 2, Name = "王五", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
 
-      
     }
 
 
