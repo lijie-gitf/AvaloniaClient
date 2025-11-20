@@ -10,6 +10,9 @@ using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
 {
+    /// <summary>
+    /// 联系人列表
+    /// </summary>
     public class ConversationListViewModel : ViewModelBase
     {
       
