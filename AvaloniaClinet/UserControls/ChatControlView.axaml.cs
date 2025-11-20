@@ -13,7 +13,6 @@ public partial class ChatControlView : UserControl
     public ChatControlView()
     {
         InitializeComponent();
-        this.DataContext = new ChatViewModel();
         // 在控件加载完成后获取引用
         this.AttachedToVisualTree += OnAttachedToVisualTree;
     }
