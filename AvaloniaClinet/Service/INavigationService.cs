@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls;
+using Avalonia.Controls;
+using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -8,39 +9,32 @@ using System.Threading.Tasks;
 
 namespace AvaloniaClinet.Service
 {
-    public interface INavigationService
+    public interface INavigationService:IDisposable
     {
-        public ContentControl _contentHost { get; set; }
-        void NavigateTo<T>() where T : UserControl;
-        void NavigateTo(UserControl page);
+
+        ViewModelBase NavigateTo<T>() where T : ViewModelBase;
     }
 
-    public class NavigationService : INavigationService
+    public class NavigationService :   INavigationService
     {
-        public ContentControl _contentHost { get; set; }
+        
 
         private readonly IServiceProvider _serviceProvider;
 
         public NavigationService(IServiceProvider serviceProvider)
         {
             _serviceProvider = serviceProvider;
-            _contentHost= new ContentControl();
         }
 
-        public void NavigateTo<T>() where T : UserControl
+        public void Dispose()
         {
-
-            var control = _serviceProvider.GetRequiredService<T>();
-            var page = Activator.CreateInstance<T>();
-            _contentHost.Content = page;
-
-
+            Console.WriteLine("释放");
         }
 
-        public void NavigateTo(UserControl page)
+        public ViewModelBase NavigateTo<T>() where T : ViewModelBase
         {
-        
-            _contentHost.Content = page;
+            var viewModel = _serviceProvider.GetRequiredService<T>();
+            return viewModel;
         }
     }
 }
