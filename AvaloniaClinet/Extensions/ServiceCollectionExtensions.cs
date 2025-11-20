@@ -1,4 +1,4 @@
-﻿using AvaloniaClinet.Service;
+using AvaloniaClinet.Service;
 using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -14,20 +14,57 @@ namespace AvaloniaClinet.Extensions
     /// </summary>
     public static class ServiceCollectionExtensions
     {
+
+        /// <summary>
+        /// 注入视图模型
+        /// </summary>
+        /// <param name="services"></param>
+        /// <returns></returns>
         public static IServiceCollection AddViewModel(this IServiceCollection services)
         {
-            services.AddSingleton<MainViewModel>();
+           
+            services.AddTransient<Page1>();
+
+            services.AddTransient<Page2>();
+
+
+            services.AddSingleton<UserChatControlView>();//用户会话视图用单例
+
+
+            services.AddSingleton<ChatControlView>();//聊天视图用单例
+            return services;
+        }
+        /// <summary>
+        /// 注入页面视图
+        /// </summary>
+        /// <param name="services"></param>
+        /// <returns></returns>
+        public static IServiceCollection AddView(this IServiceCollection services)
+        {
+            services.AddSingleton<MainViewModel>();//主窗口模型用单例
 
             services.AddTransient<Page1Model>();
 
             services.AddTransient<Page1Mode2>();
 
-            services.AddSingleton<INavigationService, NavigationService>();
+            services.AddSingleton<UserChatControlViewModel>();//用户会话模型用单例
 
-            services.AddTransient<Page1>();
+            services.AddSingleton<ChatViewModel>();//聊天视图模型用单例
 
-            services.AddTransient<Page2>();
             return services;
+        }
+
+        /// <summary>
+        /// 注入服务
+        /// </summary>
+        /// <param name="services"></param>
+        /// <returns></returns>
+        public static IServiceCollection AddService(this IServiceCollection services)
+        {
+            services.AddSingleton<INavigationService, NavigationService>();//单例，在桌面程序中，不干预的话，只会在应用程序关闭释放，用瞬时有内存溢出风险
+            return services;
+
+
         }
     }
 }
