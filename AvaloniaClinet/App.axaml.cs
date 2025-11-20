@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
@@ -16,19 +16,30 @@ namespace AvaloniaClinet;
 
 public partial class App : Application
 {
- 
+    public static IServiceProvider? ServiceProvider { get; private set; }
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
     }
 
+    /// <summary>
+    /// 设置model和view的关系
+    /// </summary>
+    private void MapViewModelSetting()
+    {
+        MapViewModel.AddMapViewMode(typeof(Page1Model),typeof(Page1));
+        MapViewModel.AddMapViewMode(typeof(Page1Mode2), typeof(Page2));
+        MapViewModel.AddMapViewMode(typeof(UserChatControlViewModel), typeof(UserChatControlView));
+        MapViewModel.AddMapViewMode(typeof(ChatViewModel), typeof(ChatControlView));
+    }
     public override void OnFrameworkInitializationCompleted()
     {
         BindingPlugins.DataValidators.RemoveAt(0);
-
+        MapViewModelSetting();
         var collection = new ServiceCollection();
-        collection.AddViewModel();
-        var ServiceProvider = collection.BuildServiceProvider();
+        collection.AddViewModel().AddView().AddService();
+         ServiceProvider = collection.BuildServiceProvider();
         var vm = ServiceProvider.GetRequiredService<MainViewModel>();
         
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
@@ -41,8 +52,6 @@ public partial class App : Application
 
                 DataContext = vm
             };
-            var mainView= desktop.MainWindow.FindControl<UserControl>("MainView");
-            vm.ContentControl = mainView.FindControl<ContentControl>("MainContent");
 
 
         }
@@ -52,7 +61,7 @@ public partial class App : Application
             {
                 DataContext = vm
             };
-            vm.ContentControl = singleViewPlatform.MainView.FindControl<ContentControl>("MainContent");
+
         }
     
         base.OnFrameworkInitializationCompleted();
