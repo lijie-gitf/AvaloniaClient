@@ -19,4 +19,7 @@
     <PackageReference Include="Xaml.Behaviors.Interactions" Version="11.3.9" />
     <PackageReference Include="Xaml.Behaviors.Interactivity" Version="11.3.9" />
   </ItemGroup>
+	<ItemGroup>
+	  <Folder Include="CustControls\" />
+	</ItemGroup>
 </Project>

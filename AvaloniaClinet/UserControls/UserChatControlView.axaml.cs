@@ -12,7 +12,7 @@ public partial class UserChatControlView : UserControl
 {
     private ListBox _conversationsListBox;
 
-    Dictionary<long, List<TextMessageViewModel>> keyValuePairs = new Dictionary<long, List<TextMessageViewModel>>();//测试数据
+    Dictionary<long, ChatSession> keyValuePairs = new Dictionary<long, ChatSession>();//测试数据
     private ChatControlView _chatControlView;
 
     private UserChatControlViewModel _userChatControlViewModel;
@@ -21,29 +21,57 @@ public partial class UserChatControlView : UserControl
         InitializeComponent();
         this.AttachedToVisualTree += OnAttachedToVisualTree;
         _chatControlView = this.FindControl<ChatControlView>("ChatControlView");
-        List<TextMessageViewModel> textMessageViewModels = new List<TextMessageViewModel>();
+        List<TextMessageViewModel> msgs = new List<TextMessageViewModel>();
+        for (int i = 0;  i < 2000; i++)
+        {
+            msgs.Add(new TextMessageViewModel { Text = $"张三消息{i}", SenderName = "张三", IsSelf = true });
+        }
+        List<TextMessageViewModel> msgs2 = new List<TextMessageViewModel>();
         for (int i = 0; i < 2000; i++)
         {
-            textMessageViewModels.Add(new TextMessageViewModel { Text = $"张三消息{i}", SenderName = "张三", Status = MessageStatus.Sent, Type = MessageType.Text });
+            msgs2.Add(new TextMessageViewModel { Text = $"李四消息{i}", SenderName = "李四", IsSelf = true });
         }
-        keyValuePairs.Add(0,textMessageViewModels);
-        //keyValuePairs.Add(0, new List<TextMessageViewModel>() {
-        //new TextMessageViewModel{Text="张三消息1",SenderName="张三",Status=MessageStatus.Sent,Type=MessageType.Text },
-        // new TextMessageViewModel{Text="张三消息2",SenderName="张三",Status=MessageStatus.Sent,Type=MessageType.Text },
-        //  new TextMessageViewModel{Text="张三消息3",SenderName="张三",Status=MessageStatus.Sent,Type=MessageType.Text }
-        //});
-
-        keyValuePairs.Add(1, new List<TextMessageViewModel>() {
-        new TextMessageViewModel{Text="李四消息1",SenderName="李四",Status=MessageStatus.Sent,Type=MessageType.Text },
-         new TextMessageViewModel{Text="李四消息2",SenderName="李四",Status=MessageStatus.Sent,Type=MessageType.Text },
-          new TextMessageViewModel{Text="李四消息3",SenderName="李四",Status=MessageStatus.Sent,Type=MessageType.Text }
+        keyValuePairs.Add(0, new ChatSession
+        {
+            SessionId="0",
+            Title="会话1",
+            Messages=new System.Collections.ObjectModel.ObservableCollection<MessageViewModel>
+            {
+             msgs
+            }
+        });
+        keyValuePairs.Add(1, new ChatSession
+        {
+            SessionId = "1",
+            Title = "会话2",
+            Messages = new System.Collections.ObjectModel.ObservableCollection<MessageViewModel>
+            {
+            msgs2
+            }
+        });
+        keyValuePairs.Add(2, new ChatSession
+        {
+            SessionId = "2",
+            Title = "会话3",
+            Messages = new System.Collections.ObjectModel.ObservableCollection<MessageViewModel>
+            {
+             new TextMessageViewModel{Text="王五消息1",SenderName="王五",IsSelf=true },
+             new TextMessageViewModel{Text="王五消息2",SenderName="王五",IsSelf=true },
+              new TextMessageViewModel{Text="王五消息3",SenderName="王五",IsSelf=true }
+            }
+        });
+        keyValuePairs.Add(3, new ChatSession
+        {
+            SessionId = "3",
+            Title = "会话4",
+            Messages = new System.Collections.ObjectModel.ObservableCollection<MessageViewModel>
+            {
+             new TextMessageViewModel{Text="赵六消息1",SenderName="赵六",IsSelf=true },
+             new TextMessageViewModel{Text="王五消息2",SenderName="赵六",IsSelf=true },
+              new TextMessageViewModel{Text="王五消息3",SenderName="赵六",IsSelf=true }
+            }
         });
 
-        keyValuePairs.Add(2, new List<TextMessageViewModel>() {
-        new TextMessageViewModel{Text="王五消息1",SenderName="王五",Status=MessageStatus.Sent,Type=MessageType.Text },
-         new TextMessageViewModel{Text="王五消息2",SenderName="王五",Status=MessageStatus.Sent,Type=MessageType.Text },
-          new TextMessageViewModel{Text="王五消息3",SenderName="王五",Status=MessageStatus.Sent,Type=MessageType.Text }
-        });
     }
 
     private void OnAttachedToVisualTree(object sender, VisualTreeAttachmentEventArgs e)
@@ -75,9 +103,9 @@ public partial class UserChatControlView : UserControl
         {
             _userChatControlViewModel = this.DataContext as UserChatControlViewModel;
             var messages = keyValuePairs[selectedItem.UserId];
-
-            //_userChatControlViewModel.ChatViewModel.SwitchSessions(messages);
-            //_userChatControlViewModel.NavigateTo<ChatViewModel>();
+           
+            _userChatControlViewModel.ChatViewModel.SwitchSession(messages);
+            _userChatControlViewModel.NavigateTo<ChatViewModel>();
 
             //var chatViewModel = _chatControlView.DataContext as ChatViewModel;
             //chatViewModel.Messages.Clear();

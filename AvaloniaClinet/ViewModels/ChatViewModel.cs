@@ -19,7 +19,7 @@ namespace AvaloniaClinet.ViewModels
         /// </summary>
         public ReactiveCommand<Unit, Unit> SendMessageCommand { get; }
         public ReactiveCommand<ChatSession, Unit> SwitchSessionCommand { get; }
-
+        public ReactiveCommand<object, Unit> ScrollToItemCommand { get; }
         //public ReactiveCommand<Unit, Unit> LoadMoreCommand { get; }
 
         /// <summary>
@@ -44,7 +44,7 @@ namespace AvaloniaClinet.ViewModels
         }
         public ChatViewModel()
         {
-
+          
             // 发送消息命令
             var canSendMessage = this.WhenAnyValue(
                 x => x.InputText,
@@ -54,11 +54,11 @@ namespace AvaloniaClinet.ViewModels
             SendMessageCommand = ReactiveCommand.Create(SendMessage, canSendMessage);
 
             // 切换会话命令
-            SwitchSessionCommand = ReactiveCommand.Create<ChatSession>(SwitchSession);
+            //SwitchSessionCommand = ReactiveCommand.Create<ChatSession>(SwitchSession);
 
         }
 
-        private void SwitchSession(ChatSession session)
+        public void SwitchSession(ChatSession session)
         {
             if (session != null && session != CurrentSession)
             {

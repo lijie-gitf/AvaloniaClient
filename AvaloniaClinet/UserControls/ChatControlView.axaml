@@ -16,12 +16,14 @@
                      BorderThickness="0"
                      Background="Transparent"
                       Name="MessagesListBox"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     
                      ScrollViewer.VerticalScrollBarVisibility="Auto">
                  <interactivity:Interaction.Behaviors>
                         <behaviors:ScrollPositionBehavior 
                             SessionId="{Binding CurrentSession.SessionId}"
+                            
                             ScrollPosition="{Binding CurrentSession.ScrollPosition, Mode=TwoWay}"/>
+               
                     </interactivity:Interaction.Behaviors>
                     
                 <!-- 使用虚拟化面板提升性能 -->
@@ -33,6 +35,7 @@
                 
                 <!-- 移除默认的选中样式 -->
                 <ListBox.Styles>
+
                     <Style Selector="ListBoxItem">
                         <Setter Property="Background" Value="Transparent"/>
                         <Setter Property="BorderThickness" Value="0"/>
@@ -77,8 +80,21 @@
 
 			</Grid>
 		</Border>
+        <!-- 当前会话信息 -->
+            <Border Grid.Row="0" Background="#e3f2fd" 
+                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="10" Padding="10,6" CornerRadius="6"
+                    Opacity="0.9">
+                <StackPanel>
+                    <TextBlock Text="{Binding CurrentSession.Title, StringFormat='{}当前: {0}'}" 
+                             FontWeight="Bold" FontSize="12"/>
+                    <TextBlock Text="{Binding CurrentSession.ScrollPosition, StringFormat='{}滚动位置: {0:F1}'}" 
+                             FontSize="10" Foreground="#666"/>
+                </StackPanel>
+            </Border>
+   
 	</Grid>
-
+        
 
 	<!--输入框-->
 

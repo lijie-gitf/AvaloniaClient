@@ -1,13 +1,11 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Avalonia.Xaml.Interactivity;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet.Behaviors
 {
@@ -19,6 +17,7 @@ namespace AvaloniaClinet.Behaviors
         private ScrollViewer? _scrollViewer;
         private bool _isRestoring;
         private bool _isAttached;
+        private bool _isScrollViewerInitialized;
 
         public static readonly StyledProperty<double> ScrollPositionProperty =
             AvaloniaProperty.Register<ScrollPositionBehavior, double>(nameof(ScrollPosition));
@@ -38,6 +37,9 @@ namespace AvaloniaClinet.Behaviors
             set => SetValue(SessionIdProperty, value);
         }
 
+        /// <summary>
+        /// 当行为或熟悉附加到控件上，调用此方法  
+        /// </summary>
         protected override void OnAttached()
         {
             base.OnAttached();
@@ -45,6 +47,7 @@ namespace AvaloniaClinet.Behaviors
             if (AssociatedObject == null) return;
 
             _isAttached = true;
+            Console.WriteLine($"🎯 ScrollPositionBehavior 已附加 - 会话: {SessionId}");
 
             // 监听控件加载到视觉树
             AssociatedObject.AttachedToVisualTree += OnAttachedToVisualTree;
@@ -57,49 +60,78 @@ namespace AvaloniaClinet.Behaviors
             }
         }
 
+        /// <summary>
+        /// 控件移除，取消事件订阅，类似析构函数负责在行为结束生命周期时进行清理工作
+        /// </summary>
         protected override void OnDetaching()
         {
+            Console.WriteLine($"🎯 ScrollPositionBehavior 已分离 - 会话: {SessionId}");
+
             if (AssociatedObject != null)
             {
                 AssociatedObject.AttachedToVisualTree -= OnAttachedToVisualTree;
                 AssociatedObject.DetachedFromVisualTree -= OnDetachedFromVisualTree;
+                AssociatedObject.LayoutUpdated -= OnLayoutUpdated; // 确保移除布局更新监听
             }
 
             DetachScrollViewer();
             _isAttached = false;
+            _isScrollViewerInitialized = false;
 
             base.OnDetaching();
         }
 
         private void OnAttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
         {
+            Console.WriteLine($"🎯 ListBox 已附加到视觉树 - 会话: {SessionId}");
             InitializeScrollViewer();
         }
 
         private void OnDetachedFromVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
         {
+            Console.WriteLine($"🎯 ListBox 已从视觉树分离 - 会话: {SessionId}");
             DetachScrollViewer();
         }
 
         private void InitializeScrollViewer()
         {
+            if (_isScrollViewerInitialized || AssociatedObject == null) return;
+
+            Console.WriteLine($"🔍 开始初始化 ScrollViewer - 会话: {SessionId}");
+
+            // 监听布局更新事件，在布局完成后查找 ScrollViewer
+            AssociatedObject.LayoutUpdated += OnLayoutUpdated;
+            _isScrollViewerInitialized = true;
+        }
+
+        private void OnLayoutUpdated(object? sender, EventArgs e)
+        {
             if (_scrollViewer != null || AssociatedObject == null) return;
 
+            // 在布局更新后查找 ScrollViewer
             _scrollViewer = AssociatedObject.GetVisualDescendants()
                 .OfType<ScrollViewer>()
                 .FirstOrDefault();
 
             if (_scrollViewer != null)
             {
-                _scrollViewer.ScrollChanged += OnScrollChanged;
                 Console.WriteLine($"✅ ScrollViewer 已找到 - 会话: {SessionId}");
+                Console.WriteLine($"   - 视口: {_scrollViewer.Viewport.Height:F1}");
+                Console.WriteLine($"   - 内容: {_scrollViewer.Extent.Height:F1}");
+                Console.WriteLine($"   - 偏移: {_scrollViewer.Offset.Y:F1}");
+
+                // 绑定滚动事件
+                _scrollViewer.ScrollChanged += OnScrollChanged;
+
+                // 移除布局更新监听，避免重复查找
+                AssociatedObject.LayoutUpdated -= OnLayoutUpdated;
 
                 // 延迟恢复滚动位置，确保UI完全加载
                 RestorePositionWithDelay();
             }
             else
             {
-                Console.WriteLine($"❌ 未找到 ScrollViewer - 会话: {SessionId}");
+                Console.WriteLine($"⏳ 布局更新但未找到 ScrollViewer，继续等待... - 会话: {SessionId}");
             }
         }
 
@@ -109,7 +141,15 @@ namespace AvaloniaClinet.Behaviors
             {
                 _scrollViewer.ScrollChanged -= OnScrollChanged;
                 _scrollViewer = null;
+                Console.WriteLine($"🔗 ScrollViewer 事件已解绑 - 会话: {SessionId}");
             }
+
+            if (AssociatedObject != null)
+            {
+                AssociatedObject.LayoutUpdated -= OnLayoutUpdated;
+            }
+
+            _isScrollViewerInitialized = false;
         }
 
         private void OnScrollChanged(object? sender, ScrollChangedEventArgs e)
@@ -122,7 +162,7 @@ namespace AvaloniaClinet.Behaviors
                 if (Math.Abs(ScrollPosition - newPosition) > 1.0)
                 {
                     ScrollPosition = newPosition;
-                    Console.WriteLine($"📏 保存滚动位置: {newPosition:F1} - 会话: {SessionId}");
+                    Console.WriteLine($"📏 滚动位置已保存: {newPosition:F1} - 会话: {SessionId}");
                 }
             }
         }
@@ -131,22 +171,14 @@ namespace AvaloniaClinet.Behaviors
         {
             if (_scrollViewer == null) return;
 
-            // 使用定时器延迟恢复，确保UI完全渲染
-            var timer = new System.Timers.Timer(100);
-            timer.Elapsed += (s, e) =>
+            // 使用 Dispatcher 延迟恢复，确保UI完全渲染
+            Dispatcher.UIThread.Post(() =>
             {
-                timer.Stop();
-                timer.Dispose();
-
-                Dispatcher.UIThread.Post(() =>
+                if (_isAttached && Math.Abs(ScrollPosition) > 0.001)
                 {
-                    if (_isAttached && Math.Abs(ScrollPosition) > 0.001)
-                    {
-                        RestorePosition();
-                    }
-                });
-            };
-            timer.Start();
+                    RestorePosition();
+                }
+            }, DispatcherPriority.Background);
         }
 
         private void RestorePosition()
@@ -159,23 +191,21 @@ namespace AvaloniaClinet.Behaviors
 
                 try
                 {
+                    Console.WriteLine($"🔄 正在恢复滚动位置: {ScrollPosition:F1} - 会话: {SessionId}");
                     _scrollViewer.Offset = new Vector(0, ScrollPosition);
-                    Console.WriteLine($"🎯 恢复滚动位置: {ScrollPosition:F1} - 会话: {SessionId}");
+
+                    // 使用 Dispatcher 延迟重置标志
+                    Dispatcher.UIThread.Post(() =>
+                    {
+                        _isRestoring = false;
+                        Console.WriteLine($"✅ 滚动位置恢复完成 - 会话: {SessionId}");
+                    }, DispatcherPriority.Background);
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"❌ 恢复滚动位置失败: {ex.Message}");
-                }
-
-                // 短暂延迟后重置标志
-                var timer = new System.Timers.Timer(50);
-                timer.Elapsed += (s, e) =>
-                {
-                    timer.Stop();
-                    timer.Dispose();
+                    Console.WriteLine($"❌ 恢复滚动位置失败: {ex.Message} - 会话: {SessionId}");
                     _isRestoring = false;
-                };
-                timer.Start();
+                }
             }
         }
 
@@ -191,9 +221,20 @@ namespace AvaloniaClinet.Behaviors
 
                 if (Math.Abs(oldValue - newValue) > 0.1)
                 {
+                    Console.WriteLine($"🔔 ScrollPosition 属性变化: {oldValue:F1} -> {newValue:F1} - 会话: {SessionId}");
                     RestorePosition();
                 }
             }
+        }
+
+        /// <summary>
+        /// 手动重新查找 ScrollViewer（用于调试）
+        /// </summary>
+        public void ReinitializeScrollViewer()
+        {
+            Console.WriteLine($"🔧 手动重新初始化 ScrollViewer - 会话: {SessionId}");
+            DetachScrollViewer();
+            InitializeScrollViewer();
         }
     }
 }

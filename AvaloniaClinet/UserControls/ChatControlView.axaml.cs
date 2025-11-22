@@ -1,7 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using Avalonia.VisualTree;
 using AvaloniaClinet.ViewModels;
+using ReactiveUI;
+using System;
+using System.Linq;
 using System.Threading;
 
 namespace AvaloniaClinet;
@@ -14,14 +18,18 @@ public partial class ChatControlView : UserControl
     {
         InitializeComponent();
         // 在控件加载完成后获取引用
+
         this.AttachedToVisualTree += OnAttachedToVisualTree;
+
     }
 
     private void OnAttachedToVisualTree(object sender, VisualTreeAttachmentEventArgs e)
     {
         // 找到消息列表框
         _messagesListBox = this.FindControl<ListBox>("MessagesListBox");
-
+        // 在窗口或用户控件的构造函数中
+    
+    
         if (DataContext is ChatViewModel viewModel)
         {
             // 订阅消息集合变化事件，自动滚动到底部
@@ -48,5 +56,14 @@ public partial class ChatControlView : UserControl
         {
             _messagesListBox.ScrollIntoView(_messagesListBox.Items.Count - 1);
         }
+    }
+
+    private void MessagesListBox_ActualThemeVariantChanged(object? sender, System.EventArgs e)
+    {
+    }
+
+    private void OnListBoxScrollChanged(object? sender, ScrollChangedEventArgs e)
+    {
+        Console.WriteLine($"触发滚动事件:{32131}");
     }
 }
