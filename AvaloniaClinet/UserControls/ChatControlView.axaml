@@ -6,17 +6,24 @@
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              xmlns:vm="using:AvaloniaClinet.ViewModels"
              x:DataType="viewmodels:ChatViewModel"
+            xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
+             xmlns:behaviors="using:AvaloniaClinet.Behaviors"
 			 x:Class="AvaloniaClinet.ChatControlView">
 	<Grid RowDefinitions="*,140">
 		<!--历史消息记录-->
 	 <Border Grid.Row="0" Background="#FAFAFA">
-            <ListBox ItemsSource="{Binding Messages}"
+            <ListBox ItemsSource="{Binding CurrentSession.Messages}"
                      BorderThickness="0"
                      Background="Transparent"
                       Name="MessagesListBox"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      ScrollViewer.VerticalScrollBarVisibility="Auto">
-                
+                 <interactivity:Interaction.Behaviors>
+                        <behaviors:ScrollPositionBehavior 
+                            SessionId="{Binding CurrentSession.SessionId}"
+                            ScrollPosition="{Binding CurrentSession.ScrollPosition, Mode=TwoWay}"/>
+                    </interactivity:Interaction.Behaviors>
+                    
                 <!-- 使用虚拟化面板提升性能 -->
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>

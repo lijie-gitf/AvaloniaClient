@@ -32,6 +32,6 @@ namespace AvaloniaClinet.ViewModels
         /// <summary>
         /// 是否自己发送的消息
         /// </summary>
-        public bool IsSelf => true;
+        public bool IsSelf { get; set; }= true;
     }
 }

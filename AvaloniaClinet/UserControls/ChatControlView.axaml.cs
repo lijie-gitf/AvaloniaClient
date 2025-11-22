@@ -25,7 +25,7 @@ public partial class ChatControlView : UserControl
         if (DataContext is ChatViewModel viewModel)
         {
             // 订阅消息集合变化事件，自动滚动到底部
-            viewModel.Messages.CollectionChanged += (s, args) =>
+            viewModel.CurrentSession.Messages.CollectionChanged += (s, args) =>
             {
                 if (args.NewItems != null && args.NewItems.Count > 0)
                 {
