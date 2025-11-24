@@ -16,7 +16,12 @@ namespace AvaloniaClinet
         public string Title { get; set; }
         public ObservableCollection<MessageViewModel> Messages { get; set; } = new();
 
-
+        private double _hegiht;
+        public double Hegiht
+        {
+            get => _hegiht;
+            set => this.RaiseAndSetIfChanged(ref _hegiht, value);
+        }
 
         public double ScrollPosition
         {

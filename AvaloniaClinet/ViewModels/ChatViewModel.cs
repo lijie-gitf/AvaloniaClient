@@ -33,6 +33,9 @@ namespace AvaloniaClinet.ViewModels
             get => _currentSession;
             set => this.RaiseAndSetIfChanged(ref _currentSession, value);
         }
+
+
+
         /// <summary>
         /// 输入的消息文本
         /// </summary>
@@ -62,6 +65,7 @@ namespace AvaloniaClinet.ViewModels
         {
             if (session != null && session != CurrentSession)
             {
+               
                 Console.WriteLine($"切换到会话: {session.Title}, 上次滚动位置: {session.ScrollPosition}");
                 CurrentSession = session;
             }
@@ -96,13 +100,13 @@ namespace AvaloniaClinet.ViewModels
 
                 var random = new Random();
                 var reply = replies[random.Next(replies.Length)];
-
+                CurrentSession.AddNewMessage(reply, false);
                 // 延迟模拟回复
-                Observable.Timer(TimeSpan.FromSeconds(1))
-                    .Subscribe(_ =>
-                    {
-                        CurrentSession.AddNewMessage(reply, false);
-                    });
+                //Observable.Timer(TimeSpan.FromSeconds(1))
+                //    .Subscribe(_ =>
+                //    {
+                       
+                //    });
             }
 
             var message = BuilderTextMessage();

@@ -6,6 +6,7 @@ using Avalonia.VisualTree;
 using Avalonia.Xaml.Interactivity;
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace AvaloniaClinet.Behaviors
 {
@@ -27,7 +28,7 @@ namespace AvaloniaClinet.Behaviors
             get => GetValue(ScrollPositionProperty);
             set => SetValue(ScrollPositionProperty, value);
         }
-
+   
         public static readonly StyledProperty<string> SessionIdProperty =
             AvaloniaProperty.Register<ScrollPositionBehavior, string>(nameof(SessionId));
 
@@ -42,6 +43,7 @@ namespace AvaloniaClinet.Behaviors
         /// </summary>
         protected override void OnAttached()
         {
+
             base.OnAttached();
 
             if (AssociatedObject == null) return;
@@ -162,6 +164,7 @@ namespace AvaloniaClinet.Behaviors
                 if (Math.Abs(ScrollPosition - newPosition) > 1.0)
                 {
                     ScrollPosition = newPosition;
+                  
                     Console.WriteLine($"📏 滚动位置已保存: {newPosition:F1} - 会话: {SessionId}");
                 }
             }
@@ -174,6 +177,7 @@ namespace AvaloniaClinet.Behaviors
             // 使用 Dispatcher 延迟恢复，确保UI完全渲染
             Dispatcher.UIThread.Post(() =>
             {
+          
                 if (_isAttached && Math.Abs(ScrollPosition) > 0.001)
                 {
                     RestorePosition();
@@ -185,8 +189,8 @@ namespace AvaloniaClinet.Behaviors
         {
             if (_scrollViewer == null || !_isAttached) return;
 
-            if (Math.Abs(ScrollPosition) > 0.001)
-            {
+            //if (Math.Abs(ScrollPosition) > 0.001)
+            //{
                 _isRestoring = true;
 
                 try
@@ -206,7 +210,7 @@ namespace AvaloniaClinet.Behaviors
                     Console.WriteLine($"❌ 恢复滚动位置失败: {ex.Message} - 会话: {SessionId}");
                     _isRestoring = false;
                 }
-            }
+            //}
         }
 
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)

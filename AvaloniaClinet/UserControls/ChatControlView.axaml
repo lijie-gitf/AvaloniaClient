@@ -13,6 +13,7 @@
 		<!--历史消息记录-->
 	 <Border Grid.Row="0" Background="#FAFAFA">
             <ListBox ItemsSource="{Binding CurrentSession.Messages}"
+                    
                      BorderThickness="0"
                      Background="Transparent"
                       Name="MessagesListBox"
@@ -27,11 +28,7 @@
                     </interactivity:Interaction.Behaviors>
                     
                 <!-- 使用虚拟化面板提升性能 -->
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <VirtualizingStackPanel/>
-                    </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
+       
                 
                 <!-- 移除默认的选中样式 -->
                 <ListBox.Styles>
@@ -90,6 +87,8 @@
                              FontWeight="Bold" FontSize="12"/>
                     <TextBlock Text="{Binding CurrentSession.ScrollPosition, StringFormat='{}滚动位置: {0:F1}'}" 
                              FontSize="10" Foreground="#666"/>
+             
+                    
                 </StackPanel>
             </Border>
    
