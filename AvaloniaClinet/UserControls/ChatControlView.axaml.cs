@@ -25,7 +25,7 @@ public partial class ChatControlView : UserControl
         
         // 在控件加载完成后获取引用
 
-        this.AttachedToVisualTree += OnAttachedToVisualTree;
+        //this.AttachedToVisualTree += OnAttachedToVisualTree;
 
     }
 
