@@ -19,13 +19,7 @@
                       Name="MessagesListBox"
                      
                      ScrollViewer.VerticalScrollBarVisibility="Auto">
-                 <interactivity:Interaction.Behaviors>
-                        <behaviors:ScrollPositionBehavior 
-                            SessionId="{Binding CurrentSession.SessionId}"
-                            
-                            ScrollPosition="{Binding CurrentSession.ScrollPosition, Mode=TwoWay}"/>
                
-                    </interactivity:Interaction.Behaviors>
                     
                 <!-- 使用虚拟化面板提升性能 -->
        
