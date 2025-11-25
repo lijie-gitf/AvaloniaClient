@@ -1,3 +1,7 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using DynamicData;
 using ReactiveUI;
 using System;
@@ -45,9 +49,17 @@ namespace AvaloniaClinet.ViewModels
             get => _inputText;
             set => this.RaiseAndSetIfChanged(ref _inputText, value);
         }
-        public ChatViewModel()
+
+        private ChatControlView _chatControlView;
+        public ChatViewModel(ChatControlView chatControlView)
         {
-          
+            _listBox=chatControlView.FindControl<ListBox>("MessagesListBox");
+            //发送消息后触发事件，跳到最底部
+     
+            _chatControlView = chatControlView;
+
+      
+
             // 发送消息命令
             var canSendMessage = this.WhenAnyValue(
                 x => x.InputText,
@@ -60,14 +72,145 @@ namespace AvaloniaClinet.ViewModels
             //SwitchSessionCommand = ReactiveCommand.Create<ChatSession>(SwitchSession);
 
         }
+        private ListBox _listBox;
+        /// <summary>
+        /// 跳转到底部
+        /// </summary>
+        private void ScrollToLatestMessage()
+        {
 
+            if (_listBox?.Items != null && _listBox.Items.Count > 0)
+            {
+
+                _listBox.ScrollIntoView(_listBox.Items.Count - 1);
+            }
+        }
         public void SwitchSession(ChatSession session)
         {
+            if (session.MessageChange == null)
+            {
+                session.MessageChange = ScrollToLatestMessage;
+            }
+            //if (!session.IsBingChang)
+            //{
+            //    session.IsBingChang = true;
+            //    session.Messages.CollectionChanged += (s, args) =>
+            //    {
+            //        if (args.NewItems != null && args.NewItems.Count > 0)
+            //        {
+            //            // 延迟执行以确保UI已更新
+            //            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            //            {
+            //                ScrollToLatestMessage();
+            //            }, Avalonia.Threading.DispatcherPriority.Background);
+            //        }
+            //    };
+
+            //}
+        
+            //获取当前列表的可视区域
+
+            if (_listBox != null)
+            {
+               var scrollViewer = _listBox.GetVisualDescendants()
+                .OfType<ScrollViewer>()
+                .FirstOrDefault();
+
+                if (scrollViewer != null)
+                {
+                    // 判断是否在底部（允许微小误差）
+                    var isAtBottom = scrollViewer.Extent.Height - scrollViewer.Viewport.Height - scrollViewer.Offset.Y < 50;
+                    CurrentSession.IsAtBottom = isAtBottom;
+
+                    // 找到第一个完全或部分可见的项
+                    for (int i = 0; i < CurrentSession.Messages.Count; i++)
+                    {
+                        if (_listBox.ItemContainerGenerator?.ContainerFromIndex(i) is Control element)
+                        {
+                            var transform = element.TranslatePoint(new Point(0, 0), _listBox);
+                            if (transform == null) continue;
+
+                            double top = transform.Value.Y;
+                            double height = element.Bounds.Height;
+                            double bottom = top + height;
+
+                            // 判断是否在可视区域内
+                            if (bottom >= 0 && top <= _listBox.Bounds.Height)
+                            {
+                                CurrentSession.FocusedIndex = i;
+                                CurrentSession.RelativeOffset = Math.Max(0, Math.Min(1, top / _listBox.Bounds.Height));
+                                // 这条消息可见，可作为“焦点消息”保存
+                      
+                            }
+                        }
+                    }
+                }
+
+               
+
+            }
             if (session != null && session != CurrentSession)
             {
-               
-                Console.WriteLine($"切换到会话: {session.Title}, 上次滚动位置: {session.ScrollPosition}");
+                
                 CurrentSession = session;
+                Console.WriteLine($"切换到会话: {session.Title}, 上次滚动位置: {session.ScrollPosition}");
+                if (_listBox != null)
+                {
+                    var scrollViewer = _listBox.GetVisualDescendants().OfType<ScrollViewer>().FirstOrDefault();
+                    if (session.IsAtBottom)
+                    {
+                        // 延迟执行以确保UI已更新
+                        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                        {
+                            ScrollToLatestMessage();//跳转到最底部
+                        }, Avalonia.Threading.DispatcherPriority.Background);
+                        return;
+
+                    }
+                    if (scrollViewer != null)
+                    {
+                        DispatcherTimer.RunOnce(async () =>
+                        {
+                            int targetIndex = Math.Clamp(session.FocusedIndex, 0, session.Messages.Count - 1);
+
+                            // 第一步：先让目标项进入可视区域
+                            _listBox.ScrollIntoView(targetIndex);
+
+                            // 第二步：再次延迟，等待它真正生成
+                            await Task.Delay(1);
+
+
+
+                            //尝试获取该元素并计算偏移
+                            if (_listBox.ItemContainerGenerator?.ContainerFromIndex(targetIndex) is Control element)
+                            {
+                                var pos = element.TranslatePoint(new Point(0, 0), _listBox);
+
+                                if (pos == null) return;
+
+                                double elementTop = pos.Value.Y;
+                                double viewportHeight = scrollViewer.Viewport.Height;
+
+                                // 计算目标偏移：把元素向上推 RelativeOffset * viewportHeight
+                                double desiredOffset = elementTop - (session.RelativeOffset * viewportHeight);
+
+                                // 应用最终滚动
+                                scrollViewer.Offset= new Vector(0, scrollViewer.Offset.Y + desiredOffset);
+                            }
+
+
+                                
+                            // 计算前 N 条消息的总高度（即第 index 条之前的总高）
+                           // _listBox.ScrollIntoView(session.FocusedIndex);
+
+                        }, TimeSpan.FromMilliseconds(50));
+                      
+                        
+                    }
+                    
+
+                }
+           
             }
         }
         /// <summary>
