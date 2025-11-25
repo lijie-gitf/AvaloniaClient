@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Threading;
@@ -195,9 +195,9 @@ namespace AvaloniaClinet.Behaviors
 
                 try
                 {
-                    Console.WriteLine($"🔄 正在恢复滚动位置: {ScrollPosition:F1} - 会话: {SessionId}");
+                    Console.WriteLine($"🔄 正在恢复滚动位置: {ScrollPosition:F1},最大高度:{_scrollViewer.Extent.Height},偏移高度：{_scrollViewer.Offset.Y} - 会话: {SessionId}");
                     _scrollViewer.Offset = new Vector(0, ScrollPosition);
-
+                
                     // 使用 Dispatcher 延迟重置标志
                     Dispatcher.UIThread.Post(() =>
                     {
@@ -207,7 +207,7 @@ namespace AvaloniaClinet.Behaviors
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"❌ 恢复滚动位置失败: {ex.Message} - 会话: {SessionId}");
+                    Console.WriteLine($"❌ 恢复滚动位置失败: {ex.Message},最大高度:{_scrollViewer.Extent.Height} - 会话: {SessionId}");
                     _isRestoring = false;
                 }
             //}
