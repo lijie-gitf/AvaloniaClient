@@ -31,24 +31,14 @@ public partial class UserChatControlView : UserControl
         {
             msgs2.Add(new TextMessageViewModel { Text = $"李四消息{i}", SenderName = "李四", IsSelf = true });
         }
-        keyValuePairs.Add(0, new ChatSession
-        {
-            SessionId="0",
-            Title="会话1",
-            Messages=new System.Collections.ObjectModel.ObservableCollection<MessageViewModel>
-            {
-             msgs
-            }
-        });
-        keyValuePairs.Add(1, new ChatSession
-        {
-            SessionId = "1",
-            Title = "会话2",
-            Messages = new System.Collections.ObjectModel.ObservableCollection<MessageViewModel>
-            {
-            msgs2
-            }
-        });
+        var session1= new ChatSession();
+        session1.Messages.Add(msgs);
+        keyValuePairs.Add(0, session1);
+
+
+        var session2 = new ChatSession();
+        session2.Messages.Add(msgs2);
+        keyValuePairs.Add(1, session2);
         keyValuePairs.Add(2, new ChatSession
         {
             SessionId = "2",
