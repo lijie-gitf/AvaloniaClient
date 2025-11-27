@@ -10,6 +10,7 @@
 	<Application.Styles>
 		<FluentTheme />
 		<Style Selector="Window">
+            <Setter Property="FontFamily" Value="../Assets/Fonts/msyh.ttf#Microsoft YaHei"/>
 			<Setter Property="ExtendClientAreaToDecorationsHint" Value="False"></Setter>
 			<Setter Property="ExtendClientAreaChromeHints" Value="NoChrome"></Setter>
 			<Setter Property="ExtendClientAreaTitleBarHeightHint" Value="-1"></Setter>
