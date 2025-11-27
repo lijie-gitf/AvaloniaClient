@@ -22,7 +22,11 @@
                
                     
                 <!-- 使用虚拟化面板提升性能 -->
-       
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
                 
                 <!-- 移除默认的选中样式 -->
                 <ListBox.Styles>
