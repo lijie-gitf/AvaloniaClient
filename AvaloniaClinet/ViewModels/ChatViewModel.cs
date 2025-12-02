@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using DynamicData;
@@ -12,6 +13,7 @@ using System.Reactive;
 using System.Reactive.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -91,23 +93,7 @@ namespace AvaloniaClinet.ViewModels
             {
                 session.MessageChange = ScrollToLatestMessage;
             }
-            //if (!session.IsBingChang)
-            //{
-            //    session.IsBingChang = true;
-            //    session.Messages.CollectionChanged += (s, args) =>
-            //    {
-            //        if (args.NewItems != null && args.NewItems.Count > 0)
-            //        {
-            //            // 延迟执行以确保UI已更新
-            //            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-            //            {
-            //                ScrollToLatestMessage();
-            //            }, Avalonia.Threading.DispatcherPriority.Background);
-            //        }
-            //    };
-
-            //}
-        
+          
             //获取当前列表的可视区域
 
             if (_listBox != null)
@@ -122,31 +108,23 @@ namespace AvaloniaClinet.ViewModels
                     var isAtBottom = scrollViewer.Extent.Height - scrollViewer.Viewport.Height - scrollViewer.Offset.Y < 50;
                     CurrentSession.IsAtBottom = isAtBottom;
 
-                    // 找到第一个完全或部分可见的项
-                    for (int i = 0; i < CurrentSession.Messages.Count; i++)
+                    // 找到第最后一个完全或部分可见的项
+                
+                    var item = _listBox.GetSelfAndVisualDescendants().Where(x => x.GetType() == typeof(ListBoxItem)).OrderByDescending(x => (x as ListBoxItem).Bounds.Y).FirstOrDefault();
+                    if (item.DataContext is MessageViewModel msg)
                     {
-                        if (_listBox.ItemContainerGenerator?.ContainerFromIndex(i) is Control element)
-                        {
-                            var transform = element.TranslatePoint(new Point(0, 0), _listBox);
-                            if (transform == null) continue;
+                        CurrentSession.FocusedIndex = CurrentSession.Messages.IndexOf(msg);
+                        double top = item.Bounds.Y;
+                        double height = item.Bounds.Height;
+                        double bottom = top + height;
+                        CurrentSession.RelativeOffset = scrollViewer.Offset.Y;//记录偏移量
 
-                            double top = transform.Value.Y;
-                            double height = element.Bounds.Height;
-                            double bottom = top + height;
-
-                            // 判断是否在可视区域内
-                            if (bottom >= 0 && top <= _listBox.Bounds.Height)
-                            {
-                                CurrentSession.FocusedIndex = i;
-                                CurrentSession.RelativeOffset = Math.Max(0, Math.Min(1, top / _listBox.Bounds.Height));
-                                // 这条消息可见，可作为“焦点消息”保存
-                      
-                            }
-                        }
                     }
+                      
+           
                 }
 
-               
+
 
             }
             if (session != null && session != CurrentSession)
@@ -179,29 +157,10 @@ namespace AvaloniaClinet.ViewModels
                             // 第二步：再次延迟，等待它真正生成
                             await Task.Delay(1);
 
+                            scrollViewer.Offset = new Vector(0, session.RelativeOffset);//还原偏移量
 
 
-                            //尝试获取该元素并计算偏移
-                            if (_listBox.ItemContainerGenerator?.ContainerFromIndex(targetIndex) is Control element)
-                            {
-                                var pos = element.TranslatePoint(new Point(0, 0), _listBox);
-
-                                if (pos == null) return;
-
-                                double elementTop = pos.Value.Y;
-                                double viewportHeight = scrollViewer.Viewport.Height;
-
-                                // 计算目标偏移：把元素向上推 RelativeOffset * viewportHeight
-                                double desiredOffset = elementTop - (session.RelativeOffset * viewportHeight);
-
-                                // 应用最终滚动
-                                scrollViewer.Offset= new Vector(0, scrollViewer.Offset.Y + desiredOffset);
-                            }
-
-
-                                
-                            // 计算前 N 条消息的总高度（即第 index 条之前的总高）
-                           // _listBox.ScrollIntoView(session.FocusedIndex);
+                          
 
                         }, TimeSpan.FromMilliseconds(50));
                       
