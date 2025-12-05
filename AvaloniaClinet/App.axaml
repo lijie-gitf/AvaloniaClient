@@ -11,10 +11,10 @@
 		<FluentTheme />
 		<Style Selector="Window">
             <Setter Property="FontFamily" Value="../Assets/Fonts/msyh.ttf#Microsoft YaHei"/>
-			<Setter Property="ExtendClientAreaToDecorationsHint" Value="False"></Setter>
+			<Setter Property="ExtendClientAreaToDecorationsHint" Value="True"></Setter>
 			<Setter Property="ExtendClientAreaChromeHints" Value="NoChrome"></Setter>
 			<Setter Property="ExtendClientAreaTitleBarHeightHint" Value="-1"></Setter>
-			<Setter Property="SystemDecorations" Value="None"></Setter>
+			<Setter Property="SystemDecorations" Value="BorderOnly"></Setter>
 			<!--<Setter Property="CanResize" Value="False"></Setter>-->
 			<Setter Property="CornerRadius" Value="15"></Setter>
 			<Setter Property="Background">

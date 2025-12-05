@@ -8,9 +8,12 @@
 			 x:Class="AvaloniaClinet.Views.MainView"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
 			 >
+	<UserControl.Resources>
+		<local:BorderMarginConverter x:Key="BorderMarginConverter"/>
 
+	</UserControl.Resources>
 
-	<Border  CornerRadius="{Binding BorderCornerRadius}"  Name="manViewBorder"  Background="White" BorderBrush="Gray" BorderThickness="1,1,1,1">
+	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding BorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="Gray" BorderThickness="1,1,1,1">
 
 		<!--最左边蓝色边框-->
 		<Grid ColumnDefinitions="65,*">
@@ -20,11 +23,11 @@
 					<Image Width="40" Height="40" Source="/Assets/avalonia-logo.ico" Margin="0,20,0,0" Tapped="Image_Tapped">
 
 					</Image>
-			
+
 					<Button
 					Classes="compact"
 					Width="40" Height="40"
-				   Command="{Binding NavigateToChatCommand}"
+					Command="{Binding NavigateToChatCommand}"
 					Content="消息">
 					</Button>
 

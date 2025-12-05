@@ -30,7 +30,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-     
+ 
         var mainView = this.FindControl<UserControl>("MainView");
         if (mainView != null)
         {
@@ -42,17 +42,20 @@ public partial class MainWindow : Window
     }
 
     #region 重写事件
+
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         var point = e.GetCurrentPoint(this);
         var mainView = this.FindControl<UserControl>("MainView");
-        // 检查是否是左键按下且在边缘区域
-        if (point.Properties.IsLeftButtonPressed && _resizeDrag)
-        {
-            BeginResizeDrag(_currentResizeEdge, e);
 
-        }
-        else if (e.Pointer.Type == Avalonia.Input.PointerType.Mouse && (e.Source == manViewBorder || e.Source == leftBorder))
+        // 检查是否是左键按下且在边缘区域
+        //if (point.Properties.IsLeftButtonPressed && _resizeDrag)
+        //{
+            
+        //    BeginResizeDrag(_currentResizeEdge, e);//在11.3.9版本不行了
+
+        //}
+         if (e.Pointer.Type == Avalonia.Input.PointerType.Mouse && (e.Source == manViewBorder || e.Source == leftBorder))
         {
 
             this.BeginMoveDrag(e);
