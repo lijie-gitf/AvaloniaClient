@@ -17,7 +17,7 @@ public partial class MainWindow : Window
     private WindowEdge _currentResizeEdge;
     protected bool _resizeDrag;
 
-    private const int EdgeTolerance = 4;
+    private const int EdgeTolerance = 14;
 
 
 
@@ -49,13 +49,13 @@ public partial class MainWindow : Window
         var mainView = this.FindControl<UserControl>("MainView");
 
         // 检查是否是左键按下且在边缘区域
-        //if (point.Properties.IsLeftButtonPressed && _resizeDrag)
-        //{
-            
-        //    BeginResizeDrag(_currentResizeEdge, e);//在11.3.9版本不行了
+        if (point.Properties.IsLeftButtonPressed && _resizeDrag)
+        {
 
-        //}
-         if (e.Pointer.Type == Avalonia.Input.PointerType.Mouse && (e.Source == manViewBorder || e.Source == leftBorder))
+            BeginResizeDrag(_currentResizeEdge, e);
+
+        }
+        else if (e.Pointer.Type == Avalonia.Input.PointerType.Mouse && (e.Source == manViewBorder || e.Source == leftBorder))
         {
 
             this.BeginMoveDrag(e);
