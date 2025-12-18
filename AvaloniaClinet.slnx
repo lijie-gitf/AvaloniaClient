@@ -1,4 +1,19 @@
 <Solution>
-  <Project Path="AvaloniaClinet.Desktop/AvaloniaClinet.Desktop.csproj" />
-  <Project Path="AvaloniaClinet/AvaloniaClinet.csproj" />
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <BuildType Name="X64" />
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="AvaloniaClinet.Desktop/AvaloniaClinet.Desktop.csproj">
+    <BuildType Solution="X64|x64" Project="Debug" />
+    <Platform Solution="Debug|x64" Project="x64" />
+    <Platform Solution="Release|x64" Project="x64" />
+  </Project>
+  <Project Path="AvaloniaClinet/AvaloniaClinet.csproj">
+    <BuildType Solution="X64|x64" Project="Debug" />
+    <Platform Solution="Debug|x64" Project="x64" />
+    <Platform Solution="Release|x64" Project="x64" />
+  </Project>
 </Solution>
