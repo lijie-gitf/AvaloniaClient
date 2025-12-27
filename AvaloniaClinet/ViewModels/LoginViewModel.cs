@@ -1,4 +1,5 @@
-﻿using AvaloniaClinet.Service;
+﻿using Avalonia;
+using AvaloniaClinet.Service;
 using AvaloniaClinet.Views;
 using ReactiveUI;
 using System;
@@ -147,6 +148,13 @@ namespace AvaloniaClinet.ViewModels
         // 密码明文加密切换
         public ReactiveCommand<Unit, Unit> TogglePasswordCommand { get; }
 
+
+        public CornerRadius _borderCornerRadius = new CornerRadius(10, 10, 10, 10);
+        public CornerRadius BorderCornerRadius
+        {
+            get => _borderCornerRadius;
+            set => this.RaiseAndSetIfChanged(ref _borderCornerRadius, value);
+        }
         private Task LoginAsync()
         {
             Loading = true;

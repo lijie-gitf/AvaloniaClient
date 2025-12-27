@@ -13,7 +13,7 @@ public partial class MainWindow : Window
     private WindowEdge _currentResizeEdge;
     protected bool _resizeDrag;
 
-    private const int EdgeTolerance = 14;
+    private const int EdgeTolerance = 1;
 
    
 
@@ -98,15 +98,7 @@ public partial class MainWindow : Window
 
     #region 辅组方法
     // 获取页面内的控件
-    public T FindControlInPage<T>(string name) where T : Control
-    {
-       return navigateContent.FindControl<T>(name);
-        //if (navigateContent.f is UserControl page)
-        //{
-        //    return page.FindControl<T>(name);
-        //}
-        return null;
-    }
+
     private void UpdateCursor(Point position)
     {
         var width = this.Bounds.Width;

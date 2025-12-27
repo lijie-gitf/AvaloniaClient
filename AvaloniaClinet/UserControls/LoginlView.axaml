@@ -7,7 +7,7 @@
              xmlns:views="clr-namespace:AvaloniaClinet"
              x:Class="AvaloniaClinet.LoginlView">
 
-    <Border Background="White" BorderBrush="Gray" >
+    <Border CornerRadius="{Binding BorderCornerRadius}" Background="White" BorderBrush="Gray" >
 
 	  <Grid   RowDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto">
           <StackPanel Grid.Row="0">

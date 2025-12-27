@@ -23,21 +23,37 @@ public partial class TopBorderControlView : UserControl
                 ? WindowState.Normal
                 : WindowState.Maximized;
 
-            var vm = window.DataContext as MainViewModel;
-            if (vm != null)
+            var vm = window.DataContext as MainWindowModel;
+            if (vm.CurrentPage is LoginViewModel)
             {
+                var mainViewModel = vm.CurrentPage as LoginViewModel;
                 switch (window.WindowState)
                 {
                     case WindowState.Maximized:
-                        vm.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-                        vm.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+                        mainViewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+                       
                         break;
                     default:
-                        vm.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
-                        vm.RightBorderCornerRadius = new CornerRadius(10, 0, 0, 10);
+                        mainViewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
                         break;
                 }
             }
+            else if (vm.CurrentPage is MainViewModel)
+            {
+                var mainViewModel = vm.CurrentPage as MainViewModel;
+                switch (window.WindowState)
+                {
+                    case WindowState.Maximized:
+                        mainViewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+                        mainViewModel.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+                        break;
+                    default:
+                        mainViewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+                        mainViewModel.RightBorderCornerRadius = new CornerRadius(10, 0, 0, 10);
+                        break;
+                }
+            }
+          
 
         }
     }
