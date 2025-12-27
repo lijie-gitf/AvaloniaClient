@@ -1,11 +1,6 @@
 using AvaloniaClinet.Service;
 using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet.Extensions
 {
@@ -22,16 +17,19 @@ namespace AvaloniaClinet.Extensions
         /// <returns></returns>
         public static IServiceCollection AddViewModel(this IServiceCollection services)
         {
-           
+
             services.AddTransient<Page1>();
 
             services.AddTransient<Page2>();
 
+            //services.AddSingleton<MainWindow>();//用户会话视图用单例
 
             services.AddSingleton<UserChatControlView>();//用户会话视图用单例
 
 
             services.AddSingleton<ChatControlView>();//聊天视图用单例
+
+
             return services;
         }
         /// <summary>
@@ -50,6 +48,9 @@ namespace AvaloniaClinet.Extensions
             services.AddSingleton<UserChatControlViewModel>();//用户会话模型用单例
 
             services.AddSingleton<ChatViewModel>();//聊天视图模型用单例
+            services.AddSingleton<MainWindowModel>();//主窗口视图模型
+            services.AddSingleton<LoginViewModel>();//登录视图模型
+            //services.AddSingleton<LoginWindowModel>();
 
             return services;
         }

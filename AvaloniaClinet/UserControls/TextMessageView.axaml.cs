@@ -1,6 +1,4 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 using AvaloniaClinet.ViewModels;
 
 namespace AvaloniaClinet;
@@ -23,7 +21,7 @@ public partial class TextMessageView : UserControl
     /// <param name="e"></param>
     private void MessageBorder_PointerExited(object? sender, Avalonia.Input.PointerEventArgs e)
     {
-     
+
         if (DataContext is TextMessageViewModel vm)
             vm.IstVisibleTimestamp = false;
     }

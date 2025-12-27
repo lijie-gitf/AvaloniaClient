@@ -1,16 +1,12 @@
 using Avalonia;
-using Avalonia.Controls;
 using AvaloniaClinet.Service;
 using ReactiveUI;
-using System;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Reactive;
 
 
 namespace AvaloniaClinet.ViewModels;
 
-public  class MainViewModel : ViewModelBase
+public class MainViewModel : ViewModelBase
 {
 
 
@@ -55,7 +51,7 @@ public  class MainViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> NavigateToChatCommand { get; }
 
     private ViewModelBase _currentPgae;
-    public ViewModelBase CurrentPage 
+    public ViewModelBase CurrentPage
     {
         get => _currentPgae;
 
@@ -67,13 +63,14 @@ public  class MainViewModel : ViewModelBase
     readonly INavigationService _navigationService;
     public MainViewModel(INavigationService navigationService)
     {
-        _navigationService= navigationService;
+        _navigationService = navigationService;
         CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
 
 
-        NavigateToEmailCommand = ReactiveCommand.Create(() => {
+        NavigateToEmailCommand = ReactiveCommand.Create(() =>
+        {
 
-            CurrentPage= _navigationService.NavigateTo<Page1Model>();
+            CurrentPage = _navigationService.NavigateTo<Page1Model>();
         });
         NavigateToFileCommand = ReactiveCommand.Create(() =>
         {

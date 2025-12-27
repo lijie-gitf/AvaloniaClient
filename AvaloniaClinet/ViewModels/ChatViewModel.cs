@@ -1,19 +1,14 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using DynamicData;
 using ReactiveUI;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reactive;
 using System.Reactive.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using System.Xml.Linq;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -52,15 +47,18 @@ namespace AvaloniaClinet.ViewModels
             set => this.RaiseAndSetIfChanged(ref _inputText, value);
         }
 
+
+
+
         private ChatControlView _chatControlView;
         public ChatViewModel(ChatControlView chatControlView)
         {
-            _listBox=chatControlView.FindControl<ListBox>("MessagesListBox");
+            _listBox = chatControlView.FindControl<ListBox>("MessagesListBox");
             //发送消息后触发事件，跳到最底部
-     
+
             _chatControlView = chatControlView;
 
-      
+
 
             // 发送消息命令
             var canSendMessage = this.WhenAnyValue(
@@ -93,14 +91,14 @@ namespace AvaloniaClinet.ViewModels
             {
                 session.MessageChange = ScrollToLatestMessage;
             }
-          
+
             //获取当前列表的可视区域
 
             if (_listBox != null)
             {
-               var scrollViewer = _listBox.GetVisualDescendants()
-                .OfType<ScrollViewer>()
-                .FirstOrDefault();
+                var scrollViewer = _listBox.GetVisualDescendants()
+                 .OfType<ScrollViewer>()
+                 .FirstOrDefault();
 
                 if (scrollViewer != null)
                 {
@@ -109,7 +107,7 @@ namespace AvaloniaClinet.ViewModels
                     CurrentSession.IsAtBottom = isAtBottom;
 
                     // 找到第最后一个完全或部分可见的项
-                
+
                     var item = _listBox.GetSelfAndVisualDescendants().Where(x => x.GetType() == typeof(ListBoxItem)).OrderByDescending(x => (x as ListBoxItem).Bounds.Y).FirstOrDefault();
                     if (item.DataContext is MessageViewModel msg)
                     {
@@ -120,8 +118,8 @@ namespace AvaloniaClinet.ViewModels
                         CurrentSession.RelativeOffset = scrollViewer.Offset.Y;//记录偏移量
 
                     }
-                      
-           
+
+
                 }
 
 
@@ -129,7 +127,7 @@ namespace AvaloniaClinet.ViewModels
             }
             if (session != null && session != CurrentSession)
             {
-                
+
                 CurrentSession = session;
                 Console.WriteLine($"切换到会话: {session.Title}, 上次滚动位置: {session.ScrollPosition}");
                 if (_listBox != null)
@@ -160,16 +158,16 @@ namespace AvaloniaClinet.ViewModels
                             scrollViewer.Offset = new Vector(0, session.RelativeOffset);//还原偏移量
 
 
-                          
+
 
                         }, TimeSpan.FromMilliseconds(50));
-                      
-                        
+
+
                     }
-                    
+
 
                 }
-           
+
             }
         }
         /// <summary>
@@ -207,7 +205,7 @@ namespace AvaloniaClinet.ViewModels
                 //Observable.Timer(TimeSpan.FromSeconds(1))
                 //    .Subscribe(_ =>
                 //    {
-                       
+
                 //    });
             }
 

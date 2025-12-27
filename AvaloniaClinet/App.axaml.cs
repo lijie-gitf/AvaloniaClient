@@ -1,12 +1,8 @@
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
-using Avalonia.Media;
-using Avalonia.Media.Fonts;
 using AvaloniaClinet.Extensions;
-using AvaloniaClinet.Service;
 using AvaloniaClinet.ViewModels;
 using AvaloniaClinet.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,10 +24,12 @@ public partial class App : Application
     /// </summary>
     private void MapViewModelSetting()
     {
-        MapViewModel.AddMapViewMode(typeof(Page1Model),typeof(Page1));
+        MapViewModel.AddMapViewMode(typeof(Page1Model), typeof(Page1));
         MapViewModel.AddMapViewMode(typeof(Page1Mode2), typeof(Page2));
         MapViewModel.AddMapViewMode(typeof(UserChatControlViewModel), typeof(UserChatControlView));
         MapViewModel.AddMapViewMode(typeof(ChatViewModel), typeof(ChatControlView));
+        MapViewModel.AddMapViewMode(typeof(LoginViewModel), typeof(LoginlView));
+        MapViewModel.AddMapViewMode(typeof(MainViewModel), typeof(MainView));
     }
     public override void OnFrameworkInitializationCompleted()
     {
@@ -39,19 +37,29 @@ public partial class App : Application
         MapViewModelSetting();
         var collection = new ServiceCollection();
         collection.AddViewModel().AddView().AddService();
-         ServiceProvider = collection.BuildServiceProvider();
-        var vm = ServiceProvider.GetRequiredService<MainViewModel>();
-        
+        ServiceProvider = collection.BuildServiceProvider();
+        var vm = ServiceProvider.GetRequiredService<MainWindowModel>();
+        var logVm= ServiceProvider.GetRequiredService<LoginViewModel>();
+     
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
 
+            vm.CurrentPage = logVm;//设置为登录页面
 
             desktop.MainWindow = new MainWindow
             {
+              
 
 
                 DataContext = vm
             };
+
+            //desktop.MainWindow = new LoginWindow
+            //{
+
+
+            //    DataContext = vm
+            //};
 
 
         }
@@ -63,7 +71,7 @@ public partial class App : Application
             };
 
         }
-    
+
         base.OnFrameworkInitializationCompleted();
 
     }

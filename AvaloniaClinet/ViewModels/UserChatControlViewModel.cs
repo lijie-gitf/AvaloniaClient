@@ -1,15 +1,11 @@
 using AvaloniaClinet.Service;
 using ReactiveUI;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
 {
-    public class UserChatControlViewModel: ViewModelBase
+    public class UserChatControlViewModel : ViewModelBase
     {
 
         /// <summary>
@@ -35,7 +31,7 @@ namespace AvaloniaClinet.ViewModels
         private ChatViewModel _chatViewModel;
 
         public ChatViewModel ChatViewModel => _chatViewModel;
-       
+
 
         public UserChatControlViewModel(INavigationService navigationService, ChatViewModel chatViewModel)
         {

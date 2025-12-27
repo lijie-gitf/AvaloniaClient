@@ -1,8 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -32,6 +28,6 @@ namespace AvaloniaClinet.ViewModels
         /// <summary>
         /// 是否自己发送的消息
         /// </summary>
-        public bool IsSelf { get; set; }= true;
+        public bool IsSelf { get; set; } = true;
     }
 }

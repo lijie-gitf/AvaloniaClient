@@ -1,9 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 using AvaloniaClinet.ViewModels;
 using DynamicData;
-using DynamicData.Tests;
 using System.Collections.Generic;
 
 namespace AvaloniaClinet;
@@ -22,7 +20,7 @@ public partial class UserChatControlView : UserControl
         this.AttachedToVisualTree += OnAttachedToVisualTree;
         _chatControlView = this.FindControl<ChatControlView>("ChatControlView");
         List<TextMessageViewModel> msgs = new List<TextMessageViewModel>();
-        for (int i = 0;  i < 2000; i++)
+        for (int i = 0; i < 2000; i++)
         {
             msgs.Add(new TextMessageViewModel { Text = $"张三消息{i}", SenderName = "张三", IsSelf = true });
         }
@@ -31,7 +29,7 @@ public partial class UserChatControlView : UserControl
         {
             msgs2.Add(new TextMessageViewModel { Text = $"李四消息{i}", SenderName = "李四", IsSelf = true });
         }
-        var session1= new ChatSession();
+        var session1 = new ChatSession();
         session1.Messages.Add(msgs);
         keyValuePairs.Add(0, session1);
 
@@ -93,7 +91,7 @@ public partial class UserChatControlView : UserControl
         {
             _userChatControlViewModel = this.DataContext as UserChatControlViewModel;
             var messages = keyValuePairs[selectedItem.UserId];
-           
+
             _userChatControlViewModel.ChatViewModel.SwitchSession(messages);
             _userChatControlViewModel.NavigateTo<ChatViewModel>();
 

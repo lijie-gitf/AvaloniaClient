@@ -1,14 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
-using Avalonia.VisualTree;
 using AvaloniaClinet.ViewModels;
-using ReactiveUI;
 using System;
-using System.Linq;
-using System.Reactive.Linq;
-using System.Threading;
 
 namespace AvaloniaClinet;
 
@@ -22,7 +15,7 @@ public partial class ChatControlView : UserControl
         InitializeComponent();
 
 
-        
+
         // 在控件加载完成后获取引用
 
         //this.AttachedToVisualTree += OnAttachedToVisualTree;
@@ -34,8 +27,8 @@ public partial class ChatControlView : UserControl
         // 找到消息列表框
         _messagesListBox = this.FindControl<ListBox>("MessagesListBox");
         // 在窗口或用户控件的构造函数中
-    
-    
+
+
         if (DataContext is ChatViewModel viewModel)
         {
             _chatViewModel = viewModel;
@@ -62,7 +55,7 @@ public partial class ChatControlView : UserControl
 
         if (_messagesListBox?.Items != null && _messagesListBox.Items.Count > 0)
         {
-            
+
             _messagesListBox.ScrollIntoView(_messagesListBox.Items.Count - 1);
         }
     }

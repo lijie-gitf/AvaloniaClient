@@ -3,11 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Data.Converters;
 using AvaloniaClinet.Common;
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet
 {
@@ -20,7 +16,7 @@ namespace AvaloniaClinet
             {
                 return new Thickness(0, 0, 0, 0);
             }
-            var version= WindowsVersionDetector.GetWindowsVersion();//判断是否是wind
+            var version = WindowsVersionDetector.GetWindowsVersion();//判断是否是wind
             if (version.IsWindows && version.Version >= WindowsVersion.Windows11)
             {
                 return new Thickness(0, 0, 0, 0);

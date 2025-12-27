@@ -1,23 +1,18 @@
-using Avalonia.Controls;
 using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet.Service
 {
-    public interface INavigationService:IDisposable
+    public interface INavigationService : IDisposable
     {
 
         ViewModelBase NavigateTo<T>() where T : ViewModelBase;
     }
 
-    public class NavigationService :   INavigationService
+    public class NavigationService : INavigationService
     {
-        
+
 
         private readonly IServiceProvider _serviceProvider;
 

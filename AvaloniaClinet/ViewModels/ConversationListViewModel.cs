@@ -1,12 +1,5 @@
-using DynamicData;
 using ReactiveUI;
 using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Reactive;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -15,7 +8,7 @@ namespace AvaloniaClinet.ViewModels
     /// </summary>
     public class ConversationListViewModel : ViewModelBase
     {
-      
+
         private string _avatarText;
 
         public string AvatarText

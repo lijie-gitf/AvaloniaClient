@@ -1,9 +1,5 @@
 using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet
 {
@@ -12,13 +8,14 @@ namespace AvaloniaClinet
     /// </summary>
     public class MapViewModel
     {
-        private static ConcurrentDictionary<string,Type> keyValuePairs = new ConcurrentDictionary<string, Type>();
+        private static ConcurrentDictionary<string, Type> keyValuePairs = new ConcurrentDictionary<string, Type>();
 
-        public static void AddMapViewMode(Type model,Type view)
+        public static void AddMapViewMode(Type model, Type view)
         {
 
-            keyValuePairs.AddOrUpdate(model.FullName, view, (key, value) => { 
-             return value;
+            keyValuePairs.AddOrUpdate(model.FullName, view, (key, value) =>
+            {
+                return value;
             });
         }
 

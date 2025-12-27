@@ -1,15 +1,11 @@
 ﻿using Avalonia.Data.Converters;
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet
 {
     // 消息状态显示转换器
-    public class MessageStatusConverter: IValueConverter
+    public class MessageStatusConverter : IValueConverter
     {
         public static MessageStatusConverter Instance { get; } = new MessageStatusConverter();
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -24,7 +20,7 @@ namespace AvaloniaClinet
                 _ => ""
             };
         }
-     
+
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotImplementedException();

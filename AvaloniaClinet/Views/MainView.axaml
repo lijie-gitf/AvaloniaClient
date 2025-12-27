@@ -8,6 +8,7 @@
 			 x:Class="AvaloniaClinet.Views.MainView"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
 			 >
+
 	<UserControl.Resources>
 		<local:BorderMarginConverter x:Key="BorderMarginConverter"/>
 

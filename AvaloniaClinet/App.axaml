@@ -4,25 +4,28 @@
 			 xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
 			 x:Class="AvaloniaClinet.App"
 			 xmlns:local="clr-namespace:AvaloniaClinet"
+             xmlns:views="using:AvaloniaClinet.Views"
 			 RequestedThemeVariant="Default">
 	<!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
 	<Application.Styles>
 		<FluentTheme />
-		<Style Selector="Window">
+		
+		<Style Selector="Window#manWindow">
             <Setter Property="FontFamily" Value="../Assets/Fonts/msyh.ttf#Microsoft YaHei"/>
 			<Setter Property="ExtendClientAreaToDecorationsHint" Value="True"></Setter>
 			<Setter Property="ExtendClientAreaChromeHints" Value="NoChrome"></Setter>
 			<Setter Property="ExtendClientAreaTitleBarHeightHint" Value="-1"></Setter>
 			<Setter Property="SystemDecorations" Value="BorderOnly"></Setter>
 			<!--<Setter Property="CanResize" Value="False"></Setter>-->
-			<Setter Property="CornerRadius" Value="15"></Setter>
+			<Setter Property="CornerRadius" Value="50"></Setter>
 			<Setter Property="Background">
 				<Setter.Value>
 					<SolidColorBrush Color="White" Opacity="0"></SolidColorBrush>
 				</Setter.Value>
 			</Setter>
 		</Style>
+
 		<Style Selector="Button.compact">
 			<Setter Property="Padding" Value="0"/>
 			<Setter Property="Background" Value="#CCE4FF"/>

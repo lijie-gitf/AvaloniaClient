@@ -1,12 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Threading;
 using AvaloniaClinet.ViewModels;
 using System;
-using Avalonia.Platform;
-using Avalonia.Media;
 
 
 namespace AvaloniaClinet.Views;
@@ -19,25 +15,13 @@ public partial class MainWindow : Window
 
     private const int EdgeTolerance = 14;
 
+   
 
 
 
-    private bool _isMouseDown = false;
-
-    private Border manViewBorder;
-
-    private Border leftBorder;
     public MainWindow()
     {
         InitializeComponent();
- 
-        var mainView = this.FindControl<UserControl>("MainView");
-        if (mainView != null)
-        {
-            manViewBorder=mainView.FindControl<Border>("manViewBorder");
-
-           leftBorder= mainView.FindControl<Border>("leftBorder");
-        }
 
     }
 
@@ -45,21 +29,50 @@ public partial class MainWindow : Window
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
-        var point = e.GetCurrentPoint(this);
-        var mainView = this.FindControl<UserControl>("MainView");
-
-        // 检查是否是左键按下且在边缘区域
-        if (point.Properties.IsLeftButtonPressed && _resizeDrag)
+        var _mainWindowModel = this.DataContext as MainWindowModel;
+        if (_mainWindowModel != null && _mainWindowModel.CurrentPage is LoginViewModel)
         {
-
-            BeginResizeDrag(_currentResizeEdge, e);
-
-        }
-        else if (e.Pointer.Type == Avalonia.Input.PointerType.Mouse && (e.Source == manViewBorder || e.Source == leftBorder))
-        {
-
             this.BeginMoveDrag(e);
         }
+        else if (_mainWindowModel != null && _mainWindowModel.CurrentPage is MainViewModel)
+        {
+            if (e.Source is Border)
+            { 
+              var border = (Border)e.Source;
+                if (border.Name == "manViewBorder" || border.Name == "leftBorder")
+                {
+                    this.BeginMoveDrag(e);
+                }
+            }
+            //var manViewBorder = this.FindControlInPage<Border>("manViewBorder");
+            //var leftBorder = this.FindControlInPage<Border>("leftBorder");
+            //this.BeginMoveDrag(e);
+        }
+
+        //var point = e.GetCurrentPoint(this);
+        //var mainView = this.FindControl<UserControl>("MainView");
+        //if (mainView != null)
+        //{
+        //    var manViewBorder = mainView.FindControl<Border>("manViewBorder");
+        //    var leftBorder = mainView.FindControl<Border>("leftBorder");
+
+        //    //var mainView = this.FindControl<UserControl>("MainView");
+
+        //    // 检查是否是左键按下且在边缘区域
+        //    if (point.Properties.IsLeftButtonPressed && _resizeDrag)
+        //    {
+
+        //        BeginResizeDrag(_currentResizeEdge, e);
+
+        //    }
+        //    else if (e.Pointer.Type == Avalonia.Input.PointerType.Mouse && (e.Source == manViewBorder || e.Source == leftBorder))
+        //    {
+
+        //        this.BeginMoveDrag(e);
+        //    }
+        //}
+    
+       
         base.OnPointerPressed(e);
     }
 
@@ -84,6 +97,16 @@ public partial class MainWindow : Window
 
 
     #region 辅组方法
+    // 获取页面内的控件
+    public T FindControlInPage<T>(string name) where T : Control
+    {
+       return navigateContent.FindControl<T>(name);
+        //if (navigateContent.f is UserControl page)
+        //{
+        //    return page.FindControl<T>(name);
+        //}
+        return null;
+    }
     private void UpdateCursor(Point position)
     {
         var width = this.Bounds.Width;

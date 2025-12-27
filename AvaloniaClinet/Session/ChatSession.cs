@@ -1,15 +1,11 @@
 using AvaloniaClinet.ViewModels;
 using ReactiveUI;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet
 {
-    public class ChatSession: ReactiveObject
+    public class ChatSession : ReactiveObject
     {
 
         public int FocusedIndex { get; set; }     // 用户正在看的那条消息索引（如最近可见的消息）
@@ -37,11 +33,11 @@ namespace AvaloniaClinet
                             MessageChange.Invoke();
                             Console.WriteLine("会话集合改变");
                         }
-                      
+
                     }
-                     
+
                 });
-             
+
             };
         }
 

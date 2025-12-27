@@ -2,17 +2,13 @@ using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using AvaloniaClinet.ViewModels;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet
 {
     /// <summary>
     /// 制模板的匹配和构建逻辑,通过model对应视图
     /// </summary>
-    public class ViewLocator: IDataTemplate
+    public class ViewLocator : IDataTemplate
     {
         public Control? Build(object? param)
         {
@@ -20,8 +16,8 @@ namespace AvaloniaClinet
                 return null;
 
             var viewModelType = param.GetType();
-          
-           // var viewTypeName = viewModelType.FullName!.Replace("ViewModel", "View", StringComparison.Ordinal);
+
+            // var viewTypeName = viewModelType.FullName!.Replace("ViewModel", "View", StringComparison.Ordinal);
             var viewType = MapViewModel.GetView(viewModelType.FullName);//这里不通过命名约定获取，改为自定义的映射获取
 
             if (viewType != null)
