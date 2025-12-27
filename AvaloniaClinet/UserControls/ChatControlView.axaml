@@ -20,7 +20,9 @@
                      
                      ScrollViewer.VerticalScrollBarVisibility="Auto">
                
-                    
+               
+             
+              
                 <!-- 使用虚拟化面板提升性能 -->
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>

@@ -29,12 +29,12 @@ public partial class UserChatControlView : UserControl
         {
             msgs2.Add(new TextMessageViewModel { Text = $"李四消息{i}", SenderName = "李四", IsSelf = true });
         }
-        var session1 = new ChatSession();
+        var session1 = new ChatSession() { Title="会话1"};
         session1.Messages.Add(msgs);
         keyValuePairs.Add(0, session1);
 
 
-        var session2 = new ChatSession();
+        var session2 = new ChatSession() { Title = "会话2" };
         session2.Messages.Add(msgs2);
         keyValuePairs.Add(1, session2);
         keyValuePairs.Add(2, new ChatSession

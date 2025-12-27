@@ -156,8 +156,7 @@ namespace AvaloniaClinet.ViewModels
                             //await Task.Delay(1);
 
                             scrollViewer.Offset = new Vector(0, session.RelativeOffset);//还原偏移量
-
-
+                 
 
 
                         }, TimeSpan.FromMilliseconds(50));
