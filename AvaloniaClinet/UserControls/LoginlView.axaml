@@ -123,6 +123,7 @@
             <!-- 登录按钮 -->
             <Button Grid.Row="7" 
                     Content="登录"
+                    Width="150"
                     Command="{Binding LoginCommand}"
                     IsEnabled="{Binding CanLogin}"
                     Background="{DynamicResource SystemControlBackgroundAccentBrush}"
@@ -131,6 +132,9 @@
                     FontWeight="SemiBold"
                     Height="45"
                     Margin="0,20,0,0"
+                    HorizontalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
                     CornerRadius="4">
                 <Button.Styles>
                     <Style Selector="Button:pointerover">

@@ -153,7 +153,7 @@ namespace AvaloniaClinet.ViewModels
                             _listBox.ScrollIntoView(targetIndex);
 
                             // 第二步：再次延迟，等待它真正生成
-                            await Task.Delay(1);
+                            //await Task.Delay(1);
 
                             scrollViewer.Offset = new Vector(0, session.RelativeOffset);//还原偏移量
 
