@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:converters="using:AvaloniaClinet"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AvaloniaClinet.AttachmentPreView">
+     <UserControl.Resources>
+        <converters:FileSizeConverter x:Key="FileSizeConverter"/>
+        <converters:AttachmentTypeToIconConverter x:Key="AttachmentIconConverter"/>
+    </UserControl.Resources>
+<UserControl.Styles>
+	 <Style Selector="Border.PreviewBorder">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E4E7ED"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        
+        <Style Selector="Button.RemoveButton">
+            <Setter Property="Background" Value="#FF4D4F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="16"/>
+            <Setter Property="Height" Value="16"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+</UserControl.Styles>
+   <Border Background="White"
+            BorderBrush="#E4E7ED"
+            BorderThickness="1"
+            CornerRadius="4"
+            Width="140"
+            Height="48">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="48"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- 图标区域 -->
+            <Border Grid.Column="0"
+                    Background="#F0F7FF"
+                    CornerRadius="4,0,0,4">
+                <!-- 使用 TextBlock 显示文字图标 -->
+                <TextBlock Text="{Binding Type, Converter={StaticResource AttachmentIconConverter}}"
+                           FontSize="20"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Border>
+            
+            <!-- 文件信息 -->
+            <StackPanel Grid.Column="1"
+                        Margin="8,4,4,4"
+                        VerticalAlignment="Center">
+                <TextBlock Text="{Binding FileName}"
+                           FontSize="12"
+                           FontWeight="Medium"
+                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding FileSize, Converter={StaticResource FileSizeConverter}}"
+                           FontSize="11"
+                           Foreground="#909399"/>
+            </StackPanel>
+            
+            <!-- 删除按钮 -->
+            <Button x:Name="RemoveButton"
+                    Grid.Column="2"
+                    Content="×"
+                    Background="#FF4D4F"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Width="16"
+                    Height="16"
+                    CornerRadius="8"
+                    FontSize="10"
+                    FontWeight="Bold"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,4,4,0"/>
+            
+        </Grid>
+    </Border>
+</UserControl>

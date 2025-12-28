@@ -173,7 +173,7 @@ namespace AvaloniaClinet.ViewModels
         /// 发送消息
         /// </summary>
         /// <returns></returns>
-        private void SendMessage()
+        public void SendMessage()
         {
             if (string.IsNullOrWhiteSpace(InputText))
                 return;

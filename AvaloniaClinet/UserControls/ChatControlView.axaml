@@ -8,7 +8,10 @@
              x:DataType="viewmodels:ChatViewModel"
             xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
              xmlns:behaviors="using:AvaloniaClinet.Behaviors"
+              xmlns:controls="clr-namespace:AvaloniaClinet"
 			 x:Class="AvaloniaClinet.ChatControlView">
+
+
 	<Grid RowDefinitions="*,140">
 		<!--历史消息记录-->
 	 <Border Grid.Row="0" Background="#FAFAFA">
@@ -53,29 +56,18 @@
         </Border>
 		<!-- 输入区域 -->
 		<Border Grid.Row="1" Background="White" BorderBrush="#E6E6E6" BorderThickness="0,1,0,0" CornerRadius="0,0,10,0">
-			<Grid RowDefinitions="30,*,30" Margin="15,10,0,0">
-				<!-- 工具栏 -->
-				<StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left"  Spacing="15" Margin="0,0,0,0">
-					<Button Content="😊" Background="Transparent" BorderThickness="0"/>
-					<Button Content="📎" Background="Transparent" BorderThickness="0"/>
-					<Button Content="📷" Background="Transparent" BorderThickness="0"/>
-					<Button Content="📄" Background="Transparent" BorderThickness="0"/>
-
-
-				</StackPanel>
-				<!-- 输入框 -->
-				<TextBox Grid.Row="1" AcceptsReturn="True" BorderThickness="0"
-						 Text="{Binding InputText}"  CornerRadius="10,10,10,10"
-                         TextWrapping="Wrap"
-						 Watermark="输入消息..." FontSize="14" Background="Transparent" x:Name="mesText"/>
-
-				<Button Content="发送"  Grid.Row="2" Background="#07C160" Foreground="White"
-						BorderThickness="0" Padding="20,5" CornerRadius="4"
-						HorizontalAlignment="Right" Margin="0,0,10,0"  Command="{Binding SendMessageCommand}"
-                      
-						/>
-
-			</Grid>
+		   <!-- 聊天输入框 -->
+        <controls:ChatInputBoxView DockPanel.Dock="Bottom"
+                               Height="180"
+                               MessageText="{Binding InputText, Mode=TwoWay}"
+                               MaxImageSize="5242880"
+                               MaxFileSize="104857600"
+           
+                               AllowImages="True"
+                               AllowFiles="True"
+                               SendClicked="OnSendClicked"
+                               AttachmentAdded="OnAttachmentAdded"
+                               AttachmentRemoved="OnAttachmentRemoved"/>
 		</Border>
         <!-- 当前会话信息 -->
             <Border Grid.Row="0" Background="#e3f2fd" 

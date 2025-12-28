@@ -6,7 +6,7 @@
 			 x:Class="AvaloniaClinet.ConversationListView">
 	<Border  Padding="15,10"
 			Background="Transparent"
-			Classes="contactItem">
+			Classes="contactItem" Height="50">
 		
 		<Grid ColumnDefinitions="40,*,20"
 			  VerticalAlignment="Center">
