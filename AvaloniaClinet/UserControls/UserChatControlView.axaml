@@ -14,7 +14,7 @@
 		<local:VisibilityToCornerRadiusConverter x:Key="VisibilityToCornerRadiusConverter"/>
 		<local:VisibilityToBorderThicknessConverter x:Key="VisibilityToBorderThicknessConverter"/>
 	</UserControl.Resources>
-	<Grid ColumnDefinitions="150,*">
+	<Grid ColumnDefinitions="200,*">
 		<!--会话联系人列表-->
 		<Border Grid.Column="0">
 			<ListBox ItemsSource="{Binding ConversationsMessages}"

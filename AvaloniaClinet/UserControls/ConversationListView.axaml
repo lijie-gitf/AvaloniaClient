@@ -4,11 +4,11 @@
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 x:Class="AvaloniaClinet.ConversationListView">
-	<Border  Padding="15,10"
+	<Border 
 			Background="Transparent"
-			Classes="contactItem" Height="50">
+			Classes="contactItem" Height="60">
 		
-		<Grid ColumnDefinitions="40,*,20"
+		<Grid ColumnDefinitions="40,*,30"
 			  VerticalAlignment="Center">
 		
 			<!-- 头像 -->
@@ -41,14 +41,14 @@
 			<!-- 时间和状态 -->
 			<StackPanel Grid.Column="2"
 						HorizontalAlignment="Right"
+						
 						VerticalAlignment="Center">
 				<TextBlock Text="{Binding LastTime , StringFormat='HH:mm'}"
 						   FontSize="11"
 						   Foreground="#CCCCCC"/>
-				<Border Width="8" Height="8"
+				<Border
 						Background="#FA5151"
 						CornerRadius="4"
-						Margin="0,4,0,0"
 						HorizontalAlignment="Right"
 						IsVisible="{Binding HasUnread}"/>
 			</StackPanel>
