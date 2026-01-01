@@ -13,9 +13,10 @@ public partial class MainView : UserControl
 {
 
     readonly IServiceProvider _serviceProvider;
-    public MainView(IServiceProvider serviceProvider)
+    public MainView()
     {
-        _serviceProvider = serviceProvider;
+        //serviceProvider = serviceProvider;
+        _serviceProvider = App.ServiceProvider;
         InitializeComponent();
 
 

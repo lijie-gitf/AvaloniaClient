@@ -65,7 +65,8 @@ public partial class App : Application
         }
         else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
         {
-            singleViewPlatform.MainView = new MainView(ServiceProvider)
+    
+            singleViewPlatform.MainView = new MainView()//主视图构造函数不能依赖注入，编译器会提示异常，但是能正常运行，不知道咋回事
             {
                 DataContext = vm
             };
