@@ -9,13 +9,11 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
-using ReactiveUI;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using System.Net.Mail;
 using System.Threading.Tasks;
 
 namespace AvaloniaClinet;
@@ -328,7 +326,7 @@ public partial class ChatInputBoxView : UserControl
     }
     private void OnMessageTextBoxKeyDown(object? sender, KeyEventArgs e)
     {
-       
+
         // ´¦Àí Ctrl+V Õ³Ìù
         if (e.Key == Key.V && e.KeyModifiers.HasFlag(KeyModifiers.Control))
         {
@@ -372,8 +370,8 @@ public partial class ChatInputBoxView : UserControl
         else if (e.Key == Key.V && e.KeyModifiers == (KeyModifiers.Control))
         {
             if (e.Source is TextBox)
-            { 
-              var textBox = (TextBox)e.Source;
+            {
+                var textBox = (TextBox)e.Source;
                 if (textBox == _messageTextBox)
                 {
                     HandlePasteFromClipboard();
@@ -589,7 +587,7 @@ public partial class ChatInputBoxView : UserControl
                         {
                             await ProcessSingleFile(storageFile);
                         }
-                           
+
                         return true;
                     }
                 }

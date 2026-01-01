@@ -1,17 +1,6 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Generators;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
-using DynamicData;
 using ReactiveUI;
 using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Reactive;
-using System.Reactive.Linq;
-using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -55,7 +44,7 @@ namespace AvaloniaClinet.ViewModels
 
         public ChatViewModel()
         {
-          
+
             // 发送消息命令
             var canSendMessage = this.WhenAnyValue(
                 x => x.InputText,

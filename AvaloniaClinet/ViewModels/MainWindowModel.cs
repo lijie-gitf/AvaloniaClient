@@ -1,6 +1,4 @@
-﻿using AvaloniaClinet.Service;
-using ReactiveUI;
-using System.Reactive;
+﻿using ReactiveUI;
 
 namespace AvaloniaClinet.ViewModels
 {

@@ -1,6 +1,5 @@
 ﻿using Avalonia;
 using AvaloniaClinet.Service;
-using AvaloniaClinet.Views;
 using ReactiveUI;
 using System;
 using System.Reactive;
@@ -100,7 +99,7 @@ namespace AvaloniaClinet.ViewModels
         readonly INavigationService _navigationService;
         readonly MainWindowModel _mainWindow;
 
-        public LoginViewModel(INavigationService navigationService,MainWindowModel mainWindow)
+        public LoginViewModel(INavigationService navigationService, MainWindowModel mainWindow)
         {
             _navigationService = navigationService;
             _mainWindow = mainWindow;
@@ -162,11 +161,12 @@ namespace AvaloniaClinet.ViewModels
             {
                 this.PromptMsg = "密码错误！";
                 Loading = false;
-                IsLoadError = true ;
+                IsLoadError = true;
 
 
             }
-            else {
+            else
+            {
                 _mainWindow.CurrentPage = _navigationService.NavigateTo<MainViewModel>();
                 IsLoadError = false;
                 Loading = false;

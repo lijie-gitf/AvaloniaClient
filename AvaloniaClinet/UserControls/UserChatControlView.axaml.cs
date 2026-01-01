@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using AvaloniaClinet.ViewModels;
@@ -9,7 +8,6 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using static System.Collections.Specialized.BitVector32;
 
 namespace AvaloniaClinet;
 
@@ -25,7 +23,7 @@ public partial class UserChatControlView : UserControl
     public UserChatControlView(IServiceProvider serviceProvider)
     {
         InitializeComponent();
-        _serviceProvider= serviceProvider;
+        _serviceProvider = serviceProvider;
         this.AttachedToVisualTree += OnAttachedToVisualTree;
         _chatControlView = this.FindControl<ChatControlView>("ChatControlView");
         List<TextMessageViewModel> msgs = new List<TextMessageViewModel>();
@@ -38,7 +36,7 @@ public partial class UserChatControlView : UserControl
         {
             msgs2.Add(new TextMessageViewModel { Text = $"李四消息{i}", SenderName = "李四", IsSelf = true });
         }
-        var session1 = new ChatSession() { Title="会话1"};
+        var session1 = new ChatSession() { Title = "会话1" };
         session1.Messages.Add(msgs);
         keyValuePairs.Add(0, session1);
 
@@ -98,7 +96,7 @@ public partial class UserChatControlView : UserControl
 
 
         // 获取当前选中的项，这里假设你的数据项是string类型
-  
+
         var selectedItem = (sender as ListBox)?.SelectedItem as ConversationListViewModel;
         if (selectedItem != null)
         {
@@ -120,22 +118,23 @@ public partial class UserChatControlView : UserControl
                     session.MessageChange = ScrollToLatestMessage;
                 }
                 _userChatControlViewModel.ChatViewModel.CurrentSession = session;
-                
+
             }
-            else {
+            else
+            {
                 if (currentSession != session)
                 {
-                
+
                     //保存历史会话信息
                     SaveHistorySessionState(currentSession, listBox);
 
                     //跟新到新会话
-                    SwitchSessionState(_userChatControlViewModel.ChatViewModel, session,listBox);
+                    SwitchSessionState(_userChatControlViewModel.ChatViewModel, session, listBox);
 
-  
+
                 }
             }
-            
+
             _userChatControlViewModel.NavigateTo<ChatViewModel>();
 
 
@@ -166,7 +165,7 @@ public partial class UserChatControlView : UserControl
     /// </summary>
     /// <param name="chatSession"></param>
     /// <param name="listBox"></param>
-    private void SaveHistorySessionState(ChatSession chatSession,ListBox listBox)
+    private void SaveHistorySessionState(ChatSession chatSession, ListBox listBox)
     {
         if (listBox != null)
         {
@@ -206,7 +205,7 @@ public partial class UserChatControlView : UserControl
     /// </summary>
     /// <param name="chatSession"></param>
     /// <param name="listBox"></param>
-    private void SwitchSessionState(ChatViewModel chatViewModel, ChatSession chatSession,ListBox listBox)
+    private void SwitchSessionState(ChatViewModel chatViewModel, ChatSession chatSession, ListBox listBox)
     {
         chatViewModel.CurrentSession = chatSession;
         if (chatViewModel.CurrentSession.MessageChange == null)

@@ -23,37 +23,46 @@ public partial class TopBorderControlView : UserControl
                 ? WindowState.Normal
                 : WindowState.Maximized;
 
-            var vm = window.DataContext as MainWindowModel;
-            if (vm.CurrentPage is LoginViewModel)
+
+            var vm = window.DataContext as ViewModelBase;
+
+            switch (vm)
             {
-                var mainViewModel = vm.CurrentPage as LoginViewModel;
-                switch (window.WindowState)
-                {
-                    case WindowState.Maximized:
-                        mainViewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-                       
-                        break;
-                    default:
-                        mainViewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
-                        break;
-                }
+                case MainWindowModel manWindowmodel:
+
+                    if (manWindowmodel.CurrentPage is LoginViewModel loginModel)
+                    {
+                        switch (window.WindowState)
+                        {
+                            case WindowState.Maximized:
+                                loginModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+
+                                break;
+                            default:
+                                loginModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+                                break;
+                        }
+                    }
+                    else if (manWindowmodel.CurrentPage is MainViewModel mainviewModel)
+                    {
+                        switch (window.WindowState)
+                        {
+                            case WindowState.Maximized:
+                                mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+                                mainviewModel.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+                                break;
+                            default:
+                                mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+                                mainviewModel.RightBorderCornerRadius = new CornerRadius(10, 0, 0, 10);
+                                break;
+                        }
+                    }
+                    break;
+                case SettingsWindowModel setting:
+                    break;
+
             }
-            else if (vm.CurrentPage is MainViewModel)
-            {
-                var mainViewModel = vm.CurrentPage as MainViewModel;
-                switch (window.WindowState)
-                {
-                    case WindowState.Maximized:
-                        mainViewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-                        mainViewModel.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-                        break;
-                    default:
-                        mainViewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
-                        mainViewModel.RightBorderCornerRadius = new CornerRadius(10, 0, 0, 10);
-                        break;
-                }
-            }
-          
+
 
         }
     }

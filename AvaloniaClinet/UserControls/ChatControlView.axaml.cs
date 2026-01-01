@@ -4,11 +4,8 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using AvaloniaClinet.ViewModels;
-using ReactiveUI;
 using System;
 using System.Linq;
-using System.Reactive;
-using System.Reactive.Disposables;
 using System.Reactive.Linq;
 
 namespace AvaloniaClinet;
@@ -32,7 +29,7 @@ public partial class ChatControlView : UserControl
         this.DetachedFromVisualTree += OnDetachedFromVisualTree;
     }
 
- 
+
     private void SetupSubscriptions()
     {
         // 延迟查找 ScrollViewer
@@ -45,7 +42,7 @@ public partial class ChatControlView : UserControl
             if (_messageScrollViewer != null)
             {
                 // 监听滚动
-                _scrollSubscription= _messageScrollViewer.GetObservable(ScrollViewer.OffsetProperty)
+                _scrollSubscription = _messageScrollViewer.GetObservable(ScrollViewer.OffsetProperty)
                     .Throttle(TimeSpan.FromMilliseconds(300))
                     .Where(offset => offset.Y <= 100)//滚动才会触发
                     .Subscribe(_ => LoadHistory())
@@ -62,9 +59,9 @@ public partial class ChatControlView : UserControl
     {
         SetupSubscriptions();
 
-            // 初始滚动到底部
-            //ScrollToLatestMessage();
-        
+        // 初始滚动到底部
+        //ScrollToLatestMessage();
+
     }
 
     private void OnDetachedFromVisualTree(object sender, VisualTreeAttachmentEventArgs e)

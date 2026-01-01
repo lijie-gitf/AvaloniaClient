@@ -15,7 +15,7 @@ public partial class MainWindow : Window
 
     private const int EdgeTolerance = 1;
 
-   
+
 
 
 
@@ -37,8 +37,8 @@ public partial class MainWindow : Window
         else if (_mainWindowModel != null && _mainWindowModel.CurrentPage is MainViewModel)
         {
             if (e.Source is Border)
-            { 
-              var border = (Border)e.Source;
+            {
+                var border = (Border)e.Source;
                 if (border.Name == "manViewBorder" || border.Name == "leftBorder")
                 {
                     this.BeginMoveDrag(e);
@@ -71,8 +71,8 @@ public partial class MainWindow : Window
         //        this.BeginMoveDrag(e);
         //    }
         //}
-    
-       
+
+
         base.OnPointerPressed(e);
     }
 

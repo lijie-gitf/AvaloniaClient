@@ -1,6 +1,9 @@
+using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
+using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 
@@ -10,12 +13,24 @@ public partial class MainView : UserControl
 {
 
     readonly IServiceProvider _serviceProvider;
-    public MainView(IServiceProvider serviceProvider )
+    public MainView(IServiceProvider serviceProvider)
     {
-        _serviceProvider= serviceProvider;
+        _serviceProvider = serviceProvider;
         InitializeComponent();
 
 
+    }
+
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+        var window = this.GetVisualRoot() as Window;
+        if (window.WindowState == WindowState.Maximized)
+        {
+            var dataContext = this.DataContext as MainViewModel;
+            dataContext.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+            dataContext.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+        }
     }
 
     private void Image_Tapped(object sender, TappedEventArgs e)
@@ -38,13 +53,13 @@ public partial class MainView : UserControl
 
         //popup.IsOpen = true;
 
-        SettingsWindow window = _serviceProvider.GetRequiredService<SettingsWindow>() ;
-     
-        window.WindowStartupLocation= WindowStartupLocation.CenterOwner;
-      
-        var parentWindow= this.VisualRoot as Window;
+        SettingsWindow window = _serviceProvider.GetRequiredService<SettingsWindow>();
+
+        window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+
+        var parentWindow = this.VisualRoot as Window;
         window.ShowDialog(parentWindow);
 
-       
+
     }
 }

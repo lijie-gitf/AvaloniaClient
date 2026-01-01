@@ -39,8 +39,8 @@ public partial class App : Application
         collection.AddViewModel().AddView().AddService();
         ServiceProvider = collection.BuildServiceProvider();
         var vm = ServiceProvider.GetRequiredService<MainWindowModel>();
-        var logVm= ServiceProvider.GetRequiredService<LoginViewModel>();
-     
+        var logVm = ServiceProvider.GetRequiredService<LoginViewModel>();
+
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
 
@@ -48,7 +48,7 @@ public partial class App : Application
 
             desktop.MainWindow = new MainWindow
             {
-              
+
 
 
                 DataContext = vm
