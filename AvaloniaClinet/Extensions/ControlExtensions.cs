@@ -1,4 +1,5 @@
 ﻿using Avalonia.Controls;
+using Avalonia.VisualTree;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,27 +10,31 @@ namespace AvaloniaClinet
 {
     public static class ControlExtensions
     {
-        public static T WithAction<T>(this T control, Action<T> action) where T : Control
+
+        /// <summary>
+        /// 获取listbox虚拟列表可视区的数据
+        /// </summary>
+        /// <param name="listBox"></param>
+        /// <returns></returns>
+        public static List<T> GetVirtualItems<T>(this ListBox listBox)
         {
-            action(control);
-            return control;
-        }
-        public static T With<T>(this T control, Action<T> action) where T : Control
-        {
-            action(control);
-            return control;
+            var panel = listBox.ItemsPanelRoot as Panel;
+
+            var items = panel.Children.OfType<T>().ToList();
+            return items;
+
         }
 
-        public static T Do<T>(this T control, Action<T> action) where T : Control
-        {
-            action(control);
-            return control;
-        }
 
-        public static T Configure<T>(this T control, Action<T> action) where T : Control
+        /// <summary>
+        /// 获取滚动条
+        /// </summary>
+        /// <param name="listBox"></param>
+        /// <returns></returns>
+        public static ScrollViewer GetScrollViewer(this ListBox listBox)
         {
-            action(control);
-            return control;
+            var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
+            return scrollViewer;
         }
     }
 

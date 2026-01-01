@@ -18,34 +18,54 @@
 
 		<!--最左边蓝色边框-->
 		<Grid ColumnDefinitions="65,*">
+
 			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="{Binding RightBorderCornerRadius}" Background="#2975CC">
+				<Grid RowDefinitions="65,* Auto">
+					<StackPanel Grid.Row="0" Orientation="Vertical" Spacing="20">
+						<Image Width="40" Height="40" Source="/Assets/avalonia-logo.ico" Margin="0,20,0,0" Tapped="Image_Tapped">
 
-				<StackPanel Orientation="Vertical" Spacing="20">
-					<Image Width="40" Height="40" Source="/Assets/avalonia-logo.ico" Margin="0,20,0,0" Tapped="Image_Tapped">
+						</Image>
 
-					</Image>
+					</StackPanel>
 
-					<Button
-					Classes="compact"
-					Width="40" Height="40"
-					Command="{Binding NavigateToChatCommand}"
-					Content="消息">
-					</Button>
+					<StackPanel Grid.Row="1" Spacing="20">
+						<Button
+						Classes="compact"
+						Width="40" Height="40"
+						Command="{Binding NavigateToChatCommand}"
+						Content="消息">
+						</Button>
 
-					<Button
-					Classes="compact"
-					Width="40" Height="40"
-					Command="{Binding NavigateToEmailCommand}"
-					Content="邮件">
-					</Button>
+						<Button
+						Classes="compact"
+						Width="40" Height="40"
+						Command="{Binding NavigateToEmailCommand}"
+						Content="邮件">
+						</Button>
 
-					<Button
-					Classes="compact"
-					Command="{Binding NavigateToFileCommand}"
-					Width="40" Height="40"
-					Content="文档">
-					</Button>
-				</StackPanel>
+						<Button
+						Classes="compact"
+						Command="{Binding NavigateToFileCommand}"
+						Width="40" Height="40"
+						Content="文档">
+						</Button>
+					</StackPanel>
+					<StackPanel Grid.Row="2" VerticalAlignment="Bottom">
+						<Button
+						Classes="compact"
+					
+						Width="40" Height="40"
+						Content="设置">
+					    <Button.Flyout>
+							<MenuFlyout Placement="Right" PlacementGravity=" BottomRight"
+									VerticalOffset="-12"><!--水平偏移-->
+								<MenuItem Header="意见反馈"></MenuItem>
+								<MenuItem Header="设置" Click="SettingMenuItem_Click"></MenuItem>
+							</MenuFlyout>
+						</Button.Flyout>
+						</Button>
+					</StackPanel>
+				</Grid>
 			</Border>
 
 			<!--右边区域-->

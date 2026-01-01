@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using AvaloniaClinet.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 
 namespace AvaloniaClinet
@@ -30,7 +31,7 @@ namespace AvaloniaClinet
                 }
 
                 // Fallback to creating a new instance if the view is not registered
-                return (Control)Activator.CreateInstance(viewType)!;
+                return (Control)ActivatorUtilities.CreateInstance(App.ServiceProvider,viewType)!;
             }
 
             return new TextBlock { Text = "Not Found: " + viewModelType.Name };

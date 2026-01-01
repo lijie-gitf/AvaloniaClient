@@ -20,6 +20,8 @@ public partial class ChatControlView : UserControl
     private ChatViewModel _chatViewModel;
     private ScrollViewer _messageScrollViewer;
     private IDisposable _scrollSubscription;
+
+    public ListBox listBox => MessagesListBox;
     public ChatControlView()
     {
         InitializeComponent();

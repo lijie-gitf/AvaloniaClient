@@ -1,5 +1,7 @@
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 
 namespace AvaloniaClinet.Views;
@@ -7,9 +9,10 @@ namespace AvaloniaClinet.Views;
 public partial class MainView : UserControl
 {
 
-
-    public MainView()
+    readonly IServiceProvider _serviceProvider;
+    public MainView(IServiceProvider serviceProvider )
     {
+        _serviceProvider= serviceProvider;
         InitializeComponent();
 
 
@@ -23,6 +26,25 @@ public partial class MainView : UserControl
         // 例如，执行某个命令或进行页面导航
     }
 
+    private void SettingMenuItem_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        //Popup popup = new Popup()
+        //{
+        //    PlacementTarget = this,
+        //    Placement = PlacementMode.Center,
+        //    IsOpen = false,
+        //    Child = new SettingsView()
+        //};
 
+        //popup.IsOpen = true;
 
+        SettingsWindow window = _serviceProvider.GetRequiredService<SettingsWindow>() ;
+     
+        window.WindowStartupLocation= WindowStartupLocation.CenterOwner;
+      
+        var parentWindow= this.VisualRoot as Window;
+        window.ShowDialog(parentWindow);
+
+       
+    }
 }

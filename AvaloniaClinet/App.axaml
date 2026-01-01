@@ -11,21 +11,22 @@
 	<Application.Styles>
 		<FluentTheme />
 		
-		<Style Selector="Window#manWindow">
+		<Style Selector="Window">
             <Setter Property="FontFamily" Value="../Assets/Fonts/msyh.ttf#Microsoft YaHei"/>
+		</Style>
+		<Style Selector="Window#manWindow">
 			<Setter Property="ExtendClientAreaToDecorationsHint" Value="True"></Setter>
 			<Setter Property="ExtendClientAreaChromeHints" Value="NoChrome"></Setter>
 			<Setter Property="ExtendClientAreaTitleBarHeightHint" Value="-1"></Setter>
 			<Setter Property="SystemDecorations" Value="BorderOnly"></Setter>
 			<!--<Setter Property="CanResize" Value="False"></Setter>-->
-			<Setter Property="CornerRadius" Value="50"></Setter>
+			<Setter Property="CornerRadius" Value="10"></Setter>
 			<Setter Property="Background">
 				<Setter.Value>
 					<SolidColorBrush Color="White" Opacity="0"></SolidColorBrush>
 				</Setter.Value>
 			</Setter>
-		</Style>
-
+	    </Style>
 		<Style Selector="Button.compact">
 			<Setter Property="Padding" Value="0"/>
 			<Setter Property="Background" Value="#CCE4FF"/>
@@ -48,10 +49,7 @@
 
 	</Application.Resources>
 	<Application.DataTemplates>
-		<!-- 文本消息模板 -->
-		<DataTemplate DataType="vm:TextMessageViewModel">
-			<local:TextMessageView />
-		</DataTemplate>
+		
 
 		<!-- 图片消息模板 -->
 		<DataTemplate DataType="vm:ImageMessageViewModel">

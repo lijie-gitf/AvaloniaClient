@@ -2,90 +2,96 @@
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
+			 xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             xmlns:vm="using:AvaloniaClinet.ViewModels"
-             x:DataType="viewmodels:ChatViewModel"
-            xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
-             xmlns:behaviors="using:AvaloniaClinet.Behaviors"
-              xmlns:controls="clr-namespace:AvaloniaClinet"
+			 xmlns:vm="using:AvaloniaClinet.ViewModels"
+			 x:DataType="viewmodels:ChatViewModel"
+			 xmlns:interactivity="using:Avalonia.Xaml.Interactivity"
+			 xmlns:behaviors="using:AvaloniaClinet.Behaviors"
+			 xmlns:controls="clr-namespace:AvaloniaClinet"
 			 x:Class="AvaloniaClinet.ChatControlView">
 
 
 	<Grid RowDefinitions="*,140">
 		<!--历史消息记录-->
-	 <Border Grid.Row="0" Background="#FAFAFA">
-            <ListBox ItemsSource="{Binding CurrentSession.Messages}"
-                    
-                     BorderThickness="0"
-                     Background="Transparent"
-                      Name="MessagesListBox"
-                     
-                     ScrollViewer.VerticalScrollBarVisibility="Auto">
-               
-               
-             
-              
-                <!-- 使用虚拟化面板提升性能 -->
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <VirtualizingStackPanel/>
-                    </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
-                
-                <!-- 移除默认的选中样式 -->
-                <ListBox.Styles>
+		<Border Grid.Row="0" Background="#FAFAFA">
+			<ListBox ItemsSource="{Binding CurrentSession.Messages}"
 
-                    <Style Selector="ListBoxItem">
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="BorderThickness" Value="0"/>
-                        <Setter Property="Padding" Value="8,4"/>
-                        <Setter Property="Template">
-                            <ControlTemplate>
-                                <ContentPresenter Content="{TemplateBinding Content}"
-                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
-                                                  Margin="{TemplateBinding Padding}"
-                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                            </ControlTemplate>
-                        </Setter>
-                    </Style>
-                </ListBox.Styles>
-                
-            </ListBox>
-        </Border>
+					 BorderThickness="0"
+					 Background="Transparent"
+					 Name="MessagesListBox"
+
+					 ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+
+
+
+				<!-- 使用虚拟化面板提升性能 -->
+				<ListBox.ItemsPanel>
+					<ItemsPanelTemplate>
+						<VirtualizingStackPanel/>
+					</ItemsPanelTemplate>
+				</ListBox.ItemsPanel>
+				<ListBox.DataTemplates>
+					<!-- 文本消息模板 -->
+					<DataTemplate DataType="vm:TextMessageViewModel">
+						<controls:TextMessageView />
+					</DataTemplate>
+				</ListBox.DataTemplates>
+
+				<!-- 移除默认的选中样式 -->
+				<ListBox.Styles>
+
+					<Style Selector="ListBoxItem">
+						<Setter Property="Background" Value="Transparent"/>
+						<Setter Property="BorderThickness" Value="0"/>
+						<Setter Property="Padding" Value="8,4"/>
+						<Setter Property="Template">
+							<ControlTemplate>
+								<ContentPresenter Content="{TemplateBinding Content}"
+												  ContentTemplate="{TemplateBinding ContentTemplate}"
+												  Margin="{TemplateBinding Padding}"
+												  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+												  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+							</ControlTemplate>
+						</Setter>
+					</Style>
+				</ListBox.Styles>
+
+			</ListBox>
+		</Border>
 		<!-- 输入区域 -->
 		<Border Grid.Row="1" Background="White" BorderBrush="#E6E6E6" BorderThickness="0,1,0,0" CornerRadius="0,0,10,0">
-		   <!-- 聊天输入框 -->
-        <controls:ChatInputBoxView DockPanel.Dock="Bottom"
-                               Height="180"
-                               MessageText="{Binding InputText, Mode=TwoWay}"
-                               MaxImageSize="5242880"
-                               MaxFileSize="104857600"
-           
-                               AllowImages="True"
-                               AllowFiles="True"
-                               SendClicked="OnSendClicked"
-                               AttachmentAdded="OnAttachmentAdded"
-                               AttachmentRemoved="OnAttachmentRemoved"/>
+			<!-- 聊天输入框 -->
+			<controls:ChatInputBoxView DockPanel.Dock="Bottom"
+									   Height="180"
+									   MessageText="{Binding InputText, Mode=TwoWay}"
+									   MaxImageSize="5242880"
+									   MaxFileSize="104857600"
+
+									   AllowImages="True"
+									   AllowFiles="True"
+									   SendClicked="OnSendClicked"
+									   AttachmentAdded="OnAttachmentAdded"
+									   AttachmentRemoved="OnAttachmentRemoved"/>
 		</Border>
-        <!-- 当前会话信息 -->
-            <Border Grid.Row="0" Background="#e3f2fd" 
-                    HorizontalAlignment="Right" VerticalAlignment="Top"
-                    Margin="10" Padding="10,6" CornerRadius="6"
-                    Opacity="0.9">
-                <StackPanel>
-                    <TextBlock Text="{Binding CurrentSession.Title, StringFormat='{}当前: {0}'}" 
-                             FontWeight="Bold" FontSize="12"/>
-                    <TextBlock Text="{Binding CurrentSession.ScrollPosition, StringFormat='{}滚动位置: {0:F1}'}" 
-                             FontSize="10" Foreground="#666"/>
-             
-                    
-                </StackPanel>
-            </Border>
-   
+		<!-- 当前会话信息 -->
+		<Border Grid.Row="0" Background="#e3f2fd"
+				HorizontalAlignment="Right" VerticalAlignment="Top"
+				Margin="10" Padding="10,6" CornerRadius="6"
+				Opacity="0.9">
+			<StackPanel>
+				<TextBlock Text="{Binding CurrentSession.Title, StringFormat='{}当前: {0}'}"
+						   FontWeight="Bold" FontSize="12"/>
+				<TextBlock Text="{Binding CurrentSession.ScrollPosition, StringFormat='{}滚动位置: {0:F1}'}"
+						   FontSize="10" Foreground="#666"/>
+
+
+			</StackPanel>
+		</Border>
+
 	</Grid>
-        
+
 
 	<!--输入框-->
 
