@@ -30,20 +30,8 @@ public partial class TopBorderControlView : UserControl
             {
                 case MainWindowModel manWindowmodel:
 
-                    if (manWindowmodel.CurrentPage is LoginViewModel loginModel)
-                    {
-                        switch (window.WindowState)
-                        {
-                            case WindowState.Maximized:
-                                loginModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-
-                                break;
-                            default:
-                                loginModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
-                                break;
-                        }
-                    }
-                    else if (manWindowmodel.CurrentPage is MainViewModel mainviewModel)
+             
+                     if (manWindowmodel.CurrentPage is MainViewModel mainviewModel)
                     {
                         switch (window.WindowState)
                         {
@@ -54,6 +42,20 @@ public partial class TopBorderControlView : UserControl
                             default:
                                 mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
                                 mainviewModel.RightBorderCornerRadius = new CornerRadius(10, 0, 0, 10);
+                                break;
+                        }
+                    }
+                    else if(manWindowmodel.CurrentPage is ViewModelBase pageModel)
+                    {
+                      
+                        switch (window.WindowState)
+                        {
+                            case WindowState.Maximized:
+                                pageModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+
+                                break;
+                            default:
+                                pageModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
                                 break;
                         }
                     }

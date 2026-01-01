@@ -20,10 +20,10 @@ public partial class UserChatControlView : UserControl
 
     private UserChatControlViewModel _userChatControlViewModel;
     private IServiceProvider _serviceProvider;
-    public UserChatControlView(IServiceProvider serviceProvider)
+    public UserChatControlView()
     {
         InitializeComponent();
-        _serviceProvider = serviceProvider;
+        _serviceProvider = App.ServiceProvider;
         this.AttachedToVisualTree += OnAttachedToVisualTree;
         _chatControlView = this.FindControl<ChatControlView>("ChatControlView");
         List<TextMessageViewModel> msgs = new List<TextMessageViewModel>();

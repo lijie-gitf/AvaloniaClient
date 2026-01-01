@@ -8,6 +8,7 @@ namespace AvaloniaClinet;
 public partial class SettingsWindow : Window
 {
 
+
     public SettingsWindow()
     {
         InitializeComponent();

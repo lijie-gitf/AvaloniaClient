@@ -148,12 +148,12 @@ namespace AvaloniaClinet.ViewModels
         public ReactiveCommand<Unit, Unit> TogglePasswordCommand { get; }
 
 
-        public CornerRadius _borderCornerRadius = new CornerRadius(10, 10, 10, 10);
-        public CornerRadius BorderCornerRadius
-        {
-            get => _borderCornerRadius;
-            set => this.RaiseAndSetIfChanged(ref _borderCornerRadius, value);
-        }
+        //public CornerRadius _borderCornerRadius = new CornerRadius(10, 10, 10, 10);
+        //public CornerRadius BorderCornerRadius
+        //{
+        //    get => _borderCornerRadius;
+        //    set => this.RaiseAndSetIfChanged(ref _borderCornerRadius, value);
+        //}
         private Task LoginAsync()
         {
             Loading = true;
