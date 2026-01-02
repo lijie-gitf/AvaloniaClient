@@ -34,9 +34,10 @@
 		<!-- 悬停效果样式 -->
 		<Style Selector="Border.full-width:pointerover">
 			<Setter Property="Background" Value="#E4E4E4"/>
-
-
 		</Style>
+		 <Style Selector="Border.full-width.active">
+			 <Setter Property="Background" Value="#E4E4E4"/>
+		 </Style>
 		<Style Selector="DockPanel.nav-dockPanel>TextBlock">
 			<Setter Property="HorizontalAlignment" Value="Center"></Setter>
 			<Setter Property="VerticalAlignment" Value="Center"></Setter>
@@ -50,7 +51,7 @@
 		       <views:TopBorderControlView Name="TopBorderControlView"/>
 			</StackPanel>
 			<StackPanel Grid.Column="0"  Grid.Row="1"  Classes="nav-item"  VerticalAlignment="Top">
-				<Border Classes="full-width">
+				<Border Classes="full-width"  Classes.active="{Binding PageState.IsAccountStoragePage}">
 
 					<DockPanel  Classes="nav-dockPanel">
 						<Image Source="avares://AvaloniaClinet/Assets/Icons/emoji.png"
@@ -74,7 +75,7 @@
 					</Interaction.Behaviors>
 				</Border>
 
-				<Border Classes="full-width">
+				<Border Classes="full-width"  Classes.active="{Binding PageState.IsGeneralPage}">
 
 					<DockPanel  Classes="nav-dockPanel">
 						<Image Source="avares://AvaloniaClinet/Assets/Icons/emoji.png"

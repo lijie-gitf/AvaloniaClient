@@ -16,7 +16,9 @@ public partial class SettingsWindow : Window
     {
         _serviceProvider = App.ServiceProvider;
         InitializeComponent();
-        this.DataContext = _serviceProvider.GetRequiredService<SettingsWindowModel>() ;
+        var dataContext = _serviceProvider.GetRequiredService<SettingsWindowModel>();
+        dataContext.CurrentPage = _serviceProvider.GetRequiredService<AccountStorageViewModel>();
+        this.DataContext = dataContext;
 
     }
 

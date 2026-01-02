@@ -14,66 +14,81 @@
 		<local:VisibilityToCornerRadiusConverter x:Key="VisibilityToCornerRadiusConverter"/>
 		<local:VisibilityToBorderThicknessConverter x:Key="VisibilityToBorderThicknessConverter"/>
 	</UserControl.Resources>
-	<Grid ColumnDefinitions="200,*">
+	<Grid RowDefinitions="50,*" ColumnDefinitions="200,*">
+		<!--顶部-->
+		<Border Grid.Row="0" Grid.Column="1">
+			<views:TopBorderControlView Name="TopBorderControlView"/>
+		</Border>
 		<!--会话联系人列表-->
-		<Border Grid.Column="0">
-			<ListBox ItemsSource="{Binding ConversationsMessages}"
-					 SelectionChanged="OnSelectionChanged"
-					 BorderThickness="0"
-					 Background="Transparent"
-					 Name="ConversationsListBox"
-					 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-					 ScrollViewer.VerticalScrollBarVisibility="Auto">
+		<Border  Grid.Column="0" Grid.RowSpan="2"   BorderBrush="#CBCBCD" BorderThickness="0,0,1,0">
+			<StackPanel Orientation="Vertical" Margin="0,25,0,0" Spacing="10">
+				<TextBox BorderBrush="#CBCBCD"  Watermark="搜索" Margin="10,5,10,5">
+					<TextBox.Styles>
+						<Style Selector="TextBlock">
+							<Setter Property="Height" Value="20"></Setter>
+						</Style>
+					</TextBox.Styles>
 
-				<!-- 使用虚拟化面板提升性能 -->
-				<ListBox.ItemsPanel>
-					<ItemsPanelTemplate>
-						<VirtualizingStackPanel/>
-					</ItemsPanelTemplate>
-				</ListBox.ItemsPanel>
+				</TextBox>
+				<ListBox ItemsSource="{Binding ConversationsMessages}"
+						 SelectionChanged="OnSelectionChanged"
+						 BorderThickness="0"
+						 Background="Transparent"
+						 Name="ConversationsListBox"
+						 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+						 ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+					<!-- 使用虚拟化面板提升性能 -->
+					<ListBox.ItemsPanel>
+						<ItemsPanelTemplate>
+							<VirtualizingStackPanel/>
+						</ItemsPanelTemplate>
+					</ListBox.ItemsPanel>
 
 
-				<!-- 列表项样式 -->
-				<ListBox.Styles>
-					<Style Selector="ListBoxItem.contactItem">
-						<Setter Property="Cursor" Value="Hand"/>
-					
-						<Style.Animations>
-							<Animation Duration="0:0:0.1">
-								<KeyFrame Cue="0%">
-									<Setter Property="Background" Value="Transparent"/>
-								</KeyFrame>
-								<KeyFrame Cue="100%">
-									<Setter Property="Background" Value="#F3F3F3"/>
-								</KeyFrame>
-							</Animation>
-						</Style.Animations>
-					</Style>
+					<!-- 列表项样式 -->
+					<ListBox.Styles>
+						<Style Selector="ListBoxItem.contactItem">
+							<Setter Property="Cursor" Value="Hand"/>
 
-					<!-- 选中状态样式 -->
-					<Style Selector="ListBoxItem.contactItem:selected">
-						<Setter Property="Background" Value="#E6F3FF"/>
-						<Setter Property="BorderBrush" Value="#1AAD19"/>
-						<Setter Property="BorderThickness" Value="0,0,3,0"/>
-					</Style>
-				</ListBox.Styles>
+							<Style.Animations>
+								<Animation Duration="0:0:0.1">
+									<KeyFrame Cue="0%">
+										<Setter Property="Background" Value="Transparent"/>
+									</KeyFrame>
+									<KeyFrame Cue="100%">
+										<Setter Property="Background" Value="#F3F3F3"/>
+									</KeyFrame>
+								</Animation>
+							</Style.Animations>
+						</Style>
 
-			</ListBox>
+						<!-- 选中状态样式 -->
+						<Style Selector="ListBoxItem.contactItem:selected">
+							<Setter Property="Background" Value="#E6F3FF"/>
+							<Setter Property="BorderBrush" Value="#1AAD19"/>
+							<Setter Property="BorderThickness" Value="0,0,3,0"/>
+						</Style>
+					</ListBox.Styles>
+
+				</ListBox>
+			</StackPanel>
+
 		</Border>
 		<!--聊天以及输入窗口-->
-		<Border Grid.Column="1">
+		<Border Grid.Column="1" Grid.Row="1">
 			<Grid>
-				<Border Grid.Row="0">
+				<Border>
 					<DockPanel LastChildFill="True">
 						<!--<ContentControl Content="{Binding CurrentPage}"/>-->
-						<Border DockPanel.Dock="Right" x:Name="RightPanel" Width="180" IsVisible="False" >
-					
+						<Border DockPanel.Dock="Right" x:Name="RightPanel" Width="180" IsVisible="False">
+
 							<views:GroupMbControlView Name="GroupMbControlView"/>
 						</Border>
 						<!--中间聊天区域-->
 						<!--  BorderThickness="{Binding ElementName=RightPanel,Path=IsVisible,, Converter={StaticResource VisibilityToCornerRadiusConverter}}" -->
-						<Border DockPanel.Dock="Left" 
-			            CornerRadius="{Binding ElementName=RightPanel, Path=IsVisible, Converter={StaticResource VisibilityToCornerRadiusConverter}}">
+						<Border DockPanel.Dock="Left"
+								CornerRadius="{Binding ElementName=RightPanel, Path=IsVisible, Converter={StaticResource VisibilityToCornerRadiusConverter}}">
 							<ContentControl Content="{Binding CurrentPage}" />
 							<!--<views:ChatControlView Name="ChatControlView"/>-->
 						</Border>
