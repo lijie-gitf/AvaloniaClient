@@ -30,6 +30,8 @@ public partial class App : Application
         MapViewModel.AddMapViewMode(typeof(ChatViewModel), typeof(ChatControlView));
         MapViewModel.AddMapViewMode(typeof(LoginViewModel), typeof(LoginlView));
         MapViewModel.AddMapViewMode(typeof(MainViewModel), typeof(MainView));
+        MapViewModel.AddMapViewMode(typeof(AccountStorageViewModel), typeof(AccountStorageView));
+        
     }
     public override void OnFrameworkInitializationCompleted()
     {

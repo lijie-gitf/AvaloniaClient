@@ -61,6 +61,16 @@ public partial class TopBorderControlView : UserControl
                     }
                     break;
                 case SettingsWindowModel setting:
+                    switch (window.WindowState)
+                    {
+                        case WindowState.Maximized:
+                            vm.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+
+                            break;
+                        default:
+                            vm.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+                            break;
+                    }
                     break;
 
             }

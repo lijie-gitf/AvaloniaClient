@@ -30,6 +30,7 @@ namespace AvaloniaClinet.Extensions
             services.AddSingleton<ChatControlView>();//聊天视图用单例
 
             services.AddTransient<SettingsWindow>();//设置页面用瞬时
+            services.AddTransient<AccountStorageView>();
             return services;
         }
         /// <summary>
@@ -51,6 +52,7 @@ namespace AvaloniaClinet.Extensions
             services.AddSingleton<MainWindowModel>();//主窗口视图模型
             services.AddTransient<LoginViewModel>();//登录视图模型
             services.AddTransient<SettingsWindowModel>();//设置页面视图模型
+            services.AddTransient<AccountStorageViewModel>();
             //services.AddSingleton<LoginWindowModel>();
 
             return services;

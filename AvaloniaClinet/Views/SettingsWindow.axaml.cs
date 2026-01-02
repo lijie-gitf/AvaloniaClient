@@ -1,6 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using AvaloniaClinet.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 
 namespace AvaloniaClinet;
@@ -9,9 +11,12 @@ public partial class SettingsWindow : Window
 {
 
 
+    readonly IServiceProvider _serviceProvider;
     public SettingsWindow()
     {
+        _serviceProvider = App.ServiceProvider;
         InitializeComponent();
+        this.DataContext = _serviceProvider.GetRequiredService<SettingsWindowModel>() ;
 
     }
 

@@ -50,7 +50,6 @@
 	</Application.Resources>
 	<Application.DataTemplates>
 		
-
 		<!-- 图片消息模板 -->
 		<DataTemplate DataType="vm:ImageMessageViewModel">
 			<Border CornerRadius="8"

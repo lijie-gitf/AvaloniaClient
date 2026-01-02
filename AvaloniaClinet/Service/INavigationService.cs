@@ -8,6 +8,8 @@ namespace AvaloniaClinet.Service
     {
 
         ViewModelBase NavigateTo<T>() where T : ViewModelBase;
+
+        ViewModelBase NavigateTo(Type type);
     }
 
     public class NavigationService : INavigationService
@@ -30,6 +32,12 @@ namespace AvaloniaClinet.Service
         {
             var viewModel = _serviceProvider.GetRequiredService<T>();
             return viewModel;
+        }
+
+        public ViewModelBase NavigateTo(Type type) 
+        {
+            var viewModel = _serviceProvider.GetRequiredService(type);
+            return viewModel as ViewModelBase;
         }
     }
 }

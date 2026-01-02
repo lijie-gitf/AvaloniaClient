@@ -1,0 +1,127 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="AvaloniaClinet.AccountStorageView">
+
+	<Border Margin="10,30,0,10">
+		<ScrollViewer>
+
+
+
+
+			<StackPanel  Orientation="Vertical" Spacing="20">
+				<Border Background="White" HorizontalAlignment="Stretch" CornerRadius="10,10,10,10">
+					<StackPanel>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+						<!-- 分割线 -->
+						<Separator Height="1" Background="#F0F0F0"/>
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+
+						<Separator Height="1" Background="#F0F0F0"/>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+					</StackPanel>
+				</Border>
+
+				<Border Background="White" HorizontalAlignment="Stretch" CornerRadius="10,10,10,10">
+					<StackPanel>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+						<!-- 分割线 -->
+						<Separator Height="1" Background="#F0F0F0"/>
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+
+						<Separator Height="1" Background="#F0F0F0"/>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+					</StackPanel>
+				</Border>
+				<Border Background="White" HorizontalAlignment="Stretch" CornerRadius="10,10,10,10">
+					<StackPanel>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+						<!-- 分割线 -->
+						<Separator Height="1" Background="#F0F0F0"/>
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+
+						<Separator Height="1" Background="#F0F0F0"/>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+					</StackPanel>
+				</Border>
+
+					<Border Background="White" HorizontalAlignment="Stretch" CornerRadius="10,10,10,10">
+					<StackPanel>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+						<!-- 分割线 -->
+						<Separator Height="1" Background="#F0F0F0"/>
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+
+						<Separator Height="1" Background="#F0F0F0"/>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+					</StackPanel>
+				</Border>
+					<Border Background="White" HorizontalAlignment="Stretch" CornerRadius="10,10,10,10">
+					<StackPanel>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+						<!-- 分割线 -->
+						<Separator Height="1" Background="#F0F0F0"/>
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+
+						<Separator Height="1" Background="#F0F0F0"/>
+
+						<StackPanel Orientation="Horizontal" Height="50">
+							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
+						</StackPanel>
+					</StackPanel>
+				</Border>
+			</StackPanel>
+
+
+
+
+
+
+
+
+
+
+		</ScrollViewer>
+
+	</Border>
+
+</UserControl>
