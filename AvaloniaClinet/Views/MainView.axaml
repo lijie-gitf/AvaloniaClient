@@ -34,7 +34,7 @@
 
 	</UserControl.Styles>
 
-	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding BorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="Gray" BorderThickness="1,1,1,1">
+	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding BorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="#CBCBCD" BorderThickness="1,1,1,1">
 
 		<!--最左边蓝色边框-->
 		<Grid ColumnDefinitions="65,*">
@@ -105,7 +105,7 @@
 												  ImageHeight="30"
 												  ImageWidth="30"
 												  IsSelected="{Binding  PageState.IsFilePage}"
-												  Title="邮件"
+												  Title="文件"
 												 Width="60" Height="60"
 												  >
 
