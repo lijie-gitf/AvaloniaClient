@@ -1,5 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
@@ -37,7 +38,7 @@ namespace AvaloniaClinet.CustControls
      AvaloniaProperty.Register<ImageBorder, bool>(nameof(IsShwoText), false);
 
         public static readonly StyledProperty<string> TitleProperty =
-     AvaloniaProperty.Register<ImageBorder, string>(nameof(IsShwoText), "");
+     AvaloniaProperty.Register<ImageBorder, string>(nameof(IsShwoText), "", defaultBindingMode: BindingMode.TwoWay);
 
         public string Title
         {
@@ -118,7 +119,9 @@ namespace AvaloniaClinet.CustControls
             SelectedImagePathProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateImage());
            
             IsShwoTextProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateBorder());
-            TitleProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateTitle());
+            TitleProperty.Changed.AddClassHandler<ImageBorder>((x, e) => { 
+                x._titleBolock.Text = Title;
+            });
             // 点击选中
             //Tapped += (s, e) => {
             //    Console.WriteLine("点击");
@@ -140,19 +143,8 @@ namespace AvaloniaClinet.CustControls
                 : new Bitmap(AssetLoader.Open(new Uri(NormalImagePath)));
         }
 
-        private void UpdateText()
-        {
-            if (_textBolock != null)
-            {
-                _textBolock.Text = Text;
-            }
-          
-        }
-        private void UpdateTitle()
-        {
-         
-            _titleBolock.Text = Title;
-        }
+    
+   
         private void UpdateBorder()
         {
             _contentPanel.Children.Clear();
@@ -197,7 +189,12 @@ namespace AvaloniaClinet.CustControls
             _contentPanel.Children.Add(_border);
             _contentPanel.Children.Add(_titleBolock);
             Child = _contentPanel;
-            TextProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateText());
+            // 将_textBolock的Text属性绑定到依赖属性Text
+            _textBolock.Bind(TextBlock.TextProperty, new Binding(nameof(Text))
+            {
+                Source=this,Mode=BindingMode.TwoWay
+            });
+            //TextProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateText());
         }
     }
 }
