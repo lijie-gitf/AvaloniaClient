@@ -1,8 +1,10 @@
 using Avalonia;
+using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
 using ReactiveUI;
+using System.Collections.ObjectModel;
 using System.Reactive;
-
+using System.Reactive.Linq;
 
 namespace AvaloniaClinet.ViewModels;
 
@@ -11,13 +13,11 @@ public class MainViewModel : ViewModelBase
 
 
 
-
-    private string _teststr = "123";
-
-    public string Teststr
+    public int _count;
+    public int Count
     {
-        get => _teststr;
-        set => this.RaiseAndSetIfChanged(ref _teststr, value);
+        get => _count;
+        set => this.RaiseAndSetIfChanged(ref _count, value);
     }
 
     public CornerRadius _borderCornerRadius = new CornerRadius(10, 10, 10, 10);
@@ -42,6 +42,13 @@ public class MainViewModel : ViewModelBase
 
 
 
+    /// <summary>
+    /// 导航属性
+    /// </summary>
+
+    private ObservableAsPropertyHelper<LeftNavigationPageState> _pageState;
+
+    public LeftNavigationPageState PageState => _pageState.Value;
 
 
     public ReactiveCommand<Unit, Unit> NavigateToEmailCommand { get; }
@@ -66,10 +73,18 @@ public class MainViewModel : ViewModelBase
         _navigationService = navigationService;
         CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
 
+        this.WhenAnyValue(x => x.CurrentPage)
+            .Select(pageType => new LeftNavigationPageState
+            {
+                IsChatPage=CurrentPage is UserChatControlViewModel,
+                IsEmailPage=CurrentPage is Page1Model,
+                IsFilePage=CurrentPage is Page1Mode2
+            }).ToProperty(this,x=>x.PageState,out _pageState);
+            
 
         NavigateToEmailCommand = ReactiveCommand.Create(() =>
         {
-
+           
             CurrentPage = _navigationService.NavigateTo<Page1Model>();
         });
         NavigateToFileCommand = ReactiveCommand.Create(() =>
@@ -79,7 +94,7 @@ public class MainViewModel : ViewModelBase
         });
         NavigateToChatCommand = ReactiveCommand.Create(() =>
         {
-
+            Count += 1;
             CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
         });
 

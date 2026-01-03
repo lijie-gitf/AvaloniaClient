@@ -1,4 +1,5 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:custcontrols="using:AvaloniaClinet.CustControls"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:local="using:AvaloniaClinet"
@@ -13,6 +14,25 @@
 		<local:BorderMarginConverter x:Key="BorderMarginConverter"/>
 
 	</UserControl.Resources>
+	<UserControl.Styles>
+		<Style Selector="custcontrols|ImageBorder.compact">
+			<Setter Property="Padding" Value="0"/>
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="CornerRadius" Value="5,5,5,5"/>
+			<Setter Property="HorizontalAlignment" Value="Center"></Setter>
+			<Setter Property="VerticalAlignment" Value="Center"></Setter>
+
+
+		</Style>
+		<Style Selector="custcontrols|ImageBorder.compact:pointerover">
+			<Setter Property="Background" Value="#215EA3"/>
+		</Style>
+		<Style Selector="custcontrols|ImageBorder.compact.IsSelected">
+			<Setter Property="Background" Value="#215EA3"/>
+
+		</Style>
+
+	</UserControl.Styles>
 
 	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding BorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="Gray" BorderThickness="1,1,1,1">
 
@@ -22,47 +42,98 @@
 			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="{Binding RightBorderCornerRadius}" Background="#2975CC">
 				<Grid RowDefinitions="65,* Auto">
 					<StackPanel Grid.Row="0" Orientation="Vertical" Spacing="20">
-						<Image Width="40" Height="40" Source="/Assets/avalonia-logo.ico" Margin="0,20,0,0" Tapped="Image_Tapped">
+						<Image Classes="im1" Width="40" Height="40" Source="/Assets/avalonia-logo.ico" Margin="0,20,0,0" Tapped="Image_Tapped">
 
 						</Image>
 
 					</StackPanel>
 
 					<StackPanel Grid.Row="1" Spacing="20">
-						<Button
-						Classes="compact"
-						Width="40" Height="40"
-						Command="{Binding NavigateToChatCommand}"
-						Content="消息">
-						</Button>
+					
+				
+						<custcontrols:ImageBorder Classes="compact"
+												  Margin="0,20,0,0"
+												  SelectedImagePath="avares://AvaloniaClinet/Assets/Icons/selectmessage.png"
+												  NormalImagePath="avares://AvaloniaClinet/Assets/Icons/normalmessage.png"
+												  ImageHeight="30"
+												  ImageWidth="30"
+												  IsShwoText="True"
+												  Title="消息"
+												  Text="{Binding Count, Mode=TwoWay}"
+												
+												  IsSelected="{Binding PageState.IsChatPage, Mode=TwoWay}"
+												  Width="60" Height="60">
+								
+							<!--点击事件-->
+							<Interaction.Behaviors>
+								<EventTriggerBehavior EventName="PointerPressed">
+									<InvokeCommandAction
+									Command="{Binding NavigateToChatCommand}">
 
-						<Button
-						Classes="compact"
-						Width="40" Height="40"
-						Command="{Binding NavigateToEmailCommand}"
-						Content="邮件">
-						</Button>
+									</InvokeCommandAction>
+								</EventTriggerBehavior>
+							</Interaction.Behaviors>
+						</custcontrols:ImageBorder>
+						
 
-						<Button
-						Classes="compact"
-						Command="{Binding NavigateToFileCommand}"
-						Width="40" Height="40"
-						Content="文档">
-						</Button>
+						<custcontrols:ImageBorder Classes="compact"
+												  SelectedImagePath="avares://AvaloniaClinet/Assets/Icons/normalmessage.png"
+												  NormalImagePath="avares://AvaloniaClinet/Assets/Icons/camera.png"
+												  ImageHeight="30"
+												  ImageWidth="30"
+												   Title="邮件"
+												  IsSelected="{Binding  PageState.IsEmailPage}"
+												  Width="60" Height="60"
+												  >
+						
+
+							<!--点击事件-->
+							<Interaction.Behaviors>
+								<EventTriggerBehavior EventName="PointerPressed">
+									<InvokeCommandAction
+									Command="{Binding NavigateToEmailCommand}">
+
+									</InvokeCommandAction>
+								</EventTriggerBehavior>
+							</Interaction.Behaviors>
+						</custcontrols:ImageBorder>
+
+
+						<custcontrols:ImageBorder Classes="compact"
+												  SelectedImagePath="avares://AvaloniaClinet/Assets/Icons/normalmessage.png"
+												  NormalImagePath="avares://AvaloniaClinet/Assets/Icons/camera.png"
+												  ImageHeight="30"
+												  ImageWidth="30"
+												  IsSelected="{Binding  PageState.IsFilePage}"
+												  Title="邮件"
+												 Width="60" Height="60"
+												  >
+
+							<!--点击事件-->
+							<Interaction.Behaviors>
+								<EventTriggerBehavior EventName="PointerPressed">
+									<InvokeCommandAction
+									Command="{Binding NavigateToFileCommand}">
+
+									</InvokeCommandAction>
+								</EventTriggerBehavior>
+							</Interaction.Behaviors>
+						</custcontrols:ImageBorder>
+
 					</StackPanel>
 					<StackPanel Grid.Row="2" VerticalAlignment="Bottom">
 						<Button
 						Classes="compact"
-					
+
 						Width="40" Height="40"
 						Content="设置">
-					    <Button.Flyout>
-							<MenuFlyout Placement="Right" PlacementGravity=" BottomRight"
-									VerticalOffset="-12"><!--水平偏移-->
-								<MenuItem Header="意见反馈"></MenuItem>
-								<MenuItem Header="设置" Click="SettingMenuItem_Click"></MenuItem>
-							</MenuFlyout>
-						</Button.Flyout>
+							<Button.Flyout>
+								<MenuFlyout Placement="Right" PlacementGravity=" BottomRight"
+											VerticalOffset="-12"><!--水平偏移-->
+											<MenuItem Header="意见反馈"></MenuItem>
+									<MenuItem Header="设置" Click="SettingMenuItem_Click"></MenuItem>
+								</MenuFlyout>
+							</Button.Flyout>
 						</Button>
 					</StackPanel>
 				</Grid>
@@ -70,10 +141,10 @@
 
 			<!--右边区域-->
 			<Border Grid.Column="1" BorderBrush="Gray" BorderThickness="0,0,0,0" CornerRadius="0,10,10,0">
-			
+
 				<Border>
 					<ContentControl Content="{Binding CurrentPage}" />
-					</Border>
+				</Border>
 
 			</Border>
 
