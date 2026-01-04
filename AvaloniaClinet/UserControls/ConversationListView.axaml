@@ -1,9 +1,14 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:converters="using:AvaloniaClinet.Converters"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 x:Class="AvaloniaClinet.ConversationListView">
+	<UserControl.Resources>
+		<converters:UnreadCountConverter x:Key="UnreadCountConverter">
+		</converters:UnreadCountConverter>
+	</UserControl.Resources>
 	<Border 
 			Background="Transparent"
 			Classes="contactItem" Height="60">
@@ -11,7 +16,7 @@
 		<Grid ColumnDefinitions="40,*,30"
 			  VerticalAlignment="Center">
 		
-			<!-- Í·Ïñ -->
+			<!-- å¤´åƒ -->
 			<Border Grid.Column="0"
 					Width="40" Height="40"
 					Background="#1AAD19"
@@ -24,7 +29,7 @@
 						   VerticalAlignment="Center"/>
 			</Border>
 
-			<!-- ÁªÏµÈËÐÅÏ¢ -->
+			<!-- è”ç³»äººä¿¡æ¯ -->
 			<StackPanel Grid.Column="1" VerticalAlignment="Center">
 				
 				<TextBlock Text="{Binding Name}"
@@ -38,7 +43,7 @@
 						   TextTrimming="CharacterEllipsis"/>
 			</StackPanel>
 		
-			<!-- Ê±¼äºÍ×´Ì¬ -->
+			<!-- æ—¶é—´å’ŒçŠ¶æ€ -->
 			<StackPanel Grid.Column="2"
 						HorizontalAlignment="Right"
 						
@@ -47,10 +52,17 @@
 						   FontSize="11"
 						   Foreground="#CCCCCC"/>
 				<Border
-						Background="#FA5151"
-						CornerRadius="4"
+						Background="#FA4B4B"
+						CornerRadius="10"
 						HorizontalAlignment="Right"
-						IsVisible="{Binding HasUnread}"/>
+						Height="20"
+						Width="20"
+						IsVisible="{Binding HasUnread}">
+					<TextBlock Foreground="#FFFFFF" FontWeight="400" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" 
+				    Text="{Binding UnreadCount,Converter={StaticResource UnreadCountConverter}}" >
+					</TextBlock>
+				
+				</Border>
 			</StackPanel>
 		</Grid>
 	</Border>
