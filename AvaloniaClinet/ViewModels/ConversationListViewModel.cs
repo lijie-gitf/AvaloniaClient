@@ -1,5 +1,6 @@
 using ReactiveUI;
 using System;
+using System.Reactive.Linq;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -9,6 +10,9 @@ namespace AvaloniaClinet.ViewModels
     public class ConversationListViewModel : ViewModelBase
     {
 
+        /// <summary>
+        /// 头像
+        /// </summary>
         private string _avatarText;
 
         public string AvatarText
@@ -17,6 +21,9 @@ namespace AvaloniaClinet.ViewModels
             set => this.RaiseAndSetIfChanged(ref _avatarText, value);
         }
 
+        /// <summary>
+        /// 最新消息时间
+        /// </summary>
         private DateTime _lastTime;
 
         public DateTime LastTime
@@ -25,6 +32,9 @@ namespace AvaloniaClinet.ViewModels
             set => this.RaiseAndSetIfChanged(ref _lastTime, value);
         }
 
+        /// <summary>
+        /// 最新消息
+        /// </summary>
         private string _lastMessage;
         public string LastMessage
         {
@@ -32,13 +42,22 @@ namespace AvaloniaClinet.ViewModels
             set => this.RaiseAndSetIfChanged(ref _lastMessage, value);
 
         }
-        public bool _hasUnread;
-        public bool HasUnread
-        {
-            get => _hasUnread;
-            set => this.RaiseAndSetIfChanged(ref _hasUnread, value);
-        }
+  
 
+        /// <summary>
+        /// 未读数量
+        /// </summary>
+
+        private int _unreadCount;
+        public int UnreadCount
+        {
+            get => _unreadCount;
+
+            set => this.RaiseAndSetIfChanged(ref _unreadCount, value);
+        }
+        /// <summary>
+        /// 会话名称
+        /// </summary>
         private string _name;
 
         public string Name
@@ -47,6 +66,9 @@ namespace AvaloniaClinet.ViewModels
             set => this.RaiseAndSetIfChanged(ref _name, value);
         }
 
+        /// <summary>
+        /// 用户id
+        /// </summary>
         private long _userId;
 
         public long UserId
@@ -56,6 +78,19 @@ namespace AvaloniaClinet.ViewModels
         }
 
 
+        /// <summary>
+        /// 是否有未读(计算属性)
+        /// </summary>
+        public ObservableAsPropertyHelper<bool> _hasUnread;
+        public bool HasUnread => _hasUnread.Value;
+       
+        public ConversationListViewModel()
+        {
+            //监听未读数量，变更是否未读
+            this.WhenAnyValue(x => x.UnreadCount).Select(x => UnreadCount > 0)
+                 .ToProperty(this, x => x.HasUnread, out _hasUnread);
+                
+        }
 
     }
 }
