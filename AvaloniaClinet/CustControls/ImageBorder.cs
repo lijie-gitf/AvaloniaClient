@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Media;
@@ -93,68 +93,13 @@ namespace AvaloniaClinet.CustControls
         public ImageBorder()
         {
             // 创建内部Image
-            _internalImage = new Image
-            {
-                Stretch = Stretch.Uniform
-            };
-            _contentPanel = new Panel();
-            _titleBolock = new TextBlock()
-            {
-                FontSize= 12,
-                Margin=new Thickness(0,2,0,0),
-                Foreground= Brushes.White,
-                HorizontalAlignment=Avalonia.Layout.HorizontalAlignment.Center,
-                VerticalAlignment=Avalonia.Layout.VerticalAlignment.Bottom
-            };
-            _internalImage.Width = ImageHeight;
-            _internalImage.Height = ImageWidth;
-            _internalImage.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
-            _contentPanel.Children.Add(_internalImage);
-            _contentPanel.Children.Add(_titleBolock);
-            Child = _contentPanel;
-
-            // 监听属性变化
-            IsSelectedProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateImage());
-            NormalImagePathProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateImage());
-            SelectedImagePathProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateImage());
-           
-            IsShwoTextProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateBorder());
-            TitleProperty.Changed.AddClassHandler<ImageBorder>((x, e) => { 
-                x._titleBolock.Text = Title;
-            });
-            // 点击选中
-            //Tapped += (s, e) => {
-            //    Console.WriteLine("点击");
-            //};
-
-            // 初始化
-            UpdateImage();
-        }
-
-        private void UpdateImage()
-        {
-            if (string.IsNullOrEmpty(SelectedImagePath) || string.IsNullOrEmpty(NormalImagePath))
-            {
-                return;
-            }
-
-            _internalImage.Source = IsSelected
-                ? new Bitmap(AssetLoader.Open(new Uri(SelectedImagePath)))
-                : new Bitmap(AssetLoader.Open(new Uri(NormalImagePath)));
-        }
-
-    
-   
-        private void UpdateBorder()
-        {
-            _contentPanel.Children.Clear();
             // 创建内部Image
             _internalImage = new Image
             {
                 Stretch = Stretch.Uniform,
                 VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
             };
-
+            _contentPanel = new Panel();
             _textBolock = new TextBlock()
             {
                 Foreground = Brushes.White,
@@ -192,9 +137,46 @@ namespace AvaloniaClinet.CustControls
             // 将_textBolock的Text属性绑定到依赖属性Text
             _textBolock.Bind(TextBlock.TextProperty, new Binding(nameof(Text))
             {
-                Source=this,Mode=BindingMode.TwoWay
+                Source = this,
+                Mode = BindingMode.TwoWay
             });
-            //TextProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateText());
+            _border.Bind(Border.IsVisibleProperty, new Binding(nameof(IsShwoText))
+            {
+                Source=this,
+                Mode= BindingMode.TwoWay
+            });
+            // 监听属性变化
+            IsSelectedProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateImage());
+            NormalImagePathProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateImage());
+            SelectedImagePathProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateImage());
+           
+            //IsShwoTextProperty.Changed.AddClassHandler<ImageBorder>((x, e) => x.UpdateBorder());
+            TitleProperty.Changed.AddClassHandler<ImageBorder>((x, e) => { 
+                x._titleBolock.Text = Title;
+            });
+            // 点击选中
+            //Tapped += (s, e) => {
+            //    Console.WriteLine("点击");
+            //};
+
+            // 初始化
+            UpdateImage();
         }
+
+        private void UpdateImage()
+        {
+            if (string.IsNullOrEmpty(SelectedImagePath) || string.IsNullOrEmpty(NormalImagePath))
+            {
+                return;
+            }
+         
+            _internalImage.Source = IsSelected
+                ? new Bitmap(AssetLoader.Open(new Uri(SelectedImagePath)))
+                : new Bitmap(AssetLoader.Open(new Uri(NormalImagePath)));
+        }
+
+    
+   
+   
     }
 }
