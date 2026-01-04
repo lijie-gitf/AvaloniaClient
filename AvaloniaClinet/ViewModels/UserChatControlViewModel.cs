@@ -37,11 +37,11 @@ namespace AvaloniaClinet.ViewModels
         {
             _navigationService = navigationService;
             _chatViewModel = chatViewModel;
-            ConversationsMessages.Add(new ConversationListViewModel { UserId = 0, Name = "张三", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
+            ConversationsMessages.Add(new ConversationListViewModel { UserId = 0, UnreadCount=0, Name = "张三", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
 
-            ConversationsMessages.Add(new ConversationListViewModel { UserId = 1, Name = "李四", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
+            ConversationsMessages.Add(new ConversationListViewModel { UserId = 1, UnreadCount = 10, Name = "李四", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
 
-            ConversationsMessages.Add(new ConversationListViewModel { UserId = 2, Name = "王五", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
+            ConversationsMessages.Add(new ConversationListViewModel { UserId = 2, UnreadCount=100, Name = "王五", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
         }
 
         public void NavigateTo<T>() where T : ViewModelBase
