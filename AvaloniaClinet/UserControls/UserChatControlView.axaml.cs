@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace AvaloniaClinet;
 
@@ -120,7 +121,7 @@ public partial class UserChatControlView : UserControl
             var currentSession = new ChatSession();
             currentSession.SessionId = Guid.NewGuid().ToString();
             currentSession.Title = name; 
-            for (int i = 0; i < 2000; i++)
+            for (int i = 0; i < 500; i++)
             {
                 var textMessage = new TextMessageViewModel();
 
@@ -131,7 +132,7 @@ public partial class UserChatControlView : UserControl
                     var snedName = names[index];
                     textMessage.SenderName = snedName;
                     textMessage.IsSelf = false;
-                    textMessage.Text = $"{name}你好啊，这是消息{i}";
+                    textMessage.Text = $"{name}你好啊，这是消息{i}1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111";
                 }
                 else
                 {
@@ -223,7 +224,7 @@ public partial class UserChatControlView : UserControl
         }
         if (scrollViewer != null)
         {
-            DispatcherTimer.RunOnce(async () =>
+            _=DispatcherTimer.RunOnce( () =>
             {
                 int targetIndex = Math.Clamp(chatViewModel.CurrentSession.FocusedIndex, 0, chatViewModel.CurrentSession.Messages.Count - 1);
 
@@ -231,9 +232,9 @@ public partial class UserChatControlView : UserControl
                 listBox.ScrollIntoView(targetIndex);
 
                 // 第二步：再次延迟，等待它真正生成
-                //await Task.Delay(1);
-
+                //await Task.Delay(10);
                 scrollViewer.Offset = new Vector(0, chatViewModel.CurrentSession.RelativeOffset);//还原偏移量
+
 
 
 

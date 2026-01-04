@@ -1,10 +1,12 @@
+using Avalonia.Controls;
 using ReactiveUI;
 
 namespace AvaloniaClinet.ViewModels
 {
     public class TextMessageViewModel : MessageViewModel
     {
-
+    
+   
         /// <summary>
         /// 时间戳显示隐藏
         /// </summary>

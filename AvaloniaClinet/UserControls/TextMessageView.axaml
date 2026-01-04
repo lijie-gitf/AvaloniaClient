@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+
 			 xmlns:converters="using:AvaloniaClinet"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -6,7 +7,10 @@
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 xmlns:vm="using:AvaloniaClinet.ViewModels.TextMessageViewModel"
 			 x:Class="AvaloniaClinet.TextMessageView">
-
+	<UserControl.Resources>
+		<converters:MessageColumnWidthConverter x:Key="MessageColumnWidthConverter" />
+		<converters:MessageColumnIndexConverter x:Key="MessageColumnIndexConverter"/>
+	</UserControl.Resources>
 	<DockPanel>
 		<Border DockPanel.Dock="Top" Height="15"
 				HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}}"
@@ -19,12 +23,13 @@
 						   IsVisible="{Binding IsSelf, Converter={x:Static converters:InverseBoolConverter.Instance}}"/>
 				<TextBlock Text="{Binding Timestamp, StringFormat='MM/dd HH:mm:ss'}"
 						   FontSize="10" Foreground="Gray"
-	
+
 						   IsVisible="{Binding IstVisibleTimestamp}"/>
 			</StackPanel>
 
 		</Border>
-		<StackPanel Orientation="Horizontal" HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}}">
+
+		<StackPanel   HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}}">
 
 			<!-- 自己消息显示发送状态 -->
 			<TextBlock VerticalAlignment="Center"  Text="{Binding Status, Converter={x:Static converters:MessageStatusConverter.Instance}}"
@@ -32,26 +37,36 @@
 					   IsVisible="{Binding IsSelf}"
 					   />
 
+			<Grid>
 
-			<Border DockPanel.Dock="Bottom" CornerRadius="8"
-					Background="{Binding IsSelf, Converter={x:Static converters:SelfMessageBackgroundConverter.Instance}}"
-					
-					Margin="10,2"
-					Name="MessageBorder">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="{Binding IsSelf,Converter={StaticResource MessageColumnWidthConverter},ConverterParameter=1}" />
+					<ColumnDefinition Width="{Binding IsSelf,Converter={StaticResource MessageColumnWidthConverter},ConverterParameter=2}" />
 
-				<StackPanel Margin="10" Spacing="4">
+				</Grid.ColumnDefinitions>
+				<Border DockPanel.Dock="Bottom"  Grid.Column="{Binding IsSelf,Converter={StaticResource MessageColumnIndexConverter}}" CornerRadius="8"
+
+						Background="{Binding IsSelf, Converter={x:Static converters:SelfMessageBackgroundConverter.Instance}}"
+
+						Margin="10"
+						Name="MessageBorder">
+					<StackPanel Margin="10" Spacing="4">
+
+						<!-- 消息内容 -->
+						<TextBlock  Text="{Binding Text}"
+									TextWrapping="WrapWithOverflow"
+
+
+									Foreground="{Binding IsSelf, Converter={x:Static converters:SelfMessageForegroundConverter.Instance}}"/>
+
+					</StackPanel>
+				</Border>
+			</Grid>
 
 
 
-					<!-- 消息内容 -->
-					<TextBlock Text="{Binding Text}"
-							   TextWrapping="Wrap"
-							   	MaxWidth="400"
 
-							   Foreground="{Binding IsSelf, Converter={x:Static converters:SelfMessageForegroundConverter.Instance}}"/>
 
-				</StackPanel>
-			</Border>
 		</StackPanel>
 
 

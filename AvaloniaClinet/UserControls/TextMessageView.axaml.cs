@@ -1,5 +1,7 @@
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using AvaloniaClinet.ViewModels;
+using System;
 
 namespace AvaloniaClinet;
 
