@@ -26,47 +26,7 @@ public partial class UserChatControlView : UserControl
         _serviceProvider = App.ServiceProvider;
         this.AttachedToVisualTree += OnAttachedToVisualTree;
         _chatControlView = this.FindControl<ChatControlView>("ChatControlView");
-        List<TextMessageViewModel> msgs = new List<TextMessageViewModel>();
-        for (int i = 0; i < 2000; i++)
-        {
-            msgs.Add(new TextMessageViewModel { Text = $"张三消息{i}", SenderName = "张三", IsSelf = true });
-        }
-        List<TextMessageViewModel> msgs2 = new List<TextMessageViewModel>();
-        for (int i = 0; i < 2000; i++)
-        {
-            msgs2.Add(new TextMessageViewModel { Text = $"李四消息{i}", SenderName = "李四", IsSelf = true });
-        }
-        var session1 = new ChatSession() { Title = "会话1" };
-        session1.Messages.Add(msgs);
-        keyValuePairs.Add(0, session1);
-
-
-        var session2 = new ChatSession() { Title = "会话2" };
-        session2.Messages.Add(msgs2);
-        keyValuePairs.Add(1, session2);
-        keyValuePairs.Add(2, new ChatSession
-        {
-            SessionId = "2",
-            Title = "会话3",
-            Messages = new System.Collections.ObjectModel.ObservableCollection<MessageViewModel>
-            {
-             new TextMessageViewModel{Text="王五消息1",SenderName="王五",IsSelf=true },
-             new TextMessageViewModel{Text="王五消息2",SenderName="王五",IsSelf=true },
-              new TextMessageViewModel{Text="王五消息3",SenderName="王五",IsSelf=true }
-            }
-        });
-        keyValuePairs.Add(3, new ChatSession
-        {
-            SessionId = "3",
-            Title = "会话4",
-            Messages = new System.Collections.ObjectModel.ObservableCollection<MessageViewModel>
-            {
-             new TextMessageViewModel{Text="赵六消息1",SenderName="赵六",IsSelf=true },
-             new TextMessageViewModel{Text="王五消息2",SenderName="赵六",IsSelf=true },
-              new TextMessageViewModel{Text="王五消息3",SenderName="赵六",IsSelf=true }
-            }
-        });
-
+        InitSessionsTestData();
     }
 
     private void OnAttachedToVisualTree(object sender, VisualTreeAttachmentEventArgs e)
@@ -145,9 +105,47 @@ public partial class UserChatControlView : UserControl
 
     #region 辅助方法
 
-    private void test(int a, int b)
+
+    /// <summary>
+    /// 初始化测试数据
+    /// </summary>
+    private void InitSessionsTestData()
     {
-        a = b;
+        var names = new List<string> { "张三", "李四", "王五" };
+        Random random = new Random();
+        int j = 0;
+        foreach (var name in names)
+        {
+
+            var currentSession = new ChatSession();
+            currentSession.SessionId = Guid.NewGuid().ToString();
+            currentSession.Title = name; 
+            for (int i = 0; i < 2000; i++)
+            {
+                var textMessage = new TextMessageViewModel();
+
+                if (i % 2 > 0)//奇数为别人发的
+                {
+                    var index = random.Next(0, 3);
+
+                    var snedName = names[index];
+                    textMessage.SenderName = snedName;
+                    textMessage.IsSelf = false;
+                    textMessage.Text = $"{name}你好啊，这是消息{i}";
+                }
+                else
+                {
+                    textMessage.SenderName = name;
+                    textMessage.IsSelf = true;
+                    textMessage.Text = $"我是{name},消息已收到，这是消息{i}";
+                }
+                currentSession.Messages.Add(textMessage);
+
+            }
+            keyValuePairs.Add(j,currentSession);
+            j++;
+        }
+
     }
     private void ScrollToLatestMessage()
     {
