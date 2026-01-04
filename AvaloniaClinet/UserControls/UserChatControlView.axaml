@@ -45,7 +45,14 @@
 						</ItemsPanelTemplate>
 					</ListBox.ItemsPanel>
 
+					<ListBox.DataTemplates>
+						<!-- 会话列表 -->
 
+						<DataTemplate DataType="viewmodels:ConversationListViewModel">
+							<local:ConversationListView />
+
+						</DataTemplate>
+					</ListBox.DataTemplates>
 					<!-- 列表项样式 -->
 					<ListBox.Styles>
 						<Style Selector="ListBoxItem.contactItem">
