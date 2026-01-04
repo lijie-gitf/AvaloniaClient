@@ -76,12 +76,6 @@
 				</StackPanel>
 			</Border>
 		</DataTemplate>
-		<!-- 会话列表 -->
-
-		<DataTemplate DataType="vm:ConversationListViewModel">
-			<local:ConversationListView />
-
-		</DataTemplate>
 
 		<local:ViewLocator/>
 
