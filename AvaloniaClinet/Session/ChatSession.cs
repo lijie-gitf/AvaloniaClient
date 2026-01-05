@@ -12,7 +12,10 @@ namespace AvaloniaClinet
         public double RelativeOffset { get; set; } // 它距离可视区域顶部的比例（0 = 顶部，0.5 = 中间，1 = 底部）
         public bool IsAtBottom { get; set; }      // 是否在底部（用于新消息自动滚动）
 
+        public bool IsRecord { get; set; }  //是否记录过位置，第一次加载后就改为true，后续改数据库存储，从数据库第一次取出时，代表没有记录
+
         private double _scrollPosition;
+
         public string SessionId { get; set; }
         public string Title { get; set; }
 
