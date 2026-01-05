@@ -1,7 +1,10 @@
-﻿using Avalonia.Controls;
+using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.VisualTree;
+using AvaloniaClinet.ViewModels;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace AvaloniaClinet
 {
@@ -14,7 +17,8 @@ namespace AvaloniaClinet
         /// <param name="listBox"></param>
         /// <returns></returns>
         public static List<T> GetVirtualItems<T>(this ListBox listBox)
-        {
+        {  
+     
             var panel = listBox.ItemsPanelRoot as Panel;
 
             var items = panel.Children.OfType<T>().ToList();
@@ -32,6 +36,21 @@ namespace AvaloniaClinet
         {
             var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
             return scrollViewer;
+        }
+
+        /// <summary>
+        /// 获取视觉树
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="scrollViewer"></param>
+        /// <returns></returns>
+        public static List<T> GetVirtualItems<T>(this ScrollViewer  scrollViewer)
+        {
+
+            var items = scrollViewer.GetVisualDescendants().Where(x => x != null && x.GetType() == typeof(ContentPresenter))
+                    .Select(x => x as ContentPresenter).Where(f => f.Content != null && f.Content is T)
+                    .Select(x => (T)x.DataContext).ToList();
+            return items;
         }
     }
 
