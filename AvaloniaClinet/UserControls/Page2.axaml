@@ -8,6 +8,7 @@
              x:DataType="viewmodels:Page1Mode2"
              x:Class="AvaloniaClinet.Page2">
  <StackPanel>
+
 	 <views:TopBorderControlView Name="TopBorderControlView"/>
      <TextBlock Text="File"></TextBlock>
  </StackPanel>

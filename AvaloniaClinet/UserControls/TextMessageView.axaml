@@ -54,7 +54,7 @@
 
 						<!-- 消息内容 -->
 						<TextBlock  Text="{Binding Text}"
-									TextWrapping="WrapWithOverflow"
+									TextWrapping="Wrap"
 
 
 									Foreground="{Binding IsSelf, Converter={x:Static converters:SelfMessageForegroundConverter.Instance}}"/>

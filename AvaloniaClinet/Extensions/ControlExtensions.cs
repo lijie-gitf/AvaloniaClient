@@ -22,11 +22,23 @@ namespace AvaloniaClinet
             var panel = listBox.ItemsPanelRoot as Panel;
 
             var items = panel.Children.OfType<T>().ToList();
+
+
             return items;
 
         }
+        public static List<ContentPresenter> GetVirtualItems(this ListBox listBox)
+        {
 
+    
+            var items= listBox.GetSelfAndVisualDescendants().Where(x => x != null && x.GetType() == typeof(ContentPresenter))
+                    .Select(x => x as ContentPresenter).Where(f => f.Content != null && f.Content is MessageViewModel)
+                   .ToList();
 
+            return items;
+
+        }
+       
         /// <summary>
         /// 获取滚动条
         /// </summary>
@@ -50,6 +62,15 @@ namespace AvaloniaClinet
             var items = scrollViewer.GetVisualDescendants().Where(x => x != null && x.GetType() == typeof(ContentPresenter))
                     .Select(x => x as ContentPresenter).Where(f => f.Content != null && f.Content is T)
                     .Select(x => (T)x.DataContext).ToList();
+            return items;
+        }
+
+        public static List<ContentPresenter> GetVirtualItems(this ScrollViewer scrollViewer)
+        {
+
+            var items = scrollViewer.GetVisualDescendants().Where(x => x != null && x.GetType() == typeof(ContentPresenter))
+                    .Select(x => x as ContentPresenter).Where(f => f.Content != null && f.Content is MessageViewModel)
+                   .ToList();
             return items;
         }
     }

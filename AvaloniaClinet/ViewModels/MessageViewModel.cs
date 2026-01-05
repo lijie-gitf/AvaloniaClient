@@ -9,6 +9,8 @@ namespace AvaloniaClinet.ViewModels
         /// </summary>
         public DateTime Timestamp { get; set; } = DateTime.Now;
 
+
+
         /// <summary>
         /// 发送者
         /// </summary>

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using AvaloniaClinet.ViewModels;
@@ -32,8 +33,8 @@ public partial class UserChatControlView : UserControl
         InitSessionsTestData();
         var chatView = _serviceProvider.GetRequiredService<ChatControlView>();
         var listbox = chatView.listBox;
- 
-        listbox.Loaded += (sender,e) =>
+
+        listbox.Loaded += (sender, e) =>
         {
             Console.WriteLine("加载数据");
         };
@@ -61,7 +62,7 @@ public partial class UserChatControlView : UserControl
         }
     }
 
-    private  void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
 
 
@@ -89,9 +90,10 @@ public partial class UserChatControlView : UserControl
                 }
                 _userChatControlViewModel.ChatViewModel.CurrentSession = session;
                 _userChatControlViewModel.ChatViewModel.CurrentSession.IsRecord = true;
-                Dispatcher.UIThread.Post(() => {
+                Dispatcher.UIThread.Post(() =>
+                {
                     ScrollToLatestMessage();//跳转到最底部
-                });   
+                });
 
             }
             else
@@ -133,8 +135,8 @@ public partial class UserChatControlView : UserControl
 
             var currentSession = new ChatSession();
             currentSession.SessionId = Guid.NewGuid().ToString();
-            currentSession.Title = name; 
-            for (int i = 0; i < 5000; i++)
+            currentSession.Title = name;
+            for (int i = 0; i < 500; i++)
             {
                 var textMessage = new TextMessageViewModel();
 
@@ -156,7 +158,7 @@ public partial class UserChatControlView : UserControl
                 currentSession.Messages.Add(textMessage);
 
             }
-            keyValuePairs.Add(j,currentSession);
+            keyValuePairs.Add(j, currentSession);
             j++;
         }
 
@@ -177,7 +179,7 @@ public partial class UserChatControlView : UserControl
     /// </summary>
     /// <param name="chatSession"></param>
     /// <param name="listBox"></param>
-    private  void SaveHistorySessionState(ChatSession chatSession, ListBox listBox)
+    private void SaveHistorySessionState(ChatSession chatSession, ListBox listBox)
     {
         if (listBox != null)
         {
@@ -197,12 +199,70 @@ public partial class UserChatControlView : UserControl
                 //var items = listBox.GetVirtualItems<ListBoxItem>();
 
                 //var item = items?.OrderByDescending(x => x.Bounds.Y).FirstOrDefault();
-                var items = scrollViewer.GetVirtualItems<MessageViewModel>();
-                var item = items.OrderBy(x => x.Timestamp).FirstOrDefault();
+                //var items = scrollViewer.GetVirtualItems<MessageViewModel>();
+                //var item = items.OrderByDescending(x => x.Timestamp).FirstOrDefault();
+                var items = scrollViewer.GetVirtualItems();
+                MessageViewModel messages = null;
+                if (items.Count > 1)
+                {
+                    messages = items.Select(x => (MessageViewModel)x.DataContext).OrderByDescending(x => x.Timestamp)
+                  .Skip(1).FirstOrDefault();
 
-                chatSession.FocusedIndex = chatSession.Messages.IndexOf(item);
-                
-                chatSession.RelativeOffset = scrollViewer.Offset.Y;//记录偏移量
+                }
+                else
+                {
+                    messages = items.Select(x => (MessageViewModel)x.DataContext).OrderByDescending(x => x.Timestamp)
+             .FirstOrDefault();
+                }
+
+
+                //var isFullyVisible = false;
+                //ContentPresenter lastIitem = null;
+                //foreach (var item in items)
+                //{
+                //    if (((MessageViewModel)item.DataContext).Timestamp == models.Timestamp)
+                //    {
+                //        var transform = item.TransformToVisual(scrollViewer);
+                //        lastIitem = item;
+                //        double itemTop = transform.Value.M32;
+                //        double itemBottom = itemTop + item.Bounds.Height;
+                //        // ScrollViewer 视口范围（在内容坐标系中）
+                //        double viewportTop = scrollViewer.Offset.Y;
+                //        double viewportBottom = viewportTop + scrollViewer.Viewport.Height;
+                //        // 判断：消息顶部 >= 视口顶部 && 消息底部 <= 视口底部
+                //        isFullyVisible = (itemTop >= viewportTop) && (itemBottom <= viewportBottom);
+
+                //        break;
+
+                //    }
+                //}
+                //if (!isFullyVisible)
+                //{
+                //    items.Remove(lastIitem);
+                //    models = items.Select(x => (MessageViewModel)x.DataContext).OrderByDescending(x => x.Timestamp)
+                //       .FirstOrDefault();
+                //}
+                foreach (var item in items)
+                {
+                    if (((MessageViewModel)item.DataContext).Timestamp == messages.Timestamp)
+                    {
+                        var transform = item.TransformToVisual(scrollViewer);
+
+                        chatSession.RelativeOffset = transform.Value.M32;
+                        Console.WriteLine($"保存：{chatSession.RelativeOffset}");
+                        chatSession.RecordTimestamp = messages.Timestamp;
+
+
+                    }
+                }
+                chatSession.FocusedIndex = chatSession.Messages.IndexOf(messages);
+
+
+                //chatSession.RelativeOffset = scrollViewer.Offset.Y;//记录偏移量
+
+
+                // 获取当前可视区域最底部附近的项（或最后一个完全可见项）
+
                 //if (item.DataContext is MessageViewModel msg)
                 //{
 
@@ -227,12 +287,12 @@ public partial class UserChatControlView : UserControl
     /// </summary>
     /// <param name="chatSession"></param>
     /// <param name="listBox"></param>
-    private  void SwitchSessionState(ChatViewModel chatViewModel, ChatSession chatSession, ListBox listBox)
+    private void SwitchSessionState(ChatViewModel chatViewModel, ChatSession chatSession, ListBox listBox)
     {
 
 
         chatViewModel.CurrentSession = chatSession;
- 
+
         if (chatViewModel.CurrentSession.MessageChange == null)
         {
             chatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
@@ -245,10 +305,10 @@ public partial class UserChatControlView : UserControl
             {
                 chatViewModel.CurrentSession.IsRecord = true;
             }
-         
-            Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
+
+            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
             {
-         
+
                 ScrollToLatestMessage();//跳转到最底部
             }, DispatcherPriority.Render);
             return;
@@ -257,34 +317,57 @@ public partial class UserChatControlView : UserControl
 
         if (scrollViewer != null)
         {
-            DispatcherTimer.RunOnce(async () =>
+            int targetIndex = Math.Clamp(chatViewModel.CurrentSession.FocusedIndex, 0, chatViewModel.CurrentSession.Messages.Count - 1);
+
+            //scrollViewer.Offset = new Vector(0, chatViewModel.CurrentSession.RelativeOffset);//还原偏移量
+            Dispatcher.UIThread.InvokeAsync(async () =>
             {
-                int targetIndex = Math.Clamp(chatViewModel.CurrentSession.FocusedIndex, 0, chatViewModel.CurrentSession.Messages.Count - 1);
-                // 保存当前偏移量
-                var currentOffset = scrollViewer.Offset;
 
 
-                //await WaitForLayout(listBox);
-                var newOffset = scrollViewer.Offset;
-                var restoreOffset = new Vector(
-                        0,
-                        chatViewModel.CurrentSession.RelativeOffset + (newOffset.Y - currentOffset.Y)
-                    );
-                //scrollViewer.Offset = new Vector(0, chatViewModel.CurrentSession.RelativeOffset);//还原偏移量
+                listBox.ScrollIntoView(targetIndex);
+                #region
 
-                Dispatcher.UIThread.Post(async () =>
+
+                #endregion
+                double offy = 0;
+                var items = scrollViewer.GetVirtualItems();
+                //var container = listBox.ItemContainerGenerator.ContainerFromIndex(targetIndex) as Control;
+
+
+
+                var models = items.Select(x => (MessageViewModel)x.DataContext).Where(x => x.Timestamp == chatViewModel.CurrentSession.RecordTimestamp).FirstOrDefault();
+                if (models != null)
+                {
+                    foreach (var item in items)
+                    {
+                        if (((MessageViewModel)item.DataContext).Timestamp == models.Timestamp)
+                        {
+                            var transform = item.TransformToVisual(scrollViewer);
+                            offy = transform.Value.M32;
+                            Console.WriteLine($"恢复：{offy}");
+
+                        }
+                    }
+                    double currentOffset = offy;
+                    double desiredOffset = chatViewModel.CurrentSession.RelativeOffset;
+                    double delta = currentOffset - desiredOffset;
+                    var newOffset = scrollViewer.Offset + new Vector(0, delta);
+
+                    scrollViewer.Offset = newOffset;
+                }
+                else
                 {
                     listBox.ScrollIntoView(targetIndex);
-                    scrollViewer.Offset = new Vector(0, chatViewModel.CurrentSession.RelativeOffset);//还原偏移量
+                    Console.WriteLine("为空");
+                }
+                await Task.CompletedTask;
 
-                }, DispatcherPriority.Background);
+            }, DispatcherPriority.Render);
 
 
-            }, TimeSpan.FromMilliseconds(100));
-         
             //_ =DispatcherTimer.RunOnce(async () =>
             //{
-             
+
             //    //scrollViewer.Offset = new Vector(0, chatViewModel.CurrentSession.RelativeOffset);//还原偏移量
 
             //    //Dispatcher.UIThread.Post(async () => {

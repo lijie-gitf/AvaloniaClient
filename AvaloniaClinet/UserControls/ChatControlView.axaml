@@ -13,6 +13,7 @@
 
 
 	<Grid RowDefinitions="*,140">
+		
 		<!--历史消息记录-->
 		<Border Grid.Row="0" Background="#FAFAFA">
 			<ListBox ItemsSource="{Binding CurrentSession.Messages}"
@@ -20,7 +21,7 @@
 					 BorderThickness="0"
 					 Background="Transparent"
 					 Name="MessagesListBox"
-
+					
 					 ScrollViewer.VerticalScrollBarVisibility="Auto">
 
 
