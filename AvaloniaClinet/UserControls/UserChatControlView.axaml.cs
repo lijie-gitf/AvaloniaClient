@@ -24,6 +24,7 @@ public partial class UserChatControlView : UserControl
 
     private UserChatControlViewModel _userChatControlViewModel;
     private IServiceProvider _serviceProvider;
+
     public UserChatControlView()
     {
         InitializeComponent();
@@ -67,12 +68,13 @@ public partial class UserChatControlView : UserControl
 
 
         // 获取当前选中的项，这里假设你的数据项是string类型
-
+       
         var selectedItem = (sender as ListBox)?.SelectedItem as ConversationListViewModel;
         if (selectedItem != null)
         {
             var chatView = _serviceProvider.GetRequiredService<ChatControlView>();
             var listBox = chatView.listBox;
+            listBox.Opacity = 0;
             _userChatControlViewModel = this.DataContext as UserChatControlViewModel;
 
             //要切换的会话
@@ -88,15 +90,12 @@ public partial class UserChatControlView : UserControl
                 {
                     session.MessageChange = ScrollToLatestMessage;
                 }
+            
                 _userChatControlViewModel.ChatViewModel.CurrentSession = session;
                 _userChatControlViewModel.ChatViewModel.CurrentSession.IsRecord = true;
-                Avalonia.Threading.Dispatcher.UIThread.Post( () =>
-                {
 
-                    //scrollViewer.ScrollToEnd();
-                    ScrollToLatestMessage();//跳转到最底部
-                }, DispatcherPriority.Render);
-             
+                ScrollToLatestMessage();//跳转到最底部
+
             }
             else
             {
@@ -138,7 +137,7 @@ public partial class UserChatControlView : UserControl
             var currentSession = new ChatSession();
             currentSession.SessionId = Guid.NewGuid().ToString();
             currentSession.Title = name;
-            for (int i = 0; i < 50; i++)
+            for (int i = 0; i < 10000; i++)
             {
                 var textMessage = new TextMessageViewModel();
 
@@ -167,15 +166,55 @@ public partial class UserChatControlView : UserControl
     }
     private void ScrollToLatestMessage()
     {
-        var chatView = _serviceProvider.GetRequiredService<ChatControlView>();
-        var listBox = chatView.listBox;
-        if (listBox?.Items != null && listBox.Items.Count > 0)
+        Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
         {
-           
-            
-             listBox.ScrollIntoView(listBox.Items.Count - 1);
+            var chatView = _serviceProvider.GetRequiredService<ChatControlView>();
+            var listBox = chatView.listBox;
+            if (listBox?.Items != null && listBox.Items.Count > 0)
+            {
 
-        }
+
+                if (listBox.IsAttachedToVisualTree())
+                {
+                    var scrollViewer = listBox.GetScrollViewer();
+
+
+                    double maxY = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;
+                    scrollViewer.Offset = new Vector(scrollViewer.Offset.X, maxY);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
+
+                    Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
+                    {
+
+
+                        var newMaxy = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;//第二次获取高度，如果比第一次高，再次进行修正
+                        if (newMaxy > maxY)
+                        {
+
+                            //var items = scrollViewer.GetVirtualItems();
+
+                            //scrollViewer.Offset = new Vector(scrollViewer.Offset.X, newMaxy);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
+
+                            listBox.ScrollIntoView(listBox.Items[^1]);
+
+
+                        }
+                        if (listBox.Opacity == 0)
+                        {
+                            listBox.Opacity = 1;
+                        }
+
+
+
+                    }, DispatcherPriority.ContextIdle);
+
+
+
+                }
+
+
+            }
+        });
+      
     }
     /// <summary>
     /// 保存历史会话状态
@@ -194,8 +233,9 @@ public partial class UserChatControlView : UserControl
                 var isAtBottom = scrollViewer.Extent.Height - scrollViewer.Viewport.Height - scrollViewer.Offset.Y < 50;
 
                 chatSession.IsAtBottom = isAtBottom;
- 
+
                 var items = scrollViewer.GetVirtualItems();
+                //var items= listBox.GetVirtualItems<ListBoxItem>();
                 MessageViewModel messages = null;
                 if (items.Count > 1)
                 {
@@ -242,20 +282,16 @@ public partial class UserChatControlView : UserControl
             chatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
         }
         var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
-        if (chatViewModel.CurrentSession.IsAtBottom || !chatViewModel.CurrentSession.IsRecord)
+        if (chatViewModel.CurrentSession.IsAtBottom ||!chatViewModel.CurrentSession.IsRecord)
         {
             // 延迟执行以确保UI已更新
             if (!chatViewModel.CurrentSession.IsRecord)
             {
                 chatViewModel.CurrentSession.IsRecord = true;
             }
+            //      listBox.Opacity = 0;
 
-            Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
-            {
-    
-                //scrollViewer.ScrollToEnd();
-               ScrollToLatestMessage();//跳转到最底部
-            }, DispatcherPriority.Render);
+            ScrollToLatestMessage();//跳转到最底部
             return;
 
         }
@@ -263,15 +299,19 @@ public partial class UserChatControlView : UserControl
         if (scrollViewer != null)
         {
             int targetIndex = Math.Clamp(chatViewModel.CurrentSession.FocusedIndex, 0, chatViewModel.CurrentSession.Messages.Count - 1);
-
+            var targetMessage = chatViewModel.CurrentSession.Messages[targetIndex];
 
             Dispatcher.UIThread.InvokeAsync(async () =>
             {
 
-
-                listBox.ScrollIntoView(targetIndex);
+                listBox.ScrollIntoView(targetMessage);
                 double currentOffset = 0;
                 //var items = scrollViewer.GetVirtualItems();//获取滚动条对应的视图树
+
+                // 2. 等待布局稳定
+                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
+
+
                 var items = listBox.GetVirtualItems<ListBoxItem>();//从listbox的item获取，用滚动条获取可视区域，有时候获取不到，怀疑是布局渲染还没完成导致
                 var messsage = items.Select(x => (MessageViewModel)x.DataContext).Where(x => x.Timestamp == chatViewModel.CurrentSession.RecordTimestamp).FirstOrDefault();//获取上次记录在可视区域的最新数据在滚动条视图的信息
                 if (messsage != null)
@@ -288,17 +328,14 @@ public partial class UserChatControlView : UserControl
 
                 else
                 {
-                    listBox.ScrollIntoView(targetIndex);
+                    listBox.ScrollIntoView(targetMessage);
                     Console.WriteLine("为空");
                 }
-                await Task.CompletedTask;
-                //await Dispatcher.UIThread.InvokeAsync(async () =>
-                //{
-
-                //}, DispatcherPriority.Render);
-
-
-            }, DispatcherPriority.Render);
+                if (listBox.Opacity == 0)
+                {
+                    listBox.Opacity = 1;
+                }
+            }, DispatcherPriority.ContextIdle);
 
 
         }
