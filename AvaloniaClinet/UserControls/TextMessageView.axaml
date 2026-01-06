@@ -31,11 +31,7 @@
 
 		<StackPanel   HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}, Mode=OneTime}">
 
-			<!-- 自己消息显示发送状态 -->
-			<TextBlock VerticalAlignment="Center"  Text="{Binding Status, Converter={x:Static converters:MessageStatusConverter.Instance}, Mode=OneTime}"
-					   FontSize="10" Foreground="Gray"
-					   IsVisible="{Binding IsSelf}"
-					   />
+
 
 			<Grid>
 
@@ -44,6 +40,11 @@
 					<ColumnDefinition Width="{Binding IsSelf,Converter={StaticResource MessageColumnWidthConverter},ConverterParameter=2, Mode=OneTime}" />
 
 				</Grid.ColumnDefinitions>
+							<!-- 自己消息显示发送状态 -->
+			<TextBlock VerticalAlignment="Center"  Grid.Column="0"  Text="{Binding Status, Converter={x:Static converters:MessageStatusConverter.Instance}, Mode=OneTime}"
+					   FontSize="10" Foreground="Gray"
+					   IsVisible="{Binding IsSelf}"
+					   />
 				<Border DockPanel.Dock="Bottom"  Grid.Column="{Binding IsSelf,Converter={StaticResource MessageColumnIndexConverter}, Mode=OneTime}" CornerRadius="8"
 
 						Background="{Binding IsSelf, Converter={x:Static converters:SelfMessageBackgroundConverter.Instance}, Mode=OneTime}"
