@@ -17,11 +17,11 @@
 		<!--历史消息记录-->
 		<Border Grid.Row="0" Background="#FAFAFA">
 			<ListBox ItemsSource="{Binding CurrentSession.Messages}"
-
+			
 					 BorderThickness="0"
 					 Background="Transparent"
 					 Name="MessagesListBox"
-					
+					 MaxHeight="1000"
 					 ScrollViewer.VerticalScrollBarVisibility="Auto">
 
 
@@ -30,7 +30,7 @@
 				<!-- 使用虚拟化面板提升性能 -->
 				<ListBox.ItemsPanel>
 					<ItemsPanelTemplate>
-						<VirtualizingStackPanel/>
+						<VirtualizingStackPanel CacheLength="0.5"/>
 					</ItemsPanelTemplate>
 				</ListBox.ItemsPanel>
 				<ListBox.DataTemplates>
