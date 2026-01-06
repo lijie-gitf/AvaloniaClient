@@ -27,6 +27,11 @@ namespace AvaloniaClinet
             return items;
 
         }
+        /// <summary>
+        /// 获取listbox虚拟列表可视区域
+        /// </summary>
+        /// <param name="listBox"></param>
+        /// <returns></returns>
         public static List<ContentPresenter> GetVirtualItems(this ListBox listBox)
         {
 
@@ -65,6 +70,11 @@ namespace AvaloniaClinet
             return items;
         }
 
+        /// <summary>
+        /// 获取滚动条对应的视觉树
+        /// </summary>
+        /// <param name="scrollViewer"></param>
+        /// <returns></returns>
         public static List<ContentPresenter> GetVirtualItems(this ScrollViewer scrollViewer)
         {
 
