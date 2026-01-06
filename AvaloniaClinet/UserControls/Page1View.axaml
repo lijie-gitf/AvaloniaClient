@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:custcontrols="clr-namespace:AvaloniaClinet.CustControls"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -8,7 +9,14 @@
              x:DataType="viewmodels:Page1Model"
              x:Class="AvaloniaClinet.Page1">
  <StackPanel>
-	 <views:TopBorderControlView Name="TopBorderControlView"/>
- <TextBlock Text="Email"></TextBlock>
+     <TextBlock Text="1123231"></TextBlock>
+	<custcontrols:TestTextBox Name="testText" 
+                       
+    Text="1234567"
+    Background="Red"
+    BorderBrush="Blue"
+    BorderThickness="2"
+/>
+     <TextBox></TextBox>
  </StackPanel>
 </UserControl>
