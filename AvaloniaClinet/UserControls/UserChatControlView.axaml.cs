@@ -138,7 +138,7 @@ public partial class UserChatControlView : UserControl
             var currentSession = new ChatSession();
             currentSession.SessionId = Guid.NewGuid().ToString();
             currentSession.Title = name;
-            for (int i = 0; i < 500; i++)
+            for (int i = 0; i < 50; i++)
             {
                 var textMessage = new TextMessageViewModel();
 
@@ -171,31 +171,9 @@ public partial class UserChatControlView : UserControl
         var listBox = chatView.listBox;
         if (listBox?.Items != null && listBox.Items.Count > 0)
         {
-            if (listBox.IsAttachedToVisualTree())
-            {
-                var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
-                scrollViewer.ScrollToEnd();
-                Dispatcher.UIThread.Invoke(async () =>
-                {
-                    var items = scrollViewer.GetVirtualItems();
-                    MessageViewModel messages = null;
-                    messages = items.Select(x => (MessageViewModel)x.DataContext).OrderByDescending(x => x.Timestamp)
-                  .FirstOrDefault();//小于一行，找最新一条
-                    var nm = ((MessageViewModel)listBox.Items[listBox.Items.Count - 1]);
-                    if (messages.Timestamp < ((MessageViewModel)listBox.Items[listBox.Items.Count - 1]).Timestamp)
-                    {
-                        listBox.ScrollIntoView(listBox.Items.Count - 1);
-
-                        scrollViewer.ScrollToEnd();
-                        Console.WriteLine($"二次触发跳转");
-                    }
-
-                }, DispatcherPriority.Render);
+           
             
-            }
-            //var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
-            //scrollViewer.ScrollToEnd();
-            // listBox.ScrollIntoView(listBox.Items.Count - 1);
+             listBox.ScrollIntoView(listBox.Items.Count - 1);
 
         }
     }
