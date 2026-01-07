@@ -19,13 +19,18 @@ namespace AvaloniaClinet
 
             // var viewTypeName = viewModelType.FullName!.Replace("ViewModel", "View", StringComparison.Ordinal);
             var viewType = MapViewModel.GetView(viewModelType.FullName);//这里不通过命名约定获取，改为自定义的映射获取
-
+     
             if (viewType != null)
             {
                 // Try to get the view from the DI container
                 var view = App.ServiceProvider?.GetService(viewType) as Control;
                 if (view != null)
                 {
+                    if (viewType == typeof(ChatControlView))
+                    {
+                        var userChatControlView = App.ServiceProvider?.GetRequiredService<UserChatControlView>();
+                        userChatControlView.SetChatView(view);
+                    }
                     return view;
                 }
 
