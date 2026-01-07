@@ -52,6 +52,7 @@ namespace AvaloniaClinet
         /// <returns></returns>
         public static ScrollViewer GetScrollViewer(this ListBox listBox)
         {
+     
             var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
             return scrollViewer;
         }
@@ -79,7 +80,9 @@ namespace AvaloniaClinet
         public static List<ContentPresenter> GetVirtualItems(this ScrollViewer scrollViewer)
         {
 
-            var items = scrollViewer.GetVisualDescendants().Where(x => x != null && x.GetType() == typeof(ContentPresenter))
+            var count = scrollViewer.GetVisualDescendants().Count();
+            Console.WriteLine($"虚拟容器数量{count}");
+     var items = scrollViewer.GetVisualDescendants().Where(x => x != null && x.GetType() == typeof(ContentPresenter))
                     .Select(x => x as ContentPresenter).Where(f => f.Content != null && f.Content is MessageViewModel)
                    .ToList();
             return items;
