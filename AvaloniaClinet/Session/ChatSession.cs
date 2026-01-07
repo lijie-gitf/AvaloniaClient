@@ -37,23 +37,23 @@ namespace AvaloniaClinet
 
         public ChatSession()
         {
-            Messages.CollectionChanged += (e, args) =>
-            {
-                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-                {
-                    if (args.NewItems != null && args.NewItems.Count > 0)
-                    {
-                        if (MessageChange != null)
-                        {
-                            MessageChange.Invoke();
-                            Console.WriteLine("会话集合改变");
-                        }
+            //Messages.CollectionChanged += (e, args) =>
+            //{
+            //    Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            //    {
+            //        if (args.NewItems != null && args.NewItems.Count > 0)
+            //        {
+            //            if (MessageChange != null)
+            //            {
+            //                MessageChange.Invoke();
+            //                Console.WriteLine("会话集合改变");
+            //            }
 
-                    }
+            //        }
 
-                });
+            //    });
 
-            };
+            //};
         }
 
         private double _hegiht;
@@ -91,6 +91,13 @@ namespace AvaloniaClinet
                     Text = content,
                     IsSelf = isSentByMe
                 });
+                if (MessageChange != null)
+                {
+                    MessageChange.Invoke();
+
+
+                }
+
             });
        ;
         }
