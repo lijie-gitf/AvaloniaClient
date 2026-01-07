@@ -1,3 +1,5 @@
+using Avalonia.Controls;
+using Avalonia.Threading;
 using AvaloniaClinet.ViewModels;
 using ReactiveUI;
 using System;
@@ -21,7 +23,15 @@ namespace AvaloniaClinet
         public string SessionId { get; set; }
         public string Title { get; set; }
 
-        public ObservableCollection<MessageViewModel> Messages { get; set; } = new();
+        private ObservableCollection<MessageViewModel> _message = new ObservableCollection<MessageViewModel>();
+       
+
+        public ObservableCollection<MessageViewModel> Messages
+         {
+            get => _message;
+            set => this.RaiseAndSetIfChanged(ref _message, value);
+        }
+
 
         public Action MessageChange;
 
@@ -74,11 +84,15 @@ namespace AvaloniaClinet
         // 添加新消息
         public void AddNewMessage(string content, bool isSentByMe = true)
         {
-            Messages.Add(new TextMessageViewModel
+            Dispatcher.UIThread.Post(() =>
             {
-                Text = content,
-                IsSelf = isSentByMe
+                Messages.Add(new TextMessageViewModel
+                {
+                    Text = content,
+                    IsSelf = isSentByMe
+                });
             });
+       ;
         }
     }
 }
