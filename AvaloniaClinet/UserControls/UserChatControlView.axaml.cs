@@ -1,16 +1,20 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Templates;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using AvaloniaClinet.ViewModels;
 using DynamicData;
 using Microsoft.Extensions.DependencyInjection;
+using ReactiveUI;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using static System.Collections.Specialized.BitVector32;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace AvaloniaClinet;
@@ -63,7 +67,7 @@ public partial class UserChatControlView : UserControl
         }
     }
 
-    private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+    private async void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
 
 
@@ -86,13 +90,23 @@ public partial class UserChatControlView : UserControl
             //如果当前会话为空，代表第一次进来，无需记录历史状态
             if (currentSession == null)
             {
-                if (session.MessageChange == null)
+
+
+    
+   
+                await Dispatcher.UIThread.InvokeAsync(() =>
                 {
-                    session.MessageChange = ScrollToLatestMessage;
-                }
-            
-                _userChatControlViewModel.ChatViewModel.CurrentSession = session;
-                _userChatControlViewModel.ChatViewModel.CurrentSession.IsRecord = true;
+                    _userChatControlViewModel.ChatViewModel.CurrentSession = new ChatSession();
+                    _userChatControlViewModel.ChatViewModel.CurrentSession.IsRecord = true;
+                    _userChatControlViewModel.ChatViewModel.CurrentSession.Title = session.Title;
+                    _userChatControlViewModel.ChatViewModel.CurrentSession.Messages.Clear();
+                    _userChatControlViewModel.ChatViewModel.CurrentSession.Messages.AddRange(session.Messages);
+                    if (_userChatControlViewModel.ChatViewModel.CurrentSession.MessageChange == null)
+                    {
+                        _userChatControlViewModel.ChatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
+                    }
+                });
+               
 
                 ScrollToLatestMessage();//跳转到最底部
 
@@ -103,10 +117,10 @@ public partial class UserChatControlView : UserControl
                 {
 
                     //保存历史会话信息
-                    SaveHistorySessionState(_userChatControlViewModel.ChatViewModel.CurrentSession, listBox);
+                    SaveHistorySessionState(_userChatControlViewModel.ChatViewModel.CurrentSession, listBox, selectedItem.UserId);
 
                     //跟新到新会话
-                    SwitchSessionState(_userChatControlViewModel.ChatViewModel, session, listBox);
+                    await SwitchSessionState(_userChatControlViewModel.ChatViewModel, session, listBox);
 
 
                 }
@@ -166,7 +180,7 @@ public partial class UserChatControlView : UserControl
     }
     private void ScrollToLatestMessage()
     {
-        Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
+        Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(async () =>
         {
             var chatView = _serviceProvider.GetRequiredService<ChatControlView>();
             var listBox = chatView.listBox;
@@ -182,7 +196,7 @@ public partial class UserChatControlView : UserControl
                     double maxY = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;
                     scrollViewer.Offset = new Vector(scrollViewer.Offset.X, maxY);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
 
-                    Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
+                   await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(async () =>
                     {
 
 
@@ -194,7 +208,7 @@ public partial class UserChatControlView : UserControl
 
                             //scrollViewer.Offset = new Vector(scrollViewer.Offset.X, newMaxy);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
 
-                            listBox.ScrollIntoView(listBox.Items[^1]);
+                            listBox.ScrollIntoView(listBox.Items.Count-1);
 
 
                         }
@@ -221,10 +235,11 @@ public partial class UserChatControlView : UserControl
     /// </summary>
     /// <param name="chatSession"></param>
     /// <param name="listBox"></param>
-    private void SaveHistorySessionState(ChatSession chatSession, ListBox listBox)
+    private void SaveHistorySessionState(ChatSession chatSession, ListBox listBox,long userId)
     {
         if (listBox != null)
         {
+            var userSession = keyValuePairs[userId];
             var scrollViewer = listBox.GetScrollViewer();
 
             if (scrollViewer != null)
@@ -232,7 +247,7 @@ public partial class UserChatControlView : UserControl
                 // 判断是否在底部（允许微小误差）
                 var isAtBottom = scrollViewer.Extent.Height - scrollViewer.Viewport.Height - scrollViewer.Offset.Y < 50;
 
-                chatSession.IsAtBottom = isAtBottom;
+                userSession.IsAtBottom = isAtBottom;
 
                 var items = scrollViewer.GetVirtualItems();
                 //var items= listBox.GetVirtualItems<ListBoxItem>();
@@ -253,11 +268,11 @@ public partial class UserChatControlView : UserControl
                 var item = items.Where(x => ((MessageViewModel)x.DataContext).Timestamp == messages.Timestamp).FirstOrDefault();
 
                 var transform = item.TransformToVisual(scrollViewer);
-                chatSession.RelativeOffset = transform.Value.M32;
-                chatSession.RecordTimestamp = messages.Timestamp;//记录可视区域唯最新一条数据的唯一标识
+                userSession.RelativeOffset = transform.Value.M32;
+                userSession.RecordTimestamp = messages.Timestamp;//记录可视区域唯最新一条数据的唯一标识
 
                 Console.WriteLine($"保存：{chatSession.RelativeOffset}");
-                chatSession.FocusedIndex = chatSession.Messages.IndexOf(messages);
+                userSession.FocusedIndex = chatSession.Messages.IndexOf(messages);
 
             }
 
@@ -271,23 +286,36 @@ public partial class UserChatControlView : UserControl
     /// </summary>
     /// <param name="chatSession"></param>
     /// <param name="listBox"></param>
-    private void SwitchSessionState(ChatViewModel chatViewModel, ChatSession chatSession, ListBox listBox)
+    private async Task SwitchSessionState(ChatViewModel chatViewModel, ChatSession chatSession, ListBox listBox)
     {
-
-
-        chatViewModel.CurrentSession = chatSession;
-
-        if (chatViewModel.CurrentSession.MessageChange == null)
+        if (_userChatControlViewModel.ChatViewModel.CurrentSession.MessageChange != null)
         {
-            chatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
+            _userChatControlViewModel.ChatViewModel.CurrentSession.MessageChange -= ScrollToLatestMessage;
         }
-        var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
-        if (chatViewModel.CurrentSession.IsAtBottom ||!chatViewModel.CurrentSession.IsRecord)
+
+
+        //await Dispatcher.UIThread.InvokeAsync(() =>
+        //{
+           
+        //});
+        //listBox.ItemsSource = null;
+        _userChatControlViewModel.ChatViewModel.CurrentSession.IsRecord = chatSession.IsRecord;
+        _userChatControlViewModel.ChatViewModel.CurrentSession.Title = chatSession.Title;
+        _userChatControlViewModel.ChatViewModel.CurrentSession.RecordTimestamp = chatSession.RecordTimestamp;
+        _userChatControlViewModel.ChatViewModel.CurrentSession.RelativeOffset = chatSession.RelativeOffset;
+        _userChatControlViewModel.ChatViewModel.CurrentSession.Messages.Clear();
+        // listBox.ItemsSource = chatSession.Messages;
+        _userChatControlViewModel.ChatViewModel.CurrentSession.Messages.AddRange(chatSession.Messages);
+
+        _userChatControlViewModel.ChatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
+
+        if (_userChatControlViewModel.ChatViewModel.CurrentSession.IsAtBottom || !_userChatControlViewModel.ChatViewModel.CurrentSession.IsRecord)
         {
             // 延迟执行以确保UI已更新
-            if (!chatViewModel.CurrentSession.IsRecord)
+            if (!_userChatControlViewModel.ChatViewModel.CurrentSession.IsRecord)
             {
-                chatViewModel.CurrentSession.IsRecord = true;
+                chatSession.IsRecord= true;
+                _userChatControlViewModel.ChatViewModel.CurrentSession.IsRecord = true;
             }
             //      listBox.Opacity = 0;
 
@@ -296,45 +324,59 @@ public partial class UserChatControlView : UserControl
 
         }
 
+        //chatViewModel.CurrentSession = chatSession;
+
+        //listBox.ItemsSource = chatSession.Messages;
+
+
+
+        var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
         if (scrollViewer != null)
         {
-            int targetIndex = Math.Clamp(chatViewModel.CurrentSession.FocusedIndex, 0, chatViewModel.CurrentSession.Messages.Count - 1);
-            var targetMessage = chatViewModel.CurrentSession.Messages[targetIndex];
+            int targetIndex = Math.Clamp(_userChatControlViewModel.ChatViewModel.CurrentSession.FocusedIndex, 0, chatViewModel.CurrentSession.Messages.Count - 1);
+            //var targetMessage = chatViewModel.CurrentSession.Messages[targetIndex];
 
-            Dispatcher.UIThread.InvokeAsync(async () =>
+           await Dispatcher.UIThread.InvokeAsync(async () =>
             {
+                if (listBox.Items[targetIndex] == null)
+                {
+                    return;
+                }
 
-                listBox.ScrollIntoView(targetMessage);
+                listBox.ScrollIntoView(targetIndex);
                 double currentOffset = 0;
                 //var items = scrollViewer.GetVirtualItems();//获取滚动条对应的视图树
 
                 // 2. 等待布局稳定
-                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
+                await Dispatcher.UIThread.InvokeAsync(async () => {
+
+                    var items = listBox.GetVirtualItems<ListBoxItem>();//从listbox的item获取，用滚动条获取可视区域，有时候获取不到，怀疑是布局渲染还没完成导致
+                    var messsage = items.Select(x => (MessageViewModel)x.DataContext).Where(x => x.Timestamp == _userChatControlViewModel.ChatViewModel.CurrentSession.RecordTimestamp).FirstOrDefault();//获取上次记录在可视区域的最新数据在滚动条视图的信息
+                    if (messsage != null)
+                    {
+                        var item = items.Where(x => ((MessageViewModel)x.DataContext).Timestamp == messsage.Timestamp).FirstOrDefault();
+                        var transform = item.TransformToVisual(scrollViewer);
+                        currentOffset = transform.Value.M32;//当前于滚动条y的便宜量
+                        double desiredOffset = _userChatControlViewModel.ChatViewModel.CurrentSession.RelativeOffset;//切换会话记录的便宜量
+                        double delta = currentOffset - desiredOffset;//改变的偏移量
+                        var newOffset = scrollViewer.Offset + new Vector(0, delta);
+                        scrollViewer.Offset = newOffset;//调整滚动条位置
+                        Console.WriteLine($"恢复：{newOffset.Y}");
+                    }
+
+                    else
+                    {
+                        listBox.ScrollIntoView(targetIndex);
+                        Console.WriteLine("为空");
+                    }
+                    if (listBox.Opacity == 0)
+                    {
+                        listBox.Opacity = 1;
+                    }
+                }, DispatcherPriority.ContextIdle);
 
 
-                var items = listBox.GetVirtualItems<ListBoxItem>();//从listbox的item获取，用滚动条获取可视区域，有时候获取不到，怀疑是布局渲染还没完成导致
-                var messsage = items.Select(x => (MessageViewModel)x.DataContext).Where(x => x.Timestamp == chatViewModel.CurrentSession.RecordTimestamp).FirstOrDefault();//获取上次记录在可视区域的最新数据在滚动条视图的信息
-                if (messsage != null)
-                {
-                    var item = items.Where(x => ((MessageViewModel)x.DataContext).Timestamp == messsage.Timestamp).FirstOrDefault();
-                    var transform = item.TransformToVisual(scrollViewer);
-                    currentOffset = transform.Value.M32;//当前于滚动条y的便宜量
-                    double desiredOffset = chatViewModel.CurrentSession.RelativeOffset;//切换会话记录的便宜量
-                    double delta = currentOffset - desiredOffset;//改变的偏移量
-                    var newOffset = scrollViewer.Offset + new Vector(0, delta);
-                    scrollViewer.Offset = newOffset;//调整滚动条位置
-                    Console.WriteLine($"恢复：{newOffset.Y}");
-                }
-
-                else
-                {
-                    listBox.ScrollIntoView(targetMessage);
-                    Console.WriteLine("为空");
-                }
-                if (listBox.Opacity == 0)
-                {
-                    listBox.Opacity = 1;
-                }
+           
             }, DispatcherPriority.ContextIdle);
 
 
