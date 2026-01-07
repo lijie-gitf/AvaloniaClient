@@ -263,7 +263,12 @@ public partial class ChatControlView : UserControl
         _messageScrollViewer = null;
     }
 
-
+    protected override void OnUnloaded(RoutedEventArgs e)
+    {
+        base.OnUnloaded(e);
+        this.AttachedToVisualTree-=OnAttachedToVisualTree;
+        this.DetachedFromVisualTree -= OnDetachedFromVisualTree;
+    }
     private void OnSendClicked(object? sender, MessageSentEventArgs e)
     {
         // 处理发送消息

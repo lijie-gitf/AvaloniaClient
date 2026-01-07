@@ -83,7 +83,17 @@ public partial class UserChatControlView : UserControl
                 SaveHistorySessionState(_userChatControlViewModel.ChatViewModel.CurrentSession, listBox);
                 _userChatControlViewModel.ChatViewModel.CurrentSession = session;
             }
-            data.CurrentPage = null;
+            if (data.CurrentPage != null)
+            {
+              
+                data.CurrentPage = null;
+            }
+            if (_chatControlView != null)
+            {
+              
+                _chatControlView = null;
+            }
+           
             _userChatControlViewModel.NavigateTo<ChatViewModel>();
         }
     }
@@ -260,8 +270,8 @@ public partial class UserChatControlView : UserControl
 
                 chatSession.IsAtBottom = isAtBottom;
 
-                var items = scrollViewer.GetVirtualItems();
-                //var items= listBox.GetVirtualItems<ListBoxItem>();
+                //var items = scrollViewer.GetVirtualItems();
+                var items= listBox.GetVirtualItems<ListBoxItem>();
                 MessageViewModel messages = null;
                 if (items.Count > 1)
                 {

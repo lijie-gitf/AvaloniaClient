@@ -27,7 +27,7 @@ namespace AvaloniaClinet.Extensions
             services.AddSingleton<UserChatControlView>();//用户会话视图用单例
 
 
-            services.AddSingleton<ChatControlView>();//聊天视图用单例
+            services.AddTransient<ChatControlView>();//聊天视图模型瞬时，共享一个页面，虚拟号列表在大数据量快速切换下会崩溃
 
             services.AddTransient<SettingsWindow>();//设置页面用瞬时
             services.AddTransient<AccountStorageView>();

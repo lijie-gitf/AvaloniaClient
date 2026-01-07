@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:behaviors="using:AvaloniaClinet.Behaviors"
 			 xmlns:custcontrols="using:AvaloniaClinet.CustControls"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -49,22 +50,22 @@
 					</StackPanel>
 
 					<StackPanel Grid.Row="1" Spacing="20">
-					
-				
+
+
 						<custcontrols:ImageBorder Classes="compact"
 												  Margin="0,20,0,0"
-												  SelectedImagePath="avares://AvaloniaClinet/Assets/Icons/selectmessage.png"
-												  NormalImagePath="avares://AvaloniaClinet/Assets/Icons/normalmessage.png"
-                                                  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
-												  ImageHeight="30"
-												  ImageWidth="30"
+												  SelectedImagePath="avares://AvaloniaClinet/Assets/images/select_message.png"
+												  NormalImagePath="avares://AvaloniaClinet/Assets/images/normal_message.png"
+												  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
+												  ImageHeight="24"
+												  ImageWidth="24"
 												  IsShwoText="True"
 												  Title="消息"
 												  Text="{Binding Count, Mode=TwoWay}"
-												
+
 												  IsSelected="{Binding PageState.IsChatPage, Mode=TwoWay}"
-												  Width="60" Height="60">
-								
+												  Width="48" Height="48">
+
 							<!--点击事件-->
 							<Interaction.Behaviors>
 								<EventTriggerBehavior EventName="PointerPressed">
@@ -75,19 +76,19 @@
 								</EventTriggerBehavior>
 							</Interaction.Behaviors>
 						</custcontrols:ImageBorder>
-						
+
 
 						<custcontrols:ImageBorder Classes="compact"
-												  SelectedImagePath="avares://AvaloniaClinet/Assets/Icons/normalmessage.png"
-												  NormalImagePath="avares://AvaloniaClinet/Assets/Icons/camera.png"
-                                                  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
-												  ImageHeight="30"
-												  ImageWidth="30"
-												   Title="邮件"
+												  SelectedImagePath="avares://AvaloniaClinet/Assets/images/select_email.png"
+												  NormalImagePath="avares://AvaloniaClinet/Assets/images/normal_email.png"
+												  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
+												  ImageHeight="24"
+												  ImageWidth="24"
+												  Title="邮件"
 												  IsSelected="{Binding  PageState.IsEmailPage}"
-												  Width="60" Height="60"
+												  Width="48" Height="48"
 												  >
-						
+
 
 							<!--点击事件-->
 							<Interaction.Behaviors>
@@ -102,14 +103,14 @@
 
 
 						<custcontrols:ImageBorder Classes="compact"
-												  SelectedImagePath="avares://AvaloniaClinet/Assets/Icons/normalmessage.png"
-												  NormalImagePath="avares://AvaloniaClinet/Assets/Icons/camera.png"
-                                                  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
-												  ImageHeight="30"
-												  ImageWidth="30"
+												  SelectedImagePath="avares://AvaloniaClinet/Assets/images/select_schedule.png"
+												  NormalImagePath="avares://AvaloniaClinet/Assets/images/normal_schedule.png"
+												  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
+												  ImageHeight="24"
+												  ImageWidth="24"
 												  IsSelected="{Binding  PageState.IsFilePage}"
-												  Title="文件"
-												 Width="60" Height="60"
+												  Title="日程"
+												  Width="48" Height="48"
 												  >
 
 							<!--点击事件-->
@@ -125,19 +126,32 @@
 
 					</StackPanel>
 					<StackPanel Grid.Row="2" VerticalAlignment="Bottom">
-						<Button
-						Classes="compact"
 
-						Width="40" Height="40"
-						Content="设置">
-							<Button.Flyout>
-								<MenuFlyout Placement="Right" PlacementGravity=" BottomRight"
-											VerticalOffset="-12"><!--水平偏移-->
-											<MenuItem Header="意见反馈"></MenuItem>
-									<MenuItem Header="设置" Click="SettingMenuItem_Click"></MenuItem>
-								</MenuFlyout>
-							</Button.Flyout>
-						</Button>
+						<custcontrols:ImageBorder Classes="compact"
+								                  Margin="0,0,0,20"
+												  SelectedImagePath="avares://AvaloniaClinet/Assets/images/select_settings.png"
+												  NormalImagePath="avares://AvaloniaClinet/Assets/images/normal_settings.png"
+												  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
+												  ImageHeight="24"
+												  ImageWidth="24"
+												  IsSelected="{Binding  PageState.IsFilePage}"
+												  Title="设置"
+												  Width="48" Height="48"
+												  >
+
+							<!--点击事件-->
+							<Interaction.Behaviors>
+								<behaviors:LeftClickMenuBehavior Placement="Right" VerticalOffset="-12">
+							
+									<behaviors:LeftClickMenuBehavior.MenuItems>
+									
+										<MenuItem Header="设置" Click="SettingMenuItem_Click"/>
+										<MenuItem Header="意见反馈"/>
+										</behaviors:LeftClickMenuBehavior.MenuItems>
+									</behaviors:LeftClickMenuBehavior>
+							</Interaction.Behaviors>
+						</custcontrols:ImageBorder>
+
 					</StackPanel>
 				</Grid>
 			</Border>

@@ -97,7 +97,8 @@ namespace AvaloniaClinet.CustControls
             _internalImage = new Image
             {
                 Stretch = Stretch.Uniform,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top,
+                Margin=new Thickness(0,3,0,0)
             };
             _contentPanel = new Panel();
             _textBolock = new TextBlock()
