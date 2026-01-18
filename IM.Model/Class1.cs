@@ -1,6 +1,7 @@
-﻿namespace IM.Sqlsugar
+﻿namespace IM.Model
 {
     public class Class1
     {
+
     }
 }

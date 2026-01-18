@@ -1,7 +1,9 @@
 using AvaloniaClinet.Service;
 using AvaloniaClinet.ViewModels;
+using IM.Sqlsugar.Db;
 using Microsoft.Extensions.DependencyInjection;
 using SqlSugar;
+using System;
 using System.IO;
 
 namespace AvaloniaClinet.Extensions
@@ -80,15 +82,28 @@ namespace AvaloniaClinet.Extensions
         /// <returns></returns>
         public static IServiceCollection AddDbService(this IServiceCollection services)
         {
-       
+            //注入仓储
+            services.AddScoped(typeof(Repository<>));
             services.AddScoped<ISqlSugarClient>(s =>
             {
-                var loginUser = s.GetRequiredService<LoginViewModel>();
+                var loginUser = s.GetRequiredService<LoginViewModel>();//暂时这样写
                 var connectionString = $" {Path.Combine(Directory.GetCurrentDirectory(), loginUser.UserAccount, "IM.db")}";
                 SqlSugarClient sqlSugar = new SqlSugarClient(new ConnectionConfig()
                 {
                     DbType = SqlSugar.DbType.Sqlite,
-                    ConnectionString=$"DataSource={connectionString}"
+                    ConnectionString=$"DataSource={connectionString}",
+                    IsAutoCloseConnection=true ,
+                    ConfigureExternalServices=new ConfigureExternalServices() {
+                    EntityService=(x,p)=>
+                    { //处理列名
+                        p.DbColumnName = UtilMethods.ToUnderLine(p.DbColumnName);//驼峰转下划线方法
+                    },
+                        EntityNameService = (x, p) => //处理表名
+                        {
+                            p.DbTableName = UtilMethods.ToUnderLine(p.DbTableName);//驼峰转下划线方法
+                        }
+
+                    }
                 },
 
                 db => {
@@ -103,7 +118,7 @@ namespace AvaloniaClinet.Extensions
 
                     db.Aop.OnLogExecuting = (sql, pars) =>
                     {
-
+                        Console.WriteLine("111");
                     };
                 });
                 return sqlSugar;

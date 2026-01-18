@@ -1,6 +1,8 @@
 ﻿using Avalonia;
 using AvaloniaClinet.Service;
+using IM.Model.Entity;
 using ReactiveUI;
+using SqlSugar;
 using System;
 using System.Reactive;
 using System.Threading.Tasks;
@@ -103,7 +105,7 @@ namespace AvaloniaClinet.ViewModels
         {
             _navigationService = navigationService;
             _mainWindow = mainWindow;
-
+          
 
             // 创建 Observable 来监听相关属性的变化
             var canLoginObservable = this.WhenAnyValue(
@@ -173,7 +175,7 @@ namespace AvaloniaClinet.ViewModels
 
             }
             Console.WriteLine(UserAccount);
-
+   
             return Task.CompletedTask;
         }
         #endregion
