@@ -52,7 +52,7 @@ namespace AvaloniaClinet.Extensions
 
             services.AddSingleton<ChatViewModel>();//聊天视图模型用单例
             services.AddSingleton<MainWindowModel>();//主窗口视图模型
-            services.AddSingleton<LoginViewModel>();//登录视图模型
+            services.AddSingleton<LoginViewModel>();//登录视图模型，这里用单例是为了方便测试，后续改瞬时
             services.AddTransient<SettingsWindowModel>();//设置页面视图模型
             services.AddTransient<AccountStorageViewModel>();
             //services.AddSingleton<LoginWindowModel>();
