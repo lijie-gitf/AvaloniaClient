@@ -1,5 +1,6 @@
 using AvaloniaClinet.Service;
 using ReactiveUI;
+using SqlSugar;
 using System;
 using System.Reactive;
 
@@ -42,10 +43,12 @@ namespace AvaloniaClinet.ViewModels
 
 
 
-
-        public ChatViewModel()
+        private ISqlSugarClient _sqlSugarClient;
+        public ChatViewModel(ISqlSugarClient sqlSugarClient)
         {
 
+            _sqlSugarClient= sqlSugarClient;
+            _sqlSugarClient.DbMaintenance.CreateDatabase();
             // 发送消息命令
             var canSendMessage = this.WhenAnyValue(
                 x => x.InputText,

@@ -38,7 +38,7 @@ public partial class App : Application
         BindingPlugins.DataValidators.RemoveAt(0);
         MapViewModelSetting();
         var collection = new ServiceCollection();
-        collection.AddViewModel().AddView().AddService();
+        collection.AddViewModel().AddView().AddService().AddDbService();
         ServiceProvider = collection.BuildServiceProvider();
         var vm = ServiceProvider.GetRequiredService<MainWindowModel>();
         var logVm = ServiceProvider.GetRequiredService<LoginViewModel>();

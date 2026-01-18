@@ -1,6 +1,8 @@
 using AvaloniaClinet.Service;
 using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
+using SqlSugar;
+using System.IO;
 
 namespace AvaloniaClinet.Extensions
 {
@@ -50,7 +52,7 @@ namespace AvaloniaClinet.Extensions
 
             services.AddSingleton<ChatViewModel>();//聊天视图模型用单例
             services.AddSingleton<MainWindowModel>();//主窗口视图模型
-            services.AddTransient<LoginViewModel>();//登录视图模型
+            services.AddSingleton<LoginViewModel>();//登录视图模型
             services.AddTransient<SettingsWindowModel>();//设置页面视图模型
             services.AddTransient<AccountStorageViewModel>();
             //services.AddSingleton<LoginWindowModel>();
@@ -69,6 +71,45 @@ namespace AvaloniaClinet.Extensions
             return services;
 
 
+        }
+
+        /// <summary>
+        /// 注入数据库
+        /// </summary>
+        /// <param name="services"></param>
+        /// <returns></returns>
+        public static IServiceCollection AddDbService(this IServiceCollection services)
+        {
+       
+            services.AddScoped<ISqlSugarClient>(s =>
+            {
+                var loginUser = s.GetRequiredService<LoginViewModel>();
+                var connectionString = $" {Path.Combine(Directory.GetCurrentDirectory(), loginUser.UserAccount, "IM.db")}";
+                SqlSugarClient sqlSugar = new SqlSugarClient(new ConnectionConfig()
+                {
+                    DbType = SqlSugar.DbType.Sqlite,
+                    ConnectionString=$"DataSource={connectionString}"
+                },
+
+                db => {
+                    //每次上下文都会执行
+
+                    //获取IOC对象不要求在一个上下文
+                    //var log=s.GetService<Log>()
+
+                    //获取IOC对象要求在一个上下文
+                    //var appServive = s.GetService<IHttpContextAccessor>();
+                    //var log= appServive?.HttpContext?.RequestServices.GetService<Log>();
+
+                    db.Aop.OnLogExecuting = (sql, pars) =>
+                    {
+
+                    };
+                });
+                return sqlSugar;
+            });
+
+            return services;
         }
     }
 }

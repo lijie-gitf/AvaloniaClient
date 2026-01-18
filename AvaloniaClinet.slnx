@@ -16,4 +16,10 @@
     <Platform Solution="Debug|x64" Project="x64" />
     <Platform Solution="Release|x64" Project="x64" />
   </Project>
+  <Project Path="IM.Application/IM.Application.csproj" Id="d04b3a12-ccde-40a2-9a81-9f5955d739da">
+    <BuildType Solution="X64|*" Project="Debug" />
+  </Project>
+  <Project Path="IM.Sqlsugar/IM.Sqlsugar.csproj" Id="f4bc9985-d441-40cd-80dd-ffc7d93d572b">
+    <BuildType Solution="X64|*" Project="Debug" />
+  </Project>
 </Solution>
