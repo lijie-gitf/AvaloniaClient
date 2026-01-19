@@ -1,3 +1,4 @@
+using AvaloniaClinet.Const;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
 using AvaloniaClinet.ViewModels;
@@ -7,6 +8,7 @@ using IM.Sqlsugar.Db;
 using Microsoft.Extensions.DependencyInjection;
 using SqlSugar;
 using System;
+using System.Collections.Generic;
 using System.IO;
 
 namespace AvaloniaClinet.Extensions
@@ -90,12 +92,14 @@ namespace AvaloniaClinet.Extensions
             services.AddScoped(typeof(Repository<>));
             services.AddScoped<ISqlSugarClient>(s =>
             {
-             
+
                 var connectionString = $" {Path.Combine(Directory.GetCurrentDirectory(), UserInfo.CurrentUser.UserId.ToString(), "IM.db")}";
-                SqlSugarClient sqlSugar = new SqlSugarClient(new ConnectionConfig()
+                SqlSugarClient sqlSugar = new SqlSugarClient(new List<ConnectionConfig>
                 {
+                  new ConnectionConfig{
                     DbType = SqlSugar.DbType.Sqlite,
-                    ConnectionString=$"DataSource={connectionString}",
+                    ConfigId="Message",//消息相关db
+                    ConnectionString=string.Format(ConnectionString.MessageConnectionString, UserInfo.CurrentUser.UserId.ToString()),
                     IsAutoCloseConnection=true ,
                     ConfigureExternalServices=new ConfigureExternalServices() {
                     EntityService=(x,p)=>
@@ -108,23 +112,44 @@ namespace AvaloniaClinet.Extensions
                         }
 
                     }
+                  },
+                  new ConnectionConfig{
+
+                   DbType = SqlSugar.DbType.Sqlite,
+                    ConfigId="Session",//会话相关db
+                    ConnectionString=string.Format(ConnectionString.SessionConnectionString, UserInfo.CurrentUser.UserId.ToString()),
+                    IsAutoCloseConnection=true ,
+                    ConfigureExternalServices=new ConfigureExternalServices() {
+                    EntityService=(x,p)=>
+                    { //处理列名
+                        p.DbColumnName = UtilMethods.ToUnderLine(p.DbColumnName);//驼峰转下划线方法
+                    },
+                        EntityNameService = (x, p) => //处理表名
+                        {
+                            p.DbTableName = UtilMethods.ToUnderLine(p.DbTableName);//驼峰转下划线方法
+                        }
+
+                    }
+                  }
                 },
+                 db =>
+                 {
+                     //每次上下文都会执行
 
-                db => {
-                    //每次上下文都会执行
+                     //获取IOC对象不要求在一个上下文
+                     //var log=s.GetService<Log>()
 
-                    //获取IOC对象不要求在一个上下文
-                    //var log=s.GetService<Log>()
+                     //获取IOC对象要求在一个上下文
+                     //var appServive = s.GetService<IHttpContextAccessor>();
+                     //var log= appServive?.HttpContext?.RequestServices.GetService<Log>();
 
-                    //获取IOC对象要求在一个上下文
-                    //var appServive = s.GetService<IHttpContextAccessor>();
-                    //var log= appServive?.HttpContext?.RequestServices.GetService<Log>();
+                     db.Aop.OnLogExecuting = (sql, pars) =>
+                     {
+                         Console.WriteLine("111");
+                     };
+                 }
+                );
 
-                    db.Aop.OnLogExecuting = (sql, pars) =>
-                    {
-                        Console.WriteLine("111");
-                    };
-                });
                 return sqlSugar;
             });
 
