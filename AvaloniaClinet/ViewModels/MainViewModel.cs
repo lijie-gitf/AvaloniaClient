@@ -72,15 +72,10 @@ public class MainViewModel : ViewModelBase
 
     readonly INavigationService _navigationService;
 
-    /// <summary>
-    /// 数据库
-    /// </summary>
-    private ISqlSugarClient _sqlSugarClient;
-    public MainViewModel(INavigationService navigationService, ISqlSugarClient sqlSugarClient)
+    public MainViewModel(INavigationService navigationService)
     {
         _navigationService = navigationService;
-        _sqlSugarClient= sqlSugarClient;
-        InitDataBase();
+
         CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
 
         this.WhenAnyValue(x => x.CurrentPage)
@@ -111,21 +106,6 @@ public class MainViewModel : ViewModelBase
 
     }
 
-    #region
-    /// <summary>
-    /// 初始化数据库
-    /// </summary>
-    private void InitDataBase()
-    {
-        _sqlSugarClient.DbMaintenance.CreateDatabase();
-
-
-        _sqlSugarClient.DbMaintenance.CreateDatabase();//建库
-        _sqlSugarClient.CodeFirst.InitTables<Conversations>();//建表
-        _sqlSugarClient.CodeFirst.InitTables<ConversationMembers>();//建表
-        _sqlSugarClient.CodeFirst.InitTables<Test>();//建表
-    }
-    #endregion
 
 
 
