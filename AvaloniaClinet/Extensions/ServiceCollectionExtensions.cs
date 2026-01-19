@@ -1,5 +1,8 @@
+using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
 using AvaloniaClinet.ViewModels;
+using IM.Application.IServices;
+using IM.Application.Services;
 using IM.Sqlsugar.Db;
 using Microsoft.Extensions.DependencyInjection;
 using SqlSugar;
@@ -70,6 +73,7 @@ namespace AvaloniaClinet.Extensions
         public static IServiceCollection AddService(this IServiceCollection services)
         {
             services.AddSingleton<INavigationService, NavigationService>();//单例，在桌面程序中，不干预的话，只会在应用程序关闭释放，用瞬时有内存溢出风险
+            services.AddTransient<IUserAccountService, UserAccountService>();
             return services;
 
 
@@ -86,8 +90,8 @@ namespace AvaloniaClinet.Extensions
             services.AddScoped(typeof(Repository<>));
             services.AddScoped<ISqlSugarClient>(s =>
             {
-                var loginUser = s.GetRequiredService<LoginViewModel>();//暂时这样写
-                var connectionString = $" {Path.Combine(Directory.GetCurrentDirectory(), loginUser.UserAccount, "IM.db")}";
+             
+                var connectionString = $" {Path.Combine(Directory.GetCurrentDirectory(), UserInfo.CurrentUser.UserId.ToString(), "IM.db")}";
                 SqlSugarClient sqlSugar = new SqlSugarClient(new ConnectionConfig()
                 {
                     DbType = SqlSugar.DbType.Sqlite,
