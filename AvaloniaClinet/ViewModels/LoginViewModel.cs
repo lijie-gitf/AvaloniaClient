@@ -188,13 +188,14 @@ namespace AvaloniaClinet.ViewModels
                 using (var scop = App.ServiceProvider.CreateScope())
                 {
                     var db = scop.ServiceProvider.GetRequiredService<ISqlSugarClient>();
-                    db.DbMaintenance.CreateDatabase();
+               
 
-
-                    db.DbMaintenance.CreateDatabase();//建库
-                    db.CodeFirst.InitTables<Conversations>();//建表
-                    db.CodeFirst.InitTables<ConversationMembers>();//建表
-                    db.CodeFirst.InitTables<Test>();//建表
+                    db.AsTenant().GetConnection("Message").DbMaintenance.CreateDatabase();//建库
+                    db.AsTenant().GetConnection("Session").DbMaintenance.CreateDatabase();//建库
+                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Conversations>();//建表
+                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<ConversationMembers>();//建表
+                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Test>();//建表
+                    db.AsTenant().GetConnection("Message").CodeFirst.InitTables<Messages>();//建表
                 }
                 _mainWindow.CurrentPage = _navigationService.NavigateTo<MainViewModel>();
                 IsLoadError = false;
