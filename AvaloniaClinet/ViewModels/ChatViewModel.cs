@@ -46,13 +46,12 @@ namespace AvaloniaClinet.ViewModels
 
 
 
-        private ISqlSugarClient _sqlSugarClient;
 
         private Repository<Test> _repository;
         public ChatViewModel(ISqlSugarClient sqlSugarClient, Repository<Test> repository)
         {
             _repository=repository;
-            _sqlSugarClient = sqlSugarClient;
+
            
             //var josn = "{\"Name\":\"李四\"}";
             //var onk = JsonConvert.DeserializeObject<Test>(josn);
