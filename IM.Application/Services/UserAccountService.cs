@@ -20,7 +20,7 @@ namespace IM.Application.Services
             {
                 return Task.FromResult(new UserInfoDto {UserId=1,UserName="张三"});
             }
-            return null;
+            return Task.FromResult(default(UserInfoDto));
         }
     }
 }
