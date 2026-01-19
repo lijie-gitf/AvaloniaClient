@@ -1,4 +1,4 @@
-﻿using IM.Sqlsugar.Abstract;
+using IM.Sqlsugar.Abstract;
 using SqlSugar;
 using System;
 using System.Collections.Generic;
@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace IM.Model.Entity
 {
+    [Tenant("Session")]
     public class Test : Entity<long>
     { 
        public string Name { get; set; }
@@ -15,6 +16,7 @@ namespace IM.Model.Entity
     /// <summary>
     /// 会话表
     /// </summary>
+    [Tenant("Session")]
     public class Conversations : Entity<long>
     {
         /// <summary>
@@ -84,7 +86,13 @@ namespace IM.Model.Entity
         /// <summary>
         /// 导航属性，对应的成员
         /// </summary>
-        [Navigate(NavigateType.OneToMany, nameof(IM.Model.Entity.ConversationMembers.ConversationId))]//BookA表中的studenId
+        [Navigate(NavigateType.OneToMany, nameof(IM.Model.Entity.ConversationMembers.ConversationId))]
         public List<ConversationMembers> ConversationMembers { get; set; }
+
+        /// <summary>
+        /// 导航属性，对应的消息
+        /// </summary>
+        [Navigate(NavigateType.OneToMany, nameof(IM.Model.Entity.Messages.ConversationId))]
+        public List<Messages> Messages { get; set; }
     }
 }
