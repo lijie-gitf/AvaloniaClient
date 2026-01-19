@@ -15,6 +15,7 @@ namespace IM.Model.Entity
     /// 消息表
     /// </summary>
     [Tenant("Message")]
+    [SugarIndex("index_messages_sentTime", nameof(Messages.SentTime), OrderByType.Asc)]//设置索引
     public class Messages : Entity<long>
     {
         /// <summary>
@@ -90,6 +91,7 @@ namespace IM.Model.Entity
         /// <summary>
         /// 发送时间
         /// </summary>
+       
         public DateTime SentTime { get; set; }
 
         /// <summary>
