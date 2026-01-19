@@ -1,4 +1,4 @@
-﻿using IM.Sqlsugar.Abstract;
+using IM.Sqlsugar.Abstract;
 using SqlSugar;
 using System;
 using System.Collections.Generic;
@@ -12,6 +12,7 @@ namespace IM.Model.Entity
     /// <summary>
     /// 会话成员表
     /// </summary>
+    [Tenant("Session")]
     public class ConversationMembers:Entity<long>
     {
         /// <summary>
