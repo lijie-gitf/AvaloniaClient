@@ -53,13 +53,7 @@ namespace AvaloniaClinet.ViewModels
         {
             _repository=repository;
             _sqlSugarClient = sqlSugarClient;
-            _sqlSugarClient.DbMaintenance.CreateDatabase();
-
-
-            _sqlSugarClient.DbMaintenance.CreateDatabase();//建库
-            _sqlSugarClient.CodeFirst.InitTables<Conversations>();//建表
-            _sqlSugarClient.CodeFirst.InitTables<ConversationMembers>();//建表
-            _sqlSugarClient.CodeFirst.InitTables<Test>();//建表
+           
             //var josn = "{\"Name\":\"李四\"}";
             //var onk = JsonConvert.DeserializeObject<Test>(josn);
             _repository.Insert(new Test { Name = "张三" });//在实体创建时就通过雪花算法给id赋值了，否则使用InsertReturnSnowflakeId
