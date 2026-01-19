@@ -48,7 +48,7 @@ namespace AvaloniaClinet.ViewModels
 
 
         private Repository<Test> _repository;
-        public ChatViewModel(ISqlSugarClient sqlSugarClient, Repository<Test> repository)
+        public ChatViewModel( Repository<Test> repository)
         {
             _repository=repository;
 
