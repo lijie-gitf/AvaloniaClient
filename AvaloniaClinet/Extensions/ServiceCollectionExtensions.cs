@@ -143,7 +143,11 @@ namespace AvaloniaClinet.Extensions
                      //var appServive = s.GetService<IHttpContextAccessor>();
                      //var log= appServive?.HttpContext?.RequestServices.GetService<Log>();
 
-                     db.Aop.OnLogExecuting = (sql, pars) =>
+                     db.GetConnection("Message").Aop.OnLogExecuting = (sql, pars) =>
+                     {
+                         Console.WriteLine("111");
+                     };
+                     db.GetConnection("Session").Aop.OnLogExecuting = (sql, pars) =>
                      {
                          Console.WriteLine("111");
                      };
