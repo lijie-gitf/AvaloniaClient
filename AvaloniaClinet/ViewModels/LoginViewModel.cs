@@ -1,5 +1,9 @@
-﻿using Avalonia;
+using Avalonia;
+using AvaloniaClinet.Maps;
+using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
+using IM.Application.IServices;
+using IM.Application.Services;
 using IM.Model.Entity;
 using ReactiveUI;
 using SqlSugar;
@@ -98,17 +102,24 @@ namespace AvaloniaClinet.ViewModels
         public bool CanLogin => _canLogin.Value;
 
 
+        //导航
         readonly INavigationService _navigationService;
+
+        /// <summary>
+        /// 主窗口对应的模型
+        /// </summary>
         readonly MainWindowModel _mainWindow;
 
-        public LoginViewModel(INavigationService navigationService, MainWindowModel mainWindow)
+        readonly IUserAccountService _userAccountService;
+
+        public LoginViewModel(INavigationService navigationService, MainWindowModel mainWindow, IUserAccountService userAccountService)
         {
             _navigationService = navigationService;
             _mainWindow = mainWindow;
-          
+            _userAccountService= userAccountService;
 
-            // 创建 Observable 来监听相关属性的变化
-            var canLoginObservable = this.WhenAnyValue(
+              // 创建 Observable 来监听相关属性的变化
+              var canLoginObservable = this.WhenAnyValue(
                 x => x.UserAccount,
                 x => x.Password,
                 x => x.Loading,
@@ -156,12 +167,14 @@ namespace AvaloniaClinet.ViewModels
         //    get => _borderCornerRadius;
         //    set => this.RaiseAndSetIfChanged(ref _borderCornerRadius, value);
         //}
-        private Task LoginAsync()
+        private async Task LoginAsync()
         {
             Loading = true;
-            if (Password != "123456")
+
+            var userInfoDto =await _userAccountService.GetLoginAccountAsync(new IM.Application.Inputs.LoginInput {UserAccount=this.UserAccount, Password=this.Password });
+            if (userInfoDto == null)
             {
-                this.PromptMsg = "密码错误！";
+                this.PromptMsg = "账号或密码错误！";
                 Loading = false;
                 IsLoadError = true;
 
@@ -169,6 +182,8 @@ namespace AvaloniaClinet.ViewModels
             }
             else
             {
+                var userInfo = userInfoDto.Map(new UserInfo());
+                UserInfo.SetUserInfo(userInfo);
                 _mainWindow.CurrentPage = _navigationService.NavigateTo<MainViewModel>();
                 IsLoadError = false;
                 Loading = false;
@@ -176,7 +191,7 @@ namespace AvaloniaClinet.ViewModels
             }
             Console.WriteLine(UserAccount);
    
-            return Task.CompletedTask;
+        
         }
         #endregion
     }
