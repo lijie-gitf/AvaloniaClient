@@ -5,6 +5,7 @@ using AvaloniaClinet.Service;
 using IM.Application.IServices;
 using IM.Application.Services;
 using IM.Model.Entity;
+using Microsoft.Extensions.DependencyInjection;
 using ReactiveUI;
 using SqlSugar;
 using System;
@@ -184,6 +185,17 @@ namespace AvaloniaClinet.ViewModels
             {
                 var userInfo = userInfoDto.Map(new UserInfo());
                 UserInfo.SetUserInfo(userInfo);
+                using (var scop = App.ServiceProvider.CreateScope())
+                {
+                    var db = scop.ServiceProvider.GetRequiredService<ISqlSugarClient>();
+                    db.DbMaintenance.CreateDatabase();
+
+
+                    db.DbMaintenance.CreateDatabase();//建库
+                    db.CodeFirst.InitTables<Conversations>();//建表
+                    db.CodeFirst.InitTables<ConversationMembers>();//建表
+                    db.CodeFirst.InitTables<Test>();//建表
+                }
                 _mainWindow.CurrentPage = _navigationService.NavigateTo<MainViewModel>();
                 IsLoadError = false;
                 Loading = false;
