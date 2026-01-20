@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package IMChat;
+
+message FriendChatMessage{  //好友发送的消息
+      int64 UserFromId=1;
+      int64 UserTargetId=2;
+      google.protobuf.Timestamp Time=3;
+      repeated ChatMessage ChatMessage=4;//消息内容集合
+     
+}
+
+
+// 消息类型枚举
+enum MessageType {
+  UNKNOWN = 0;
+  TEXT = 1;
+  IMAGE = 2;
+  FILE = 3;
+  AUDIO = 4;
+  VIDEO = 5;
+  SYSTEM = 6;
+}
+
+// 聊天消息，使用oneof来包含不同类型的消息
+message ChatMessage  //聊天消息
+{
+    oneof message {
+    TextMessage text_message = 1;
+    ImageMessage image_message = 2;
+  }
+}
+//文本消息
+message TextMessage  
+{
+   string Text=1;
+}
+
+// 图片消息
+message ImageMessage {
+  string url = 1;
+  int32 width = 2;
+  int32 height = 3;
+}
