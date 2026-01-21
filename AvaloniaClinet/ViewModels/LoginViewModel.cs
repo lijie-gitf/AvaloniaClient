@@ -4,8 +4,10 @@ using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
 using IM.Application.IServices;
 using IM.Application.Services;
+using IM.Core.Client;
 using IM.Model.Entity;
 using Microsoft.Extensions.DependencyInjection;
+using Prism.Ioc;
 using ReactiveUI;
 using SqlSugar;
 using System;
@@ -113,6 +115,8 @@ namespace AvaloniaClinet.ViewModels
 
         readonly IUserAccountService _userAccountService;
 
+
+
         public LoginViewModel(INavigationService navigationService, MainWindowModel mainWindow, IUserAccountService userAccountService)
         {
             _navigationService = navigationService;
@@ -185,9 +189,9 @@ namespace AvaloniaClinet.ViewModels
             {
                 var userInfo = userInfoDto.Map(new UserInfo());
                 UserInfo.SetUserInfo(userInfo);
-                using (var scop = App.ServiceProvider.CreateScope())
+                using (var scop = App.Current.Container.CreateScope())
                 {
-                    var db = scop.ServiceProvider.GetRequiredService<ISqlSugarClient>();
+                    var db = scop.Resolve<ISqlSugarClient>();
                
 
                     db.AsTenant().GetConnection("Message").DbMaintenance.CreateDatabase();//建库
