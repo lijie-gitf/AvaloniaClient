@@ -1,4 +1,4 @@
-﻿using ReactiveUI;
+using ReactiveUI;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -15,7 +15,7 @@ namespace AvaloniaClinet.ViewModels
             set => this.RaiseAndSetIfChanged(ref _currentPgae, value);
 
         }
-
-
+        
     }
 }
+
