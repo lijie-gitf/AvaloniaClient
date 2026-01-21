@@ -102,12 +102,12 @@ namespace IM.Core.Helper
             {
                 // 读取序号
                 byte[] seqBytes = new byte[2];
-                rawInput.Read(seqBytes, 0, 2);
+                rawInput.Read(seqBytes, 0, 2);//第一次读，Position从0移到2
                 ushort seq = BitConverter.ToUInt16(seqBytes, 0);
                 Type type = SeqType(seq);
                 // 读取IMessage
                 IMessage msg = (IMessage)Activator.CreateInstance(SeqType(seq))!;
-                msg.MergeFrom(rawInput);
+                msg.MergeFrom(rawInput);//第二次读，从position等于2开始读，所以可以解析成对应类
                 return msg;
             }
         }
