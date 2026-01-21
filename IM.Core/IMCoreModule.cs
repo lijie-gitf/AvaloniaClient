@@ -51,6 +51,9 @@ namespace IM.Core
             // 注册Helper
             containerRegistry.Register<IMessageHelper, MessageHelper>();
 
+            //注册连接成功事件
+            containerRegistry.RegisterSingleton<IConnection, ConnectionManager>();
+
 
 
         }
