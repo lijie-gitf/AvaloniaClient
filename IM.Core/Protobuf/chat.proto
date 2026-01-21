@@ -23,7 +23,10 @@ enum MessageType {
   VIDEO = 5;
   SYSTEM = 6;
 }
+//心跳检测
+message HeartBeat{
 
+}
 // 聊天消息，使用oneof来包含不同类型的消息
 message ChatMessage  //聊天消息
 {
