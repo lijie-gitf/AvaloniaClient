@@ -3,6 +3,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
+using Prism.Ioc;
 using System;
 
 namespace AvaloniaClinet;
@@ -11,13 +12,13 @@ public partial class SettingsWindow : Window
 {
 
 
-    readonly IServiceProvider _serviceProvider;
+    readonly IContainerProvider _containerProvider;
     public SettingsWindow()
     {
-        _serviceProvider = App.ServiceProvider;
+        _containerProvider = App.Current.Container;
         InitializeComponent();
-        var dataContext = _serviceProvider.GetRequiredService<SettingsWindowModel>();
-        dataContext.CurrentPage = _serviceProvider.GetRequiredService<AccountStorageViewModel>();
+        var dataContext = _containerProvider.Resolve<SettingsWindowModel>();
+        dataContext.CurrentPage = _containerProvider.Resolve<AccountStorageViewModel>();
         this.DataContext = dataContext;
 
     }
