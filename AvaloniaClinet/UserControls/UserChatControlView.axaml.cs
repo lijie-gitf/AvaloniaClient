@@ -7,6 +7,7 @@ using Avalonia.VisualTree;
 using AvaloniaClinet.ViewModels;
 using DynamicData;
 using Microsoft.Extensions.DependencyInjection;
+using Prism.Ioc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,12 +24,12 @@ public partial class UserChatControlView : UserControl
     private ChatControlView _chatControlView;
 
     private UserChatControlViewModel _userChatControlViewModel;
-    private IServiceProvider _serviceProvider;
+    private IContainerProvider _containerProvider;
 
     public UserChatControlView()
     {
         InitializeComponent();
-        _serviceProvider = App.ServiceProvider;
+        _containerProvider = App.Current.Container;
         this.AttachedToVisualTree += OnAttachedToVisualTree;
         _chatControlView = this.FindControl<ChatControlView>("ChatControlView");
         InitSessionsTestData();
@@ -204,7 +205,7 @@ public partial class UserChatControlView : UserControl
     {
         Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
         {
-            var chatView = _serviceProvider.GetRequiredService<ChatControlView>();
+            var chatView = _containerProvider.Resolve<ChatControlView>();
             var listBox = chatView.listBox;
             if (listBox?.Items != null && listBox.Items.Count > 0)
             {
