@@ -1,5 +1,6 @@
 using IM.Core.Client;
 using IM.Core.Helper;
+using IM.Core.Manager;
 using IM.Core.MessageOperate;
 using IM.Core.MessageOperate.Handler;
 using IM.Core.Processor;
