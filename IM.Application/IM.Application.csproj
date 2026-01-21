@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+     <ProjectReference Include="..\IM.Core\IM.Core.csproj" />
     <ProjectReference Include="..\IM.Model\IM.Model.csproj" />
   </ItemGroup>
 
