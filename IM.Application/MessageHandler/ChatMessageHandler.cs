@@ -1,0 +1,74 @@
+using Avalonia.Threading;
+using DryIoc.ImTools;
+using IM.Application.Data;
+using IM.Application.Dto;
+using IM.Application.IManager;
+using IM.Core.Events;
+using IMChat;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IM.Application.MessageHandler
+{
+    public class ChatMessageHandler : MessageHandlerBase
+    {
+     
+        private readonly IUserManager _userDtoManager;
+
+        private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
+        private readonly SemaphoreSlim _semaphoreSlim2 = new(1, 1);
+
+        public ChatMessageHandler(IContainerProvider containerProvider, IUserManager userDtoManager) :
+            base(containerProvider)
+        {
+           
+            _userDtoManager = userDtoManager;
+        }
+
+        protected override void OnRegisterEvent(IEventAggregator eventAggregator)
+        {
+            //订阅好友消息事件
+            var token1 = eventAggregator.GetEvent<ResponseEvent<FriendChatMessage>>()
+                .Subscribe(d => ExecuteInScope(d, OnFriendChatMessage));
+            _subscriptionTokens.Add(token1);//将订阅加入集合
+
+     
+        }
+
+        /// <summary>
+        /// 处理服务器主动推送的好友消息，后续逻辑按自己想法来
+        /// </summary>
+        /// <param name="scopedprovider"></param>
+        /// <param name="message"></param>
+        private async Task OnFriendChatMessage(IScopedProvider scopedprovider, FriendChatMessage chatMessage)
+        {
+            await _semaphoreSlim2.WaitAsync();
+
+            //步骤1、存入数据库
+
+            // 步骤2、生效消息Dto
+
+            //步骤3、处理图片，语音，文件等资源
+
+            //步骤4、生成消息Dto
+
+            //步骤5，将生成的消息DTO加入到聊天列表，在UI线程处理，更新IU界面
+
+          
+
+            _semaphoreSlim2.Release();
+        }
+
+      
+
+        // 辅助方法：判断是否应该显示时间（时间间隔超过5分钟）
+        bool ShouldShowTime(DateTime current, DateTime previous)
+        {
+            return current - previous > TimeSpan.FromMinutes(3);
+        }
+    }
+}
