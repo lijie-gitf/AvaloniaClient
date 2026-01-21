@@ -5,6 +5,7 @@ using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
+using Prism.Ioc;
 using System;
 
 namespace AvaloniaClinet.Views;
@@ -12,11 +13,11 @@ namespace AvaloniaClinet.Views;
 public partial class MainView : UserControl
 {
 
-    readonly IServiceProvider _serviceProvider;
+    readonly IContainerProvider _containerProvider;
     public MainView()
     {
         //serviceProvider = serviceProvider;
-        _serviceProvider = App.ServiceProvider;
+        _containerProvider = App.Current.Container;
         InitializeComponent();
 
 
@@ -54,7 +55,7 @@ public partial class MainView : UserControl
 
         //popup.IsOpen = true;
 
-        SettingsWindow window = _serviceProvider.GetRequiredService<SettingsWindow>();
+        SettingsWindow window = _containerProvider.Resolve<SettingsWindow>();
 
         window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
