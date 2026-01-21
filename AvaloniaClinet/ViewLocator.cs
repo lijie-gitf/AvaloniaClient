@@ -2,6 +2,8 @@ using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
+using Prism.Ioc;
+using System;
 
 namespace AvaloniaClinet
 {
@@ -23,19 +25,21 @@ namespace AvaloniaClinet
             if (viewType != null)
             {
                 // Try to get the view from the DI container
-                var view = App.ServiceProvider?.GetService(viewType) as Control;
+                var view = App.Current.Container.Resolve(viewType) as Control;
                 if (view != null)
                 {
                     if (viewType == typeof(ChatControlView))
                     {
-                        var userChatControlView = App.ServiceProvider?.GetRequiredService<UserChatControlView>();
+                        var userChatControlView = App.Current.Container.Resolve<UserChatControlView>();
                         userChatControlView.SetChatView(view);
                     }
                     return view;
                 }
 
                 // Fallback to creating a new instance if the view is not registered
-                return (Control)ActivatorUtilities.CreateInstance(App.ServiceProvider, viewType)!;
+                //return ActivatorUtilities.CreateInstance(App.ServiceProvider, viewType)!;
+
+                return App.Current.Container.Resolve(viewType) as Control;
             }
 
             return new TextBlock { Text = "Not Found: " + viewModelType.Name };
