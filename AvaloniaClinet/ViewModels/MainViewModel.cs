@@ -1,6 +1,7 @@
 using Avalonia;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
+using IM.Core.Client;
 using IM.Model.Entity;
 using ReactiveUI;
 using SqlSugar;
