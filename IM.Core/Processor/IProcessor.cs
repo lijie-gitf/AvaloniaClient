@@ -12,5 +12,6 @@ namespace IM.Core.Processor
     /// </summary>
     public interface IProcessor<in T> where T : IMessage
     {
+        Task Process(T message);
     }
 }
