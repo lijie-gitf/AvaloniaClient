@@ -45,7 +45,11 @@ public partial class App : PrismApplication
     protected override void OnInitialized()
     {
         base.OnInitialized();
-      
+        var vm = Container.Resolve<MainWindowModel>();
+        var logVm = Container.Resolve<LoginViewModel>();
+        vm.CurrentPage = logVm;
+        var mainWindow= Container.Resolve<MainWindow>();
+        mainWindow.DataContext = vm;
     }
 
     protected override void InitializeShell(AvaloniaObject shell)
@@ -56,9 +60,8 @@ public partial class App : PrismApplication
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
 
-                  var vm = Container.Resolve<MainWindowModel>();
-                 var logVm = Container.Resolve<LoginViewModel>();
-            vm.CurrentPage= logVm;
+
+            var vm = Container.Resolve<MainWindowModel>();
             desktop.MainWindow = (Window)shell;
             desktop.MainWindow.DataContext = vm;
         }
@@ -151,6 +154,7 @@ public partial class App : PrismApplication
         base.ConfigureModuleCatalog(moduleCatalog);
         moduleCatalog.AddModule<IMCoreModule>();
         moduleCatalog.AddModule<IMApplicationModule>();
+
 
     }
     protected override void InitializeModules()
