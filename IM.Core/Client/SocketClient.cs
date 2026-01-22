@@ -161,8 +161,8 @@ namespace IM.Core.Client
         /// <exception cref="ArgumentNullException"></exception>
         private IPEndPoint GetAddress()
         {
-            string ip = "121.0.0.1"; //服务器ip
-            int port = 13001;//端口
+            string ip = "127.0.0.1"; //服务器ip
+            int port = 3399;//端口
             return new IPEndPoint(IPAddress.Parse(ip), port);
         }
 
