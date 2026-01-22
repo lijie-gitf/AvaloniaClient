@@ -1,7 +1,9 @@
 using IM.Application.Dto;
 using IM.Application.Inputs;
 using IM.Application.IServices;
+using IM.Core.Helper;
 using IM.Core.MessageOperate.Handler;
+using IMChat;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,19 +19,31 @@ namespace IM.Application.Services
     {
         private readonly IContainerProvider _containerProvider;
         private readonly IEventAggregator _eventAggregator;
-        public UserAccountService(IContainerProvider containerProvider, IEventAggregator eventAggregator)
+        private readonly IMessageHelper _messageHelper;
+        public UserAccountService(IContainerProvider containerProvider,
+            IEventAggregator eventAggregator, IMessageHelper messageHelper)
         {
-            _containerProvider=containerProvider;
-            _eventAggregator=eventAggregator;
+            _containerProvider = containerProvider;
+            _eventAggregator = eventAggregator;
+            _messageHelper = messageHelper;
         }
-        public Task<UserInfoDto> GetLoginAccountAsync(LoginInput input)
+        public async Task<UserInfoDto> GetLoginAccountAsync(LoginInput input)
         {
-            if (input.Password == "123456")
+
+            var resp = await _messageHelper.SendMessageWithResponse<LoginResponse>(new LoginRequest
             {
-                RegisterEvent(_eventAggregator);//登录成功后，开启对消息的监听
-                return Task.FromResult(new UserInfoDto {UserId=1,UserName="张三"});
+                Type= MessageType.Login,
+                Account = input.UserAccount,
+                Password = input.Password
+            });
+            if (!resp.Success)
+            {
+                return default(UserInfoDto);
             }
-            return Task.FromResult(default(UserInfoDto));
+            RegisterEvent(_eventAggregator);//登录成功后，开启对消息的监听
+            return new UserInfoDto { UserId = 1, UserName = "张三" };
+
+
         }
 
         // 用于存储所有的消息处理器
