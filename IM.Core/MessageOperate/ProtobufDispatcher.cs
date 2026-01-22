@@ -95,6 +95,7 @@ namespace IM.Core.MessageOperate
             // 创建一个作用域，生成处理消息的具体业务逻辑单元
             using (var scope = container.CreateScope())
             {
+
                 // 获取处理器实例，一个Protobuf消息对应多个处理器
                 var processors = (IEnumerable<object>)scope.Resolve(processorsType)!;
 
