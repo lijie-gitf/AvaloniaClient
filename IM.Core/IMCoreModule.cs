@@ -5,6 +5,7 @@ using IM.Core.MessageOperate;
 using IM.Core.MessageOperate.Handler;
 using IM.Core.Processor;
 using IM.Core.Processor.Chat;
+using IM.Core.Processor.Other;
 using IMChat;
 using System;
 using System.Collections.Generic;
@@ -43,6 +44,7 @@ namespace IM.Core
             containerRegistry.RegisterSingleton<ISocketClient, Client.SocketClient>();
             //注册soket消息处理器
             containerRegistry.RegisterScoped<IProcessor<FriendChatMessage>, FriendChatMessageProcessor>();
+            containerRegistry.RegisterScoped<IProcessor<LoginResponse>, LoginResponseProcessor>();
 
             // 注册消息分发器
             containerRegistry.RegisterSingleton<ProtobufDispatcher>();
@@ -50,7 +52,7 @@ namespace IM.Core
             containerRegistry.RegisterSingleton<IServer>(d => d.Resolve<ProtobufDispatcher>());
 
             // 注册Helper
-            containerRegistry.Register<IMessageHelper, MessageHelper>();
+            containerRegistry.RegisterSingleton<IMessageHelper, MessageHelper>();
 
             //注册连接成功事件
             containerRegistry.RegisterSingleton<IConnection, ConnectionManager>();
