@@ -10,7 +10,7 @@ namespace IM.Application.Dto
 {
     public class ChatMessageDto : IDisposable
     {
-        public MessageOneofCase Type { get; set; }
+    
 
         public object Content { get; set; }
 

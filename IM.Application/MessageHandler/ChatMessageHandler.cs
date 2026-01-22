@@ -36,7 +36,10 @@ namespace IM.Application.MessageHandler
                 .Subscribe(d => ExecuteInScope(d, OnFriendChatMessage));
             _subscriptionTokens.Add(token1);//将订阅加入集合
 
-     
+            var token2= eventAggregator.GetEvent<ResponseEvent<HeartbeatAck>>()
+                .Subscribe(d => ExecuteInScope(d, OnHeartbeatAck));//心跳检查
+
+
         }
 
         /// <summary>
@@ -63,7 +66,17 @@ namespace IM.Application.MessageHandler
             _semaphoreSlim2.Release();
         }
 
-      
+        /// <summary>
+        /// 心跳检查
+        /// </summary>
+        /// <param name="scopedProvider"></param>
+        /// <param name="heartbeatAck"></param>
+        /// <returns></returns>
+        private  Task OnHeartbeatAck(IScopedProvider scopedProvider, HeartbeatAck heartbeatAck)
+        {
+            Console.WriteLine($"心跳检查{heartbeatAck.ServerTime}");
+            return Task.CompletedTask;
+        }
 
         // 辅助方法：判断是否应该显示时间（时间间隔超过5分钟）
         bool ShouldShowTime(DateTime current, DateTime previous)

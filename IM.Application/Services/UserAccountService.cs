@@ -3,6 +3,7 @@ using IM.Application.Inputs;
 using IM.Application.IServices;
 using IM.Core.Helper;
 using IM.Core.MessageOperate.Handler;
+using IM.Core.Protobuf;
 using IMChat;
 using System;
 using System.Collections.Generic;
@@ -29,13 +30,8 @@ namespace IM.Application.Services
         }
         public async Task<UserInfoDto> GetLoginAccountAsync(LoginInput input)
         {
-
-            var resp = await _messageHelper.SendMessageWithResponse<LoginResponse>(new LoginRequest
-            {
-                Type= MessageType.Login,
-                Account = input.UserAccount,
-                Password = input.Password
-            });
+            var logRequest = ImPacketBuilder.BuildLoginRequest(input.UserAccount,input.Password);
+            var resp = await _messageHelper.SendMessageWithResponse<LoginResponse>(logRequest);
             if (!resp.Success)
             {
                 return default(UserInfoDto);

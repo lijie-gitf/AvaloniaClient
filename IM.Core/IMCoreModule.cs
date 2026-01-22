@@ -3,9 +3,6 @@ using IM.Core.Helper;
 using IM.Core.Manager;
 using IM.Core.MessageOperate;
 using IM.Core.MessageOperate.Handler;
-using IM.Core.Processor;
-using IM.Core.Processor.Chat;
-using IM.Core.Processor.Other;
 using IMChat;
 using System;
 using System.Collections.Generic;
@@ -43,8 +40,8 @@ namespace IM.Core
             // 注册客户端
             containerRegistry.RegisterSingleton<ISocketClient, Client.SocketClient>();
             //注册soket消息处理器
-            containerRegistry.RegisterScoped<IProcessor<FriendChatMessage>, FriendChatMessageProcessor>();
-            containerRegistry.RegisterScoped<IProcessor<LoginResponse>, LoginResponseProcessor>();
+            //containerRegistry.RegisterScoped<IProcessor<FriendChatMessage>, FriendChatMessageProcessor>();
+            //containerRegistry.RegisterScoped<IProcessor<LoginResponse>, LoginResponseProcessor>();
 
             // 注册消息分发器
             containerRegistry.RegisterSingleton<ProtobufDispatcher>();

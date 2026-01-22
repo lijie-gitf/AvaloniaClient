@@ -1,4 +1,5 @@
 using Google.Protobuf;
+using IM.Core.Protobuf;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +15,7 @@ namespace IM.Core.Helper
         /// </summary>
         /// <param name="message"></param>
         /// <returns></returns>
-        Task<bool> SendMessage(IMessage message);
+        Task<bool> SendMessage(ImPacket request);
 
         /// <summary>
         /// 发送消息并获取相应消息
@@ -22,9 +23,9 @@ namespace IM.Core.Helper
         /// <param name="message"></param>
         /// <typeparam name="T">想要获取的相应消息</typeparam>
         /// <returns></returns>
-        Task<T?> SendMessageWithResponse<T>(IMessage message) where T : IMessage;
+        Task<T?> SendMessageWithResponse<T>(ImPacket request) where T : IMessage;
 
-        Task<T?> SendMessageWithResponse<T>(IMessage message, TimeSpan MaxTime,
+        Task<T?> SendMessageWithResponse<T>(ImPacket request, TimeSpan MaxTime,
             CancellationTokenSource? cancellationTokenSource = null) where T : IMessage;
     }
 }

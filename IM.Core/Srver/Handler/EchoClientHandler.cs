@@ -2,6 +2,7 @@ using DotNetty.Buffers;
 using DotNetty.Common.Utilities;
 using DotNetty.Transport.Channels;
 using IM.Core.MessageOperate;
+using IM.Core.Protobuf;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ namespace IM.Core.Srver.Handler
     /// <summary>
     /// 消息处理器
     /// </summary>
-    public class EchoClientHandler: ChannelHandlerAdapter
+    public class EchoClientHandler: SimpleChannelInboundHandler<ImPacket>
     {
         private readonly IProtobufDispatcher dispatcher;
         public EchoClientHandler(IProtobufDispatcher dispatcher)
@@ -26,22 +27,25 @@ namespace IM.Core.Srver.Handler
         /// </summary>
         /// <param name="context">当前频道的句柄，可使用发送和接收方法</param>
         /// <param name="message">接收到的客户端发送的内容</param>
-        public override void ChannelRead(IChannelHandlerContext context, object message)
+        //public override void ChannelRead(IChannelHandlerContext context, object message)
+        //{
+        //    if (message is IByteBuffer buffer)
+        //    {
+        //        var readableBytes = new byte[buffer.ReadableBytes];
+        //        buffer.GetBytes(buffer.ReaderIndex, readableBytes);
+
+        //        // 通过ProtobufDispatcher分发消息
+        //        dispatcher.SendMessage(readableBytes);
+
+        //        ReferenceCountUtil.Release(readableBytes);
+        //    }
+
+        //    ReferenceCountUtil.Release(message);
+        //}
+        protected override void ChannelRead0(IChannelHandlerContext ctx, ImPacket msg)
         {
-            if (message is IByteBuffer buffer)
-            {
-                var readableBytes = new byte[buffer.ReadableBytes];
-                buffer.GetBytes(buffer.ReaderIndex, readableBytes);
-
-                // 通过ProtobufDispatcher分发消息
-                dispatcher.SendMessage(readableBytes);
-
-                ReferenceCountUtil.Release(readableBytes);
-            }
-
-            ReferenceCountUtil.Release(message);
+            dispatcher.SendMessage(msg);
         }
-
         /// <summary>
         /// 该次会话读取完成后回调函数
         /// </summary>
@@ -50,5 +54,7 @@ namespace IM.Core.Srver.Handler
         {
             context.Flush(); //将WriteAsync写入的数据流缓存发送出去
         }
+
+    
     }
 }

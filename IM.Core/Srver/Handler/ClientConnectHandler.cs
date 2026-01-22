@@ -3,6 +3,7 @@ using DotNetty.Handlers.Timeout;
 using DotNetty.Transport.Channels;
 using IM.Core.Client;
 using IM.Core.Helper;
+using IM.Core.Protobuf;
 using IMChat;
 using System;
 using System.Collections.Generic;
@@ -73,8 +74,10 @@ namespace IM.Core.Srver.Handler
                 //All
                 case IdleState.AllIdle:
                     //发送心跳包
-                    byte[] messageBytes = ProtobufHelper.Serialize(new HeartBeat());
-                    context.WriteAndFlushAsync(Unpooled.CopiedBuffer(messageBytes));
+                    //byte[] messageBytes = ProtobufHelper.Serialize(new Heartbeat());
+                    //context.WriteAndFlushAsync(Unpooled.CopiedBuffer(messageBytes));
+                    var packet = ImPacketBuilder.BuildHeartbeat();
+                     context.WriteAndFlushAsync(packet);
                     break;
             }
         }

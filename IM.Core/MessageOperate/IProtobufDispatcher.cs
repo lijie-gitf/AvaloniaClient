@@ -1,3 +1,4 @@
+using IM.Core.Protobuf;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +12,7 @@ namespace IM.Core.MessageOperate
     /// </summary>
     public interface IProtobufDispatcher
     {
-        void SendMessage(byte[] data);
+        void SendMessage(ImPacket packet);
     }
 
     public interface IServer

@@ -1,7 +1,9 @@
 using Avalonia.Controls.Notifications;
+using DryIoc;
 using Google.Protobuf;
 using IM.Core.Client;
 using IM.Core.Events;
+using IM.Core.Protobuf;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +24,7 @@ namespace IM.Core.Helper
 
         }
 
-        public async Task<bool> SendMessage(IMessage message)
+        public async Task<bool> SendMessage(ImPacket request)
         {
             if (!client.IsConnected || client.Channel == null)
             {
@@ -36,7 +38,7 @@ namespace IM.Core.Helper
 
             try
             {
-                await client.Channel.WriteAndFlushProtobufAsync(message);
+                await client.Channel.WriteAndFlushAsync(request);
                 return true;
             }
             catch
@@ -51,7 +53,7 @@ namespace IM.Core.Helper
         /// <typeparam name="T"></typeparam>
         /// <param name="message"></param>
         /// <returns></returns>
-        public async Task<T?> SendMessageWithResponse<T>(IMessage message) where T : IMessage
+        public async Task<T?> SendMessageWithResponse<T>(ImPacket request) where T : IMessage
         {
             DateTime startTime = DateTime.Now;
             // 1. 创建 TaskCompletionSource
@@ -72,7 +74,7 @@ namespace IM.Core.Helper
             try
             {
                 //3、 发送消息
-                await client.Channel.WriteAndFlushProtobufAsync(message);
+                await client.Channel.WriteAndFlushAsync(request);
 
                 // 4. 等待响应（异步挂起）
                 Task wait = Task.Delay(TimeSpan.FromSeconds(8));
@@ -106,7 +108,7 @@ namespace IM.Core.Helper
             }
         }
 
-        public async Task<T?> SendMessageWithResponse<T>(IMessage message, TimeSpan MaxTime,
+        public async Task<T?> SendMessageWithResponse<T>(ImPacket request, TimeSpan MaxTime,
             CancellationTokenSource? cancellationTokenSource = null) where T : IMessage
         {
             TaskCompletionSource<T> taskCompletionSource =
@@ -130,7 +132,7 @@ namespace IM.Core.Helper
             try
             {
                 // 发送消息
-                await client.Channel.WriteAndFlushProtobufAsync(message);
+                await client.Channel.WriteAndFlushAsync(request);
 
                 Task wait = Task.Delay(MaxTime);
                 var task = await Task.WhenAny(taskCompletionSource.Task, wait);

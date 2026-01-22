@@ -5,6 +5,7 @@ using DotNetty.Transport.Channels;
 using DotNetty.Transport.Channels.Sockets;
 using Example;
 using IM.Core.Events;
+using IM.Core.Protobuf;
 using IM.Core.Srver.Handler;
 using Prism.Events;
 using System;
@@ -86,13 +87,13 @@ namespace IM.Core.Client
                     .Handler(new ActionChannelInitializer<ISocketChannel>(channel =>
                     {
                         IChannelPipeline pipeline = channel.Pipeline;
-                        pipeline.AddLast("framing-enc",
-                            new LengthFieldPrepender(2));//二进制编码器
-                        pipeline.AddLast("framing-dec", new LengthFieldBasedFrameDecoder(
-                            65535,
-                            0, 2,
-                            0, 2));//二进制解码器
-                        pipeline.AddLast(new IdleStateHandler(0, 0, reconnectConfig.Item3));
+                        // 2. 自定义解码器：将字节流解析为ImPacket对象
+                        pipeline.AddLast("packetDecoder", new ImPacketDecoder());
+
+                        // ========== 出站流程 (编码) ==========
+                        // 1. 自定义编码器：将ImPacket对象编码为字节流
+                        pipeline.AddLast("packetEncoder", new ImPacketEncoder());
+                        pipeline.AddLast(new IdleStateHandler(0, 0, reconnectConfig.Item3));//读空闲，写空闲，全空闲
 
                         if (channels == null) return;
                         foreach (var type in channels)
@@ -172,9 +173,9 @@ namespace IM.Core.Client
         /// <returns></returns>
         private (int, int, int) GetReconnect()
         {
-            int connectTime =2;
-            int reconnectTime = 5;
-            int allIdleTime = 200;
+            int connectTime =2; 
+            int reconnectTime = 5; 
+            int allIdleTime = 60;//心跳检查间隔时间 
             return (connectTime, reconnectTime, allIdleTime);
         }
 
