@@ -24,5 +24,6 @@ namespace AvaloniaClinet.Model
         /// 是否选中文件页面
         /// </summary>
         public bool IsFilePage { get; set; }
+
     }
 }

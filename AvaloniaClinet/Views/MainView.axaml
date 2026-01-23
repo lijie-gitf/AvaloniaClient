@@ -36,7 +36,7 @@
 
 	</UserControl.Styles>
 
-	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding GlobalState.MainViewBorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="#CBCBCD" BorderThickness="1,1,1,1">
+	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding GlobalState.MainViewBorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="#878787" BorderThickness="1,1,1,1">
 
 		<!--最左边蓝色边框-->
 		<Grid ColumnDefinitions="65,*">
@@ -135,7 +135,7 @@
 												  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
 												  ImageHeight="24"
 												  ImageWidth="24"
-												  IsSelected="{Binding  PageState.IsFilePage}"
+												  IsSelected="False"
 												  Title="设置"
 												  Width="48" Height="48"
 												  >

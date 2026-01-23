@@ -37,4 +37,23 @@ public partial class TextMessageView : UserControl
         if (DataContext is TextMessageViewModel vm)
             vm.IstVisibleTimestamp = true;
     }
+    /// <summary>
+    /// 页面离开
+    /// </summary>
+    /// <param name="e"></param>
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+      
+    }
+
+    /// <summary>
+    /// 页面加载
+    /// </summary>
+    /// <param name="e"></param>
+    protected override void OnUnloaded(RoutedEventArgs e)
+    {
+        base.OnUnloaded(e);
+
+    }
 }
