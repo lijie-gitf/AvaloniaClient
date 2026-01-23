@@ -30,24 +30,28 @@ public partial class MainWindow : Window
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         var _mainWindowModel = this.DataContext as MainWindowModel;
-        if (_mainWindowModel != null && _mainWindowModel.CurrentPage is LoginViewModel)
+        if (e.Source is Border)
         {
-            this.BeginMoveDrag(e);
-        }
-        else if (_mainWindowModel != null && _mainWindowModel.CurrentPage is MainViewModel)
-        {
-            if (e.Source is Border)
+            var border = (Border)e.Source;
+            if (border.Name == "manViewBorder" || border.Name == "leftBorder")
             {
-                var border = (Border)e.Source;
-                if (border.Name == "manViewBorder" || border.Name == "leftBorder")
-                {
-                    this.BeginMoveDrag(e);
-                }
+                this.BeginMoveDrag(e);
             }
-            //var manViewBorder = this.FindControlInPage<Border>("manViewBorder");
-            //var leftBorder = this.FindControlInPage<Border>("leftBorder");
-            //this.BeginMoveDrag(e);
+            else{
+                this.BeginMoveDrag(e);
+            }
         }
+        //if (_mainWindowModel != null && _mainWindowModel.CurrentPage is LoginViewModel)
+        //{
+        //    this.BeginMoveDrag(e);
+        //}
+        //else if (_mainWindowModel != null && _mainWindowModel.CurrentPage is MainViewModel)
+        //{
+   
+        //    //var manViewBorder = this.FindControlInPage<Border>("manViewBorder");
+        //    //var leftBorder = this.FindControlInPage<Border>("leftBorder");
+        //    //this.BeginMoveDrag(e);
+        //}
 
         //var point = e.GetCurrentPoint(this);
         //var mainView = this.FindControl<UserControl>("MainView");
