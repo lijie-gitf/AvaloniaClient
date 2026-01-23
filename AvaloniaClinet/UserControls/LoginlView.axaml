@@ -1,11 +1,13 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="using:AvaloniaClinet"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="600"
              xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
              xmlns:views="clr-namespace:AvaloniaClinet"
+			 Width="300"
+			 Height="500"
              x:Class="AvaloniaClinet.LoginlView">
     <UserControl.Resources>
 		<local:BorderMarginConverter x:Key="BorderMarginConverter"/>
