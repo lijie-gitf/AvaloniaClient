@@ -31,6 +31,7 @@ namespace AvaloniaClinet.Service
 
         public ViewModelBase NavigateTo<T>() where T : ViewModelBase
         {
+            var name = typeof(T).Name;
             var viewModel = _serviceProvider.Resolve<T>();
             return viewModel;
         }
