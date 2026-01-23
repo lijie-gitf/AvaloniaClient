@@ -1,5 +1,6 @@
 using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
+using Prism.Ioc;
 using System;
 
 namespace AvaloniaClinet.Service
@@ -16,9 +17,9 @@ namespace AvaloniaClinet.Service
     {
 
 
-        private readonly IServiceProvider _serviceProvider;
+        private readonly IContainerProvider _serviceProvider;
 
-        public NavigationService(IServiceProvider serviceProvider)
+        public NavigationService(IContainerProvider serviceProvider)
         {
             _serviceProvider = serviceProvider;
         }
@@ -30,13 +31,13 @@ namespace AvaloniaClinet.Service
 
         public ViewModelBase NavigateTo<T>() where T : ViewModelBase
         {
-            var viewModel = _serviceProvider.GetRequiredService<T>();
+            var viewModel = _serviceProvider.Resolve<T>();
             return viewModel;
         }
 
         public ViewModelBase NavigateTo(Type type) 
         {
-            var viewModel = _serviceProvider.GetRequiredService(type);
+            var viewModel = _serviceProvider.Resolve(type);
             return viewModel as ViewModelBase;
         }
     }
