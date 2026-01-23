@@ -16,7 +16,7 @@ public class MainViewModel : ViewModelBase
 {
 
 
-
+    public GlobalState GlobalState => GlobalState.Instance;
     public int _count;
     public int Count
     {
@@ -24,19 +24,7 @@ public class MainViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _count, value);
     }
 
-    public CornerRadius _borderCornerRadius = new CornerRadius(10, 10, 10, 10);
-    public CornerRadius BorderCornerRadius
-    {
-        get => _borderCornerRadius;
-        set => this.RaiseAndSetIfChanged(ref _borderCornerRadius, value);
-    }
-
-    public CornerRadius _rightBorderCornerRadius = new CornerRadius(10, 0, 0, 10);
-    public CornerRadius RightBorderCornerRadius
-    {
-        get => _rightBorderCornerRadius;
-        set => this.RaiseAndSetIfChanged(ref _rightBorderCornerRadius, value);
-    }
+ 
     public string _sendMessage;
     public string SendMessage
     {
