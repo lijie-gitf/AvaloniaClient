@@ -2,6 +2,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using AvaloniaClinet.ViewModels;
+using AvaloniaClinet.Views;
+using Prism.Ioc;
 
 namespace AvaloniaClinet;
 
@@ -12,7 +14,21 @@ public partial class TopBorderControlView : UserControl
         InitializeComponent();
 
     }
-
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+        var mainWindow = this.VisualRoot as Window;
+        if (mainWindow is MainWindow window)
+        {
+            if (window.navigateContent.Content is LoginlView)
+            {
+                this.MaximizeButton.IsVisible = false;
+            }
+            else {
+                this.MaximizeButton.IsVisible = true;
+            }
+        }
+    }
     private void ToggleMaximizeWindow(object sender, RoutedEventArgs e)
     {
         var window = this.VisualRoot as Window;
@@ -25,55 +41,95 @@ public partial class TopBorderControlView : UserControl
 
 
             var vm = window.DataContext as ViewModelBase;
+            var navigateView = ((MainWindow)window).navigateContent.Content;
 
-            switch (vm)
+            switch (navigateView)
             {
-                case MainWindowModel manWindowmodel:
-
-             
-                     if (manWindowmodel.CurrentPage is MainViewModel mainviewModel)
+                case MainView:
+                    GlobalState.UpdateMainViewBorderCornerRadius(window.WindowState);
+                    break;
+                default:
+                    var model = ((Control)navigateView).DataContext;
+                    if (model is ViewModelBase mainviewModel)
                     {
                         switch (window.WindowState)
                         {
                             case WindowState.Maximized:
                                 mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-                                mainviewModel.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+
                                 break;
                             default:
                                 mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
-                                mainviewModel.RightBorderCornerRadius = new CornerRadius(10, 0, 0, 10);
-                                break;
-                        }
-                    }
-                    else if(manWindowmodel.CurrentPage is ViewModelBase pageModel)
-                    {
-                      
-                        switch (window.WindowState)
-                        {
-                            case WindowState.Maximized:
-                                pageModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-
-                                break;
-                            default:
-                                pageModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
                                 break;
                         }
                     }
                     break;
-                case SettingsWindowModel setting:
-                    switch (window.WindowState)
-                    {
-                        case WindowState.Maximized:
-                            vm.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-
-                            break;
-                        default:
-                            vm.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
-                            break;
-                    }
-                    break;
-
             }
+       
+
+           
+            //switch (vm)
+            //{
+               
+            //    case MainWindowModel manWindowmodel:
+            //        switch (window.WindowState)
+            //        {
+            //            case WindowState.Maximized:
+
+                            
+            //                mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+            //                mainviewModel.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+            //                break;
+            //            default:
+
+            //                mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+            //                mainviewModel.RightBorderCornerRadius = new CornerRadius(10, 0, 0, 10);
+            //                break;
+            //        }
+
+            //        //if (manWindowmodel.CurrentPage is MainViewModel mainviewModel)
+            //        //{
+            //        //    switch (window.WindowState)
+            //        //    {
+            //        //        case WindowState.Maximized:
+            //        //            mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+            //        //            mainviewModel.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+            //        //            break;
+            //        //        default:
+            //        //            mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+            //        //            mainviewModel.RightBorderCornerRadius = new CornerRadius(10, 0, 0, 10);
+            //        //            break;
+            //        //    }
+            //        //}
+            //        //else if(manWindowmodel.CurrentPage is ViewModelBase pageModel)
+            //        //{
+                      
+            //        //    switch (window.WindowState)
+            //        //    {
+            //        //        case WindowState.Maximized:
+            //        //            pageModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+
+            //        //            break;
+            //        //        default:
+            //        //            pageModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+            //        //            break;
+            //        //    }
+            //        //}
+            //        break;
+            //    case SettingsWindowModel setting:
+            //        switch (window.WindowState)
+            //        {
+            //            case WindowState.Maximized:
+            //                vm.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+
+            //                break;
+            //            default:
+            //                vm.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+            //                break;
+            //        }
+            //        break;
+
+            //}
 
 
         }
