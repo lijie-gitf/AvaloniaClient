@@ -5,8 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="clr-namespace:AvaloniaClinet.Views"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        Width="940"
-        Height="700"
+		 xmlns:prism="http://prismlibrary.com/"
+  			   Width="985"
+             Height="670"
         x:Class="AvaloniaClinet.Views.MainWindow"
         Icon="/Assets/avalonia-logo.ico"
          x:DataType="vm:MainWindowModel"
@@ -20,6 +21,6 @@
 				 to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
 				 <vm:MainWindowModel />
 			 </Design.DataContext>
-       <ContentControl Content="{Binding CurrentPage}" Name="navigateContent" />
+       <ContentControl prism:RegionManager.RegionName="MainRegionContent" Name="navigateContent" />
         <!--<views:MainView Name="MainView"/>-->
 </Window>
