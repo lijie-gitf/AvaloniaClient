@@ -23,6 +23,7 @@ using Microsoft.Win32;
 using Prism.DryIoc;
 using Prism.Ioc;
 using Prism.Modularity;
+using Prism.Mvvm;
 using Prism.Navigation.Regions;
 using SqlSugar;
 using System;
@@ -45,11 +46,18 @@ public partial class App : PrismApplication
     protected override void OnInitialized()
     {
         base.OnInitialized();
+        var regionManager = Container.Resolve<IRegionManager>();
+        //主窗口区域默认注册为登录
+        var log= Container.Resolve<LoginlView>();
+
         var vm = Container.Resolve<MainWindowModel>();
-        var logVm = Container.Resolve<LoginViewModel>();
-        vm.CurrentPage = logVm;
+        //var logVm = Container.Resolve<LoginViewModel>();
+        //vm.CurrentPage = logVm;
         var mainWindow= Container.Resolve<MainWindow>();
-        mainWindow.DataContext = vm;
+
+        //mainWindow.DataContext = vm;
+
+        regionManager.RegisterViewWithRegion("MainRegionContent", nameof(LoginlView));
     }
 
     protected override void InitializeShell(AvaloniaObject shell)
@@ -64,24 +72,12 @@ public partial class App : PrismApplication
             var vm = Container.Resolve<MainWindowModel>();
             desktop.MainWindow = (Window)shell;
             desktop.MainWindow.DataContext = vm;
+            
         }
     }
-    //public override void OnFrameworkInitializationCompleted()
-    //{
-    //    MapViewModelSetting();
-    //    if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-    //    {
-    //        desktop.MainWindow = Container.Resolve<MainWindow>();
-    //        var vm = Container.Resolve<MainWindowModel>();
-    //        var logVm = Container.Resolve<LoginViewModel>();
-    //        vm.CurrentPage = logVm;
-    //        desktop.MainWindow.DataContext = vm;
 
-
-    //    }
-    //}
     /// <summary>
-    /// 设置model和view的关系
+    /// 设置model和view的关系，以数据驱动的视图映射写在这里
     /// </summary>
     private void MapViewModelSetting()
     {
@@ -94,55 +90,7 @@ public partial class App : PrismApplication
         MapViewModel.AddMapViewMode(typeof(AccountStorageViewModel), typeof(AccountStorageView));
 
     }
-    //public override void OnFrameworkInitializationCompleted()
-    //{
-    //    BindingPlugins.DataValidators.RemoveAt(0);
-    //    MapViewModelSetting();
-    //    var collection = new ServiceCollection();
-    //    collection.AddViewModel().AddView().AddService().AddDbService();
-
-    //    ServiceProvider = collection.BuildServiceProvider();
-    //    var vm = ServiceProvider.GetRequiredService<MainWindowModel>();
-    //    var logVm = ServiceProvider.GetRequiredService<LoginViewModel>();
-
-    //    if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-    //    {
-    //        //程序启时动执行一次就行,设置雪花id
-    //        SnowFlakeSingle.WorkId = 1; //从配置文件读取一定要不一样
-    //        vm.CurrentPage = logVm;//设置为登录页面
-
-    //        desktop.MainWindow = new MainWindow
-    //        {
-
-
-
-    //            DataContext = vm
-    //        };
-
-    //        //desktop.MainWindow = new LoginWindow
-    //        //{
-
-
-    //        //    DataContext = vm
-    //        //};
-
-
-    //    }
-    //    else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
-    //    {
-    //        //程序启时动执行一次就行,设置雪花id
-    //        SnowFlakeSingle.WorkId = 1; //从配置文件读取一定要不一样
-    //        //SnowFlakeSingle.DatacenterId = 1; // 设置DatacenterId，取值范围0-31
-    //        singleViewPlatform.MainView = new MainView()//主视图构造函数不能依赖注入，编译器会提示异常，但是能正常运行，不知道咋回事
-    //        {
-    //            DataContext = vm
-    //        };
-
-    //    }
-
-    //    base.OnFrameworkInitializationCompleted();
-
-    //}
+  
 
     /// <summary>
     /// 添加模块
@@ -174,7 +122,7 @@ public partial class App : PrismApplication
 
         containerRegistry.RegisterSingleton<UserChatControlView>();//用户会话视图用单例
 
-
+        containerRegistry.RegisterSingleton<MainView>();
         containerRegistry.Register<ChatControlView>();//聊天视图模型瞬时，共享一个页面，虚拟号列表在大数据量快速切换下会崩溃
 
         containerRegistry.Register<SettingsWindow>();//设置页面用瞬时
@@ -286,7 +234,20 @@ public partial class App : PrismApplication
 
         #endregion
 
+        #region  导航页面注入
+        containerRegistry.RegisterForNavigation<MainView, MainViewModel>(nameof(MainView));
+        containerRegistry.RegisterForNavigation<LoginlView, LoginViewModel>(nameof(LoginlView));
+        #endregion
 
+
+    }
+
+    protected override void ConfigureViewModelLocator()
+    {
+        base.ConfigureViewModelLocator();
+
+        //自定义映射view-model,RegisterViewWithRegion使用，如果命名不按规则来就要映射
+        ViewModelLocationProvider.Register<LoginlView, LoginViewModel>();
     }
 
 
