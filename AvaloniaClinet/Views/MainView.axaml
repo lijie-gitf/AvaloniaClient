@@ -7,6 +7,7 @@
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
 			 mc:Ignorable="d" d:DesignWidth="940" d:DesignHeight="700"
+
 			 x:Class="AvaloniaClinet.Views.MainView"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
 			 >
@@ -35,12 +36,12 @@
 
 	</UserControl.Styles>
 
-	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding BorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="#CBCBCD" BorderThickness="1,1,1,1">
+	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding GlobalState.MainViewBorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="#CBCBCD" BorderThickness="1,1,1,1">
 
 		<!--最左边蓝色边框-->
 		<Grid ColumnDefinitions="65,*">
 
-			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="{Binding RightBorderCornerRadius}" Background="#2975CC">
+			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="{Binding GlobalState.MainViewRightBorderCornerRadius}" Background="#2975CC">
 				<Grid RowDefinitions="65,* Auto">
 					<StackPanel Grid.Row="0" Orientation="Vertical" Spacing="20">
 						<Image Classes="im1" Width="40" Height="40" Source="/Assets/avalonia-logo.ico" Margin="0,20,0,0" Tapped="Image_Tapped">
