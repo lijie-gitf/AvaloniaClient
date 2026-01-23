@@ -27,12 +27,12 @@ public partial class MainView : UserControl
     {
         base.OnLoaded(e);
         var window = this.GetVisualRoot() as Window;
-        if (window.WindowState == WindowState.Maximized)
-        {
-            var dataContext = this.DataContext as MainViewModel;
-            dataContext.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-            dataContext.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-        }
+        //if (window.WindowState == WindowState.Maximized)
+        //{
+        //    var dataContext = this.DataContext as MainViewModel;
+        //    dataContext.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+        //    dataContext.RightBorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+        //}
     }
 
     private void Image_Tapped(object sender, TappedEventArgs e)
