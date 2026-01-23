@@ -2,12 +2,14 @@ using Avalonia;
 using AvaloniaClinet.Maps;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
+using AvaloniaClinet.Views;
 using IM.Application.IServices;
 using IM.Application.Services;
 using IM.Core.Client;
 using IM.Model.Entity;
 using Microsoft.Extensions.DependencyInjection;
 using Prism.Ioc;
+using Prism.Navigation.Regions;
 using ReactiveUI;
 using SqlSugar;
 using System;
@@ -108,21 +110,16 @@ namespace AvaloniaClinet.ViewModels
         //导航
         readonly INavigationService _navigationService;
 
-        /// <summary>
-        /// 主窗口对应的模型
-        /// </summary>
-        readonly MainWindowModel _mainWindow;
 
         readonly IUserAccountService _userAccountService;
 
 
-
-        public LoginViewModel(INavigationService navigationService, MainWindowModel mainWindow, IUserAccountService userAccountService)
+        readonly IRegionManager _regionManager;
+        public LoginViewModel(INavigationService navigationService,  IUserAccountService userAccountService, IRegionManager regionManager)
         {
             _navigationService = navigationService;
-            _mainWindow = mainWindow;
             _userAccountService= userAccountService;
-
+            _regionManager= regionManager;
               // 创建 Observable 来监听相关属性的变化
               var canLoginObservable = this.WhenAnyValue(
                 x => x.UserAccount,
@@ -201,7 +198,8 @@ namespace AvaloniaClinet.ViewModels
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Test>();//建表
                     db.AsTenant().GetConnection("Message").CodeFirst.InitTables<Messages>();//建表
                 }
-                _mainWindow.CurrentPage = _navigationService.NavigateTo<MainViewModel>();
+                _regionManager.RequestNavigate("MainRegionContent", nameof(MainView));//导航到主区域
+                //_mainWindow.CurrentPage = _navigationService.NavigateTo<MainViewModel>();
                 IsLoadError = false;
                 Loading = false;
 
