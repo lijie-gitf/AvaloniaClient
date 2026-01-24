@@ -24,8 +24,8 @@ namespace AvaloniaClinet.ViewModels
         /// <summary>
         /// 选中的会话
         /// </summary>
-        private long _selectIndex;
-        public long SelectIndex
+        private long? _selectIndex;
+        public long? SelectIndex
         {
             get => _selectIndex;
 
