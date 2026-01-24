@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -33,10 +34,11 @@ public partial class UserChatControlView : UserControl
         this.AttachedToVisualTree += OnAttachedToVisualTree;
         _chatControlView = this.FindControl<ChatControlView>("ChatControlView");
         InitSessionsTestData();
-
+      
 
 
     }
+  
     public void SetChatView(Control control)
     {
         _chatControlView = (ChatControlView)control;
@@ -67,13 +69,13 @@ public partial class UserChatControlView : UserControl
     private async void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         var data = this.DataContext as UserChatControlViewModel;
-      
 
+        _userChatControlViewModel = this.DataContext as UserChatControlViewModel;
         var selectedItem = (sender as ListBox)?.SelectedItem as ConversationListViewModel;
         if (selectedItem != null)
         {
             
-            _userChatControlViewModel = this.DataContext as UserChatControlViewModel;
+         
             var session = keyValuePairs[selectedItem.UserId];
             if (_userChatControlViewModel.ChatViewModel.CurrentSession == null)
             {

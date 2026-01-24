@@ -18,6 +18,7 @@ namespace AvaloniaClinet.Manager
 
         public UserInfoDto UserInfo { get; set; }
 
+
         /// <summary>
         /// 单聊消息
         /// </summary>

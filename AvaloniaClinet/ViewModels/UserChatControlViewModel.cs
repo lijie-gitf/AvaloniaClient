@@ -1,4 +1,5 @@
 using AvaloniaClinet.Service;
+using Oracle.ManagedDataAccess.Types;
 using ReactiveUI;
 using System;
 using System.Collections.ObjectModel;
@@ -21,6 +22,17 @@ namespace AvaloniaClinet.ViewModels
         }
 
         /// <summary>
+        /// 选中的会话
+        /// </summary>
+        private long _selectIndex;
+        public long SelectIndex
+        {
+            get => _selectIndex;
+
+            set => this.RaiseAndSetIfChanged(ref _selectIndex, value);
+
+        }
+        /// <summary>
         /// 会话列表集合
         /// </summary>
         public ObservableCollection<ConversationListViewModel> ConversationsMessages { get; } = new ObservableCollection<ConversationListViewModel>();
@@ -32,6 +44,7 @@ namespace AvaloniaClinet.ViewModels
 
         public ChatViewModel ChatViewModel => _chatViewModel;
 
+      
 
         public UserChatControlViewModel(INavigationService navigationService, ChatViewModel chatViewModel)
         {
