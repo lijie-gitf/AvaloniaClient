@@ -26,10 +26,12 @@
 					<SolidColorBrush Color="White" Opacity="0"></SolidColorBrush>
 				</Setter.Value>
 			</Setter>
+
 	    </Style>
-		
+	
 	</Application.Styles>
 	<Application.Resources>
+	    <converters:MainWindowWidthConverter x:Key="MainWindowWidthConverter"/>
 		<converters:SelfMessageAlignmentConverter x:Key="SelfMessageAlignmentConverter"/>
 		<converters:SelfMessageBackgroundConverter x:Key="SelfMessageBackgroundConverter"/>
 		<converters:SelfMessageForegroundConverter x:Key="SelfMessageForegroundConverter"/>

@@ -1,0 +1,79 @@
+﻿using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Threading;
+using AvaloniaClinet.Views;
+using Prism.Ioc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AvaloniaClinet.Common
+{
+    public static class TranslateWindowHelper
+    {
+        public static void TranslateToMainWindow()
+        {
+            Dispatcher.UIThread.Invoke(() =>
+            {
+                // 跳转到主界面
+                if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
+                {
+                    var windows = desktopLifetime.Windows.ToList();
+                    var window = App.Current.Container.Resolve<MainWindow>();
+                    desktopLifetime.MainWindow = window;
+
+                    window.Show();
+
+                    foreach (var w in windows)
+                    {
+                        w.Close();
+                        if (w is IDisposable disposable)
+                            disposable.Dispose();
+                    }
+                }
+            });
+        }
+
+        public static async Task TranslateToLoginWindow()
+        {
+            await Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
+                {
+                    var windows = desktopLifetime.Windows.ToList();
+                    var window = App.Current.Container.Resolve<LoginWindow>();
+                    desktopLifetime.MainWindow = window;
+
+                    window.Show();
+
+                    foreach (var wd in windows)
+                    {
+                        wd.Close();
+
+                        if (wd is IDisposable disposable)
+                            disposable.Dispose();
+                    }
+                }
+            });
+        }
+
+        public static void ActivateMainWindow()
+        {
+            if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            {
+                desktop.MainWindow?.Activate();
+                desktop.MainWindow?.FocusManager.ClearFocus();
+            }
+        }
+
+        public static void CloseAllDialog()
+        {
+            if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            {
+              
+            }
+        }
+    }
+}

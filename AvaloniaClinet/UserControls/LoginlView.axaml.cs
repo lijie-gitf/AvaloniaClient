@@ -7,5 +7,6 @@ public partial class LoginlView : UserControl
     public LoginlView()
     {
         InitializeComponent();
+
     }
 }

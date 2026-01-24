@@ -4,30 +4,69 @@
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
-             xmlns:vm="using:AvaloniaClinet.ViewModels"
+			 xmlns:vm="using:AvaloniaClinet.ViewModels"
 			 x:Class="AvaloniaClinet.TopBorderControlView">
 	<!--顶部标题-->
 	<Border DockPanel.Dock="Top"   x:Name="topPanel" Height="50">
 		<StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Top">
-		
-			<Button x:Name="MinimizeButton" 
-                        Classes="TitleBarButton"
-                        Content="─"
-                        ToolTip.Tip="最小化"
-						 Click="ToggleMinWindow"
-                       />
-			 <Button x:Name="MaximizeButton" 
-                        Classes="TitleBarButton"
-                        Content="□"
-						 Click="ToggleMaximizeWindow"
-                        ToolTip.Tip="最大化"
-                       />
-			<Button x:Name="CloseButton" 
-                        Classes="TitleBarButton,CloseButton"
-                        Content="×"
-						Click="CloseWindow"
-                        ToolTip.Tip="关闭"
-                       />
+
+			<Button x:Name="MinimizeButton"
+					Background="Transparent" BorderThickness="0"
+					Classes="TitleBarButton"
+
+					ToolTip.Tip="最小化"
+					Click="ToggleMinWindow"
+					>
+				<Path Data="M0,8 H16"
+					  Stroke="Gray"
+					  StrokeThickness="1"
+					  HorizontalAlignment="Center"
+					  VerticalAlignment="Center"/>
+			</Button>
+			<Button x:Name="MaximizeButton"
+					Classes="TitleBarButton"
+					Background="Transparent" BorderThickness="0"
+
+					Click="ToggleMaximizeWindow"
+					ToolTip.Tip="最大化"
+					>
+				<Path Data="M2,2 H12 V12 H2 Z"
+					  Stroke="Gray"
+					  StrokeThickness="1"
+					  HorizontalAlignment="Center"
+					  VerticalAlignment="Center"/>
+			</Button>
+			<Button x:Name="RestoreButton"
+					Classes="TitleBarButton,RestoreButton"
+					Background="Transparent" BorderThickness="0"
+
+					Click="ToggleMaximizeWindow"
+					ToolTip.Tip="还原"
+					>
+				<Canvas Width="16" Height="16">
+					<!-- 外层方框（偏移） -->
+					<Path Data="M3,3 H11 V11 H3 Z"
+						  Stroke="Gray"
+						  StrokeThickness="1"/>
+					<!-- 内层方框（正常位置） -->
+					<Path Data="M5,5 H13 V13 H5 Z"
+						  Stroke="Gray"
+						  StrokeThickness="1"/>
+				</Canvas>
+			</Button>
+			<Button x:Name="CloseButton"
+					Classes="TitleBarButton,CloseButton"
+					Background="Transparent" BorderThickness="0"
+
+					Click="CloseWindow"
+					ToolTip.Tip="关闭"
+					>
+				<Path Data="M4,4 L12,12 M12,4 L4,12"
+					  Stroke="Gray"
+					  StrokeThickness="1"
+					  HorizontalAlignment="Center"
+					  VerticalAlignment="Center"/>
+			</Button>
 		</StackPanel>
 	</Border>
 </UserControl>

@@ -1,4 +1,5 @@
 using Avalonia;
+using AvaloniaClinet.Common;
 using AvaloniaClinet.Maps;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
@@ -198,7 +199,8 @@ namespace AvaloniaClinet.ViewModels
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Test>();//建表
                     db.AsTenant().GetConnection("Message").CodeFirst.InitTables<Messages>();//建表
                 }
-                _regionManager.RequestNavigate("MainRegionContent", nameof(MainView));//导航到主区域
+                TranslateWindowHelper.TranslateToMainWindow();
+              
                 //_mainWindow.CurrentPage = _navigationService.NavigateTo<MainViewModel>();
                 IsLoadError = false;
                 Loading = false;

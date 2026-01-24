@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
+using AvaloniaClinet.Common;
 using AvaloniaClinet.Const;
 using AvaloniaClinet.Extensions;
 using AvaloniaClinet.Manager;
@@ -57,7 +58,8 @@ public partial class App : PrismApplication
 
         //mainWindow.DataContext = vm;
 
-        regionManager.RegisterViewWithRegion("MainRegionContent", nameof(LoginlView));
+        regionManager.RegisterViewWithRegion(RegionNames.LoginRegion, nameof(LoginlView));
+        regionManager.RegisterViewWithRegion(RegionNames.MainRegion, nameof(MainView));
     }
 
     protected override void InitializeShell(AvaloniaObject shell)
@@ -69,10 +71,11 @@ public partial class App : PrismApplication
         {
 
 
-            var vm = Container.Resolve<MainWindowModel>();
+            var vm = Container.Resolve<LoginWindowModel>();
             desktop.MainWindow = (Window)shell;
+         
             desktop.MainWindow.DataContext = vm;
-            
+           
         }
     }
 
@@ -135,6 +138,7 @@ public partial class App : PrismApplication
         containerRegistry.Register<LoginlView>();
         containerRegistry.Register<TextMessageView>();
         containerRegistry.Register<TopBorderControlView>();
+        containerRegistry.RegisterSingleton<LoginWindow>();
         
         #endregion
 
@@ -142,6 +146,7 @@ public partial class App : PrismApplication
         //主窗体model注入,单例
         containerRegistry.RegisterSingleton<MainWindowModel>();
         containerRegistry.Register<Page1Model>();
+        containerRegistry.Register<LoginWindowModel>();
 
         containerRegistry.Register<Page1Mode2>();
 
@@ -248,6 +253,7 @@ public partial class App : PrismApplication
 
         //自定义映射view-model,RegisterViewWithRegion使用，如果命名不按规则来就要映射
         ViewModelLocationProvider.Register<LoginlView, LoginViewModel>();
+        ViewModelLocationProvider.Register<LoginWindow, LoginWindowModel>();
     }
 
 
@@ -259,7 +265,9 @@ public partial class App : PrismApplication
     protected override AvaloniaObject CreateShell()
     {
 
-        var mainWindow = base.Container.Resolve<MainWindow>();
+        var mainWindow = base.Container.Resolve<LoginWindow>();
         return mainWindow;
     }
+
+  
 }

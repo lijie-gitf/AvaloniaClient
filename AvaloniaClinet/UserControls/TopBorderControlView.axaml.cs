@@ -18,14 +18,22 @@ public partial class TopBorderControlView : UserControl
     {
         base.OnLoaded(e);
         var mainWindow = this.VisualRoot as Window;
-        if (mainWindow is MainWindow window)
+        if (mainWindow is LoginWindow window)
         {
-            if (window.navigateContent.Content is LoginlView)
+            this.MaximizeButton.IsVisible = false;
+            this.RestoreButton.IsVisible = false;
+
+        }
+        else {
+            if (mainWindow.WindowState == WindowState.Normal)
+            {
+                this.MaximizeButton.IsVisible = true;
+                this.RestoreButton.IsVisible = false;
+            }
+            else
             {
                 this.MaximizeButton.IsVisible = false;
-            }
-            else {
-                this.MaximizeButton.IsVisible = true;
+                this.RestoreButton.IsVisible = true;
             }
         }
     }
@@ -38,8 +46,16 @@ public partial class TopBorderControlView : UserControl
             window.WindowState = window.WindowState == WindowState.Maximized
                 ? WindowState.Normal
                 : WindowState.Maximized;
-
-
+            if (window.WindowState == WindowState.Normal)
+            {
+                this.MaximizeButton.IsVisible = true;
+                this.RestoreButton.IsVisible = false;
+            }
+            else {
+                this.MaximizeButton.IsVisible = false;
+                this.RestoreButton.IsVisible = true;
+            }
+          
             var vm = window.DataContext as ViewModelBase;
             var navigateView = ((MainWindow)window).navigateContent.Content;
 
@@ -140,6 +156,7 @@ public partial class TopBorderControlView : UserControl
         if (window != null)
         {
             window.WindowState = WindowState.Minimized;
+
         }
     }
     private void CloseWindow(object sender, RoutedEventArgs e)
