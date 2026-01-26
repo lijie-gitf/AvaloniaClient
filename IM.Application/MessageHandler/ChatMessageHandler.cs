@@ -1,9 +1,12 @@
 using Avalonia.Threading;
+using DotNetty.Common.Utilities;
 using DryIoc.ImTools;
+using Google.Protobuf.WellKnownTypes;
 using IM.Application.Data;
 using IM.Application.Dto;
 using IM.Application.IManager;
 using IM.Core.Events;
+using IM.Model.Entity;
 using IMChat;
 using System;
 using System.Collections.Generic;
@@ -32,8 +35,8 @@ namespace IM.Application.MessageHandler
         protected override void OnRegisterEvent(IEventAggregator eventAggregator)
         {
             //订阅好友消息事件
-            var token1 = eventAggregator.GetEvent<ResponseEvent<FriendChatMessage>>()
-                .Subscribe(d => ExecuteInScope(d, OnFriendChatMessage));
+            var token1 = eventAggregator.GetEvent<ResponseEvent<TextMessage>>()
+                .Subscribe(d => ExecuteInScope(d, TextChatMessage));
             _subscriptionTokens.Add(token1);//将订阅加入集合
 
             var token2= eventAggregator.GetEvent<ResponseEvent<HeartbeatAck>>()
@@ -47,21 +50,33 @@ namespace IM.Application.MessageHandler
         /// </summary>
         /// <param name="scopedprovider"></param>
         /// <param name="message"></param>
-        private async Task OnFriendChatMessage(IScopedProvider scopedprovider, FriendChatMessage chatMessage)
+        private async Task TextChatMessage(IScopedProvider scopedprovider, TextMessage chatMessage)
         {
             await _semaphoreSlim2.WaitAsync();
 
             //步骤1、存入数据库
 
             // 步骤2、生效消息Dto
+            var textDto = new TextMessageDto
+            {
 
+                SenderName= chatMessage.SenderName,
+                ReceiveUserId=chatMessage.ReceiverId,
+                Timestamp= DateTimeOffset.FromUnixTimeMilliseconds(chatMessage.Timestamp).DateTime,
+                SendUserId=chatMessage.SenderId,
+                Type= MessageType.ChatMs,
+                Content= chatMessage.Content
+            };
             //步骤3、处理图片，语音，文件等资源
 
-            //步骤4、生成消息Dto
+
 
             //步骤5，将生成的消息DTO加入到聊天列表，在UI线程处理，更新IU界面
-
-          
+            if (_userDtoManager.AddChatMessage != null)
+            {
+                _userDtoManager.AddChatMessage(textDto);
+            }
+            
 
             _semaphoreSlim2.Release();
         }
