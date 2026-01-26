@@ -21,6 +21,7 @@ enum MessageType {
   Login=3;
   LoginR=4;
   ChatMs=5;
+  MsAck=6;
 }
 
 // 心跳
@@ -34,10 +35,12 @@ message HeartbeatAck {
 
 // 登录
 message LoginRequest {
-    string User_Id = 1;
-    string Token = 2;
-    string Client_Version = 3;
-    string Device_Info = 4;
+    string UserAccount=1;
+    string Password=2;
+    string User_Id = 3;
+    string Token = 4;
+    string Client_Version = 5;
+    string Device_Info = 6;
 }
 
 message LoginResponse {
@@ -65,14 +68,18 @@ message ImageMessage {
   int32 Height = 3;
 }
 // 聊天消息
+// 聊天消息
 message TextMessage {
-    string Message_id = 1;
-    string Sender_id = 2;
-    string Receiver_id = 3;
-    string Content = 4;
-    int64 Timestamp = 5;
-    bool Is_group_message = 6;
+    int64 Conversation_Id=1;
+    string Message_id = 2;
+    string Sender_id = 3;
+    string Sender_Name=4;
+    string Receiver_id = 5;
+    string Content = 6;
+    int64 Timestamp = 7;
+    bool Is_group_message = 8;
 }
+
 
 // 消息确认
 message MessageAck {
