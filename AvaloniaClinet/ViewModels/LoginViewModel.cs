@@ -1,9 +1,11 @@
 using Avalonia;
 using AvaloniaClinet.Common;
+using AvaloniaClinet.Manager;
 using AvaloniaClinet.Maps;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
 using AvaloniaClinet.Views;
+using IM.Application.IManager;
 using IM.Application.IServices;
 using IM.Application.Services;
 using IM.Core.Client;
@@ -116,11 +118,14 @@ namespace AvaloniaClinet.ViewModels
 
 
         readonly IRegionManager _regionManager;
-        public LoginViewModel(INavigationService navigationService,  IUserAccountService userAccountService, IRegionManager regionManager)
+
+         readonly IUserManager _userManager;
+        public LoginViewModel(INavigationService navigationService,  IUserAccountService userAccountService, IRegionManager regionManager,IUserManager userManager)
         {
             _navigationService = navigationService;
             _userAccountService= userAccountService;
             _regionManager= regionManager;
+            _userManager= userManager;
               // 创建 Observable 来监听相关属性的变化
               var canLoginObservable = this.WhenAnyValue(
                 x => x.UserAccount,
@@ -199,6 +204,7 @@ namespace AvaloniaClinet.ViewModels
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Test>();//建表
                     db.AsTenant().GetConnection("Message").CodeFirst.InitTables<Messages>();//建表
                 }
+                _userManager.UserInfo=userInfoDto;
                 TranslateWindowHelper.TranslateToMainWindow();
               
                 //_mainWindow.CurrentPage = _navigationService.NavigateTo<MainViewModel>();
