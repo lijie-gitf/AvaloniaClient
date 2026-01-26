@@ -1,5 +1,6 @@
 using ReactiveUI;
 using System;
+using System.Collections.ObjectModel;
 using System.Reactive.Linq;
 
 namespace AvaloniaClinet.ViewModels
@@ -9,7 +10,12 @@ namespace AvaloniaClinet.ViewModels
     /// </summary>
     public class ConversationListViewModel : ViewModelBase
     {
+        /// <summary>
+        /// 会话id
+        /// </summary>
+        public long ConversationId { get; set; }
 
+  
         /// <summary>
         /// 头像
         /// </summary>
@@ -76,7 +82,15 @@ namespace AvaloniaClinet.ViewModels
             get => _userId;
             set => this.RaiseAndSetIfChanged(ref _userId, value);
         }
-
+        /// <summary>
+        /// 对应的会话
+        /// </summary>
+        private ChatSession _chatSession=new ChatSession();
+        public ChatSession ChatSession
+        {
+            get => _chatSession;
+            set => this.RaiseAndSetIfChanged(ref _chatSession, value);
+        }
 
         /// <summary>
         /// 是否有未读(计算属性)
