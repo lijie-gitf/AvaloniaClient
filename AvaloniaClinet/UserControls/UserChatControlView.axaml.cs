@@ -19,7 +19,7 @@ namespace AvaloniaClinet;
 
 public partial class UserChatControlView : UserControl
 {
-    private ListBox _conversationsListBox;
+
 
     Dictionary<long, ChatSession> keyValuePairs = new Dictionary<long, ChatSession>();//测试数据
     private ChatControlView _chatControlView;
@@ -32,8 +32,8 @@ public partial class UserChatControlView : UserControl
         InitializeComponent();
         _containerProvider = App.Current.Container;
         this.AttachedToVisualTree += OnAttachedToVisualTree;
-        _chatControlView = this.FindControl<ChatControlView>("ChatControlView");
-        InitSessionsTestData();
+        //_chatControlView = this.FindControl<ChatControlView>("ChatControlView");
+        //InitSessionsTestData();
       
 
 
@@ -47,7 +47,7 @@ public partial class UserChatControlView : UserControl
     private void OnAttachedToVisualTree(object sender, VisualTreeAttachmentEventArgs e)
     {
         // 找到消息列表框
-        _conversationsListBox = this.FindControl<ListBox>("ConversationsListBox");
+     
 
         if (DataContext is ChatViewModel viewModel)
         {
@@ -76,15 +76,19 @@ public partial class UserChatControlView : UserControl
         {
             
          
-            var session = keyValuePairs[selectedItem.UserId];
+            //var session = keyValuePairs[selectedItem.UserId];
             if (_userChatControlViewModel.ChatViewModel.CurrentSession == null)
             {
-                _userChatControlViewModel.ChatViewModel.CurrentSession = session;
+                _userChatControlViewModel.ChatViewModel.CurrentSession = selectedItem.ChatSession;
             }
             else {
                 var listBox = _chatControlView.listBox;
-                SaveHistorySessionState(_userChatControlViewModel.ChatViewModel.CurrentSession, listBox);
-                _userChatControlViewModel.ChatViewModel.CurrentSession = session;
+                if (_userChatControlViewModel.ChatViewModel.CurrentSession.Messages != null && _userChatControlViewModel.ChatViewModel.CurrentSession.Messages.Count > 0)
+                {
+                    SaveHistorySessionState(_userChatControlViewModel.ChatViewModel.CurrentSession, listBox);
+                }
+           
+                _userChatControlViewModel.ChatViewModel.CurrentSession = selectedItem.ChatSession;
             }
             if (data.CurrentPage != null)
             {
