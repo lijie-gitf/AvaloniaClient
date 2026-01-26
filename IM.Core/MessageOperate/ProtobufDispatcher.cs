@@ -99,6 +99,16 @@ namespace IM.Core.MessageOperate
                     var logrMessage = obj.GetBody<LoginResponse>();
                     eventAggregator.GetEvent<ResponseEvent<LoginResponse>>().Publish(logrMessage);
                     break;
+
+                case MessageType.MsAck:
+                    var msgAckMessage = obj.GetBody<MessageAck>();
+                    eventAggregator.GetEvent<ResponseEvent<MessageAck>>().Publish(msgAckMessage);
+                    break;
+
+                case MessageType.ChatMs:
+                    var chatMessage = obj.GetBody<TextMessage>();
+                    eventAggregator.GetEvent<ResponseEvent<TextMessage>>().Publish(chatMessage);
+                    break;
                 case MessageType.HeartbAck:
                     var heackMessage = obj.GetBody<HeartbeatAck>();
                     eventAggregator.GetEvent<ResponseEvent<HeartbeatAck>>().Publish(heackMessage);
