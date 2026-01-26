@@ -1,4 +1,4 @@
-﻿using Google.Protobuf;
+using Google.Protobuf;
 using IMChat;
 using System;
 using System.Collections.Generic;
@@ -49,12 +49,13 @@ namespace IM.Core.Protobuf
         /// <summary>
         /// 构建登录请求包
         /// </summary>
-        public static ImPacket BuildLoginRequest(string userId, string token,
+        public static ImPacket BuildLoginRequest(string userAccount,string password, string token="",
             string clientVersion = "1.0.0", string deviceInfo = "DotNetty Client")
         {
             var loginReq = new LoginRequest
             {
-                UserId = userId,
+                UserAccount = userAccount,
+                Password= password,
                 Token = token,
                 ClientVersion = clientVersion,
                 DeviceInfo = deviceInfo
@@ -80,7 +81,22 @@ namespace IM.Core.Protobuf
             return BuildPacket(MessageType.LoginR, loginResp, requestSequence, false);
         }
 
-
+        /// <summary>
+        /// 构建消息推送
+        /// </summary>
+        public static ImPacket BuildTextMessage(string sender, string receiver, string content)
+        {
+            var textMsg = new TextMessage
+            {
+                MessageId = Guid.NewGuid().ToString("N"),
+                SenderId = sender,
+                SenderName = "李四",
+                ReceiverId = receiver,
+                Content = content,
+                Timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+            };
+            return BuildPacket(MessageType.ChatMs, textMsg);
+        }
 
         /// <summary>
         /// 构建心跳包
@@ -108,6 +124,23 @@ namespace IM.Core.Protobuf
             return BuildPacket(MessageType.HeartbAck, heartbeatAck, requestSequence, false);
         }
 
+        /// <summary>
+        /// 构建消息响应包
+        /// </summary>
+        /// <param name="requestSequence"></param>
+        /// <returns></returns>
+        public static ImPacket BuildMessageAck(uint requestSequence, string messageId, bool success, string errorMessage = "")
+        {
+            var heartbeatAck = new MessageAck
+            {
+                MessageId = messageId,
+                Success = success,
+                ErrorMessage = errorMessage,
+                ServerTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+            };
+
+            return BuildPacket(MessageType.MsAck, heartbeatAck, requestSequence, false);
+        }
         private static uint GetNextSequence()
         {
             return (uint)System.Threading.Interlocked.Increment(ref _globalSequence);
