@@ -1,3 +1,5 @@
+using IMChat;
+using ReactiveUI;
 using System;
 
 namespace AvaloniaClinet.ViewModels
@@ -31,5 +33,17 @@ namespace AvaloniaClinet.ViewModels
         /// 是否自己发送的消息
         /// </summary>
         public bool IsSelf { get; set; } = true;
+
+        /// <summary>
+        /// 时间戳显示隐藏
+        /// </summary>
+
+        private bool _istVisibleTimestamp;
+
+        public bool IstVisibleTimestamp
+        {
+            get => _istVisibleTimestamp;
+            set => this.RaiseAndSetIfChanged(ref _istVisibleTimestamp, value);
+        }
     }
 }
