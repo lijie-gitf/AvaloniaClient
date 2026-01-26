@@ -1,8 +1,13 @@
+using AvaloniaClinet.Manager;
 using AvaloniaClinet.Service;
+using IM.Application.Dto;
+using IM.Application.IManager;
+using IM.Model.Entity;
 using Oracle.ManagedDataAccess.Types;
 using ReactiveUI;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -44,22 +49,81 @@ namespace AvaloniaClinet.ViewModels
 
         public ChatViewModel ChatViewModel => _chatViewModel;
 
-      
+        private readonly IUserManager _userManager;
 
-        public UserChatControlViewModel(INavigationService navigationService, ChatViewModel chatViewModel)
+        public UserChatControlViewModel(INavigationService navigationService, ChatViewModel chatViewModel, IUserManager userManager)
         {
             _navigationService = navigationService;
             _chatViewModel = chatViewModel;
-            ConversationsMessages.Add(new ConversationListViewModel { UserId = 0, UnreadCount=0, Name = "张三", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
 
-            ConversationsMessages.Add(new ConversationListViewModel { UserId = 1, UnreadCount = 10, Name = "李四", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
+            _userManager=userManager;
 
-            ConversationsMessages.Add(new ConversationListViewModel { UserId = 2, UnreadCount=100, Name = "王五", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1" });
+            _userManager.AddConversation += AddConversation;
+            _userManager.AddChatMessage+= AddChatMessage;
+            //ConversationsMessages.Add(new ConversationListViewModel { UserId = 0, UnreadCount=0, Name = "李四",AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1",ChatSession=new ChatSession {ReceiveUserId="1",SendUserId="0" } });
+            if (_userManager.UserInfo.UserId == 0)
+            {
+                ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 5, Name = "李四", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1", ChatSession = new ChatSession { ReceiveUserId = "1", SendUserId = _userManager.UserInfo.UserId.ToString() } });
+                ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 0, Name = "王五", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1", ChatSession = new ChatSession { ReceiveUserId = "2", SendUserId = _userManager.UserInfo.UserId.ToString() } });
+            }
+            else if (_userManager.UserInfo.UserId == 1)
+            {
+                ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 10, Name ="张三", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1", ChatSession = new ChatSession { ReceiveUserId = "0", SendUserId = _userManager.UserInfo.UserId.ToString() } });
+                ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 0, Name = "王五", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1", ChatSession = new ChatSession { ReceiveUserId = "2", SendUserId = _userManager.UserInfo.UserId.ToString() } });
+            }
+            else if (_userManager.UserInfo.UserId == 2)
+            {
+                ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 10, Name = "张三", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1", ChatSession = new ChatSession { ReceiveUserId = "0", SendUserId = _userManager.UserInfo.UserId.ToString() } });
+                ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 0, Name = "李四", AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1", ChatSession = new ChatSession { ReceiveUserId = "1", SendUserId = _userManager.UserInfo.UserId.ToString() } });
+            }
+
         }
 
         public void NavigateTo<T>() where T : ViewModelBase
         {
             CurrentPage = _navigationService.NavigateTo<T>();
         }
+
+
+        #region 辅助方法
+        /// <summary>
+        /// 新增会话
+        /// </summary>
+        /// <param name="dto"></param>
+        public void AddConversation(ConversationListDto dto)
+        {
+            ConversationsMessages.Add(new ConversationListViewModel
+            {
+                ConversationId= dto.ConversationId,
+                AvatarText = dto.AvatarText,
+                LastTime = dto.LastTime,
+                UserId = dto.UserId,
+                LastMessage = dto.LastMessage,
+                UnreadCount = 0
+            });
+        }
+
+        /// <summary>
+        /// 列表新增消息
+        /// </summary>
+        /// <param name="dto"></param>
+        public void AddChatMessage(MessageBaseDto dto)
+        {
+            var chatMessages = this.ConversationsMessages.FirstOrDefault(x => x.ChatSession.SendUserId== dto.ReceiveUserId && x.ChatSession.ReceiveUserId==dto.SendUserId);
+            if (chatMessages != null)
+            {
+                chatMessages.ChatSession.Messages.Add(new TextMessageViewModel
+                {
+                    Timestamp = dto.Timestamp,
+                    SenderName= dto.SenderName,
+                    IsSelf=false,
+                    Status= MessageStatus.Delivered,
+                    Text=(string)dto.Content
+                });
+               
+            }
+        }
+
+        #endregion
     }
 }
