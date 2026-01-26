@@ -1,4 +1,5 @@
 using IM.Application.Dto;
+using IM.Application.IManager;
 using IM.Application.Inputs;
 using IM.Application.IServices;
 using IM.Core.Helper;
@@ -21,12 +22,14 @@ namespace IM.Application.Services
         private readonly IContainerProvider _containerProvider;
         private readonly IEventAggregator _eventAggregator;
         private readonly IMessageHelper _messageHelper;
+
         public UserAccountService(IContainerProvider containerProvider,
             IEventAggregator eventAggregator, IMessageHelper messageHelper)
         {
             _containerProvider = containerProvider;
             _eventAggregator = eventAggregator;
             _messageHelper = messageHelper;
+
         }
         public async Task<UserInfoDto> GetLoginAccountAsync(LoginInput input)
         {
@@ -37,7 +40,24 @@ namespace IM.Application.Services
                 return default(UserInfoDto);
             }
             RegisterEvent(_eventAggregator);//登录成功后，开启对消息的监听
-            return new UserInfoDto { UserId = 1, UserName = "张三" };
+            long userId = 0;
+            string usreName = string.Empty;
+            if (input.UserAccount == "zs")
+            {
+                userId = 0;
+                usreName = "张三";
+            }
+            else if (input.UserAccount == "li")
+            {
+                userId = 1;
+                usreName = "李四";
+            }
+            else {
+                userId = 2;
+                usreName = "王五";
+            }
+  
+            return new UserInfoDto { UserId = userId, UserName = usreName };
 
 
         }
