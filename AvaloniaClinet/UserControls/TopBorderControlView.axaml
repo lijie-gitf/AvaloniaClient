@@ -6,8 +6,9 @@
 			 xmlns:views="clr-namespace:AvaloniaClinet"
 			 xmlns:vm="using:AvaloniaClinet.ViewModels"
 			 x:Class="AvaloniaClinet.TopBorderControlView">
+
 	<!--顶部标题-->
-	<Border DockPanel.Dock="Top"   x:Name="topPanel" Height="50">
+	<Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" BorderBrush="#A0A8B0"   x:Name="topPanel" Height="50"  Background="#F0F3F7" Name="topBorder">
 		<StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Top">
 
 			<Button x:Name="MinimizeButton"
