@@ -1,10 +1,12 @@
-﻿using Avalonia;
+using Avalonia;
 using ReactiveUI;
 
 namespace AvaloniaClinet.ViewModels;
 
 public class ViewModelBase : ReactiveObject
 {
+    public GlobalState GlobalState => GlobalState.Instance;
+
     /// <summary>
     /// 圆角设置，后续用转换器可能好些
     /// </summary>
