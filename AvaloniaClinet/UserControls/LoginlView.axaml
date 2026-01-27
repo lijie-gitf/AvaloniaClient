@@ -13,7 +13,7 @@
 		<local:BorderMarginConverter x:Key="BorderMarginConverter"/>
 
 	</UserControl.Resources>
-    <Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding BorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="#878787" BorderThickness="1,1,1,1" >
+    <Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding BorderCornerRadius}"   Name="manViewBorder"   Background="#FFFFFF" BorderBrush="#A0A8B0" BorderThickness="1,1,1,1" >
 
 	  <Grid   RowDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto">
           <StackPanel Grid.Row="0">
