@@ -23,6 +23,8 @@ namespace AvaloniaClinet.ViewModels
 {
     public class LoginViewModel : ViewModelBase
     {
+
+
         /// <summary>
         /// 用户账号
         /// </summary>
