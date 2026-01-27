@@ -22,6 +22,7 @@ public partial class TopBorderControlView : UserControl
         {
             this.MaximizeButton.IsVisible = false;
             this.RestoreButton.IsVisible = false;
+            topBorder.CornerRadius = new CornerRadius(10,10,0,0);
 
         }
         else {
@@ -29,12 +30,15 @@ public partial class TopBorderControlView : UserControl
             {
                 this.MaximizeButton.IsVisible = true;
                 this.RestoreButton.IsVisible = false;
+                topBorder.CornerRadius = new CornerRadius(0, 10, 0, 0);
             }
             else
             {
                 this.MaximizeButton.IsVisible = false;
                 this.RestoreButton.IsVisible = true;
+                topBorder.CornerRadius = new CornerRadius(0, 0, 0, 0);
             }
+  
         }
     }
     private void ToggleMaximizeWindow(object sender, RoutedEventArgs e)
@@ -50,10 +54,12 @@ public partial class TopBorderControlView : UserControl
             {
                 this.MaximizeButton.IsVisible = true;
                 this.RestoreButton.IsVisible = false;
+                topBorder.CornerRadius = new CornerRadius(0, 10, 0, 0);
             }
             else {
                 this.MaximizeButton.IsVisible = false;
                 this.RestoreButton.IsVisible = true;
+                topBorder.CornerRadius = new CornerRadius(0, 0, 0, 0);
             }
           
             var vm = window.DataContext as ViewModelBase;
