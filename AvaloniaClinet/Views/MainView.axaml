@@ -30,16 +30,16 @@
 			<Setter Property="Background" Value="#215EA3"/>
 		</Style>
 		<Style Selector="custcontrols|ImageBorder.compact.IsSelected">
-			<Setter Property="Background" Value="#215EA3"/>
+			<Setter Property="Background" Value="#C7DDF7"/>
 
 		</Style>
 
 	</UserControl.Styles>
 
-	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding GlobalState.MainViewBorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="#878787" BorderThickness="1,1,1,1">
+	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding GlobalState.MainViewBorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="#A0A8B0" BorderThickness="1,1,1,1">
 
 		<!--最左边蓝色边框-->
-		<Grid ColumnDefinitions="65,*">
+		<Grid ColumnDefinitions="60,*">
 
 			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="{Binding GlobalState.MainViewRightBorderCornerRadius}" Background="#2975CC">
 				<Grid RowDefinitions="65,* Auto">
@@ -158,7 +158,7 @@
 			</Border>
 
 			<!--右边区域-->
-			<Border Grid.Column="1" BorderBrush="Gray" BorderThickness="0,0,0,0" CornerRadius="0,10,10,0">
+			<Border Grid.Column="1" BorderBrush="#A0A8B0" BorderThickness="0,0,0,0" CornerRadius="0,10,10,0">
 
 				<Border>
 					<ContentControl Content="{Binding CurrentPage}" />
