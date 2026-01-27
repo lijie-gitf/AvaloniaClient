@@ -34,6 +34,13 @@ namespace AvaloniaClinet
             get => _mainViewRightBorderCornerRadius;
             set => this.RaiseAndSetIfChanged(ref _mainViewRightBorderCornerRadius, value);
         }
+
+        public CornerRadius _topViewBorderCornerRadius = new CornerRadius(0, 10, 0, 0);
+        public CornerRadius TopViewBorderCornerRadius
+        {
+            get => _topViewBorderCornerRadius;
+            set => this.RaiseAndSetIfChanged(ref _topViewBorderCornerRadius, value);
+        }
         #endregion
 
         #region
