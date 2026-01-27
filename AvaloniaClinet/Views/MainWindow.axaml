@@ -12,8 +12,8 @@
 		Icon="/Assets/avalonia-logo.ico"
 		x:DataType="vm:MainWindowModel"
 		x:Name="manWindow"
-		Width="975"
-		Height="680"
+		Width="960"
+		Height="665"
 		MinWidth="300"
 		WindowStartupLocation="CenterScreen"
 		Title="AvaloniaClinet">
