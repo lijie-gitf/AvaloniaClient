@@ -14,13 +14,13 @@
 		<local:VisibilityToCornerRadiusConverter x:Key="VisibilityToCornerRadiusConverter"/>
 		<local:VisibilityToBorderThicknessConverter x:Key="VisibilityToBorderThicknessConverter"/>
 	</UserControl.Resources>
-	<Grid RowDefinitions="50,*" ColumnDefinitions="200,*">
+	<Grid RowDefinitions="50,*" ColumnDefinitions="240,*">
 		<!--顶部-->
 		<Border Grid.Row="0" Grid.Column="1">
 			<views:TopBorderControlView Name="TopBorderControlView"/>
 		</Border>
 		<!--会话联系人列表-->
-		<Border  Grid.Column="0" Grid.RowSpan="2"   BorderBrush="#CBCBCD" BorderThickness="0,0,1,0">
+		<Border  Grid.Column="0" Grid.RowSpan="2" Background="#F5F7FA"   BorderBrush="#CBCBCD" BorderThickness="0,0,1,0">
 			<StackPanel Orientation="Vertical" Margin="0,25,0,0" Spacing="10">
 				<TextBox BorderBrush="#CBCBCD"  Watermark="搜索" Margin="10,5,10,5">
 					<TextBox.Styles>
