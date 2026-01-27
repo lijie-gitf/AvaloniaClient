@@ -15,7 +15,7 @@
 	<Grid RowDefinitions="*,140">
 		
 		<!--历史消息记录-->
-		<Border Grid.Row="0" Background="#FAFAFA">
+		<Border Grid.Row="0" Background="#F6F6F7">
 			<ListBox ItemsSource="{Binding CurrentSession.Messages}"
 			
 					 BorderThickness="0"
