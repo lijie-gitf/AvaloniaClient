@@ -16,7 +16,7 @@ public class MainViewModel : ViewModelBase
 {
 
 
-    public GlobalState GlobalState => GlobalState.Instance;
+ 
     public int _count;
     public int Count
     {
