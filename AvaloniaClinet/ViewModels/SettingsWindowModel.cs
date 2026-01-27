@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
 using ReactiveUI;
@@ -11,6 +11,7 @@ namespace AvaloniaClinet.ViewModels
    
     public class SettingsWindowModel : ViewModelBase
     {
+
         public ReactiveCommand<ViewModelBase, Unit> NavigateTo { get; }
 
         readonly INavigationService _navigationService;
