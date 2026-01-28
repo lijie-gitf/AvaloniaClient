@@ -11,7 +11,7 @@
 	</UserControl.Resources>
 	<Border 
 			Background="Transparent"
-			Classes="contactItem" Height="60">
+			Classes="contactItem" Height="64">
 		
 		<Grid ColumnDefinitions="40,*,30"
 			  VerticalAlignment="Center">
