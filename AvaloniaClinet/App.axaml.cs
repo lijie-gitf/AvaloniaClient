@@ -18,6 +18,7 @@ using IM.Application.IManager;
 using IM.Application.IServices;
 using IM.Application.Services;
 using IM.Core;
+using IM.Core.Client;
 using IM.Sqlsugar.Db;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
@@ -73,7 +74,7 @@ public partial class App : PrismApplication
 
             var vm = Container.Resolve<LoginWindowModel>();
             desktop.MainWindow = (Window)shell;
-         
+            desktop.ShutdownRequested += OnShutdownRequested;
             desktop.MainWindow.DataContext = vm;
            
         }
@@ -269,6 +270,17 @@ public partial class App : PrismApplication
         var mainWindow = base.Container.Resolve<LoginWindow>();
         return mainWindow;
     }
+    private void OnShutdownRequested(object? sender, ShutdownRequestedEventArgs e)
+    {
+        // 在这里执行退出前的逻辑，例如保存数据、弹出确认对话框等
+        //获取socket连接，主动断开
+        var socketClient = base.Container.Resolve<ISocketClient>();
+        if (socketClient != null)
+        {
+            socketClient.Stop();
+        }
 
-  
+
+    }
+
 }
