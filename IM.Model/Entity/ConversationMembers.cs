@@ -19,7 +19,7 @@ namespace IM.Model.Entity
         /// 会话id
         /// </summary>
      
-        public long ConversationId { get; set; }
+        public string ConversationId { get; set; }
 
         /// <summary>
         /// 用户id
