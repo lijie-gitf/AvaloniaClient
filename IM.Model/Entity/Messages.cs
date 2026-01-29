@@ -27,7 +27,7 @@ namespace IM.Model.Entity
         /// <summary>
         /// 会话id
         /// </summary>
-       public long ConversationId { get; set; }
+       public string ConversationId { get; set; }
 
         /// <summary>
         /// 发送者用户id
