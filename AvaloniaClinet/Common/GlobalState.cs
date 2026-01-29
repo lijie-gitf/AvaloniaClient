@@ -21,6 +21,16 @@ namespace AvaloniaClinet
 
         }
         #region 主视图
+
+        private WindowState lastWindowStateBeforeMinimized;
+
+        public WindowState LastWindowStateBeforeMinimized
+        {
+            get {
+                return lastWindowStateBeforeMinimized;
+            }
+            set { lastWindowStateBeforeMinimized = value; }
+        }
         public CornerRadius _mainViewBorderCornerRadius = new CornerRadius(10, 10, 10, 10);
         public CornerRadius MainViewBorderCornerRadius
         {
