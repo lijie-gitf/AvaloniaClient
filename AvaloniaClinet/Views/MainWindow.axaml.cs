@@ -23,7 +23,37 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        this.PropertyChanged += OnWindowStateChanged;
+    }
 
+    private void OnWindowStateChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        // 只有当窗口不是最小化状态时，才更新保存的状态
+        if (this.WindowState != WindowState.Minimized)
+        {
+            if (e.Property == Window.WindowStateProperty)
+            {
+                var newState = (WindowState)e.NewValue!;
+                if (newState == WindowState.Minimized)
+                {
+                    // 在最小化前，保存上一个“有效”状态（排除 Minimized）
+                    if (GlobalState.Instance.LastWindowStateBeforeMinimized != WindowState.Minimized)
+                    {
+                        // 实际上这里 e.OldValue 就是之前的状态
+                        GlobalState.Instance.LastWindowStateBeforeMinimized = (WindowState)e.OldValue!;
+                    }
+
+                    // 隐藏窗口（例如用于托盘应用）
+                    this.Hide();
+                }
+                else if (newState == WindowState.Normal || newState == WindowState.Maximized)
+                {
+                    // 更新当前有效状态
+                    GlobalState.Instance.LastWindowStateBeforeMinimized = newState;
+                }
+            }
+
+        }
     }
 
     #region 重写事件
@@ -92,7 +122,7 @@ public partial class MainWindow : Window
         UpdateCursor(e.GetPosition(this));
     }
 
-
+   
 
     protected override void OnOpened(EventArgs e)
     {
@@ -102,6 +132,8 @@ public partial class MainWindow : Window
 
 
     #region 辅组方法
+
+
     // 获取页面内的控件
 
     private void UpdateCursor(Point position)
