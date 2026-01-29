@@ -22,14 +22,14 @@ namespace IM.Model.Entity
         /// <summary>
         /// 会话唯一标识
         /// </summary>
-        public long ConversationId { get; set; }
+        public string ConversationId { get; set; }
 
         /// <summary>
         /// '会话类型：1-单聊，2-群聊
         /// </summary>
         public int Type { get; set; }
         /// <summary>
-        /// 会话名称，群聊使用
+        /// 会话名称
         /// </summary>
         public string Name { get; set; }
 
