@@ -1,15 +1,28 @@
 <UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:local="using:AvaloniaClinet.Converters"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
 			 xmlns:vm="using:AvaloniaClinet.ViewModels"
 			 x:Class="AvaloniaClinet.TopBorderControlView">
-
+	<UserControl.Resources>
+		<local:TopMaxButtonVisibleConverter x:Key="TopMaxButtonVisibleConverter"/>
+		<local:TopRestoreButtonVisibleConverter x:Key="TopRestoreButtonVisibleConverter"/>
+	    <local:TopCornerRadiusConverter x:Key="TopCornerRadiusConverter"/>
+	</UserControl.Resources>
 	<!--顶部标题-->
-	<Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" BorderBrush="#E5E8EA"   x:Name="topPanel" Height="50"  Background="#F0F3F7" Name="topBorder">
-		<StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Top">
+	<Border  DockPanel.Dock="Top"  BorderThickness="0,0,0,1"  BorderBrush="#E5E8EA"  x:Name="topPanel" Height="50"  Background="#F0F3F7" Name="topBorder">
+		<Border.CornerRadius>
+			<MultiBinding Converter="{StaticResource TopCornerRadiusConverter}">
+						
+						<Binding Path="WindowState"  RelativeSource="{RelativeSource AncestorType=Window}" ></Binding>
+						<Binding  RelativeSource="{RelativeSource AncestorType=Window}"></Binding>
+
+					</MultiBinding>
+		</Border.CornerRadius>
+		<StackPanel  HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Top">
 
 			<Button x:Name="MinimizeButton"
 					Background="Transparent" BorderThickness="0"
@@ -31,6 +44,14 @@
 					Click="ToggleMaximizeWindow"
 					ToolTip.Tip="最大化"
 					>
+				<Button.IsVisible>
+					<MultiBinding Converter="{StaticResource TopMaxButtonVisibleConverter}">
+						
+						<Binding Path="WindowState"  RelativeSource="{RelativeSource AncestorType=Window}" ></Binding>
+						<Binding  RelativeSource="{RelativeSource AncestorType=Window}"></Binding>
+
+					</MultiBinding>
+				</Button.IsVisible>
 				<Path Data="M2,2 H12 V12 H2 Z"
 					  Stroke="Gray"
 					  StrokeThickness="1"
@@ -44,6 +65,14 @@
 					Click="ToggleMaximizeWindow"
 					ToolTip.Tip="还原"
 					>
+				<Button.IsVisible>
+					<MultiBinding Converter="{StaticResource TopRestoreButtonVisibleConverter}">
+						
+						<Binding Path="WindowState"  RelativeSource="{RelativeSource AncestorType=Window}" ></Binding>
+						<Binding  RelativeSource="{RelativeSource AncestorType=Window}"></Binding>
+
+					</MultiBinding>
+				</Button.IsVisible>
 				<Canvas Width="16" Height="16">
 					<!-- 外层方框（偏移） -->
 					<Path Data="M3,3 H11 V11 H3 Z"

@@ -17,29 +17,41 @@ public partial class TopBorderControlView : UserControl
     protected override void OnLoaded(RoutedEventArgs e)
     {
         base.OnLoaded(e);
-        var mainWindow = this.VisualRoot as Window;
-        if (mainWindow is LoginWindow window)
-        {
-            this.MaximizeButton.IsVisible = false;
-            this.RestoreButton.IsVisible = false;
-            topBorder.CornerRadius = new CornerRadius(10,10,0,0);
+        //var mainWindow = this.VisualRoot as Window;
+        //if (mainWindow is LoginWindow window)
+        //{
+            
+        //    topBorder.CornerRadius = new CornerRadius(10, 10, 0, 0);
 
-        }
-        else {
-            if (mainWindow.WindowState == WindowState.Normal)
-            {
-                this.MaximizeButton.IsVisible = true;
-                this.RestoreButton.IsVisible = false;
-                topBorder.CornerRadius = new CornerRadius(0, 10, 0, 0);
-            }
-            else
-            {
-                this.MaximizeButton.IsVisible = false;
-                this.RestoreButton.IsVisible = true;
-                topBorder.CornerRadius = new CornerRadius(0, 0, 0, 0);
-            }
-  
-        }
+        //}
+        //else if (mainWindow is MainWindow)
+        //{
+        //    if (mainWindow.WindowState == WindowState.Normal)
+        //    {
+               
+        //        this.RestoreButton.IsVisible = false;
+        //        topBorder.CornerRadius = new CornerRadius(0, 10, 0, 0);
+        //    }
+        //    else
+        //    {
+               
+        //        topBorder.CornerRadius = new CornerRadius(0, 0, 0, 0);
+        //    }
+
+        //}
+        //else
+        //{
+        //    if (mainWindow.WindowState == WindowState.Normal)
+        //    {
+                
+        //        topBorder.CornerRadius = new CornerRadius(10, 10, 10, 10);
+        //    }
+        //    else
+        //    {
+               
+        //        topBorder.CornerRadius = new CornerRadius(0, 0, 0, 0);
+        //    }
+        //}
     }
     private void ToggleMaximizeWindow(object sender, RoutedEventArgs e)
     {
@@ -50,67 +62,28 @@ public partial class TopBorderControlView : UserControl
             window.WindowState = window.WindowState == WindowState.Maximized
                 ? WindowState.Normal
                 : WindowState.Maximized;
-            if (window.WindowState == WindowState.Normal)
-            {
-                this.MaximizeButton.IsVisible = true;
-                this.RestoreButton.IsVisible = false;
-                topBorder.CornerRadius = new CornerRadius(0, 10, 0, 0);
-            }
-            else {
-                this.MaximizeButton.IsVisible = false;
-                this.RestoreButton.IsVisible = true;
-                topBorder.CornerRadius = new CornerRadius(0, 0, 0, 0);
-            }
+        
           
-            var vm = window.DataContext as ViewModelBase;
-            if (window is MainWindow)
-            {
-                var navigateView = ((MainWindow)window).navigateContent.Content;
+            //var vm = window.DataContext as ViewModelBase;
+            //if (window is not MainWindow)
+            //{
+            //    var navigateView = ((Window)window);
+            //    var model = ((Control)navigateView).DataContext;
+            //    if (model is ViewModelBase mainviewModel)
+            //    {
+            //        switch (window.WindowState)
+            //        {
+            //            case WindowState.Maximized:
+            //                mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
 
-                switch (navigateView)
-                {
-                    case MainView:
-                        GlobalState.UpdateMainViewBorderCornerRadius(window.WindowState);
-                        break;
-                    default:
-                        var model = ((Control)navigateView).DataContext;
-                        if (model is ViewModelBase mainviewModel)
-                        {
-                            switch (window.WindowState)
-                            {
-                                case WindowState.Maximized:
-                                    mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-
-                                    break;
-                                default:
-                                    mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
-                                    break;
-                            }
-                        }
-                        break;
-                }
-            }
-            else{
-                var navigateView = ((Window)window);
-                var model = ((Control)navigateView).DataContext;
-                if (model is ViewModelBase mainviewModel)
-                {
-                    switch (window.WindowState)
-                    {
-                        case WindowState.Maximized:
-                            mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
-
-                            break;
-                        default:
-                            mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
-                            break;
-                    }
-                }
-            }
-         
-       
-
-           
+            //                break;
+            //            default:
+            //                mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+            //                break;
+            //        }
+            //    }
+            //}
+            
             //switch (vm)
             //{
                

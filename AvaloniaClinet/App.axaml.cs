@@ -301,8 +301,8 @@ public partial class App : PrismApplication
             }
             window?.Show();
 
-            window?.Topmost = true;
-            window?.Topmost = false;
+            window.Topmost = true;
+            window.Topmost = false;
         }
     }
   

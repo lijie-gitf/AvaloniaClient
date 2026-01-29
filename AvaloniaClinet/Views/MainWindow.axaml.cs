@@ -51,9 +51,13 @@ public partial class MainWindow : Window
                     // 更新当前有效状态
                     GlobalState.Instance.LastWindowStateBeforeMinimized = newState;
                 }
+               
             }
 
         }
+        GlobalState.UpdateMainViewBorderCornerRadius(this.WindowState);
+        
+
     }
 
     #region 重写事件
