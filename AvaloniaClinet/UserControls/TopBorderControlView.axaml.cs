@@ -63,30 +63,51 @@ public partial class TopBorderControlView : UserControl
             }
           
             var vm = window.DataContext as ViewModelBase;
-            var navigateView = ((MainWindow)window).navigateContent.Content;
-
-            switch (navigateView)
+            if (window is MainWindow)
             {
-                case MainView:
-                    GlobalState.UpdateMainViewBorderCornerRadius(window.WindowState);
-                    break;
-                default:
-                    var model = ((Control)navigateView).DataContext;
-                    if (model is ViewModelBase mainviewModel)
-                    {
-                        switch (window.WindowState)
-                        {
-                            case WindowState.Maximized:
-                                mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+                var navigateView = ((MainWindow)window).navigateContent.Content;
 
-                                break;
-                            default:
-                                mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
-                                break;
+                switch (navigateView)
+                {
+                    case MainView:
+                        GlobalState.UpdateMainViewBorderCornerRadius(window.WindowState);
+                        break;
+                    default:
+                        var model = ((Control)navigateView).DataContext;
+                        if (model is ViewModelBase mainviewModel)
+                        {
+                            switch (window.WindowState)
+                            {
+                                case WindowState.Maximized:
+                                    mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+
+                                    break;
+                                default:
+                                    mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+                                    break;
+                            }
                         }
-                    }
-                    break;
+                        break;
+                }
             }
+            else{
+                var navigateView = ((Window)window);
+                var model = ((Control)navigateView).DataContext;
+                if (model is ViewModelBase mainviewModel)
+                {
+                    switch (window.WindowState)
+                    {
+                        case WindowState.Maximized:
+                            mainviewModel.BorderCornerRadius = new CornerRadius(0, 0, 0, 0);
+
+                            break;
+                        default:
+                            mainviewModel.BorderCornerRadius = new CornerRadius(10, 10, 10, 10);
+                            break;
+                    }
+                }
+            }
+         
        
 
            
