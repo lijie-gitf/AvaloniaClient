@@ -71,9 +71,10 @@ public partial class App : PrismApplication
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
 
-
+            
             var vm = Container.Resolve<LoginWindowModel>();
             desktop.MainWindow = (Window)shell;
+            desktop.MainWindow.Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://AvaloniaClinet/Assets/avalonia-logo.ico")));
             desktop.ShutdownRequested += OnShutdownRequested;
             desktop.MainWindow.DataContext = vm;
            
@@ -282,5 +283,42 @@ public partial class App : PrismApplication
 
 
     }
+
+    private void ShowWindow_Click(object? sender, EventArgs e)
+    {
+
+        if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
+        {
+  
+            var window = (Window)desktopLifetime.MainWindow!;
+           
+            if (window is LoginWindow)
+            {
+                window.WindowState = WindowState.Normal;
+            }
+            else {
+                window.WindowState = GlobalState.Instance.LastWindowStateBeforeMinimized;
+            }
+            window?.Show();
+
+            window?.Topmost = true;
+            window?.Topmost = false;
+        }
+    }
+  
+    private void Exit_Click(object? sender, EventArgs e)
+    {
+        if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
+        {
+            var socketClient = base.Container.Resolve<ISocketClient>();
+            if (socketClient != null)
+            {
+                socketClient.Stop();
+            }
+
+            desktopLifetime.Shutdown();
+        }
+    }
+
 
 }
