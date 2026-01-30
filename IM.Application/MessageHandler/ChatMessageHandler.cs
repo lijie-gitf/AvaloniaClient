@@ -75,11 +75,14 @@ namespace IM.Application.MessageHandler
 
             //步骤5，将生成的消息DTO加入到聊天列表，在UI线程处理，更新IU界面
             await _publisher.PushChatMessageAsync(textDto);//发布消息
+
             await _publisher.PushTrayIconAsync(new TrayIconMessageDto
             {
                 Title = "消息通知",
                 Message = textDto.Content.ToString()
-            });
+            });//发布托盘消息
+
+            await _publisher.PushToolTaskMessageAsync();//触发工具栏消息提醒
            
 
             _semaphoreSlim2.Release();
