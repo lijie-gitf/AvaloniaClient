@@ -32,6 +32,15 @@ namespace IM.Application.Publishers
     /// <returns></returns>
     public delegate Task TrayIconMessageHandler(object obj, TrayIconMessageEventArgs eventArgs);
 
+
+    /// <summary>
+    /// 工具栏闪烁事件参数
+    /// </summary>
+    /// <param name="obj"></param>
+    /// <param name="eventArgs"></param>
+    /// <returns></returns>
+    public delegate Task ToolTaskMessageHandler(object obj, EventArgs eventArgs);
+
     /// <summary>
     /// 与ui相关的消息发布，这里指与聊天相关的消息
     /// </summary>
@@ -63,6 +72,13 @@ namespace IM.Application.Publishers
 
 
         /// <summary>
+        /// 工具栏闪烁事件发布
+        /// </summary>
+        /// <returns></returns>
+        Task PushToolTaskMessageAsync();
+
+
+        /// <summary>
         /// 订阅聊天处理消息
         /// </summary>
         /// <param name="handler"></param>
@@ -83,6 +99,13 @@ namespace IM.Application.Publishers
         /// </summary>
         /// <returns></returns>
         Task SubscribeTrayIconMessage(TrayIconMessageHandler handler);
+
+        /// <summary>
+        /// 订阅工具栏闪烁
+        /// </summary>
+        /// <param name="handler"></param>
+        /// <returns></returns>
+        Task SubscribeToolTaskMessage(ToolTaskMessageHandler handler);
 
 
 
