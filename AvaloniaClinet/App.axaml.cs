@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
+using Avalonia.Threading;
 using AvaloniaClinet.Common;
 using AvaloniaClinet.Const;
 using AvaloniaClinet.Extensions;
@@ -14,8 +15,10 @@ using AvaloniaClinet.ViewModels;
 using AvaloniaClinet.Views;
 using Example;
 using IM.Application;
+using IM.Application.Events;
 using IM.Application.IManager;
 using IM.Application.IServices;
+using IM.Application.Publishers;
 using IM.Application.Services;
 using IM.Core;
 using IM.Core.Client;
@@ -27,17 +30,24 @@ using Prism.Ioc;
 using Prism.Modularity;
 using Prism.Mvvm;
 using Prism.Navigation.Regions;
+using ReactiveUI;
 using SqlSugar;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace AvaloniaClinet;
 
 public partial class App : PrismApplication
 {
     public new static PrismApplication Current => (PrismApplication)Application.Current;
-
+    private CancellationTokenSource? _blinkCts;
+    TrayIcon trayIcon;
+    private bool _isBlinking = false;
+    private WindowIcon _normalIcon = new WindowIcon(AssetLoader.Open(new Uri("avares://AvaloniaClinet/Assets/avalonia-logo.ico")));
+    private WindowIcon _alertIcon = new WindowIcon(AssetLoader.Open(new Uri("avares://AvaloniaClinet/Assets/Icons/selectmessage.png"))); 
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -70,9 +80,24 @@ public partial class App : PrismApplication
         // 显示主窗口（Avalonia 特有）
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            //托盘图标
+            trayIcon = new TrayIcon() { 
+             Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://AvaloniaClinet/Assets/avalonia-logo.ico"))),
+                ToolTipText = "Avalonia Tray Icon ToolTip"
+            };
+            trayIcon.Menu = new NativeMenu
+            {
+                Items =
+                {
+                    new NativeMenuItem("打开主窗口") {Command  = ReactiveCommand.Create(ShowWindow_Click) },
+                    new NativeMenuItem("退出") { Command =  ReactiveCommand.Create(Exit_Click)  }
+                }
+            };
+            trayIcon.Clicked += TrayIcon_Clicked;
+            var publisher = Container.Resolve<IChatMessagePublisher>();
+            publisher.SubscribeTrayIconMessage(ShowNewMessagesNotificationAsync);//订阅托盘事件
 
-            
-            var vm = Container.Resolve<LoginWindowModel>();
+        var vm = Container.Resolve<LoginWindowModel>();
             desktop.MainWindow = (Window)shell;
             desktop.MainWindow.Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://AvaloniaClinet/Assets/avalonia-logo.ico")));
             desktop.ShutdownRequested += OnShutdownRequested;
@@ -80,6 +105,10 @@ public partial class App : PrismApplication
            
         }
     }
+
+
+
+
 
     /// <summary>
     /// 设置model和view的关系，以数据驱动的视图映射写在这里
@@ -169,6 +198,7 @@ public partial class App : PrismApplication
 
         #region 当前登录用户信息注入
         containerRegistry.RegisterSingleton<IUserManager, UserManager>();
+        containerRegistry.RegisterSingleton<IChatMessagePublisher, ChatMessagePublisher>();
         #endregion
         #region 数据库注入
         //注入仓储
@@ -284,7 +314,10 @@ public partial class App : PrismApplication
 
     }
 
-    private void ShowWindow_Click(object? sender, EventArgs e)
+    /// <summary>
+    /// 显示窗口
+    /// </summary>
+    private void ShowWindow_Click()
     {
 
         if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
@@ -306,7 +339,10 @@ public partial class App : PrismApplication
         }
     }
   
-    private void Exit_Click(object? sender, EventArgs e)
+    /// <summary>
+    /// 退出
+    /// </summary>
+    private void Exit_Click()
     {
         if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
         {
@@ -320,5 +356,84 @@ public partial class App : PrismApplication
         }
     }
 
+    /// <summary>
+    /// 对外暴露：显示新消息通知
+    /// </summary>
+    public Task ShowNewMessagesNotificationAsync(object obj, TrayIconMessageEventArgs eventArgs)
+    {
+        if (trayIcon == null) return Task.CompletedTask;
+
+        // 可选：更新 Tooltip
+        Dispatcher.UIThread.Invoke(() =>
+        {
+            trayIcon.ToolTipText = $"{eventArgs.Data.Title},你有未读消息,最新消息{eventArgs.Data.Message}";
+        });
+
+        
+
+        // 弹出系统通知
+     
+
+        // 同时启动图标闪烁（参考之前实现）
+        StartBlinking();
+        return Task.CompletedTask;
+    }
+    /// <summary>
+    /// 开启闪烁
+    /// </summary>
+    protected void StartBlinking()
+    {
+        if (_isBlinking || trayIcon == null || _normalIcon == null || _alertIcon == null)
+            return;
+
+        _isBlinking = true;
+        _blinkCts = new CancellationTokenSource();
+
+        
+        _ = Task.Run(async () =>
+        {
+            bool useAlert = true;
+            while (!_blinkCts.Token.IsCancellationRequested)
+            {
+                try
+                {
+                    await Dispatcher.UIThread.InvokeAsync(() =>
+                    {
+                        trayIcon.Icon= useAlert? _alertIcon:_normalIcon;
+                    });
+
+                    useAlert = !useAlert;
+                    await Task.Delay(800, _blinkCts.Token); // 闪烁间隔
+                }
+                catch (OperationCanceledException) { break; }
+            }
+
+            // 退出时恢复为 normal 图标
+            await Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                trayIcon!.Icon = _normalIcon!;
+                // 可选：更新 Tooltip
+                Dispatcher.UIThread.Invoke(() =>
+                {
+                    trayIcon.ToolTipText = $"";
+                });
+
+            });
+        }, _blinkCts.Token);
+    }
+
+    /// <summary>
+    /// 点击闪烁
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void TrayIcon_Clicked(object? sender, EventArgs e)
+    {
+        _isBlinking = false;
+        _blinkCts?.Cancel();
+        _blinkCts?.Dispose();
+        _blinkCts = null;
+
+    }
 
 }
