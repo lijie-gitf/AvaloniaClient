@@ -1,13 +1,16 @@
 using AvaloniaClinet.Manager;
 using AvaloniaClinet.Service;
 using IM.Application.Dto;
+using IM.Application.Events;
 using IM.Application.IManager;
+using IM.Application.Publishers;
 using IM.Model.Entity;
 using Oracle.ManagedDataAccess.Types;
 using ReactiveUI;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -49,17 +52,19 @@ namespace AvaloniaClinet.ViewModels
 
         public ChatViewModel ChatViewModel => _chatViewModel;
 
+        private readonly IChatMessagePublisher _publisher;
+
         private readonly IUserManager _userManager;
 
-        public UserChatControlViewModel(INavigationService navigationService, ChatViewModel chatViewModel, IUserManager userManager)
+        public UserChatControlViewModel(INavigationService navigationService, ChatViewModel chatViewModel, IUserManager userManager, IChatMessagePublisher publisher)
         {
             _navigationService = navigationService;
             _chatViewModel = chatViewModel;
 
-            _userManager=userManager;
-
-            _userManager.AddConversation += AddConversation;
-            _userManager.AddChatMessage+= AddChatMessage;
+            _publisher = publisher;
+            _userManager= userManager;
+            _publisher.SubscribeConversation(AddConversationAsync);
+            _publisher.SubscribeChatMessage(AddChatMessageAsync);
             //ConversationsMessages.Add(new ConversationListViewModel { UserId = 0, UnreadCount=0, Name = "李四",AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1",ChatSession=new ChatSession {ReceiveUserId="1",SendUserId="0" } });
             if (_userManager.UserInfo.UserId == 0)
             {
@@ -90,38 +95,40 @@ namespace AvaloniaClinet.ViewModels
         /// 新增会话
         /// </summary>
         /// <param name="dto"></param>
-        public void AddConversation(ConversationListDto dto)
+        public Task AddConversationAsync(object obj, ConversationEventArgs dto)
         {
             ConversationsMessages.Add(new ConversationListViewModel
             {
-                ConversationId= dto.ConversationId,
-                AvatarText = dto.AvatarText,
-                LastTime = dto.LastTime,
-                UserId = dto.UserId,
-                LastMessage = dto.LastMessage,
+                ConversationId= dto.Data.ConversationId,
+                AvatarText = dto.Data.AvatarText,
+                LastTime = dto.Data.LastTime,
+                UserId = dto.Data.UserId,
+                LastMessage = dto.Data.LastMessage,
                 UnreadCount = 0
             });
+            return Task.CompletedTask;
         }
 
         /// <summary>
         /// 列表新增消息
         /// </summary>
         /// <param name="dto"></param>
-        public void AddChatMessage(MessageBaseDto dto)
+        public Task AddChatMessageAsync(object obj, ChatMessageEventArgs<MessageBaseDto> dto)
         {
-            var chatMessages = this.ConversationsMessages.FirstOrDefault(x => x.ChatSession.SendUserId== dto.ReceiveUserId && x.ChatSession.ReceiveUserId==dto.SendUserId);
+            var chatMessages = this.ConversationsMessages.FirstOrDefault(x => x.ChatSession.SendUserId== dto.Data.ReceiveUserId && x.ChatSession.ReceiveUserId==dto.Data.SendUserId);
             if (chatMessages != null)
             {
                 chatMessages.ChatSession.Messages.Add(new TextMessageViewModel
                 {
-                    Timestamp = dto.Timestamp,
-                    SenderName= dto.SenderName,
+                    Timestamp = dto.Data.Timestamp,
+                    SenderName= dto.Data.SenderName,
                     IsSelf=false,
                     Status= MessageStatus.Delivered,
-                    Text=(string)dto.Content
+                    Text=(string)dto.Data.Content
                 });
                
             }
+            return Task.CompletedTask;
         }
 
         #endregion
