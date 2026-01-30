@@ -29,6 +29,11 @@ namespace IM.Application.Publishers
         /// </summary>
 
         private event TrayIconMessageHandler TrayIconMessageEvent;
+
+        /// <summary>
+        /// 工具栏提醒
+        /// </summary>
+        protected event ToolTaskMessageHandler ToolTaskMessageEvent;
         #endregion
 
         public async Task PushChatMessageAsync(MessageBaseDto dto)
@@ -57,6 +62,16 @@ namespace IM.Application.Publishers
             return Task.CompletedTask;
         }
 
+        public Task PushToolTaskMessageAsync()
+        {
+            if (ToolTaskMessageEvent != null)
+            {
+                ToolTaskMessageEvent.Invoke(this,new EventArgs());
+
+
+            }
+            return Task.CompletedTask;
+        }
 
 
         /// <summary>
@@ -92,5 +107,18 @@ namespace IM.Application.Publishers
             TrayIconMessageEvent += handler;
             return Task.CompletedTask;
         }
+
+
+        /// <summary>
+        /// 订阅工具栏闪烁
+        /// </summary>
+        /// <param name="handler"></param>
+        /// <returns></returns>
+        public Task SubscribeToolTaskMessage(ToolTaskMessageHandler handler)
+        { 
+                  ToolTaskMessageEvent += handler;
+                 return Task.CompletedTask;
+        }
+
     }
 }
