@@ -1,5 +1,6 @@
 using Avalonia.Collections;
 using IM.Application.Dto;
+using IM.Application.Events;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -9,6 +10,8 @@ using System.Threading.Tasks;
 
 namespace IM.Application.IManager
 {
+  
+
     public interface IUserManager
     {
         // 是否登录
@@ -21,15 +24,10 @@ namespace IM.Application.IManager
         /// </summary>
         UserInfoDto UserInfo { get; set; }
 
-        /// <summary>
-        /// 添加会话
-        /// </summary>
-        Action<ConversationListDto> AddConversation { get; set; }
 
-        /// <summary>
-        /// 薪资聊天消息
-        /// </summary>
-        Action<MessageBaseDto> AddChatMessage { get; set; }
+
+
+
 
     }
 }
