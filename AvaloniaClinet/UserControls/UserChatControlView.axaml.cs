@@ -245,12 +245,12 @@ public partial class UserChatControlView : UserControl
                         {
                             listBox.Opacity = 1;
                         }
-
+                        await Task.CompletedTask;
 
 
                     }, DispatcherPriority.ContextIdle);
 
-
+                    await Task.CompletedTask;
 
                 }
 

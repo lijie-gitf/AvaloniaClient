@@ -21,14 +21,10 @@ namespace IM.Model.Entity
     /// </summary>
     public class Users : Entity<long>
     {
-        /// <summary>
-        /// 服务端用户id
-        /// </summary>
-        public long ServerUserId { get; set; }
 
 
         /// <summary>
-        /// 用户唯一标识
+        /// 用户id
         /// </summary>
         public long UserId { get; set; }
 
