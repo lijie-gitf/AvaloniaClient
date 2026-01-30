@@ -2,8 +2,12 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using AvaloniaClinet.Common;
 using AvaloniaClinet.ViewModels;
+using IM.Application.Publishers;
+using Prism.Ioc;
 using System;
+using System.Threading.Tasks;
 
 
 namespace AvaloniaClinet.Views;
@@ -16,7 +20,7 @@ public partial class MainWindow : Window
 
     private const int EdgeTolerance = 1;
 
-
+    private IntPtr _hwnd;
 
 
 
@@ -26,6 +30,7 @@ public partial class MainWindow : Window
         this.PropertyChanged += OnWindowStateChanged;
     }
 
+  
     private void OnWindowStateChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
         // 只有当窗口不是最小化状态时，才更新保存的状态
@@ -62,6 +67,35 @@ public partial class MainWindow : Window
 
     #region 重写事件
 
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+        // 获取 HWND（仅 Windows）
+        if (OperatingSystem.IsWindows())
+        {
+            var handle = this.TryGetPlatformHandle()?.Handle;
+            if (handle != null)
+            {
+                _hwnd= handle.Value; // 在 Windows 上就是 HWND
+                //订阅工具栏闪烁事件
+                var publisher = App.Current.Container.Resolve<IChatMessagePublisher>();
+                publisher.SubscribeToolTaskMessage((obj, e) => {
+
+                    WindowsTaskbarHelper.FlashWindowUntilFocused(_hwnd);
+                    return Task.CompletedTask;
+                });
+
+                this.Activated += (obj,e) =>
+                {
+                    StopTaskbarBlinking();//窗口激活取消闪烁
+                };
+            }
+            
+           
+        }
+       
+    }
+  
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         var _mainWindowModel = this.DataContext as MainWindowModel;
@@ -114,6 +148,19 @@ public partial class MainWindow : Window
 
         base.OnPointerPressed(e);
     }
+    /// <summary>
+    /// 停止闪烁（窗口激活时自动停止，也可手动调用）
+    /// </summary>
+    public void StopTaskbarBlinking()
+    {
+        if (_hwnd != IntPtr.Zero)
+        {
+            WindowsTaskbarHelper.StopFlashing(_hwnd);
+        }
+       
+    }
+
+
 
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
