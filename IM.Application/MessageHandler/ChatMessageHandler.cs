@@ -5,6 +5,7 @@ using Google.Protobuf.WellKnownTypes;
 using IM.Application.Data;
 using IM.Application.Dto;
 using IM.Application.IManager;
+using IM.Application.Publishers;
 using IM.Core.Events;
 using IM.Model.Entity;
 using IMChat;
@@ -24,12 +25,13 @@ namespace IM.Application.MessageHandler
 
         private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
         private readonly SemaphoreSlim _semaphoreSlim2 = new(1, 1);
-
-        public ChatMessageHandler(IContainerProvider containerProvider, IUserManager userDtoManager) :
+        private readonly IChatMessagePublisher _publisher;
+        public ChatMessageHandler(IContainerProvider containerProvider, IUserManager userDtoManager, IChatMessagePublisher publisher) :
             base(containerProvider)
         {
            
             _userDtoManager = userDtoManager;
+            _publisher= publisher;
         }
 
         protected override void OnRegisterEvent(IEventAggregator eventAggregator)
@@ -72,11 +74,13 @@ namespace IM.Application.MessageHandler
 
 
             //步骤5，将生成的消息DTO加入到聊天列表，在UI线程处理，更新IU界面
-            if (_userDtoManager.AddChatMessage != null)
+            await _publisher.PushChatMessageAsync(textDto);//发布消息
+            await _publisher.PushTrayIconAsync(new TrayIconMessageDto
             {
-                _userDtoManager.AddChatMessage(textDto);
-            }
-            
+                Title = "消息通知",
+                Message = textDto.Content.ToString()
+            });
+           
 
             _semaphoreSlim2.Release();
         }
