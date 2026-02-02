@@ -26,22 +26,19 @@ namespace IM.Application.Services
             _messageHelper= messageHelper;
             _userManager= userManager;
         }
-        public async Task<MessageAckDto> SendMessageAsync(ChatMessageInput input, string receiverUserId)
+        public async Task<MessageAckDto> SendMessageAsync(ChatMessageInput input,long receiverId, string conversationId)
         {
             MessageAckDto messageAckDto = new MessageAckDto();
             switch (input.Type)
             {
                 case MessageType.ChatMs:
                     var textInput = (TextMessageInput)input;
-                    var textMsg = new TextMessage
+                    MessageMetadata metadata = new MessageMetadata
                     {
-                        Content = textInput.Text,
-                        SenderId= _userManager.UserInfo.UserId.ToString(),
-                        SenderName= _userManager.UserInfo.UserName,
-                        ReceiverId= receiverUserId
-
+                       Text = textInput.Text,
                     };
-                    var packet = ImPacketBuilder.BuildTextMessage(_userManager.UserInfo.UserId.ToString(),receiverUserId,textInput.Text);
+                    var messageId = (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).Ticks / TimeSpan.TicksPerMillisecond;
+                    var packet = ImPacketBuilder.BuildChatMessage(_userManager.UserInfo.UserId, receiverId, _userManager.UserInfo.UserName, conversationId, messageId, ChatMessageType.Text, metadata);
                     var msgAck =await _messageHelper.SendMessageWithResponse<MessageAck>(packet);
                     messageAckDto.Success = msgAck.Success;
                     messageAckDto.ErrorMessage= msgAck.ErrorMessage;
