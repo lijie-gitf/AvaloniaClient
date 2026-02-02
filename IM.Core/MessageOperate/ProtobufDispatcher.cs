@@ -106,8 +106,8 @@ namespace IM.Core.MessageOperate
                     break;
 
                 case MessageType.ChatMs:
-                    var chatMessage = obj.GetBody<TextMessage>();
-                    eventAggregator.GetEvent<ResponseEvent<TextMessage>>().Publish(chatMessage);
+                    var chatMessage = obj.GetBody<ChatMessage>();
+                    eventAggregator.GetEvent<ResponseEvent<ChatMessage>>().Publish(chatMessage);
                     break;
                 case MessageType.HeartbAck:
                     var heackMessage = obj.GetBody<HeartbeatAck>();
