@@ -1,4 +1,6 @@
+using IM.Model.Model;
 using IM.Sqlsugar.Abstract;
+using IMChat;
 using Newtonsoft.Json.Linq;
 using SqlSugar;
 using System;
@@ -73,8 +75,9 @@ namespace IM.Model.Entity
         /// <summary>
         /// '扩展字段（存储位置、文件信息等）'
         /// </summary>
-        [SugarColumn(IsJson = true)]
-        public List<JObject> Extension { get; set; } = new List<JObject>();
+        [SugarColumn(IsJson = true,IsNullable =true)]
+
+        public MessageMetadata? Metadata { get; set; }
 
         /// <summary>
         /// 是否已读
