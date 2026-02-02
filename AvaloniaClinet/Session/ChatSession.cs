@@ -9,16 +9,14 @@ namespace AvaloniaClinet
 {
     public class ChatSession : ReactiveObject
     {
+      
         /// <summary>
-        /// 发送
+        /// 会话id
         /// </summary>
-        public string SendUserId { get; set; }
+        public string ConversationId { get; set; }
 
+        public long ReceiverId { get; set; }
 
-        /// <summary>
-        /// 接收
-        /// </summary>
-        public string ReceiveUserId { get; set; }
         public int FocusedIndex { get; set; }     // 用户正在看的那条消息索引（如最近可见的消息）
         public double RelativeOffset { get; set; } // 它距离可视区域顶部的比例（0 = 顶部，0.5 = 中间，1 = 底部）
         public bool IsAtBottom { get; set; }      // 是否在底部（用于新消息自动滚动）
