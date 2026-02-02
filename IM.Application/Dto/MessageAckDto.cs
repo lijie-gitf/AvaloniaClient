@@ -8,7 +8,7 @@ namespace IM.Application.Dto
 {
     public class MessageAckDto
     {
-        public string MessageId { get; set; }
+        public long MessageId { get; set; }
 
         public bool Success { get; set; }
 
