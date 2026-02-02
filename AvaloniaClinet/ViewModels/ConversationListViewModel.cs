@@ -13,7 +13,7 @@ namespace AvaloniaClinet.ViewModels
         /// <summary>
         /// 会话id
         /// </summary>
-        public long ConversationId { get; set; }
+        public string ConversationId { get; set; }
 
   
         /// <summary>
