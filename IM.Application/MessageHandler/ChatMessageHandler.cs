@@ -9,6 +9,7 @@ using IM.Application.Publishers;
 using IM.Core.Events;
 using IM.Model.Entity;
 using IMChat;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -61,6 +62,7 @@ namespace IM.Application.MessageHandler
             // 步骤2、生效消息Dto
             if (chatMessage.ChatType == ChatMessageType.Text)
             {
+                var json = JsonConvert.SerializeObject(chatMessage);
                 var textDto = new TextMessageDto
                 {
 

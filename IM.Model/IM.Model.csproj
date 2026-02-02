@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\IM.Core\IM.Core.csproj" />
+    <ProjectReference Include="..\IM.Shared\IM.Shared.csproj" />
     <ProjectReference Include="..\IM.Sqlsugar\IM.Sqlsugar.csproj" />
   </ItemGroup>
 

@@ -1,3 +1,4 @@
+using IM.Shared.Enums;
 using IM.Sqlsugar.Abstract;
 using SqlSugar;
 using System;
@@ -10,12 +11,7 @@ using System.Threading.Tasks;
 
 namespace IM.Model.Entity
 {
-    public enum Gender
-    {
-        Unknown = 0,
-        Male = 1,
-        Female = 2
-    }
+
     /// <summary>
     /// 用户表
     /// </summary>

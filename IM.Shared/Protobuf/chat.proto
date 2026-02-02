@@ -1,0 +1,173 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+package IMChat;
+
+message FriendChatMessage{  //好友发送的消息
+      int64 UserFromId=1;
+      int64 UserTargetId=2;
+      google.protobuf.Timestamp Time=3;
+      repeated ChatMessage ChatMessage=4;//消息内容集合
+     
+}
+
+
+// 消息类型枚举
+enum MessageType {
+  UNKNOWN = 0;
+  Heartb=1;//心跳
+  HeartbAck=2;//心跳回执
+  Login=3;//登录
+  LoginR=4;//登录返回
+  ChatMs=5;//消息
+  MsAck=6;//消息返回
+}
+//聊天消息类型枚举
+enum ChatMessageType{
+  Text=0;//文本
+  Image=1;//图片
+  Combination=2;//组合消息
+  File=3;//文件消息
+  Voice=4;//语音
+  Video=5;//视频
+}
+//会话类型
+enum ConversationType{
+  Single=0;//单聊
+  Group=1;//群聊
+}
+// 心跳
+message Heartbeat {
+    int64 Client_Time = 1;
+}
+
+message HeartbeatAck {
+    int64 Server_time = 1;
+}
+
+// 登录
+message LoginRequest {
+    string UserAccount=1;
+    string Password=2;
+    string User_Id = 3;
+    string Token = 4;
+    string Client_Version = 5;
+    string Device_Info = 6;
+}
+
+message LoginResponse {
+    bool Success = 1;
+    string Message = 2;
+    uint32 Suggested_Heartbeat_Interval = 3;
+    string Session_id = 4;
+}
+// 聊天消息，使用oneof来包含不同类型的消息
+message ChatMessage  //聊天消息
+{
+    ChatMessageType Chat_type=1;//消息类型
+    int64 Message_Id=2;//消息业务id
+    string Conversation_Id=3;//会话id
+    int64 Sender_Id=4;//发送者用户的id
+    int64 Receiver_id = 5;//接收者id
+    int64 Timestamp=6;//发送时间
+    string Sender_Name=7;//发送者的用户姓名
+    string Content_Preview=8;//消息内容摘要
+    string Parent_MessageId=9;//引用的父消息id
+    int64 Sequence=10;//消息序号
+    repeated int64 MentionedUserIds=11;//@的用户，群组使用
+    MessageMetadata Metadata =12;//消息元数据
+}
+
+//消息元数据
+message MessageMetadata
+{
+    string  Text=1;//文本
+    FileInfo File=2;//文件
+    ImageInfo Image=3;//图片
+    LocationInfo Location=4;//定位消息
+    map<string, string> Custom = 5;
+}
+//文件内容
+message FileInfo
+{
+    string File_Id=1;//文件id
+    string File_Name=2;//文件名称
+    string File_Url=3;//文件Url
+    double File_Size=4;//文件大小
+    string Mime_Type=5;
+    int32 PageCount=6;
+
+}
+
+// 图片消息
+message ImageInfo {
+  string File_Id=1;//图片id
+  string File_Url = 2;//文件地址
+  string Thumbnail_Url=3;//缩略图地址
+  int32 Width = 4;//宽
+  int32 Height = 5;//高
+  string Format=6;//后缀
+  double File_Size=7;//图片大小
+}
+//定位消息
+message LocationInfo
+{
+    double Latitude=1;
+    double Longitude=2;
+    string Address=3;
+    string POI_Name=4;
+    string Thumbnail_Url=5;//缩略图
+}
+
+// 消息确认
+message MessageAck {
+    int64 Message_Id = 1;
+    bool Success = 2;
+    int64 Server_Time = 3;
+    string Error_Message = 4;
+}
+//消息已读
+message MessageReadRecord
+{
+      int64 Message_Id = 1;
+      string Conversation_Id=2;//会话id
+      int64 UserId=3;//已读用户
+      string DeviceId=4;//设备id
+}
+
+//好友请求
+message FriendRequests
+{
+    string RequestId=1;//唯一业务id
+    int64 From_UserId=2;//发起用户id
+    int64 To_UserId=3;//申请接收用户id
+    string Note=4;//申请内容
+}
+
+//好友请求返回
+message FriendResponse
+{
+     string RequestId=1;//唯一业务id
+     int32 Source=2;
+     int32 Status=3;
+}
+//好友请求状态
+enum FriendRequestStatus
+{
+    Pending=0;//等待同意
+    Accepted=1;//同意
+    Rejected=2;//拒绝
+    Expired = 3;//已过期
+    Cancelled=4;//发起者撤销
+}
+//好友请求来源
+enum FriendRequestSource
+{
+    Search = 0;        // 搜索添加
+    QRCode = 1;         // 扫码添加 
+    GroupChat = 2;      // 群聊添加 
+    PhoneContact = 3;   // 手机联系人 
+    Recommend = 4;      // 系统推荐 
+    CardSharing = 5;     // 名片分享
+}

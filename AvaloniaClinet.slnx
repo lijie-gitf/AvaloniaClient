@@ -25,6 +25,9 @@
   <Project Path="IM.Model/IM.Model.csproj" Id="e1cdd1ab-f34f-4121-85b9-fb4a31bb0e22">
     <BuildType Solution="X64|*" Project="Debug" />
   </Project>
+  <Project Path="IM.Shared/IM.Shared.csproj" Id="33347e7b-226c-477f-b74a-210977c14d22">
+    <BuildType Solution="X64|*" Project="Debug" />
+  </Project>
   <Project Path="IM.Sqlsugar/IM.Sqlsugar.csproj" Id="f4bc9985-d441-40cd-80dd-ffc7d93d572b">
     <BuildType Solution="X64|*" Project="Debug" />
   </Project>

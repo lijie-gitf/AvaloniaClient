@@ -1,3 +1,4 @@
+using IM.Shared.Enums;
 using IM.Sqlsugar.Abstract;
 using SqlSugar;
 using System;
@@ -8,12 +9,7 @@ using System.Threading.Tasks;
 
 namespace IM.Model.Entity
 {
-    public enum ReadSyncStatus
-    {
-        Synced = 1,       // 已同步到服务端
-        Pending = 2,      // 待同步 (离线标记)
-        Failed = 3        // 同步失败
-    }
+
     public class MessageReadRecord : Entity<long>
     {
         /// <summary>

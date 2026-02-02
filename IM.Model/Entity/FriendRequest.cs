@@ -1,3 +1,5 @@
+using IM.Model.Model;
+using IM.Shared.Enums;
 using IM.Sqlsugar.Abstract;
 using SqlSugar;
 using System;
@@ -8,59 +10,7 @@ using System.Threading.Tasks;
 
 namespace IM.Model.Entity
 {
-   
-    public enum FriendRequestStatus
-    {
-        Pending = 0,    // 等待处理
-        Accepted = 1,   // 已同意
-        Rejected = 2,   // 已拒绝
-        Expired = 3,    // 已过期
-        Cancelled = 4   // 已取消 (发起者主动撤销)
-    }
-
-    public enum FriendRequestSource
-    {
-        Search = 0,         // 搜索添加
-        QRCode = 1,         // 扫码添加
-        GroupChat = 2,      // 群聊添加
-        PhoneContact = 3,   // 手机联系人
-        Recommend = 4,      // 系统推荐
-        CardSharing = 5     // 名片分享
-    }
-
-    // 元数据结构
-    public class FriendRequestMetadata
-    {
-        public string? InitialGreeting { get; set; }    // 打招呼短语模板ID
-        public Dictionary<string, object>? Extras { get; set; } // 自定义扩展
-    }
-
-    // 客户端专用枚举
-    public enum SyncStatus
-    {
-        Synced = 1,         // 已同步
-        PendingSync = 2,    // 待同步 (本地新建/修改)
-        SyncFailed = 3,     // 同步失败
-        Conflicted = 4      // 数据冲突
-    }
-
-    public enum LocalRequestStatus
-    {
-        Normal = 1,         // 正常
-        Sending = 2,        // 发送中 (新建申请)
-        Updating = 3,       // 更新中 (撤回/重发)
-        Failed = 4          // 操作失败
-    }
-
-    // 用户信息快照 (避免联表查询)
-    public class UserSnapshot
-    {
-        public long UserId { get; set; }
-        public string? NickName { get; set; }
-        public string? AvatarUrl { get; set; }
-        public Gender Gender { get; set; }
-        // 其他显示所需的基本信息
-    }
+  
     public class FriendRequest : Entity<long>
     {
         // ===== 与服务端同步的字段 =====
