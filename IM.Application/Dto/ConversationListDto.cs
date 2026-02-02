@@ -12,7 +12,7 @@ namespace IM.Application.Dto
     public class ConversationListDto 
     {
 
-        public long ConversationId { get; set; }
+        public string ConversationId { get; set; }
         /// <summary>
         /// 头像
         /// </summary>
