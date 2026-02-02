@@ -14,6 +14,6 @@ namespace IM.Application.IServices
     /// </summary>
     public interface IChatService
     {
-        Task<MessageAckDto> SendMessageAsync(ChatMessageInput input,string receiverUserId);
+        Task<MessageAckDto> SendMessageAsync(ChatMessageInput input,long receiverId, string conversationId);
     }
 }
