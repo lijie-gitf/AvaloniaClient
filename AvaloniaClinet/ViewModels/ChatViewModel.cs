@@ -1,4 +1,6 @@
+using AvaloniaClinet.Manager;
 using AvaloniaClinet.Service;
+using IM.Application.IManager;
 using IM.Application.IServices;
 using IM.Core.Helper;
 using IM.Core.Protobuf;
@@ -57,11 +59,14 @@ namespace AvaloniaClinet.ViewModels
         private Repository<Test> _repository;
 
         readonly IChatService _chatService;
-        public ChatViewModel(Repository<Test> repository, IChatService chatService)
+
+        readonly IUserManager _userManager;
+        public ChatViewModel(Repository<Test> repository, IChatService chatService, IUserManager userManager)
         {
             _repository=repository;
 
             _chatService = chatService;
+            _userManager=userManager;
             //var josn = "{\"Name\":\"李四\"}";
             //var onk = JsonConvert.DeserializeObject<Test>(josn);
             _repository.Insert(new Test { Name = "张三" });//在实体创建时就通过雪花算法给id赋值了，否则使用InsertReturnSnowflakeId
@@ -90,11 +95,11 @@ namespace AvaloniaClinet.ViewModels
             if (CurrentSession == null || string.IsNullOrWhiteSpace(InputText))
                 return;
 
-            var packet= ImPacketBuilder.BuildTextMessage(CurrentSession.SendUserId, CurrentSession.ReceiveUserId,InputText.Trim());
+
             var ackMsg= await _chatService.SendMessageAsync(new IM.Application.Inputs.TextMessageInput { 
                Text=InputText,
                Type= MessageType.ChatMs
-            },CurrentSession.ReceiveUserId);
+            }, CurrentSession.ReceiverId, CurrentSession.ConversationId);
 
             MessageViewModel message = null;
             if (!ackMsg.Success)
@@ -123,15 +128,15 @@ namespace AvaloniaClinet.ViewModels
         private TextMessageViewModel BuilderTextMessage(MessageStatus status)
         {
             var senderName = string.Empty;
-            if (CurrentSession.SendUserId == "0")
+            if (_userManager.UserInfo.UserId== 0)
             {
                 senderName = "张三";
             }
-            else if (CurrentSession.SendUserId == "1")
+            else if (_userManager.UserInfo.UserId == 1)
             {
                 senderName = "李四";
             }
-            else if (CurrentSession.SendUserId == "2")
+            else if (_userManager.UserInfo.UserId == 2)
             {
                 senderName = "王五";
             }
