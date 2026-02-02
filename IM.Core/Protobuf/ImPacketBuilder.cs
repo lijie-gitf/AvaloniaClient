@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IM.Server.Infrastructure.Protobuf
+namespace IM.Core.Protobuf
 {
     public static class ImPacketBuilder
     {
