@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IM.Core.Protobuf
+namespace IM.Server.Infrastructure.Protobuf
 {
     public static class ImPacketBuilder
     {
@@ -49,13 +49,13 @@ namespace IM.Core.Protobuf
         /// <summary>
         /// 构建登录请求包
         /// </summary>
-        public static ImPacket BuildLoginRequest(string userAccount,string password, string token="",
+        public static ImPacket BuildLoginRequest(string userAccount, string password, string token = "",
             string clientVersion = "1.0.0", string deviceInfo = "DotNetty Client")
         {
             var loginReq = new LoginRequest
             {
                 UserAccount = userAccount,
-                Password= password,
+                Password = password,
                 Token = token,
                 ClientVersion = clientVersion,
                 DeviceInfo = deviceInfo
@@ -64,6 +64,41 @@ namespace IM.Core.Protobuf
             return BuildPacket(MessageType.Login, loginReq);
         }
 
+
+        /// <summary>
+        /// 构建消息
+        /// </summary>
+        /// <param name="sender">发送人用户id</param>
+        /// <param name="receiver">接收人用户id</param>
+        /// <param name="conversationId">会话id</param>
+        /// <param name="chatMessageType">会话类型</param>
+        /// <param name="metadata">元组信息</param>
+        /// <param name="mentionedUserIds">@的用户id</param>
+        /// <param name="parent_MessageId">引用的消息id</param>
+        /// <returns></returns>
+        public static ImPacket BuildChatMessage(long sender, long receiverId, string senderName, string conversationId, long messageId,
+       ChatMessageType chatMessageType, MessageMetadata metadata, List<long> mentionedUserIds = null, string parentMessageId = "")
+        {
+
+            var chatMsg = new ChatMessage
+            {
+                ChatType = chatMessageType,
+                SenderId = sender,
+                MessageId = messageId,
+                ReceiverId = receiverId,
+                SenderName = senderName,
+                ConversationId = conversationId,
+                Metadata = metadata,
+                Sequence = GetNextSequence(),
+                ParentMessageId = parentMessageId
+            };
+
+            if (mentionedUserIds != null)
+            {
+                chatMsg.MentionedUserIds.Add(mentionedUserIds);
+            }
+            return BuildPacket(MessageType.ChatMs, chatMsg);
+        }
         /// <summary>
         /// 构建登录响应包
         /// </summary>
@@ -81,22 +116,6 @@ namespace IM.Core.Protobuf
             return BuildPacket(MessageType.LoginR, loginResp, requestSequence, false);
         }
 
-        /// <summary>
-        /// 构建消息推送
-        /// </summary>
-        public static ImPacket BuildTextMessage(string sender, string receiver, string content)
-        {
-            var textMsg = new TextMessage
-            {
-                MessageId = Guid.NewGuid().ToString("N"),
-                SenderId = sender,
-                SenderName = "李四",
-                ReceiverId = receiver,
-                Content = content,
-                Timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
-            };
-            return BuildPacket(MessageType.ChatMs, textMsg);
-        }
 
         /// <summary>
         /// 构建心跳包
@@ -129,18 +148,19 @@ namespace IM.Core.Protobuf
         /// </summary>
         /// <param name="requestSequence"></param>
         /// <returns></returns>
-        public static ImPacket BuildMessageAck(uint requestSequence, string messageId, bool success, string errorMessage = "")
+        public static ImPacket BuildMessageAck(uint requestSequence,long messageId, bool success,string errorMessage="")
         {
             var heartbeatAck = new MessageAck
             {
-                MessageId = messageId,
-                Success = success,
-                ErrorMessage = errorMessage,
+                MessageId=messageId,
+                Success=success,
+                ErrorMessage=errorMessage,
                 ServerTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
             };
 
             return BuildPacket(MessageType.MsAck, heartbeatAck, requestSequence, false);
         }
+
         private static uint GetNextSequence()
         {
             return (uint)System.Threading.Interlocked.Increment(ref _globalSequence);
