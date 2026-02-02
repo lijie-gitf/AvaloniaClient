@@ -37,7 +37,7 @@ namespace IM.Application.MessageHandler
         protected override void OnRegisterEvent(IEventAggregator eventAggregator)
         {
             //订阅好友消息事件
-            var token1 = eventAggregator.GetEvent<ResponseEvent<TextMessage>>()
+            var token1 = eventAggregator.GetEvent<ResponseEvent<ChatMessage>>()
                 .Subscribe(d => ExecuteInScope(d, TextChatMessage));
             _subscriptionTokens.Add(token1);//将订阅加入集合
 
@@ -52,37 +52,41 @@ namespace IM.Application.MessageHandler
         /// </summary>
         /// <param name="scopedprovider"></param>
         /// <param name="message"></param>
-        private async Task TextChatMessage(IScopedProvider scopedprovider, TextMessage chatMessage)
+        private async Task TextChatMessage(IScopedProvider scopedprovider, ChatMessage chatMessage)
         {
             await _semaphoreSlim2.WaitAsync();
 
             //步骤1、存入数据库
 
             // 步骤2、生效消息Dto
-            var textDto = new TextMessageDto
+            if (chatMessage.ChatType == ChatMessageType.Text)
             {
+                var textDto = new TextMessageDto
+                {
 
-                SenderName= chatMessage.SenderName,
-                ReceiveUserId=chatMessage.ReceiverId,
-                Timestamp= DateTimeOffset.FromUnixTimeMilliseconds(chatMessage.Timestamp).DateTime,
-                SendUserId=chatMessage.SenderId,
-                Type= MessageType.ChatMs,
-                Content= chatMessage.Content
-            };
-            //步骤3、处理图片，语音，文件等资源
+                    SenderName = chatMessage.SenderName,
+                    Timestamp = DateTimeOffset.FromUnixTimeMilliseconds(chatMessage.Timestamp).DateTime,
+                    SendUserId = chatMessage.SenderId,
+                    Type = MessageType.ChatMs,
+                    ConversationId = chatMessage.ConversationId,
+                    Content = chatMessage.Metadata.Text
+                };
+                //步骤3、处理图片，语音，文件等资源
 
 
 
-            //步骤5，将生成的消息DTO加入到聊天列表，在UI线程处理，更新IU界面
-            await _publisher.PushChatMessageAsync(textDto);//发布消息
+                //步骤5，将生成的消息DTO加入到聊天列表，在UI线程处理，更新IU界面
+                await _publisher.PushChatMessageAsync(textDto);//发布消息
 
-            await _publisher.PushTrayIconAsync(new TrayIconMessageDto
-            {
-                Title = "消息通知",
-                Message = textDto.Content.ToString()
-            });//发布托盘消息
+                await _publisher.PushTrayIconAsync(new TrayIconMessageDto
+                {
+                    Title = "消息通知",
+                    Message = textDto.Content.ToString()
+                });//发布托盘消息
 
-            await _publisher.PushToolTaskMessageAsync();//触发工具栏消息提醒
+                await _publisher.PushToolTaskMessageAsync();//触发工具栏消息提醒
+            }
+           
            
 
             _semaphoreSlim2.Release();
