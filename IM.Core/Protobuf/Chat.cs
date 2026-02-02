@@ -35,32 +35,63 @@ namespace IMChat {
             "a2VuGAQgASgJEhYKDkNsaWVudF9WZXJzaW9uGAUgASgJEhMKC0RldmljZV9J",
             "bmZvGAYgASgJImsKDUxvZ2luUmVzcG9uc2USDwoHU3VjY2VzcxgBIAEoCBIP",
             "CgdNZXNzYWdlGAIgASgJEiQKHFN1Z2dlc3RlZF9IZWFydGJlYXRfSW50ZXJ2",
-            "YWwYAyABKA0SEgoKU2Vzc2lvbl9pZBgEIAEoCSJzCgtDaGF0TWVzc2FnZRIr",
-            "CgxUZXh0X01lc3NhZ2UYASABKAsyEy5JTUNoYXQuVGV4dE1lc3NhZ2VIABIt",
-            "Cg1JbWFnZV9NZXNzYWdlGAIgASgLMhQuSU1DaGF0LkltYWdlTWVzc2FnZUgA",
-            "QggKBk1zc2FnZSI6CgxJbWFnZU1lc3NhZ2USCwoDVXJsGAEgASgJEg0KBVdp",
-            "ZHRoGAIgASgFEg4KBkhlaWdodBgDIAEoBSK1AQoLVGV4dE1lc3NhZ2USFwoP",
-            "Q29udmVyc2F0aW9uX0lkGAEgASgDEhIKCk1lc3NhZ2VfaWQYAiABKAkSEQoJ",
-            "U2VuZGVyX2lkGAMgASgJEhMKC1NlbmRlcl9OYW1lGAQgASgJEhMKC1JlY2Vp",
-            "dmVyX2lkGAUgASgJEg8KB0NvbnRlbnQYBiABKAkSEQoJVGltZXN0YW1wGAcg",
-            "ASgDEhgKEElzX2dyb3VwX21lc3NhZ2UYCCABKAgiXQoKTWVzc2FnZUFjaxIS",
-            "CgpNZXNzYWdlX2lkGAEgASgJEg8KB1N1Y2Nlc3MYAiABKAgSEwoLU2VydmVy",
-            "X1RpbWUYAyABKAMSFQoNRXJyb3JfTWVzc2FnZRgEIAEoCSpjCgtNZXNzYWdl",
-            "VHlwZRILCgdVTktOT1dOEAASCgoGSGVhcnRiEAESDQoJSGVhcnRiQWNrEAIS",
-            "CQoFTG9naW4QAxIKCgZMb2dpblIQBBIKCgZDaGF0TXMQBRIJCgVNc0FjaxAG",
+            "YWwYAyABKA0SEgoKU2Vzc2lvbl9pZBgEIAEoCSLAAgoLQ2hhdE1lc3NhZ2US",
+            "KgoJQ2hhdF90eXBlGAEgASgOMhcuSU1DaGF0LkNoYXRNZXNzYWdlVHlwZRIS",
+            "CgpNZXNzYWdlX0lkGAIgASgDEhcKD0NvbnZlcnNhdGlvbl9JZBgDIAEoCRIR",
+            "CglTZW5kZXJfSWQYBCABKAMSEwoLUmVjZWl2ZXJfaWQYBSABKAMSEQoJVGlt",
+            "ZXN0YW1wGAYgASgDEhMKC1NlbmRlcl9OYW1lGAcgASgJEhcKD0NvbnRlbnRf",
+            "UHJldmlldxgIIAEoCRIYChBQYXJlbnRfTWVzc2FnZUlkGAkgASgJEhAKCFNl",
+            "cXVlbmNlGAogASgDEhgKEE1lbnRpb25lZFVzZXJJZHMYCyADKAMSKQoITWV0",
+            "YWRhdGEYDCABKAsyFy5JTUNoYXQuTWVzc2FnZU1ldGFkYXRhIu0BCg9NZXNz",
+            "YWdlTWV0YWRhdGESDAoEVGV4dBgBIAEoCRIeCgRGaWxlGAIgASgLMhAuSU1D",
+            "aGF0LkZpbGVJbmZvEiAKBUltYWdlGAMgASgLMhEuSU1DaGF0LkltYWdlSW5m",
+            "bxImCghMb2NhdGlvbhgEIAEoCzIULklNQ2hhdC5Mb2NhdGlvbkluZm8SMwoG",
+            "Q3VzdG9tGAUgAygLMiMuSU1DaGF0Lk1lc3NhZ2VNZXRhZGF0YS5DdXN0b21F",
+            "bnRyeRotCgtDdXN0b21FbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiAB",
+            "KAk6AjgBInkKCEZpbGVJbmZvEg8KB0ZpbGVfSWQYASABKAkSEQoJRmlsZV9O",
+            "YW1lGAIgASgJEhAKCEZpbGVfVXJsGAMgASgJEhEKCUZpbGVfU2l6ZRgEIAEo",
+            "ARIRCglNaW1lX1R5cGUYBSABKAkSEQoJUGFnZUNvdW50GAYgASgFIocBCglJ",
+            "bWFnZUluZm8SDwoHRmlsZV9JZBgBIAEoCRIQCghGaWxlX1VybBgCIAEoCRIV",
+            "Cg1UaHVtYm5haWxfVXJsGAMgASgJEg0KBVdpZHRoGAQgASgFEg4KBkhlaWdo",
+            "dBgFIAEoBRIOCgZGb3JtYXQYBiABKAkSEQoJRmlsZV9TaXplGAcgASgBIm0K",
+            "DExvY2F0aW9uSW5mbxIQCghMYXRpdHVkZRgBIAEoARIRCglMb25naXR1ZGUY",
+            "AiABKAESDwoHQWRkcmVzcxgDIAEoCRIQCghQT0lfTmFtZRgEIAEoCRIVCg1U",
+            "aHVtYm5haWxfVXJsGAUgASgJIl0KCk1lc3NhZ2VBY2sSEgoKTWVzc2FnZV9J",
+            "ZBgBIAEoAxIPCgdTdWNjZXNzGAIgASgIEhMKC1NlcnZlcl9UaW1lGAMgASgD",
+            "EhUKDUVycm9yX01lc3NhZ2UYBCABKAkiYgoRTWVzc2FnZVJlYWRSZWNvcmQS",
+            "EgoKTWVzc2FnZV9JZBgBIAEoAxIXCg9Db252ZXJzYXRpb25fSWQYAiABKAkS",
+            "DgoGVXNlcklkGAMgASgDEhAKCERldmljZUlkGAQgASgJIlkKDkZyaWVuZFJl",
+            "cXVlc3RzEhEKCVJlcXVlc3RJZBgBIAEoCRITCgtGcm9tX1VzZXJJZBgCIAEo",
+            "AxIRCglUb19Vc2VySWQYAyABKAMSDAoETm90ZRgEIAEoCSJDCg5GcmllbmRS",
+            "ZXNwb25zZRIRCglSZXF1ZXN0SWQYASABKAkSDgoGU291cmNlGAIgASgFEg4K",
+            "BlN0YXR1cxgDIAEoBSpjCgtNZXNzYWdlVHlwZRILCgdVTktOT1dOEAASCgoG",
+            "SGVhcnRiEAESDQoJSGVhcnRiQWNrEAISCQoFTG9naW4QAxIKCgZMb2dpblIQ",
+            "BBIKCgZDaGF0TXMQBRIJCgVNc0FjaxAGKlcKD0NoYXRNZXNzYWdlVHlwZRII",
+            "CgRUZXh0EAASCQoFSW1hZ2UQARIPCgtDb21iaW5hdGlvbhACEggKBEZpbGUQ",
+            "AxIJCgVWb2ljZRAEEgkKBVZpZGVvEAUqKQoQQ29udmVyc2F0aW9uVHlwZRIK",
+            "CgZTaW5nbGUQABIJCgVHcm91cBABKloKE0ZyaWVuZFJlcXVlc3RTdGF0dXMS",
+            "CwoHUGVuZGluZxAAEgwKCEFjY2VwdGVkEAESDAoIUmVqZWN0ZWQQAhILCgdF",
+            "eHBpcmVkEAMSDQoJQ2FuY2VsbGVkEAQqbgoTRnJpZW5kUmVxdWVzdFNvdXJj",
+            "ZRIKCgZTZWFyY2gQABIKCgZRUkNvZGUQARINCglHcm91cENoYXQQAhIQCgxQ",
+            "aG9uZUNvbnRhY3QQAxINCglSZWNvbW1lbmQQBBIPCgtDYXJkU2hhcmluZxAF",
             "YgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::IMChat.MessageType), }, null, new pbr::GeneratedClrTypeInfo[] {
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::IMChat.MessageType), typeof(global::IMChat.ChatMessageType), typeof(global::IMChat.ConversationType), typeof(global::IMChat.FriendRequestStatus), typeof(global::IMChat.FriendRequestSource), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendChatMessage), global::IMChat.FriendChatMessage.Parser, new[]{ "UserFromId", "UserTargetId", "Time", "ChatMessage" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.Heartbeat), global::IMChat.Heartbeat.Parser, new[]{ "ClientTime" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.HeartbeatAck), global::IMChat.HeartbeatAck.Parser, new[]{ "ServerTime" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.LoginRequest), global::IMChat.LoginRequest.Parser, new[]{ "UserAccount", "Password", "UserId", "Token", "ClientVersion", "DeviceInfo" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.LoginResponse), global::IMChat.LoginResponse.Parser, new[]{ "Success", "Message", "SuggestedHeartbeatInterval", "SessionId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ChatMessage), global::IMChat.ChatMessage.Parser, new[]{ "TextMessage", "ImageMessage" }, new[]{ "Mssage" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ImageMessage), global::IMChat.ImageMessage.Parser, new[]{ "Url", "Width", "Height" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.TextMessage), global::IMChat.TextMessage.Parser, new[]{ "ConversationId", "MessageId", "SenderId", "SenderName", "ReceiverId", "Content", "Timestamp", "IsGroupMessage" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.MessageAck), global::IMChat.MessageAck.Parser, new[]{ "MessageId", "Success", "ServerTime", "ErrorMessage" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ChatMessage), global::IMChat.ChatMessage.Parser, new[]{ "ChatType", "MessageId", "ConversationId", "SenderId", "ReceiverId", "Timestamp", "SenderName", "ContentPreview", "ParentMessageId", "Sequence", "MentionedUserIds", "Metadata" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.MessageMetadata), global::IMChat.MessageMetadata.Parser, new[]{ "Text", "File", "Image", "Location", "Custom" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FileInfo), global::IMChat.FileInfo.Parser, new[]{ "FileId", "FileName", "FileUrl", "FileSize", "MimeType", "PageCount" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ImageInfo), global::IMChat.ImageInfo.Parser, new[]{ "FileId", "FileUrl", "ThumbnailUrl", "Width", "Height", "Format", "FileSize" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.LocationInfo), global::IMChat.LocationInfo.Parser, new[]{ "Latitude", "Longitude", "Address", "POIName", "ThumbnailUrl" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.MessageAck), global::IMChat.MessageAck.Parser, new[]{ "MessageId", "Success", "ServerTime", "ErrorMessage" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.MessageReadRecord), global::IMChat.MessageReadRecord.Parser, new[]{ "MessageId", "ConversationId", "UserId", "DeviceId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendRequests), global::IMChat.FriendRequests.Parser, new[]{ "RequestId", "FromUserId", "ToUserId", "Note" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendResponse), global::IMChat.FriendResponse.Parser, new[]{ "RequestId", "Source", "Status" }, null, null, null, null)
           }));
     }
     #endregion
@@ -72,12 +103,130 @@ namespace IMChat {
   /// </summary>
   public enum MessageType {
     [pbr::OriginalName("UNKNOWN")] Unknown = 0,
+    /// <summary>
+    ///心跳
+    /// </summary>
     [pbr::OriginalName("Heartb")] Heartb = 1,
+    /// <summary>
+    ///心跳回执
+    /// </summary>
     [pbr::OriginalName("HeartbAck")] HeartbAck = 2,
+    /// <summary>
+    ///登录
+    /// </summary>
     [pbr::OriginalName("Login")] Login = 3,
+    /// <summary>
+    ///登录返回
+    /// </summary>
     [pbr::OriginalName("LoginR")] LoginR = 4,
+    /// <summary>
+    ///消息
+    /// </summary>
     [pbr::OriginalName("ChatMs")] ChatMs = 5,
+    /// <summary>
+    ///消息返回
+    /// </summary>
     [pbr::OriginalName("MsAck")] MsAck = 6,
+  }
+
+  /// <summary>
+  ///聊天消息类型枚举
+  /// </summary>
+  public enum ChatMessageType {
+    /// <summary>
+    ///文本
+    /// </summary>
+    [pbr::OriginalName("Text")] Text = 0,
+    /// <summary>
+    ///图片
+    /// </summary>
+    [pbr::OriginalName("Image")] Image = 1,
+    /// <summary>
+    ///组合消息
+    /// </summary>
+    [pbr::OriginalName("Combination")] Combination = 2,
+    /// <summary>
+    ///文件消息
+    /// </summary>
+    [pbr::OriginalName("File")] File = 3,
+    /// <summary>
+    ///语音
+    /// </summary>
+    [pbr::OriginalName("Voice")] Voice = 4,
+    /// <summary>
+    ///视频
+    /// </summary>
+    [pbr::OriginalName("Video")] Video = 5,
+  }
+
+  /// <summary>
+  ///会话类型
+  /// </summary>
+  public enum ConversationType {
+    /// <summary>
+    ///单聊
+    /// </summary>
+    [pbr::OriginalName("Single")] Single = 0,
+    /// <summary>
+    ///群聊
+    /// </summary>
+    [pbr::OriginalName("Group")] Group = 1,
+  }
+
+  /// <summary>
+  ///好友请求状态
+  /// </summary>
+  public enum FriendRequestStatus {
+    /// <summary>
+    ///等待同意
+    /// </summary>
+    [pbr::OriginalName("Pending")] Pending = 0,
+    /// <summary>
+    ///同意
+    /// </summary>
+    [pbr::OriginalName("Accepted")] Accepted = 1,
+    /// <summary>
+    ///拒绝
+    /// </summary>
+    [pbr::OriginalName("Rejected")] Rejected = 2,
+    /// <summary>
+    ///已过期
+    /// </summary>
+    [pbr::OriginalName("Expired")] Expired = 3,
+    /// <summary>
+    ///发起者撤销
+    /// </summary>
+    [pbr::OriginalName("Cancelled")] Cancelled = 4,
+  }
+
+  /// <summary>
+  ///好友请求来源
+  /// </summary>
+  public enum FriendRequestSource {
+    /// <summary>
+    /// 搜索添加
+    /// </summary>
+    [pbr::OriginalName("Search")] Search = 0,
+    /// <summary>
+    /// 扫码添加 
+    /// </summary>
+    [pbr::OriginalName("QRCode")] Qrcode = 1,
+    /// <summary>
+    /// 群聊添加 
+    /// </summary>
+    [pbr::OriginalName("GroupChat")] GroupChat = 2,
+    /// <summary>
+    /// 手机联系人 
+    /// </summary>
+    [pbr::OriginalName("PhoneContact")] PhoneContact = 3,
+    /// <summary>
+    /// 系统推荐 
+    /// </summary>
+    [pbr::OriginalName("Recommend")] Recommend = 4,
+    /// <summary>
+    /// 名片分享
+    /// </summary>
+    [pbr::OriginalName("CardSharing")] CardSharing = 5,
   }
 
   #endregion
@@ -1482,15 +1631,18 @@ namespace IMChat {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ChatMessage(ChatMessage other) : this() {
-      switch (other.MssageCase) {
-        case MssageOneofCase.TextMessage:
-          TextMessage = other.TextMessage.Clone();
-          break;
-        case MssageOneofCase.ImageMessage:
-          ImageMessage = other.ImageMessage.Clone();
-          break;
-      }
-
+      chatType_ = other.chatType_;
+      messageId_ = other.messageId_;
+      conversationId_ = other.conversationId_;
+      senderId_ = other.senderId_;
+      receiverId_ = other.receiverId_;
+      timestamp_ = other.timestamp_;
+      senderName_ = other.senderName_;
+      contentPreview_ = other.contentPreview_;
+      parentMessageId_ = other.parentMessageId_;
+      sequence_ = other.sequence_;
+      mentionedUserIds_ = other.mentionedUserIds_.Clone();
+      metadata_ = other.metadata_ != null ? other.metadata_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1500,49 +1652,183 @@ namespace IMChat {
       return new ChatMessage(this);
     }
 
-    /// <summary>Field number for the "Text_Message" field.</summary>
-    public const int TextMessageFieldNumber = 1;
+    /// <summary>Field number for the "Chat_type" field.</summary>
+    public const int ChatTypeFieldNumber = 1;
+    private global::IMChat.ChatMessageType chatType_ = global::IMChat.ChatMessageType.Text;
+    /// <summary>
+    ///消息类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::IMChat.TextMessage TextMessage {
-      get { return mssageCase_ == MssageOneofCase.TextMessage ? (global::IMChat.TextMessage) mssage_ : null; }
+    public global::IMChat.ChatMessageType ChatType {
+      get { return chatType_; }
       set {
-        mssage_ = value;
-        mssageCase_ = value == null ? MssageOneofCase.None : MssageOneofCase.TextMessage;
+        chatType_ = value;
       }
     }
 
-    /// <summary>Field number for the "Image_Message" field.</summary>
-    public const int ImageMessageFieldNumber = 2;
+    /// <summary>Field number for the "Message_Id" field.</summary>
+    public const int MessageIdFieldNumber = 2;
+    private long messageId_;
+    /// <summary>
+    ///消息业务id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::IMChat.ImageMessage ImageMessage {
-      get { return mssageCase_ == MssageOneofCase.ImageMessage ? (global::IMChat.ImageMessage) mssage_ : null; }
+    public long MessageId {
+      get { return messageId_; }
       set {
-        mssage_ = value;
-        mssageCase_ = value == null ? MssageOneofCase.None : MssageOneofCase.ImageMessage;
+        messageId_ = value;
       }
     }
 
-    private object mssage_;
-    /// <summary>Enum of possible cases for the "Mssage" oneof.</summary>
-    public enum MssageOneofCase {
-      None = 0,
-      TextMessage = 1,
-      ImageMessage = 2,
-    }
-    private MssageOneofCase mssageCase_ = MssageOneofCase.None;
+    /// <summary>Field number for the "Conversation_Id" field.</summary>
+    public const int ConversationIdFieldNumber = 3;
+    private string conversationId_ = "";
+    /// <summary>
+    ///会话id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public MssageOneofCase MssageCase {
-      get { return mssageCase_; }
+    public string ConversationId {
+      get { return conversationId_; }
+      set {
+        conversationId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
     }
 
+    /// <summary>Field number for the "Sender_Id" field.</summary>
+    public const int SenderIdFieldNumber = 4;
+    private long senderId_;
+    /// <summary>
+    ///发送者用户的id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void ClearMssage() {
-      mssageCase_ = MssageOneofCase.None;
-      mssage_ = null;
+    public long SenderId {
+      get { return senderId_; }
+      set {
+        senderId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Receiver_id" field.</summary>
+    public const int ReceiverIdFieldNumber = 5;
+    private long receiverId_;
+    /// <summary>
+    ///接收者id
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long ReceiverId {
+      get { return receiverId_; }
+      set {
+        receiverId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Timestamp" field.</summary>
+    public const int TimestampFieldNumber = 6;
+    private long timestamp_;
+    /// <summary>
+    ///发送时间
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long Timestamp {
+      get { return timestamp_; }
+      set {
+        timestamp_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Sender_Name" field.</summary>
+    public const int SenderNameFieldNumber = 7;
+    private string senderName_ = "";
+    /// <summary>
+    ///发送者的用户姓名
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string SenderName {
+      get { return senderName_; }
+      set {
+        senderName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "Content_Preview" field.</summary>
+    public const int ContentPreviewFieldNumber = 8;
+    private string contentPreview_ = "";
+    /// <summary>
+    ///消息内容摘要
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ContentPreview {
+      get { return contentPreview_; }
+      set {
+        contentPreview_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "Parent_MessageId" field.</summary>
+    public const int ParentMessageIdFieldNumber = 9;
+    private string parentMessageId_ = "";
+    /// <summary>
+    ///引用的父消息id
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ParentMessageId {
+      get { return parentMessageId_; }
+      set {
+        parentMessageId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "Sequence" field.</summary>
+    public const int SequenceFieldNumber = 10;
+    private long sequence_;
+    /// <summary>
+    ///消息序号
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long Sequence {
+      get { return sequence_; }
+      set {
+        sequence_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "MentionedUserIds" field.</summary>
+    public const int MentionedUserIdsFieldNumber = 11;
+    private static readonly pb::FieldCodec<long> _repeated_mentionedUserIds_codec
+        = pb::FieldCodec.ForInt64(90);
+    private readonly pbc::RepeatedField<long> mentionedUserIds_ = new pbc::RepeatedField<long>();
+    /// <summary>
+    ///@的用户，群组使用
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<long> MentionedUserIds {
+      get { return mentionedUserIds_; }
+    }
+
+    /// <summary>Field number for the "Metadata" field.</summary>
+    public const int MetadataFieldNumber = 12;
+    private global::IMChat.MessageMetadata metadata_;
+    /// <summary>
+    ///消息元数据
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::IMChat.MessageMetadata Metadata {
+      get { return metadata_; }
+      set {
+        metadata_ = value;
+      }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1560,9 +1846,18 @@ namespace IMChat {
       if (ReferenceEquals(other, this)) {
         return true;
       }
-      if (!object.Equals(TextMessage, other.TextMessage)) return false;
-      if (!object.Equals(ImageMessage, other.ImageMessage)) return false;
-      if (MssageCase != other.MssageCase) return false;
+      if (ChatType != other.ChatType) return false;
+      if (MessageId != other.MessageId) return false;
+      if (ConversationId != other.ConversationId) return false;
+      if (SenderId != other.SenderId) return false;
+      if (ReceiverId != other.ReceiverId) return false;
+      if (Timestamp != other.Timestamp) return false;
+      if (SenderName != other.SenderName) return false;
+      if (ContentPreview != other.ContentPreview) return false;
+      if (ParentMessageId != other.ParentMessageId) return false;
+      if (Sequence != other.Sequence) return false;
+      if(!mentionedUserIds_.Equals(other.mentionedUserIds_)) return false;
+      if (!object.Equals(Metadata, other.Metadata)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1570,9 +1865,18 @@ namespace IMChat {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (mssageCase_ == MssageOneofCase.TextMessage) hash ^= TextMessage.GetHashCode();
-      if (mssageCase_ == MssageOneofCase.ImageMessage) hash ^= ImageMessage.GetHashCode();
-      hash ^= (int) mssageCase_;
+      if (ChatType != global::IMChat.ChatMessageType.Text) hash ^= ChatType.GetHashCode();
+      if (MessageId != 0L) hash ^= MessageId.GetHashCode();
+      if (ConversationId.Length != 0) hash ^= ConversationId.GetHashCode();
+      if (SenderId != 0L) hash ^= SenderId.GetHashCode();
+      if (ReceiverId != 0L) hash ^= ReceiverId.GetHashCode();
+      if (Timestamp != 0L) hash ^= Timestamp.GetHashCode();
+      if (SenderName.Length != 0) hash ^= SenderName.GetHashCode();
+      if (ContentPreview.Length != 0) hash ^= ContentPreview.GetHashCode();
+      if (ParentMessageId.Length != 0) hash ^= ParentMessageId.GetHashCode();
+      if (Sequence != 0L) hash ^= Sequence.GetHashCode();
+      hash ^= mentionedUserIds_.GetHashCode();
+      if (metadata_ != null) hash ^= Metadata.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1591,13 +1895,50 @@ namespace IMChat {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (mssageCase_ == MssageOneofCase.TextMessage) {
-        output.WriteRawTag(10);
-        output.WriteMessage(TextMessage);
+      if (ChatType != global::IMChat.ChatMessageType.Text) {
+        output.WriteRawTag(8);
+        output.WriteEnum((int) ChatType);
       }
-      if (mssageCase_ == MssageOneofCase.ImageMessage) {
-        output.WriteRawTag(18);
-        output.WriteMessage(ImageMessage);
+      if (MessageId != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(MessageId);
+      }
+      if (ConversationId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ConversationId);
+      }
+      if (SenderId != 0L) {
+        output.WriteRawTag(32);
+        output.WriteInt64(SenderId);
+      }
+      if (ReceiverId != 0L) {
+        output.WriteRawTag(40);
+        output.WriteInt64(ReceiverId);
+      }
+      if (Timestamp != 0L) {
+        output.WriteRawTag(48);
+        output.WriteInt64(Timestamp);
+      }
+      if (SenderName.Length != 0) {
+        output.WriteRawTag(58);
+        output.WriteString(SenderName);
+      }
+      if (ContentPreview.Length != 0) {
+        output.WriteRawTag(66);
+        output.WriteString(ContentPreview);
+      }
+      if (ParentMessageId.Length != 0) {
+        output.WriteRawTag(74);
+        output.WriteString(ParentMessageId);
+      }
+      if (Sequence != 0L) {
+        output.WriteRawTag(80);
+        output.WriteInt64(Sequence);
+      }
+      mentionedUserIds_.WriteTo(output, _repeated_mentionedUserIds_codec);
+      if (metadata_ != null) {
+        output.WriteRawTag(98);
+        output.WriteMessage(Metadata);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -1609,13 +1950,50 @@ namespace IMChat {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (mssageCase_ == MssageOneofCase.TextMessage) {
-        output.WriteRawTag(10);
-        output.WriteMessage(TextMessage);
+      if (ChatType != global::IMChat.ChatMessageType.Text) {
+        output.WriteRawTag(8);
+        output.WriteEnum((int) ChatType);
       }
-      if (mssageCase_ == MssageOneofCase.ImageMessage) {
-        output.WriteRawTag(18);
-        output.WriteMessage(ImageMessage);
+      if (MessageId != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(MessageId);
+      }
+      if (ConversationId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ConversationId);
+      }
+      if (SenderId != 0L) {
+        output.WriteRawTag(32);
+        output.WriteInt64(SenderId);
+      }
+      if (ReceiverId != 0L) {
+        output.WriteRawTag(40);
+        output.WriteInt64(ReceiverId);
+      }
+      if (Timestamp != 0L) {
+        output.WriteRawTag(48);
+        output.WriteInt64(Timestamp);
+      }
+      if (SenderName.Length != 0) {
+        output.WriteRawTag(58);
+        output.WriteString(SenderName);
+      }
+      if (ContentPreview.Length != 0) {
+        output.WriteRawTag(66);
+        output.WriteString(ContentPreview);
+      }
+      if (ParentMessageId.Length != 0) {
+        output.WriteRawTag(74);
+        output.WriteString(ParentMessageId);
+      }
+      if (Sequence != 0L) {
+        output.WriteRawTag(80);
+        output.WriteInt64(Sequence);
+      }
+      mentionedUserIds_.WriteTo(ref output, _repeated_mentionedUserIds_codec);
+      if (metadata_ != null) {
+        output.WriteRawTag(98);
+        output.WriteMessage(Metadata);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
@@ -1627,11 +2005,39 @@ namespace IMChat {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (mssageCase_ == MssageOneofCase.TextMessage) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(TextMessage);
+      if (ChatType != global::IMChat.ChatMessageType.Text) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) ChatType);
       }
-      if (mssageCase_ == MssageOneofCase.ImageMessage) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(ImageMessage);
+      if (MessageId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(MessageId);
+      }
+      if (ConversationId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ConversationId);
+      }
+      if (SenderId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(SenderId);
+      }
+      if (ReceiverId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(ReceiverId);
+      }
+      if (Timestamp != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(Timestamp);
+      }
+      if (SenderName.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(SenderName);
+      }
+      if (ContentPreview.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ContentPreview);
+      }
+      if (ParentMessageId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ParentMessageId);
+      }
+      if (Sequence != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(Sequence);
+      }
+      size += mentionedUserIds_.CalculateSize(_repeated_mentionedUserIds_codec);
+      if (metadata_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Metadata);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1645,21 +2051,43 @@ namespace IMChat {
       if (other == null) {
         return;
       }
-      switch (other.MssageCase) {
-        case MssageOneofCase.TextMessage:
-          if (TextMessage == null) {
-            TextMessage = new global::IMChat.TextMessage();
-          }
-          TextMessage.MergeFrom(other.TextMessage);
-          break;
-        case MssageOneofCase.ImageMessage:
-          if (ImageMessage == null) {
-            ImageMessage = new global::IMChat.ImageMessage();
-          }
-          ImageMessage.MergeFrom(other.ImageMessage);
-          break;
+      if (other.ChatType != global::IMChat.ChatMessageType.Text) {
+        ChatType = other.ChatType;
       }
-
+      if (other.MessageId != 0L) {
+        MessageId = other.MessageId;
+      }
+      if (other.ConversationId.Length != 0) {
+        ConversationId = other.ConversationId;
+      }
+      if (other.SenderId != 0L) {
+        SenderId = other.SenderId;
+      }
+      if (other.ReceiverId != 0L) {
+        ReceiverId = other.ReceiverId;
+      }
+      if (other.Timestamp != 0L) {
+        Timestamp = other.Timestamp;
+      }
+      if (other.SenderName.Length != 0) {
+        SenderName = other.SenderName;
+      }
+      if (other.ContentPreview.Length != 0) {
+        ContentPreview = other.ContentPreview;
+      }
+      if (other.ParentMessageId.Length != 0) {
+        ParentMessageId = other.ParentMessageId;
+      }
+      if (other.Sequence != 0L) {
+        Sequence = other.Sequence;
+      }
+      mentionedUserIds_.Add(other.mentionedUserIds_);
+      if (other.metadata_ != null) {
+        if (metadata_ == null) {
+          Metadata = new global::IMChat.MessageMetadata();
+        }
+        Metadata.MergeFrom(other.Metadata);
+      }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -1675,22 +2103,56 @@ namespace IMChat {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
-          case 10: {
-            global::IMChat.TextMessage subBuilder = new global::IMChat.TextMessage();
-            if (mssageCase_ == MssageOneofCase.TextMessage) {
-              subBuilder.MergeFrom(TextMessage);
-            }
-            input.ReadMessage(subBuilder);
-            TextMessage = subBuilder;
+          case 8: {
+            ChatType = (global::IMChat.ChatMessageType) input.ReadEnum();
             break;
           }
-          case 18: {
-            global::IMChat.ImageMessage subBuilder = new global::IMChat.ImageMessage();
-            if (mssageCase_ == MssageOneofCase.ImageMessage) {
-              subBuilder.MergeFrom(ImageMessage);
+          case 16: {
+            MessageId = input.ReadInt64();
+            break;
+          }
+          case 26: {
+            ConversationId = input.ReadString();
+            break;
+          }
+          case 32: {
+            SenderId = input.ReadInt64();
+            break;
+          }
+          case 40: {
+            ReceiverId = input.ReadInt64();
+            break;
+          }
+          case 48: {
+            Timestamp = input.ReadInt64();
+            break;
+          }
+          case 58: {
+            SenderName = input.ReadString();
+            break;
+          }
+          case 66: {
+            ContentPreview = input.ReadString();
+            break;
+          }
+          case 74: {
+            ParentMessageId = input.ReadString();
+            break;
+          }
+          case 80: {
+            Sequence = input.ReadInt64();
+            break;
+          }
+          case 90:
+          case 88: {
+            mentionedUserIds_.AddEntriesFrom(input, _repeated_mentionedUserIds_codec);
+            break;
+          }
+          case 98: {
+            if (metadata_ == null) {
+              Metadata = new global::IMChat.MessageMetadata();
             }
-            input.ReadMessage(subBuilder);
-            ImageMessage = subBuilder;
+            input.ReadMessage(Metadata);
             break;
           }
         }
@@ -1708,22 +2170,56 @@ namespace IMChat {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
-          case 10: {
-            global::IMChat.TextMessage subBuilder = new global::IMChat.TextMessage();
-            if (mssageCase_ == MssageOneofCase.TextMessage) {
-              subBuilder.MergeFrom(TextMessage);
-            }
-            input.ReadMessage(subBuilder);
-            TextMessage = subBuilder;
+          case 8: {
+            ChatType = (global::IMChat.ChatMessageType) input.ReadEnum();
             break;
           }
-          case 18: {
-            global::IMChat.ImageMessage subBuilder = new global::IMChat.ImageMessage();
-            if (mssageCase_ == MssageOneofCase.ImageMessage) {
-              subBuilder.MergeFrom(ImageMessage);
+          case 16: {
+            MessageId = input.ReadInt64();
+            break;
+          }
+          case 26: {
+            ConversationId = input.ReadString();
+            break;
+          }
+          case 32: {
+            SenderId = input.ReadInt64();
+            break;
+          }
+          case 40: {
+            ReceiverId = input.ReadInt64();
+            break;
+          }
+          case 48: {
+            Timestamp = input.ReadInt64();
+            break;
+          }
+          case 58: {
+            SenderName = input.ReadString();
+            break;
+          }
+          case 66: {
+            ContentPreview = input.ReadString();
+            break;
+          }
+          case 74: {
+            ParentMessageId = input.ReadString();
+            break;
+          }
+          case 80: {
+            Sequence = input.ReadInt64();
+            break;
+          }
+          case 90:
+          case 88: {
+            mentionedUserIds_.AddEntriesFrom(ref input, _repeated_mentionedUserIds_codec);
+            break;
+          }
+          case 98: {
+            if (metadata_ == null) {
+              Metadata = new global::IMChat.MessageMetadata();
             }
-            input.ReadMessage(subBuilder);
-            ImageMessage = subBuilder;
+            input.ReadMessage(Metadata);
             break;
           }
         }
@@ -1734,18 +2230,18 @@ namespace IMChat {
   }
 
   /// <summary>
-  /// 图片消息
+  ///消息元数据
   /// </summary>
-  public sealed partial class ImageMessage : pb::IMessage<ImageMessage>
+  public sealed partial class MessageMetadata : pb::IMessage<MessageMetadata>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<ImageMessage> _parser = new pb::MessageParser<ImageMessage>(() => new ImageMessage());
+    private static readonly pb::MessageParser<MessageMetadata> _parser = new pb::MessageParser<MessageMetadata>(() => new MessageMetadata());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<ImageMessage> Parser { get { return _parser; } }
+    public static pb::MessageParser<MessageMetadata> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -1761,7 +2257,7 @@ namespace IMChat {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ImageMessage() {
+    public MessageMetadata() {
       OnConstruction();
     }
 
@@ -1769,73 +2265,112 @@ namespace IMChat {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ImageMessage(ImageMessage other) : this() {
-      url_ = other.url_;
-      width_ = other.width_;
-      height_ = other.height_;
+    public MessageMetadata(MessageMetadata other) : this() {
+      text_ = other.text_;
+      file_ = other.file_ != null ? other.file_.Clone() : null;
+      image_ = other.image_ != null ? other.image_.Clone() : null;
+      location_ = other.location_ != null ? other.location_.Clone() : null;
+      custom_ = other.custom_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public ImageMessage Clone() {
-      return new ImageMessage(this);
+    public MessageMetadata Clone() {
+      return new MessageMetadata(this);
     }
 
-    /// <summary>Field number for the "Url" field.</summary>
-    public const int UrlFieldNumber = 1;
-    private string url_ = "";
+    /// <summary>Field number for the "Text" field.</summary>
+    public const int TextFieldNumber = 1;
+    private string text_ = "";
+    /// <summary>
+    ///文本
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string Url {
-      get { return url_; }
+    public string Text {
+      get { return text_; }
       set {
-        url_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        text_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
-    /// <summary>Field number for the "Width" field.</summary>
-    public const int WidthFieldNumber = 2;
-    private int width_;
+    /// <summary>Field number for the "File" field.</summary>
+    public const int FileFieldNumber = 2;
+    private global::IMChat.FileInfo file_;
+    /// <summary>
+    ///文件
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Width {
-      get { return width_; }
+    public global::IMChat.FileInfo File {
+      get { return file_; }
       set {
-        width_ = value;
+        file_ = value;
       }
     }
 
-    /// <summary>Field number for the "Height" field.</summary>
-    public const int HeightFieldNumber = 3;
-    private int height_;
+    /// <summary>Field number for the "Image" field.</summary>
+    public const int ImageFieldNumber = 3;
+    private global::IMChat.ImageInfo image_;
+    /// <summary>
+    ///图片
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Height {
-      get { return height_; }
+    public global::IMChat.ImageInfo Image {
+      get { return image_; }
       set {
-        height_ = value;
+        image_ = value;
       }
+    }
+
+    /// <summary>Field number for the "Location" field.</summary>
+    public const int LocationFieldNumber = 4;
+    private global::IMChat.LocationInfo location_;
+    /// <summary>
+    ///定位消息
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::IMChat.LocationInfo Location {
+      get { return location_; }
+      set {
+        location_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Custom" field.</summary>
+    public const int CustomFieldNumber = 5;
+    private static readonly pbc::MapField<string, string>.Codec _map_custom_codec
+        = new pbc::MapField<string, string>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForString(18, ""), 42);
+    private readonly pbc::MapField<string, string> custom_ = new pbc::MapField<string, string>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::MapField<string, string> Custom {
+      get { return custom_; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as ImageMessage);
+      return Equals(other as MessageMetadata);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(ImageMessage other) {
+    public bool Equals(MessageMetadata other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
       if (ReferenceEquals(other, this)) {
         return true;
       }
-      if (Url != other.Url) return false;
-      if (Width != other.Width) return false;
-      if (Height != other.Height) return false;
+      if (Text != other.Text) return false;
+      if (!object.Equals(File, other.File)) return false;
+      if (!object.Equals(Image, other.Image)) return false;
+      if (!object.Equals(Location, other.Location)) return false;
+      if (!Custom.Equals(other.Custom)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1843,9 +2378,11 @@ namespace IMChat {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (Url.Length != 0) hash ^= Url.GetHashCode();
-      if (Width != 0) hash ^= Width.GetHashCode();
-      if (Height != 0) hash ^= Height.GetHashCode();
+      if (Text.Length != 0) hash ^= Text.GetHashCode();
+      if (file_ != null) hash ^= File.GetHashCode();
+      if (image_ != null) hash ^= Image.GetHashCode();
+      if (location_ != null) hash ^= Location.GetHashCode();
+      hash ^= Custom.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1864,18 +2401,23 @@ namespace IMChat {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (Url.Length != 0) {
+      if (Text.Length != 0) {
         output.WriteRawTag(10);
-        output.WriteString(Url);
+        output.WriteString(Text);
       }
-      if (Width != 0) {
-        output.WriteRawTag(16);
-        output.WriteInt32(Width);
+      if (file_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(File);
       }
-      if (Height != 0) {
-        output.WriteRawTag(24);
-        output.WriteInt32(Height);
+      if (image_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(Image);
       }
+      if (location_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(Location);
+      }
+      custom_.WriteTo(output, _map_custom_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1886,18 +2428,23 @@ namespace IMChat {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Url.Length != 0) {
+      if (Text.Length != 0) {
         output.WriteRawTag(10);
-        output.WriteString(Url);
+        output.WriteString(Text);
       }
-      if (Width != 0) {
-        output.WriteRawTag(16);
-        output.WriteInt32(Width);
+      if (file_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(File);
       }
-      if (Height != 0) {
-        output.WriteRawTag(24);
-        output.WriteInt32(Height);
+      if (image_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(Image);
       }
+      if (location_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(Location);
+      }
+      custom_.WriteTo(ref output, _map_custom_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1908,15 +2455,19 @@ namespace IMChat {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (Url.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(Url);
+      if (Text.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Text);
       }
-      if (Width != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Width);
+      if (file_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(File);
       }
-      if (Height != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Height);
+      if (image_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Image);
       }
+      if (location_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Location);
+      }
+      size += custom_.CalculateSize(_map_custom_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -1925,19 +2476,32 @@ namespace IMChat {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(ImageMessage other) {
+    public void MergeFrom(MessageMetadata other) {
       if (other == null) {
         return;
       }
-      if (other.Url.Length != 0) {
-        Url = other.Url;
+      if (other.Text.Length != 0) {
+        Text = other.Text;
       }
-      if (other.Width != 0) {
-        Width = other.Width;
+      if (other.file_ != null) {
+        if (file_ == null) {
+          File = new global::IMChat.FileInfo();
+        }
+        File.MergeFrom(other.File);
       }
-      if (other.Height != 0) {
-        Height = other.Height;
+      if (other.image_ != null) {
+        if (image_ == null) {
+          Image = new global::IMChat.ImageInfo();
+        }
+        Image.MergeFrom(other.Image);
       }
+      if (other.location_ != null) {
+        if (location_ == null) {
+          Location = new global::IMChat.LocationInfo();
+        }
+        Location.MergeFrom(other.Location);
+      }
+      custom_.Add(other.custom_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -1954,15 +2518,32 @@ namespace IMChat {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 10: {
-            Url = input.ReadString();
+            Text = input.ReadString();
             break;
           }
-          case 16: {
-            Width = input.ReadInt32();
+          case 18: {
+            if (file_ == null) {
+              File = new global::IMChat.FileInfo();
+            }
+            input.ReadMessage(File);
             break;
           }
-          case 24: {
-            Height = input.ReadInt32();
+          case 26: {
+            if (image_ == null) {
+              Image = new global::IMChat.ImageInfo();
+            }
+            input.ReadMessage(Image);
+            break;
+          }
+          case 34: {
+            if (location_ == null) {
+              Location = new global::IMChat.LocationInfo();
+            }
+            input.ReadMessage(Location);
+            break;
+          }
+          case 42: {
+            custom_.AddEntriesFrom(input, _map_custom_codec);
             break;
           }
         }
@@ -1981,15 +2562,32 @@ namespace IMChat {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 10: {
-            Url = input.ReadString();
+            Text = input.ReadString();
             break;
           }
-          case 16: {
-            Width = input.ReadInt32();
+          case 18: {
+            if (file_ == null) {
+              File = new global::IMChat.FileInfo();
+            }
+            input.ReadMessage(File);
             break;
           }
-          case 24: {
-            Height = input.ReadInt32();
+          case 26: {
+            if (image_ == null) {
+              Image = new global::IMChat.ImageInfo();
+            }
+            input.ReadMessage(Image);
+            break;
+          }
+          case 34: {
+            if (location_ == null) {
+              Location = new global::IMChat.LocationInfo();
+            }
+            input.ReadMessage(Location);
+            break;
+          }
+          case 42: {
+            custom_.AddEntriesFrom(ref input, _map_custom_codec);
             break;
           }
         }
@@ -2000,19 +2598,18 @@ namespace IMChat {
   }
 
   /// <summary>
-  /// 聊天消息
-  /// 聊天消息
+  ///文件内容
   /// </summary>
-  public sealed partial class TextMessage : pb::IMessage<TextMessage>
+  public sealed partial class FileInfo : pb::IMessage<FileInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<TextMessage> _parser = new pb::MessageParser<TextMessage>(() => new TextMessage());
+    private static readonly pb::MessageParser<FileInfo> _parser = new pb::MessageParser<FileInfo>(() => new FileInfo());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<TextMessage> Parser { get { return _parser; } }
+    public static pb::MessageParser<FileInfo> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2028,7 +2625,7 @@ namespace IMChat {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public TextMessage() {
+    public FileInfo() {
       OnConstruction();
     }
 
@@ -2036,143 +2633,127 @@ namespace IMChat {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public TextMessage(TextMessage other) : this() {
-      conversationId_ = other.conversationId_;
-      messageId_ = other.messageId_;
-      senderId_ = other.senderId_;
-      senderName_ = other.senderName_;
-      receiverId_ = other.receiverId_;
-      content_ = other.content_;
-      timestamp_ = other.timestamp_;
-      isGroupMessage_ = other.isGroupMessage_;
+    public FileInfo(FileInfo other) : this() {
+      fileId_ = other.fileId_;
+      fileName_ = other.fileName_;
+      fileUrl_ = other.fileUrl_;
+      fileSize_ = other.fileSize_;
+      mimeType_ = other.mimeType_;
+      pageCount_ = other.pageCount_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public TextMessage Clone() {
-      return new TextMessage(this);
+    public FileInfo Clone() {
+      return new FileInfo(this);
     }
 
-    /// <summary>Field number for the "Conversation_Id" field.</summary>
-    public const int ConversationIdFieldNumber = 1;
-    private long conversationId_;
+    /// <summary>Field number for the "File_Id" field.</summary>
+    public const int FileIdFieldNumber = 1;
+    private string fileId_ = "";
+    /// <summary>
+    ///文件id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public long ConversationId {
-      get { return conversationId_; }
+    public string FileId {
+      get { return fileId_; }
       set {
-        conversationId_ = value;
+        fileId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
-    /// <summary>Field number for the "Message_id" field.</summary>
-    public const int MessageIdFieldNumber = 2;
-    private string messageId_ = "";
+    /// <summary>Field number for the "File_Name" field.</summary>
+    public const int FileNameFieldNumber = 2;
+    private string fileName_ = "";
+    /// <summary>
+    ///文件名称
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string MessageId {
-      get { return messageId_; }
+    public string FileName {
+      get { return fileName_; }
       set {
-        messageId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        fileName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
-    /// <summary>Field number for the "Sender_id" field.</summary>
-    public const int SenderIdFieldNumber = 3;
-    private string senderId_ = "";
+    /// <summary>Field number for the "File_Url" field.</summary>
+    public const int FileUrlFieldNumber = 3;
+    private string fileUrl_ = "";
+    /// <summary>
+    ///文件Url
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string SenderId {
-      get { return senderId_; }
+    public string FileUrl {
+      get { return fileUrl_; }
       set {
-        senderId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        fileUrl_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
-    /// <summary>Field number for the "Sender_Name" field.</summary>
-    public const int SenderNameFieldNumber = 4;
-    private string senderName_ = "";
+    /// <summary>Field number for the "File_Size" field.</summary>
+    public const int FileSizeFieldNumber = 4;
+    private double fileSize_;
+    /// <summary>
+    ///文件大小
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string SenderName {
-      get { return senderName_; }
+    public double FileSize {
+      get { return fileSize_; }
       set {
-        senderName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        fileSize_ = value;
       }
     }
 
-    /// <summary>Field number for the "Receiver_id" field.</summary>
-    public const int ReceiverIdFieldNumber = 5;
-    private string receiverId_ = "";
+    /// <summary>Field number for the "Mime_Type" field.</summary>
+    public const int MimeTypeFieldNumber = 5;
+    private string mimeType_ = "";
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string ReceiverId {
-      get { return receiverId_; }
+    public string MimeType {
+      get { return mimeType_; }
       set {
-        receiverId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        mimeType_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
       }
     }
 
-    /// <summary>Field number for the "Content" field.</summary>
-    public const int ContentFieldNumber = 6;
-    private string content_ = "";
+    /// <summary>Field number for the "PageCount" field.</summary>
+    public const int PageCountFieldNumber = 6;
+    private int pageCount_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string Content {
-      get { return content_; }
+    public int PageCount {
+      get { return pageCount_; }
       set {
-        content_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
-    /// <summary>Field number for the "Timestamp" field.</summary>
-    public const int TimestampFieldNumber = 7;
-    private long timestamp_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public long Timestamp {
-      get { return timestamp_; }
-      set {
-        timestamp_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "Is_group_message" field.</summary>
-    public const int IsGroupMessageFieldNumber = 8;
-    private bool isGroupMessage_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool IsGroupMessage {
-      get { return isGroupMessage_; }
-      set {
-        isGroupMessage_ = value;
+        pageCount_ = value;
       }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as TextMessage);
+      return Equals(other as FileInfo);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(TextMessage other) {
+    public bool Equals(FileInfo other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
       if (ReferenceEquals(other, this)) {
         return true;
       }
-      if (ConversationId != other.ConversationId) return false;
-      if (MessageId != other.MessageId) return false;
-      if (SenderId != other.SenderId) return false;
-      if (SenderName != other.SenderName) return false;
-      if (ReceiverId != other.ReceiverId) return false;
-      if (Content != other.Content) return false;
-      if (Timestamp != other.Timestamp) return false;
-      if (IsGroupMessage != other.IsGroupMessage) return false;
+      if (FileId != other.FileId) return false;
+      if (FileName != other.FileName) return false;
+      if (FileUrl != other.FileUrl) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(FileSize, other.FileSize)) return false;
+      if (MimeType != other.MimeType) return false;
+      if (PageCount != other.PageCount) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2180,14 +2761,12 @@ namespace IMChat {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (ConversationId != 0L) hash ^= ConversationId.GetHashCode();
-      if (MessageId.Length != 0) hash ^= MessageId.GetHashCode();
-      if (SenderId.Length != 0) hash ^= SenderId.GetHashCode();
-      if (SenderName.Length != 0) hash ^= SenderName.GetHashCode();
-      if (ReceiverId.Length != 0) hash ^= ReceiverId.GetHashCode();
-      if (Content.Length != 0) hash ^= Content.GetHashCode();
-      if (Timestamp != 0L) hash ^= Timestamp.GetHashCode();
-      if (IsGroupMessage != false) hash ^= IsGroupMessage.GetHashCode();
+      if (FileId.Length != 0) hash ^= FileId.GetHashCode();
+      if (FileName.Length != 0) hash ^= FileName.GetHashCode();
+      if (FileUrl.Length != 0) hash ^= FileUrl.GetHashCode();
+      if (FileSize != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(FileSize);
+      if (MimeType.Length != 0) hash ^= MimeType.GetHashCode();
+      if (PageCount != 0) hash ^= PageCount.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2206,37 +2785,29 @@ namespace IMChat {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (ConversationId != 0L) {
-        output.WriteRawTag(8);
-        output.WriteInt64(ConversationId);
+      if (FileId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(FileId);
       }
-      if (MessageId.Length != 0) {
+      if (FileName.Length != 0) {
         output.WriteRawTag(18);
-        output.WriteString(MessageId);
+        output.WriteString(FileName);
       }
-      if (SenderId.Length != 0) {
+      if (FileUrl.Length != 0) {
         output.WriteRawTag(26);
-        output.WriteString(SenderId);
+        output.WriteString(FileUrl);
       }
-      if (SenderName.Length != 0) {
-        output.WriteRawTag(34);
-        output.WriteString(SenderName);
+      if (FileSize != 0D) {
+        output.WriteRawTag(33);
+        output.WriteDouble(FileSize);
       }
-      if (ReceiverId.Length != 0) {
+      if (MimeType.Length != 0) {
         output.WriteRawTag(42);
-        output.WriteString(ReceiverId);
+        output.WriteString(MimeType);
       }
-      if (Content.Length != 0) {
-        output.WriteRawTag(50);
-        output.WriteString(Content);
-      }
-      if (Timestamp != 0L) {
-        output.WriteRawTag(56);
-        output.WriteInt64(Timestamp);
-      }
-      if (IsGroupMessage != false) {
-        output.WriteRawTag(64);
-        output.WriteBool(IsGroupMessage);
+      if (PageCount != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(PageCount);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -2248,37 +2819,29 @@ namespace IMChat {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (ConversationId != 0L) {
-        output.WriteRawTag(8);
-        output.WriteInt64(ConversationId);
+      if (FileId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(FileId);
       }
-      if (MessageId.Length != 0) {
+      if (FileName.Length != 0) {
         output.WriteRawTag(18);
-        output.WriteString(MessageId);
+        output.WriteString(FileName);
       }
-      if (SenderId.Length != 0) {
+      if (FileUrl.Length != 0) {
         output.WriteRawTag(26);
-        output.WriteString(SenderId);
+        output.WriteString(FileUrl);
       }
-      if (SenderName.Length != 0) {
-        output.WriteRawTag(34);
-        output.WriteString(SenderName);
+      if (FileSize != 0D) {
+        output.WriteRawTag(33);
+        output.WriteDouble(FileSize);
       }
-      if (ReceiverId.Length != 0) {
+      if (MimeType.Length != 0) {
         output.WriteRawTag(42);
-        output.WriteString(ReceiverId);
+        output.WriteString(MimeType);
       }
-      if (Content.Length != 0) {
-        output.WriteRawTag(50);
-        output.WriteString(Content);
-      }
-      if (Timestamp != 0L) {
-        output.WriteRawTag(56);
-        output.WriteInt64(Timestamp);
-      }
-      if (IsGroupMessage != false) {
-        output.WriteRawTag(64);
-        output.WriteBool(IsGroupMessage);
+      if (PageCount != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(PageCount);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
@@ -2290,29 +2853,23 @@ namespace IMChat {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (ConversationId != 0L) {
-        size += 1 + pb::CodedOutputStream.ComputeInt64Size(ConversationId);
+      if (FileId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(FileId);
       }
-      if (MessageId.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(MessageId);
+      if (FileName.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(FileName);
       }
-      if (SenderId.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(SenderId);
+      if (FileUrl.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(FileUrl);
       }
-      if (SenderName.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(SenderName);
+      if (FileSize != 0D) {
+        size += 1 + 8;
       }
-      if (ReceiverId.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(ReceiverId);
+      if (MimeType.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(MimeType);
       }
-      if (Content.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(Content);
-      }
-      if (Timestamp != 0L) {
-        size += 1 + pb::CodedOutputStream.ComputeInt64Size(Timestamp);
-      }
-      if (IsGroupMessage != false) {
-        size += 1 + 1;
+      if (PageCount != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(PageCount);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2322,33 +2879,27 @@ namespace IMChat {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(TextMessage other) {
+    public void MergeFrom(FileInfo other) {
       if (other == null) {
         return;
       }
-      if (other.ConversationId != 0L) {
-        ConversationId = other.ConversationId;
+      if (other.FileId.Length != 0) {
+        FileId = other.FileId;
       }
-      if (other.MessageId.Length != 0) {
-        MessageId = other.MessageId;
+      if (other.FileName.Length != 0) {
+        FileName = other.FileName;
       }
-      if (other.SenderId.Length != 0) {
-        SenderId = other.SenderId;
+      if (other.FileUrl.Length != 0) {
+        FileUrl = other.FileUrl;
       }
-      if (other.SenderName.Length != 0) {
-        SenderName = other.SenderName;
+      if (other.FileSize != 0D) {
+        FileSize = other.FileSize;
       }
-      if (other.ReceiverId.Length != 0) {
-        ReceiverId = other.ReceiverId;
+      if (other.MimeType.Length != 0) {
+        MimeType = other.MimeType;
       }
-      if (other.Content.Length != 0) {
-        Content = other.Content;
-      }
-      if (other.Timestamp != 0L) {
-        Timestamp = other.Timestamp;
-      }
-      if (other.IsGroupMessage != false) {
-        IsGroupMessage = other.IsGroupMessage;
+      if (other.PageCount != 0) {
+        PageCount = other.PageCount;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2365,36 +2916,28 @@ namespace IMChat {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
-          case 8: {
-            ConversationId = input.ReadInt64();
+          case 10: {
+            FileId = input.ReadString();
             break;
           }
           case 18: {
-            MessageId = input.ReadString();
+            FileName = input.ReadString();
             break;
           }
           case 26: {
-            SenderId = input.ReadString();
+            FileUrl = input.ReadString();
             break;
           }
-          case 34: {
-            SenderName = input.ReadString();
+          case 33: {
+            FileSize = input.ReadDouble();
             break;
           }
           case 42: {
-            ReceiverId = input.ReadString();
+            MimeType = input.ReadString();
             break;
           }
-          case 50: {
-            Content = input.ReadString();
-            break;
-          }
-          case 56: {
-            Timestamp = input.ReadInt64();
-            break;
-          }
-          case 64: {
-            IsGroupMessage = input.ReadBool();
+          case 48: {
+            PageCount = input.ReadInt32();
             break;
           }
         }
@@ -2412,36 +2955,806 @@ namespace IMChat {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
-          case 8: {
-            ConversationId = input.ReadInt64();
+          case 10: {
+            FileId = input.ReadString();
             break;
           }
           case 18: {
-            MessageId = input.ReadString();
+            FileName = input.ReadString();
             break;
           }
           case 26: {
-            SenderId = input.ReadString();
+            FileUrl = input.ReadString();
             break;
           }
-          case 34: {
-            SenderName = input.ReadString();
+          case 33: {
+            FileSize = input.ReadDouble();
             break;
           }
           case 42: {
-            ReceiverId = input.ReadString();
+            MimeType = input.ReadString();
+            break;
+          }
+          case 48: {
+            PageCount = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// 图片消息
+  /// </summary>
+  public sealed partial class ImageInfo : pb::IMessage<ImageInfo>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<ImageInfo> _parser = new pb::MessageParser<ImageInfo>(() => new ImageInfo());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<ImageInfo> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[8]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ImageInfo() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ImageInfo(ImageInfo other) : this() {
+      fileId_ = other.fileId_;
+      fileUrl_ = other.fileUrl_;
+      thumbnailUrl_ = other.thumbnailUrl_;
+      width_ = other.width_;
+      height_ = other.height_;
+      format_ = other.format_;
+      fileSize_ = other.fileSize_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ImageInfo Clone() {
+      return new ImageInfo(this);
+    }
+
+    /// <summary>Field number for the "File_Id" field.</summary>
+    public const int FileIdFieldNumber = 1;
+    private string fileId_ = "";
+    /// <summary>
+    ///图片id
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string FileId {
+      get { return fileId_; }
+      set {
+        fileId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "File_Url" field.</summary>
+    public const int FileUrlFieldNumber = 2;
+    private string fileUrl_ = "";
+    /// <summary>
+    ///文件地址
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string FileUrl {
+      get { return fileUrl_; }
+      set {
+        fileUrl_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "Thumbnail_Url" field.</summary>
+    public const int ThumbnailUrlFieldNumber = 3;
+    private string thumbnailUrl_ = "";
+    /// <summary>
+    ///缩略图地址
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ThumbnailUrl {
+      get { return thumbnailUrl_; }
+      set {
+        thumbnailUrl_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "Width" field.</summary>
+    public const int WidthFieldNumber = 4;
+    private int width_;
+    /// <summary>
+    ///宽
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Width {
+      get { return width_; }
+      set {
+        width_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Height" field.</summary>
+    public const int HeightFieldNumber = 5;
+    private int height_;
+    /// <summary>
+    ///高
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Height {
+      get { return height_; }
+      set {
+        height_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Format" field.</summary>
+    public const int FormatFieldNumber = 6;
+    private string format_ = "";
+    /// <summary>
+    ///后缀
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Format {
+      get { return format_; }
+      set {
+        format_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "File_Size" field.</summary>
+    public const int FileSizeFieldNumber = 7;
+    private double fileSize_;
+    /// <summary>
+    ///图片大小
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public double FileSize {
+      get { return fileSize_; }
+      set {
+        fileSize_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as ImageInfo);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(ImageInfo other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (FileId != other.FileId) return false;
+      if (FileUrl != other.FileUrl) return false;
+      if (ThumbnailUrl != other.ThumbnailUrl) return false;
+      if (Width != other.Width) return false;
+      if (Height != other.Height) return false;
+      if (Format != other.Format) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(FileSize, other.FileSize)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (FileId.Length != 0) hash ^= FileId.GetHashCode();
+      if (FileUrl.Length != 0) hash ^= FileUrl.GetHashCode();
+      if (ThumbnailUrl.Length != 0) hash ^= ThumbnailUrl.GetHashCode();
+      if (Width != 0) hash ^= Width.GetHashCode();
+      if (Height != 0) hash ^= Height.GetHashCode();
+      if (Format.Length != 0) hash ^= Format.GetHashCode();
+      if (FileSize != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(FileSize);
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (FileId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(FileId);
+      }
+      if (FileUrl.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(FileUrl);
+      }
+      if (ThumbnailUrl.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ThumbnailUrl);
+      }
+      if (Width != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(Width);
+      }
+      if (Height != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(Height);
+      }
+      if (Format.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(Format);
+      }
+      if (FileSize != 0D) {
+        output.WriteRawTag(57);
+        output.WriteDouble(FileSize);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (FileId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(FileId);
+      }
+      if (FileUrl.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(FileUrl);
+      }
+      if (ThumbnailUrl.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(ThumbnailUrl);
+      }
+      if (Width != 0) {
+        output.WriteRawTag(32);
+        output.WriteInt32(Width);
+      }
+      if (Height != 0) {
+        output.WriteRawTag(40);
+        output.WriteInt32(Height);
+      }
+      if (Format.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(Format);
+      }
+      if (FileSize != 0D) {
+        output.WriteRawTag(57);
+        output.WriteDouble(FileSize);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (FileId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(FileId);
+      }
+      if (FileUrl.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(FileUrl);
+      }
+      if (ThumbnailUrl.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ThumbnailUrl);
+      }
+      if (Width != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Width);
+      }
+      if (Height != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Height);
+      }
+      if (Format.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Format);
+      }
+      if (FileSize != 0D) {
+        size += 1 + 8;
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(ImageInfo other) {
+      if (other == null) {
+        return;
+      }
+      if (other.FileId.Length != 0) {
+        FileId = other.FileId;
+      }
+      if (other.FileUrl.Length != 0) {
+        FileUrl = other.FileUrl;
+      }
+      if (other.ThumbnailUrl.Length != 0) {
+        ThumbnailUrl = other.ThumbnailUrl;
+      }
+      if (other.Width != 0) {
+        Width = other.Width;
+      }
+      if (other.Height != 0) {
+        Height = other.Height;
+      }
+      if (other.Format.Length != 0) {
+        Format = other.Format;
+      }
+      if (other.FileSize != 0D) {
+        FileSize = other.FileSize;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            FileId = input.ReadString();
+            break;
+          }
+          case 18: {
+            FileUrl = input.ReadString();
+            break;
+          }
+          case 26: {
+            ThumbnailUrl = input.ReadString();
+            break;
+          }
+          case 32: {
+            Width = input.ReadInt32();
+            break;
+          }
+          case 40: {
+            Height = input.ReadInt32();
             break;
           }
           case 50: {
-            Content = input.ReadString();
+            Format = input.ReadString();
             break;
           }
-          case 56: {
-            Timestamp = input.ReadInt64();
+          case 57: {
+            FileSize = input.ReadDouble();
             break;
           }
-          case 64: {
-            IsGroupMessage = input.ReadBool();
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            FileId = input.ReadString();
+            break;
+          }
+          case 18: {
+            FileUrl = input.ReadString();
+            break;
+          }
+          case 26: {
+            ThumbnailUrl = input.ReadString();
+            break;
+          }
+          case 32: {
+            Width = input.ReadInt32();
+            break;
+          }
+          case 40: {
+            Height = input.ReadInt32();
+            break;
+          }
+          case 50: {
+            Format = input.ReadString();
+            break;
+          }
+          case 57: {
+            FileSize = input.ReadDouble();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  ///定位消息
+  /// </summary>
+  public sealed partial class LocationInfo : pb::IMessage<LocationInfo>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<LocationInfo> _parser = new pb::MessageParser<LocationInfo>(() => new LocationInfo());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<LocationInfo> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[9]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public LocationInfo() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public LocationInfo(LocationInfo other) : this() {
+      latitude_ = other.latitude_;
+      longitude_ = other.longitude_;
+      address_ = other.address_;
+      pOIName_ = other.pOIName_;
+      thumbnailUrl_ = other.thumbnailUrl_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public LocationInfo Clone() {
+      return new LocationInfo(this);
+    }
+
+    /// <summary>Field number for the "Latitude" field.</summary>
+    public const int LatitudeFieldNumber = 1;
+    private double latitude_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public double Latitude {
+      get { return latitude_; }
+      set {
+        latitude_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Longitude" field.</summary>
+    public const int LongitudeFieldNumber = 2;
+    private double longitude_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public double Longitude {
+      get { return longitude_; }
+      set {
+        longitude_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Address" field.</summary>
+    public const int AddressFieldNumber = 3;
+    private string address_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Address {
+      get { return address_; }
+      set {
+        address_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "POI_Name" field.</summary>
+    public const int POINameFieldNumber = 4;
+    private string pOIName_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string POIName {
+      get { return pOIName_; }
+      set {
+        pOIName_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "Thumbnail_Url" field.</summary>
+    public const int ThumbnailUrlFieldNumber = 5;
+    private string thumbnailUrl_ = "";
+    /// <summary>
+    ///缩略图
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ThumbnailUrl {
+      get { return thumbnailUrl_; }
+      set {
+        thumbnailUrl_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as LocationInfo);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(LocationInfo other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Latitude, other.Latitude)) return false;
+      if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(Longitude, other.Longitude)) return false;
+      if (Address != other.Address) return false;
+      if (POIName != other.POIName) return false;
+      if (ThumbnailUrl != other.ThumbnailUrl) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Latitude != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Latitude);
+      if (Longitude != 0D) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(Longitude);
+      if (Address.Length != 0) hash ^= Address.GetHashCode();
+      if (POIName.Length != 0) hash ^= POIName.GetHashCode();
+      if (ThumbnailUrl.Length != 0) hash ^= ThumbnailUrl.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Latitude != 0D) {
+        output.WriteRawTag(9);
+        output.WriteDouble(Latitude);
+      }
+      if (Longitude != 0D) {
+        output.WriteRawTag(17);
+        output.WriteDouble(Longitude);
+      }
+      if (Address.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(Address);
+      }
+      if (POIName.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(POIName);
+      }
+      if (ThumbnailUrl.Length != 0) {
+        output.WriteRawTag(42);
+        output.WriteString(ThumbnailUrl);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Latitude != 0D) {
+        output.WriteRawTag(9);
+        output.WriteDouble(Latitude);
+      }
+      if (Longitude != 0D) {
+        output.WriteRawTag(17);
+        output.WriteDouble(Longitude);
+      }
+      if (Address.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(Address);
+      }
+      if (POIName.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(POIName);
+      }
+      if (ThumbnailUrl.Length != 0) {
+        output.WriteRawTag(42);
+        output.WriteString(ThumbnailUrl);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Latitude != 0D) {
+        size += 1 + 8;
+      }
+      if (Longitude != 0D) {
+        size += 1 + 8;
+      }
+      if (Address.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Address);
+      }
+      if (POIName.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(POIName);
+      }
+      if (ThumbnailUrl.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ThumbnailUrl);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(LocationInfo other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Latitude != 0D) {
+        Latitude = other.Latitude;
+      }
+      if (other.Longitude != 0D) {
+        Longitude = other.Longitude;
+      }
+      if (other.Address.Length != 0) {
+        Address = other.Address;
+      }
+      if (other.POIName.Length != 0) {
+        POIName = other.POIName;
+      }
+      if (other.ThumbnailUrl.Length != 0) {
+        ThumbnailUrl = other.ThumbnailUrl;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 9: {
+            Latitude = input.ReadDouble();
+            break;
+          }
+          case 17: {
+            Longitude = input.ReadDouble();
+            break;
+          }
+          case 26: {
+            Address = input.ReadString();
+            break;
+          }
+          case 34: {
+            POIName = input.ReadString();
+            break;
+          }
+          case 42: {
+            ThumbnailUrl = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 9: {
+            Latitude = input.ReadDouble();
+            break;
+          }
+          case 17: {
+            Longitude = input.ReadDouble();
+            break;
+          }
+          case 26: {
+            Address = input.ReadString();
+            break;
+          }
+          case 34: {
+            POIName = input.ReadString();
+            break;
+          }
+          case 42: {
+            ThumbnailUrl = input.ReadString();
             break;
           }
         }
@@ -2468,7 +3781,7 @@ namespace IMChat {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[8]; }
+      get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2501,15 +3814,15 @@ namespace IMChat {
       return new MessageAck(this);
     }
 
-    /// <summary>Field number for the "Message_id" field.</summary>
+    /// <summary>Field number for the "Message_Id" field.</summary>
     public const int MessageIdFieldNumber = 1;
-    private string messageId_ = "";
+    private long messageId_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public string MessageId {
+    public long MessageId {
       get { return messageId_; }
       set {
-        messageId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+        messageId_ = value;
       }
     }
 
@@ -2575,7 +3888,7 @@ namespace IMChat {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (MessageId.Length != 0) hash ^= MessageId.GetHashCode();
+      if (MessageId != 0L) hash ^= MessageId.GetHashCode();
       if (Success != false) hash ^= Success.GetHashCode();
       if (ServerTime != 0L) hash ^= ServerTime.GetHashCode();
       if (ErrorMessage.Length != 0) hash ^= ErrorMessage.GetHashCode();
@@ -2597,9 +3910,9 @@ namespace IMChat {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (MessageId.Length != 0) {
-        output.WriteRawTag(10);
-        output.WriteString(MessageId);
+      if (MessageId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(MessageId);
       }
       if (Success != false) {
         output.WriteRawTag(16);
@@ -2623,9 +3936,9 @@ namespace IMChat {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (MessageId.Length != 0) {
-        output.WriteRawTag(10);
-        output.WriteString(MessageId);
+      if (MessageId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(MessageId);
       }
       if (Success != false) {
         output.WriteRawTag(16);
@@ -2649,8 +3962,8 @@ namespace IMChat {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (MessageId.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeStringSize(MessageId);
+      if (MessageId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(MessageId);
       }
       if (Success != false) {
         size += 1 + 1;
@@ -2673,7 +3986,7 @@ namespace IMChat {
       if (other == null) {
         return;
       }
-      if (other.MessageId.Length != 0) {
+      if (other.MessageId != 0L) {
         MessageId = other.MessageId;
       }
       if (other.Success != false) {
@@ -2700,8 +4013,8 @@ namespace IMChat {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
-          case 10: {
-            MessageId = input.ReadString();
+          case 8: {
+            MessageId = input.ReadInt64();
             break;
           }
           case 16: {
@@ -2731,8 +4044,8 @@ namespace IMChat {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
-          case 10: {
-            MessageId = input.ReadString();
+          case 8: {
+            MessageId = input.ReadInt64();
             break;
           }
           case 16: {
@@ -2745,6 +4058,902 @@ namespace IMChat {
           }
           case 34: {
             ErrorMessage = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  ///消息已读
+  /// </summary>
+  public sealed partial class MessageReadRecord : pb::IMessage<MessageReadRecord>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<MessageReadRecord> _parser = new pb::MessageParser<MessageReadRecord>(() => new MessageReadRecord());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<MessageReadRecord> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[11]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public MessageReadRecord() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public MessageReadRecord(MessageReadRecord other) : this() {
+      messageId_ = other.messageId_;
+      conversationId_ = other.conversationId_;
+      userId_ = other.userId_;
+      deviceId_ = other.deviceId_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public MessageReadRecord Clone() {
+      return new MessageReadRecord(this);
+    }
+
+    /// <summary>Field number for the "Message_Id" field.</summary>
+    public const int MessageIdFieldNumber = 1;
+    private long messageId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long MessageId {
+      get { return messageId_; }
+      set {
+        messageId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Conversation_Id" field.</summary>
+    public const int ConversationIdFieldNumber = 2;
+    private string conversationId_ = "";
+    /// <summary>
+    ///会话id
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ConversationId {
+      get { return conversationId_; }
+      set {
+        conversationId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "UserId" field.</summary>
+    public const int UserIdFieldNumber = 3;
+    private long userId_;
+    /// <summary>
+    ///已读用户
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long UserId {
+      get { return userId_; }
+      set {
+        userId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "DeviceId" field.</summary>
+    public const int DeviceIdFieldNumber = 4;
+    private string deviceId_ = "";
+    /// <summary>
+    ///设备id
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string DeviceId {
+      get { return deviceId_; }
+      set {
+        deviceId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as MessageReadRecord);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(MessageReadRecord other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (MessageId != other.MessageId) return false;
+      if (ConversationId != other.ConversationId) return false;
+      if (UserId != other.UserId) return false;
+      if (DeviceId != other.DeviceId) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (MessageId != 0L) hash ^= MessageId.GetHashCode();
+      if (ConversationId.Length != 0) hash ^= ConversationId.GetHashCode();
+      if (UserId != 0L) hash ^= UserId.GetHashCode();
+      if (DeviceId.Length != 0) hash ^= DeviceId.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (MessageId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(MessageId);
+      }
+      if (ConversationId.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(ConversationId);
+      }
+      if (UserId != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(UserId);
+      }
+      if (DeviceId.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(DeviceId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (MessageId != 0L) {
+        output.WriteRawTag(8);
+        output.WriteInt64(MessageId);
+      }
+      if (ConversationId.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(ConversationId);
+      }
+      if (UserId != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(UserId);
+      }
+      if (DeviceId.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(DeviceId);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (MessageId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(MessageId);
+      }
+      if (ConversationId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ConversationId);
+      }
+      if (UserId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(UserId);
+      }
+      if (DeviceId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(DeviceId);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(MessageReadRecord other) {
+      if (other == null) {
+        return;
+      }
+      if (other.MessageId != 0L) {
+        MessageId = other.MessageId;
+      }
+      if (other.ConversationId.Length != 0) {
+        ConversationId = other.ConversationId;
+      }
+      if (other.UserId != 0L) {
+        UserId = other.UserId;
+      }
+      if (other.DeviceId.Length != 0) {
+        DeviceId = other.DeviceId;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            MessageId = input.ReadInt64();
+            break;
+          }
+          case 18: {
+            ConversationId = input.ReadString();
+            break;
+          }
+          case 24: {
+            UserId = input.ReadInt64();
+            break;
+          }
+          case 34: {
+            DeviceId = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            MessageId = input.ReadInt64();
+            break;
+          }
+          case 18: {
+            ConversationId = input.ReadString();
+            break;
+          }
+          case 24: {
+            UserId = input.ReadInt64();
+            break;
+          }
+          case 34: {
+            DeviceId = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  ///好友请求
+  /// </summary>
+  public sealed partial class FriendRequests : pb::IMessage<FriendRequests>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<FriendRequests> _parser = new pb::MessageParser<FriendRequests>(() => new FriendRequests());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<FriendRequests> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[12]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public FriendRequests() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public FriendRequests(FriendRequests other) : this() {
+      requestId_ = other.requestId_;
+      fromUserId_ = other.fromUserId_;
+      toUserId_ = other.toUserId_;
+      note_ = other.note_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public FriendRequests Clone() {
+      return new FriendRequests(this);
+    }
+
+    /// <summary>Field number for the "RequestId" field.</summary>
+    public const int RequestIdFieldNumber = 1;
+    private string requestId_ = "";
+    /// <summary>
+    ///唯一业务id
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string RequestId {
+      get { return requestId_; }
+      set {
+        requestId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "From_UserId" field.</summary>
+    public const int FromUserIdFieldNumber = 2;
+    private long fromUserId_;
+    /// <summary>
+    ///发起用户id
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long FromUserId {
+      get { return fromUserId_; }
+      set {
+        fromUserId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "To_UserId" field.</summary>
+    public const int ToUserIdFieldNumber = 3;
+    private long toUserId_;
+    /// <summary>
+    ///申请接收用户id
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long ToUserId {
+      get { return toUserId_; }
+      set {
+        toUserId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Note" field.</summary>
+    public const int NoteFieldNumber = 4;
+    private string note_ = "";
+    /// <summary>
+    ///申请内容
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Note {
+      get { return note_; }
+      set {
+        note_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as FriendRequests);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(FriendRequests other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (RequestId != other.RequestId) return false;
+      if (FromUserId != other.FromUserId) return false;
+      if (ToUserId != other.ToUserId) return false;
+      if (Note != other.Note) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (RequestId.Length != 0) hash ^= RequestId.GetHashCode();
+      if (FromUserId != 0L) hash ^= FromUserId.GetHashCode();
+      if (ToUserId != 0L) hash ^= ToUserId.GetHashCode();
+      if (Note.Length != 0) hash ^= Note.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (RequestId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(RequestId);
+      }
+      if (FromUserId != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(FromUserId);
+      }
+      if (ToUserId != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(ToUserId);
+      }
+      if (Note.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Note);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (RequestId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(RequestId);
+      }
+      if (FromUserId != 0L) {
+        output.WriteRawTag(16);
+        output.WriteInt64(FromUserId);
+      }
+      if (ToUserId != 0L) {
+        output.WriteRawTag(24);
+        output.WriteInt64(ToUserId);
+      }
+      if (Note.Length != 0) {
+        output.WriteRawTag(34);
+        output.WriteString(Note);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (RequestId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(RequestId);
+      }
+      if (FromUserId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(FromUserId);
+      }
+      if (ToUserId != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(ToUserId);
+      }
+      if (Note.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Note);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(FriendRequests other) {
+      if (other == null) {
+        return;
+      }
+      if (other.RequestId.Length != 0) {
+        RequestId = other.RequestId;
+      }
+      if (other.FromUserId != 0L) {
+        FromUserId = other.FromUserId;
+      }
+      if (other.ToUserId != 0L) {
+        ToUserId = other.ToUserId;
+      }
+      if (other.Note.Length != 0) {
+        Note = other.Note;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            RequestId = input.ReadString();
+            break;
+          }
+          case 16: {
+            FromUserId = input.ReadInt64();
+            break;
+          }
+          case 24: {
+            ToUserId = input.ReadInt64();
+            break;
+          }
+          case 34: {
+            Note = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            RequestId = input.ReadString();
+            break;
+          }
+          case 16: {
+            FromUserId = input.ReadInt64();
+            break;
+          }
+          case 24: {
+            ToUserId = input.ReadInt64();
+            break;
+          }
+          case 34: {
+            Note = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  ///好友请求返回
+  /// </summary>
+  public sealed partial class FriendResponse : pb::IMessage<FriendResponse>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<FriendResponse> _parser = new pb::MessageParser<FriendResponse>(() => new FriendResponse());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<FriendResponse> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[13]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public FriendResponse() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public FriendResponse(FriendResponse other) : this() {
+      requestId_ = other.requestId_;
+      source_ = other.source_;
+      status_ = other.status_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public FriendResponse Clone() {
+      return new FriendResponse(this);
+    }
+
+    /// <summary>Field number for the "RequestId" field.</summary>
+    public const int RequestIdFieldNumber = 1;
+    private string requestId_ = "";
+    /// <summary>
+    ///唯一业务id
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string RequestId {
+      get { return requestId_; }
+      set {
+        requestId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "Source" field.</summary>
+    public const int SourceFieldNumber = 2;
+    private int source_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Source {
+      get { return source_; }
+      set {
+        source_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "Status" field.</summary>
+    public const int StatusFieldNumber = 3;
+    private int status_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Status {
+      get { return status_; }
+      set {
+        status_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as FriendResponse);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(FriendResponse other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (RequestId != other.RequestId) return false;
+      if (Source != other.Source) return false;
+      if (Status != other.Status) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (RequestId.Length != 0) hash ^= RequestId.GetHashCode();
+      if (Source != 0) hash ^= Source.GetHashCode();
+      if (Status != 0) hash ^= Status.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (RequestId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(RequestId);
+      }
+      if (Source != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Source);
+      }
+      if (Status != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(Status);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (RequestId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(RequestId);
+      }
+      if (Source != 0) {
+        output.WriteRawTag(16);
+        output.WriteInt32(Source);
+      }
+      if (Status != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(Status);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (RequestId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(RequestId);
+      }
+      if (Source != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Source);
+      }
+      if (Status != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Status);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(FriendResponse other) {
+      if (other == null) {
+        return;
+      }
+      if (other.RequestId.Length != 0) {
+        RequestId = other.RequestId;
+      }
+      if (other.Source != 0) {
+        Source = other.Source;
+      }
+      if (other.Status != 0) {
+        Status = other.Status;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            RequestId = input.ReadString();
+            break;
+          }
+          case 16: {
+            Source = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            Status = input.ReadInt32();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            RequestId = input.ReadString();
+            break;
+          }
+          case 16: {
+            Source = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            Status = input.ReadInt32();
             break;
           }
         }
