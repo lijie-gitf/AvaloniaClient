@@ -15,18 +15,15 @@ namespace IM.Application.Dto
         /// <summary>
         /// 会话id
         /// </summary>
-        public long ConversationId { get; set; }
+        public string ConversationId { get; set; }
         /// <summary>
         /// 发送时间
         /// </summary>
         public DateTime Timestamp { get; set; } = DateTime.Now;
 
 
-        public string SendUserId { get; set; }
-        /// <summary>
-        /// 接收
-        /// </summary>
-        public string ReceiveUserId { get; set; }
+        public long SendUserId { get; set; }
+
         /// <summary>
         /// 发送者
         /// </summary>
