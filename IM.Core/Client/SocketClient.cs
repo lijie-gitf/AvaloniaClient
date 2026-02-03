@@ -4,6 +4,7 @@ using DotNetty.Transport.Bootstrapping;
 using DotNetty.Transport.Channels;
 using DotNetty.Transport.Channels.Sockets;
 using Example;
+using IM.Core.Config;
 using IM.Core.Events;
 using IM.Core.Protobuf;
 using IM.Core.Srver.Handler;
@@ -162,8 +163,8 @@ namespace IM.Core.Client
         /// <exception cref="ArgumentNullException"></exception>
         private IPEndPoint GetAddress()
         {
-            string ip = "127.0.0.1"; //服务器ip
-            int port = 3399;//端口
+            string ip = AppSettings.SocketAppsetting.Ip; //服务器ip
+            int port = AppSettings.SocketAppsetting.Port;//端口
             return new IPEndPoint(IPAddress.Parse(ip), port);
         }
 
@@ -173,9 +174,9 @@ namespace IM.Core.Client
         /// <returns></returns>
         private (int, int, int) GetReconnect()
         {
-            int connectTime =2; 
-            int reconnectTime = 5; 
-            int allIdleTime = 60;//心跳检查间隔时间 
+            int connectTime = AppSettings.SocketAppsetting.ConnectTime; 
+            int reconnectTime = AppSettings.SocketAppsetting.ReconnectTime; 
+            int allIdleTime = AppSettings.SocketAppsetting.AllIdleTime;//心跳检查间隔时间 
             return (connectTime, reconnectTime, allIdleTime);
         }
 
