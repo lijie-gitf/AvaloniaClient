@@ -22,8 +22,12 @@ using IM.Application.Publishers;
 using IM.Application.Services;
 using IM.Core;
 using IM.Core.Client;
+using IM.Core.Config;
 using IM.Sqlsugar.Db;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Primitives;
+using Microsoft.Identity.Client;
 using Microsoft.Win32;
 using Prism.DryIoc;
 using Prism.Ioc;
@@ -35,6 +39,7 @@ using SqlSugar;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -132,7 +137,9 @@ public partial class App : PrismApplication
     /// <param name="moduleCatalog"></param>
     protected override void ConfigureModuleCatalog(IModuleCatalog moduleCatalog)
     {
-      
+
+
+
         base.ConfigureModuleCatalog(moduleCatalog);
         moduleCatalog.AddModule<IMCoreModule>();
         moduleCatalog.AddModule<IMApplicationModule>();
@@ -147,8 +154,20 @@ public partial class App : PrismApplication
     ////依赖注入
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
     {
-        
+        var services = new ServiceCollection();
 
+        // 添加 HttpClient 工厂服务
+        services.AddHttpClient();
+
+        services.AddHttpClient("IM_ServerClient", client =>
+        {
+            client.BaseAddress = new Uri(AppSettings.IM_ServerClient.BaseAddress);
+        });
+        var serviceProvider = services.BuildServiceProvider();
+
+        containerRegistry.RegisterInstance<IHttpClientFactory>(serviceProvider.GetRequiredService<IHttpClientFactory>());
+
+        //containerRegistry.RegisterSingleton<ConfigManger>();
         #region 页面注入
         //页面注入
         containerRegistry.Register<Page1>();
