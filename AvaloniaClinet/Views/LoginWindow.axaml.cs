@@ -16,10 +16,12 @@ public partial class LoginWindow : Window
     }
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
-        this.BeginMoveDrag(e);
-
-
-
         base.OnPointerPressed(e);
+        if (e.Source is Border border && border.Name== "topBorder")
+        {
+            this.BeginMoveDrag(e);
+       
+        }
+       
     }
 }
