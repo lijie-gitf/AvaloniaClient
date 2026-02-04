@@ -19,7 +19,7 @@ namespace IM.Application
         {
 
             // 注册MessageHandler，也就是socket处理后的消息
-            containerRegistry.Register<IMessageHandler, ChatMessageHandler>();
+            containerRegistry.RegisterSingleton<IMessageHandler, ChatMessageHandler>();
         }
     }
 }
