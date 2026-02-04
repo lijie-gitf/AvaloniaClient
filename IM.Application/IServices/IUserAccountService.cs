@@ -18,5 +18,12 @@ namespace IM.Application.IServices
         /// </summary>
         /// <returns></returns>
         Task<UserInfoDto> GetLoginAccountAsync(LoginInput input);
+
+        /// <summary>
+        /// 注册用户
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        Task<UserRegisterDto> UserRegisterAsync(UserRegisterInput input);
     }
 }
