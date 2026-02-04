@@ -18,5 +18,10 @@
     BorderThickness="2"
 />
      <TextBox></TextBox>
+
+         <ComboBox Width="150" Margin="20">
+    <ComboBoxItem>男</ComboBoxItem>
+    <ComboBoxItem>女</ComboBoxItem>
+  </ComboBox>
  </StackPanel>
 </UserControl>
