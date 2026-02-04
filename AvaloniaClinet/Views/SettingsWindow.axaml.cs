@@ -25,7 +25,11 @@ public partial class SettingsWindow : Window
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
-        this.BeginMoveDrag(e);
+        if (e.Source is Border border && border.Name == "topBorder")
+        {
+            this.BeginMoveDrag(e);
+
+        }
 
         base.OnPointerPressed(e);
     }
