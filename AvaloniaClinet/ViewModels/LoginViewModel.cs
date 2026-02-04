@@ -11,6 +11,7 @@ using IM.Application.Services;
 using IM.Core.Client;
 using IM.Model.Entity;
 using Microsoft.Extensions.DependencyInjection;
+using NetTaste;
 using Prism.Ioc;
 using Prism.Navigation.Regions;
 using ReactiveUI;
@@ -108,7 +109,7 @@ namespace AvaloniaClinet.ViewModels
         /// <summary>
         /// 控制登录按钮显示隐藏
         /// </summary>
-
+        public ReactiveCommand<Unit, Unit> NavigateToUserRegisterCommand { get; }
         public bool CanLogin => _canLogin.Value;
 
 
@@ -128,6 +129,7 @@ namespace AvaloniaClinet.ViewModels
             _userAccountService= userAccountService;
             _regionManager= regionManager;
             _userManager= userManager;
+            NavigateToUserRegisterCommand =ReactiveCommand.Create(UserRegisterNavigation);
               // 创建 Observable 来监听相关属性的变化
               var canLoginObservable = this.WhenAnyValue(
                 x => x.UserAccount,
@@ -162,6 +164,14 @@ namespace AvaloniaClinet.ViewModels
 
         }
         #region 事件
+
+        /// <summary>
+        /// 跳转到注册
+        /// </summary>
+        private void UserRegisterNavigation()
+        {
+            _regionManager.RequestNavigate(RegionNames.LoginRegion, nameof(UserRegisterView));
+        }
         /// <summary>
         /// 登录事件
         /// </summary>
