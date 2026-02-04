@@ -10,6 +10,6 @@
  <StackPanel>
 
 	 <views:TopBorderControlView Name="TopBorderControlView"/>
-     <TextBlock Text="File"></TextBlock>
+
  </StackPanel>
 </UserControl>
