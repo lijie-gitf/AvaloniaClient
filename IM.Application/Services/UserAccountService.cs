@@ -1,15 +1,21 @@
+using Dm;
 using IM.Application.Dto;
 using IM.Application.IManager;
 using IM.Application.Inputs;
 using IM.Application.IServices;
+using IM.Application.Result;
 using IM.Core.Helper;
 using IM.Core.MessageOperate.Handler;
 using IM.Core.Protobuf;
 using IMChat;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.Net.Http.Json;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace IM.Application.Services
@@ -22,13 +28,17 @@ namespace IM.Application.Services
         private readonly IContainerProvider _containerProvider;
         private readonly IEventAggregator _eventAggregator;
         private readonly IMessageHelper _messageHelper;
+        private readonly HttpClient _httpClient;
 
+        // 用于存储所有的消息处理器
+        private List<IMessageHandler>? handlers;
         public UserAccountService(IContainerProvider containerProvider,
-            IEventAggregator eventAggregator, IMessageHelper messageHelper)
+            IEventAggregator eventAggregator, IMessageHelper messageHelper,IHttpClientFactory httpClientFactory)
         {
             _containerProvider = containerProvider;
             _eventAggregator = eventAggregator;
             _messageHelper = messageHelper;
+            _httpClient = httpClientFactory.CreateClient("IM_ServerClient");
 
         }
         public async Task<UserInfoDto> GetLoginAccountAsync(LoginInput input)
@@ -62,8 +72,25 @@ namespace IM.Application.Services
 
         }
 
-        // 用于存储所有的消息处理器
-        private List<IMessageHandler>? handlers;
+        public async Task<UserRegisterDto> UserRegisterAsync(UserRegisterInput input)
+        {
+            //var json = JsonSerializer.Serialize(input);
+            //var content = new StringContent(json, Encoding.UTF8, "application/json");
+            //var resp=await _httpClient.PostAsync("UserAccount/UserRegister",content);
+            var resp = await _httpClient.PostAsJsonAsync<UserRegisterInput>("UserAccount/UserRegister", input);
+            if (resp.StatusCode != HttpStatusCode.OK)
+            {
+                return new UserRegisterDto
+                {
+                    IsSuccess = false,
+                    Message = "注册失败，服务器异常"
+                };
+            }
+
+            var result = await resp.Content.ReadFromJsonAsync<ApiResult<UserRegisterDto>>();
+            return result.Data;
+        }
+
 
         private void RegisterEvent(IEventAggregator eventAggregator)
         {
