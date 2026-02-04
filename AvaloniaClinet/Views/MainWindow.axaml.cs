@@ -106,9 +106,7 @@ public partial class MainWindow : Window
             {
                 this.BeginMoveDrag(e);
             }
-            else{
-                this.BeginMoveDrag(e);
-            }
+         
         }
         //if (_mainWindowModel != null && _mainWindowModel.CurrentPage is LoginViewModel)
         //{
