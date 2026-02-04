@@ -27,7 +27,7 @@ namespace IM.Model.Entity
         /// <summary>
         /// 用户姓名
         /// </summary>
-        public string Username { get; set; }
+        public string UserAccount { get; set; }
 
 
         /// <summary>
