@@ -64,18 +64,12 @@ public partial class App : PrismApplication
     {
         base.OnInitialized();
         var regionManager = Container.Resolve<IRegionManager>();
-        //主窗口区域默认注册为登录
-        var log= Container.Resolve<LoginlView>();
 
-        var vm = Container.Resolve<MainWindowModel>();
-        //var logVm = Container.Resolve<LoginViewModel>();
-        //vm.CurrentPage = logVm;
-        var mainWindow= Container.Resolve<MainWindow>();
-
-        //mainWindow.DataContext = vm;
 
         regionManager.RegisterViewWithRegion(RegionNames.LoginRegion, nameof(LoginlView));
         regionManager.RegisterViewWithRegion(RegionNames.MainRegion, nameof(MainView));
+        //regionManager.RequestNavigate(RegionNames.LoginRegion,nameof(LoginlView));
+
     }
 
     protected override void InitializeShell(AvaloniaObject shell)
@@ -225,13 +219,15 @@ public partial class App : PrismApplication
         containerRegistry.RegisterScoped<ISqlSugarClient>(s =>
         {
 
-            var connectionString = $" {Path.Combine(Directory.GetCurrentDirectory(), UserInfo.CurrentUser.UserId.ToString(), "IM.db")}";
+            //var connectionString = $" {Path.Combine(Directory.GetCurrentDirectory(), UserInfo.CurrentUser.UserId.ToString(), "IM.db")}";
+          
             SqlSugarClient sqlSugar = new SqlSugarClient(new List<ConnectionConfig>
                 {
                   new ConnectionConfig{
                     DbType = SqlSugar.DbType.Sqlite,
                     ConfigId="Message",//消息相关db
                     ConnectionString=string.Format(ConnectionString.MessageConnectionString, UserInfo.CurrentUser.UserId.ToString()),
+                    //ConnectionString=string.Format(ConnectionString.MessageConnectionString, "0"),
                     IsAutoCloseConnection=true ,
                     ConfigureExternalServices=new ConfigureExternalServices() {
                     EntityService=(x,p)=>
@@ -294,6 +290,7 @@ public partial class App : PrismApplication
         #region  导航页面注入
         containerRegistry.RegisterForNavigation<MainView, MainViewModel>(nameof(MainView));
         containerRegistry.RegisterForNavigation<LoginlView, LoginViewModel>(nameof(LoginlView));
+        containerRegistry.RegisterForNavigation<UserRegisterView, UserRegisterViewModel>(nameof(UserRegisterView));
         #endregion
 
 
@@ -306,6 +303,7 @@ public partial class App : PrismApplication
         //自定义映射view-model,RegisterViewWithRegion使用，如果命名不按规则来就要映射
         ViewModelLocationProvider.Register<LoginlView, LoginViewModel>();
         ViewModelLocationProvider.Register<LoginWindow, LoginWindowModel>();
+        ViewModelLocationProvider.Register<UserRegisterView, UserRegisterViewModel>();
     }
 
 
