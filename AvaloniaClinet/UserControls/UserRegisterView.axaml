@@ -1,22 +1,213 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:custcontrols="clr-namespace:AvaloniaClinet.CustControls"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
-             xmlns:views="using:AvaloniaClinet"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:DataType="viewmodels:Page1Model"
-             x:Class="AvaloniaClinet.UserRegisterView">
- <StackPanel>
-     <TextBlock Text="1123231"></TextBlock>
-	<custcontrols:TestTextBox Name="testText" 
-                       
-    Text="1234567"
-    Background="Red"
-    BorderBrush="Blue"
-    BorderThickness="2"
-/>
-     <TextBox></TextBox>
- </StackPanel>
+			 xmlns:custcontrols="clr-namespace:AvaloniaClinet.CustControls"
+			 xmlns:local="using:AvaloniaClinet"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
+			 xmlns:views="using:AvaloniaClinet"
+			 mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="600"
+			 Width="300"
+			 Height="600"
+			 x:Class="AvaloniaClinet.UserRegisterView">
+	<UserControl.Resources>
+		<local:BorderMarginConverter x:Key="BorderMarginConverter"/>
+	</UserControl.Resources>
+
+	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="10,10,10,10"   Name="manViewBorder"   Background="#FFFFFF" BorderBrush="#A0A8B0" BorderThickness="1,1,1,1" >
+
+		<Grid   RowDefinitions="Auto,*">
+			<StackPanel Grid.Row="0">
+				<views:TopBorderControlView Name="TopBorderControlView"/>
+			</StackPanel>
+
+			<Border Grid.Row="1">
+				<ScrollViewer>
+					<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+						<StackPanel Grid.Row="0">
+							<DockPanel HorizontalAlignment="Left" VerticalAlignment="Top">
+								<Button Content ="返回登录" Background="Transparent"	Command="{Binding CanGoBackCommand}">
+
+								</Button>
+							</DockPanel>
+							<TextBlock Grid.Row="0"
+									   Text="用户注册"
+									   FontSize="24"
+									   FontWeight="Bold"
+									   HorizontalAlignment="Center"
+									   Margin="0,0,0,30"/>
+						</StackPanel>
+
+						<!-- 用户名账号 -->
+						<StackPanel Grid.Row="1" Spacing="5" Margin="10,0,10,0">
+							<TextBlock Text="姓名"
+									   FontSize="12"
+									   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+							<TextBox
+							Watermark="请输入账号"
+							Text="{Binding UserAccount, Mode=TwoWay}"
+							FontSize="14"
+							Height="40"
+							Padding="10">
+							</TextBox>
+						</StackPanel>
+
+						<!-- 用户密码输入 -->
+						<StackPanel Grid.Row="2" Spacing="5" Margin="10,0,10,0">
+							<TextBlock Text="密码"
+									   FontSize="12"
+									   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+							<TextBox
+							Watermark="请输入密码"
+							Text="{Binding Password, Mode=TwoWay}"
+							FontSize="14"
+							Height="40"
+							Padding="10">
+							</TextBox>
+						</StackPanel>
+						<!-- 用户密码输入 -->
+						<StackPanel Grid.Row="3" Spacing="5" Margin="10,0,10,0">
+							<TextBlock Text="昵称"
+									   FontSize="12"
+									   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+							<TextBox
+							Watermark="请输入昵称"
+							Text="{Binding NickName, Mode=TwoWay}"
+							FontSize="14"
+							Height="40"
+							Padding="10">
+							</TextBox>
+						</StackPanel>
+
+						<!-- 用户真实姓名 -->
+						<StackPanel Grid.Row="4" Spacing="5" Margin="10,0,10,0">
+							<TextBlock Text="真实姓名"
+									   FontSize="12"
+									   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+							<TextBox
+							Watermark="请输入真实姓名"
+							Text="{Binding RealName, Mode=TwoWay}"
+							FontSize="14"
+							Height="40"
+							Padding="10">
+							</TextBox>
+						</StackPanel>
+						<!-- 用户性别 -->
+						<StackPanel Grid.Row="5" Spacing="5" Margin="10,0,10,0">
+							<TextBlock Margin="0 10 0 5">性别</TextBlock>
+							<ComboBox ItemsSource="{Binding Genders}" MaxDropDownHeight="300"  SelectedIndex="{Binding GenderSelectIndex}" SelectedItem="{Binding SelectGender}" Width="250">
+								<ComboBox.ItemTemplate>
+									<DataTemplate>
+										<TextBlock Text="{Binding Name}" />
+									</DataTemplate>
+								</ComboBox.ItemTemplate>
+							</ComboBox>
+						</StackPanel>
+
+						<!-- 手机号 -->
+						<StackPanel Grid.Row="6" Spacing="5" Margin="10,0,10,0">
+							<TextBlock Text="手机号"
+									   FontSize="12"
+									   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+							<TextBox
+							Watermark="请输入手机号"
+							Text="{Binding PhoneNumber, Mode=TwoWay}"
+							FontSize="14"
+							Height="40"
+							Padding="10">
+							</TextBox>
+						</StackPanel>
+
+						<!-- 邮箱 -->
+						<StackPanel Grid.Row="7" Spacing="5" Margin="10,0,10,0">
+							<TextBlock Text="邮箱"
+									   FontSize="12"
+									   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+							<TextBox
+							Watermark="请输入邮箱"
+							Text="{Binding Email, Mode=TwoWay}"
+							FontSize="14"
+							Height="40"
+							Padding="10">
+							</TextBox>
+						</StackPanel>
+
+						<!-- 登录按钮 -->
+						<Button Grid.Row="8"
+								Content="注册"
+								Width="150"
+								Command="{Binding UserRegisterCommand}"
+								IsEnabled="{Binding CanLogin}"
+								Background="{DynamicResource SystemControlBackgroundAccentBrush}"
+								Foreground="White"
+								FontSize="14"
+								FontWeight="SemiBold"
+								Height="45"
+								Margin="0,20,0,0"
+								HorizontalAlignment="Center"
+								HorizontalContentAlignment="Center"
+								VerticalContentAlignment="Center"
+								CornerRadius="4">
+							<Button.Styles>
+								<Style Selector="Button:pointerover">
+									<Setter Property="Background"
+											Value="{DynamicResource SystemControlBackgroundAccentBrush}"/>
+									<Setter Property="Opacity" Value="0.9"/>
+								</Style>
+								<Style Selector="Button:disabled">
+									<Setter Property="Opacity" Value="0.5"/>
+								</Style>
+							</Button.Styles>
+						</Button>
+						<!-- 错误消息 -->
+						<Border  Grid.Row="9"
+								 Background="#FFFDE7E7"
+								 BorderBrush="#FFD32F2F"
+								 BorderThickness="1"
+								 CornerRadius="4"
+								 Padding="10,8"
+								 Margin="10,15,10,0"
+								 IsVisible="{Binding IsLoadError}">
+							<StackPanel Orientation="Horizontal" Spacing="8">
+								<PathIcon Data="M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12C2,17.5 6.5,22 12,22C17.5,22 22,17.5 22,12C22,6.5 17.5,2 12,2M12,20C7.58,20 4,16.42 4,12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12C20,16.42 16.42,20 12,20Z"
+										  Width="16"
+										  Height="16"
+
+										  VerticalAlignment="Center"/>
+								<TextBlock Text="{Binding PromptMsg}"
+										   Foreground="#FFD32F2F"
+										   FontSize="12"
+										   TextWrapping="Wrap"/>
+							</StackPanel>
+						</Border>
+
+	
+						<!-- 加载指示器 -->
+						<Border  Grid.RowSpan="12"
+								 Background="#80000000"
+								 IsVisible="{Binding Loading}"
+								 CornerRadius="8"
+								 >
+							<StackPanel HorizontalAlignment="Center"  VerticalAlignment="Center" Spacing="10">
+								<ProgressBar IsIndeterminate="True"
+											 Width="100"
+											 Height="4"/>
+								<TextBlock Text="正在登录..."
+										   Foreground="White"
+										   FontSize="12"/>
+							</StackPanel>
+						</Border>
+					</Grid>
+				</ScrollViewer>
+
+
+
+			</Border>
+
+
+
+
+		</Grid>
+
+	</Border>
 </UserControl>
