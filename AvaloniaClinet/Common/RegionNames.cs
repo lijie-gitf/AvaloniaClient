@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,5 +11,7 @@ namespace AvaloniaClinet.Common
         public static string LoginRegion = "LoginRegion";
 
         public static string MainRegion = "MainRegion";
+
+        public static string PopupRegion = "PopupRegion";
     }
 }
