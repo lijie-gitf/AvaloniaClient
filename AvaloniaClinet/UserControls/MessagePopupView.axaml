@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:custcontrols="clr-namespace:AvaloniaClinet.CustControls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
+             xmlns:views="using:AvaloniaClinet"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="viewmodels:Page1Model"
+             x:Class="AvaloniaClinet.MessagePopupView">
+ <StackPanel>
+     <TextBlock Text="1123231"></TextBlock>
+	<custcontrols:TestTextBox Name="testText" 
+                       
+    Text="1234567"
+    Background="Red"
+    BorderBrush="Blue"
+    BorderThickness="2"
+/>
+     <TextBox></TextBox>
+
+         <ComboBox Width="150" Margin="20">
+    <ComboBoxItem>男</ComboBoxItem>
+    <ComboBoxItem>女</ComboBoxItem>
+  </ComboBox>
+ </StackPanel>
+</UserControl>
