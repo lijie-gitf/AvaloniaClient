@@ -1,0 +1,53 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:custcontrols="clr-namespace:AvaloniaClinet.CustControls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AvaloniaClinet.ViewModels"
+             xmlns:views="using:AvaloniaClinet"
+             mc:Ignorable="d" d:DesignWidth="220" d:DesignHeight="280"
+             x:Class="AvaloniaClinet.MessagePopupView">
+            <Grid Width="220">
+        <!-- 和之前一样的 UI 内容 -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="#F0F0F0" Padding="12,8">
+            <TextBlock Text="未读消息" FontWeight="SemiBold"/>
+        </Border>
+
+        <ListBox Grid.Row="1" ItemsSource="{Binding Messages}"  ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <!-- ItemTemplate 同上 -->
+
+            <ListBox.DataTemplates>
+				 <DataTemplate  DataType="vm:MessagePopupModel">
+                    
+                    <Border Margin="0,2">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" 
+                                       FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <DockPanel>
+								 <TextBlock  Text="{Binding LatestMessage}" 
+                                       Foreground="#666"
+                                       TextWrapping="NoWrap"
+                                       MaxWidth="280"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Time, StringFormat='{}{0:HH:mm}'}"
+                                       Foreground="#999"
+                                       FontSize="11"
+                                       HorizontalAlignment="Right"
+                                       Margin="0,4,0,0"/>
+                            </DockPanel>
+                           
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.DataTemplates>
+
+        </ListBox>
+    </Grid>
+</UserControl>
