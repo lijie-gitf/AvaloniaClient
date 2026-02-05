@@ -222,7 +222,7 @@ namespace AvaloniaClinet.ViewModels
                 //_mainWindow.CurrentPage = _navigationService.NavigateTo<MainViewModel>();
                 IsLoadError = false;
                 Loading = false;
-
+                _regionManager.RegisterViewWithRegion(RegionNames.MainRegion, nameof(MainView));
             }
             Console.WriteLine(UserAccount);
    
