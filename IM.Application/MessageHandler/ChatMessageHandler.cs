@@ -83,6 +83,9 @@ namespace IM.Application.MessageHandler
                 await _publisher.PushTrayIconAsync(new TrayIconMessageDto
                 {
                     Title = "消息通知",
+                    ConversationId = chatMessage.ConversationId,
+                    Time= DateTimeOffset.FromUnixTimeMilliseconds(chatMessage.Timestamp).DateTime,
+                    MessageType=MessageType.ChatMs,
                     Message = textDto.Content.ToString()
                 });//发布托盘消息
 
