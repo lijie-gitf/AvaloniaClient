@@ -1,3 +1,4 @@
+using IMChat;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,9 +12,16 @@ namespace IM.Application.Dto
     /// </summary>
     public class TrayIconMessageDto
     {
+        public string ConversationId { get; set; }
         public string Title { get; set; }
 
         public string Message { get; set; }
+
+        /// <summary>
+        /// 消息类型
+        /// </summary>
+        public MessageType MessageType { get; set; }
+        public DateTime Time { get; set; }
 
 
     }
