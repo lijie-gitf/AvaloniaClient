@@ -110,7 +110,7 @@ public partial class App : PrismApplication
         MapViewModel.AddMapViewMode(typeof(LoginViewModel), typeof(LoginlView));
         MapViewModel.AddMapViewMode(typeof(MainViewModel), typeof(MainView));
         MapViewModel.AddMapViewMode(typeof(AccountStorageViewModel), typeof(AccountStorageView));
-
+        MapViewModel.AddMapViewMode(typeof(AddressBookViewModel), typeof(AddressBookView));
     }
   
 
@@ -160,6 +160,7 @@ public partial class App : PrismApplication
 
         containerRegistry.RegisterSingleton<MainView>();
         containerRegistry.Register<ChatControlView>();//聊天视图模型瞬时，共享一个页面，虚拟号列表在大数据量快速切换下会崩溃
+        containerRegistry.Register<AddressBookView>();//通讯录视图
 
         containerRegistry.Register<SettingsWindow>();//设置页面用瞬时
         containerRegistry.Register<AccountStorageView>();
@@ -190,7 +191,7 @@ public partial class App : PrismApplication
         containerRegistry.Register<LoginViewModel>();//登录视图模型
         containerRegistry.Register<SettingsWindowModel>();//设置页面视图模型
         containerRegistry.Register<AccountStorageViewModel>();
-
+        containerRegistry.Register<ChatViewModel>();//通讯录视图模型
         containerRegistry.RegisterSingleton<PopupHostWindow>();//托盘消息列表
         containerRegistry.RegisterSingleton<MessagePopupViewModel>();//托盘消息列表
 
