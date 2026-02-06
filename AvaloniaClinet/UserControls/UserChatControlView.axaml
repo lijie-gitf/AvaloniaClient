@@ -45,7 +45,7 @@
 							</Border.Styles>
 							<!--点击事件-->
 							<Interaction.Behaviors>
-								<behaviors:LeftClickMenuBehavior  Placement="Right" VerticalOffset="-12">
+								<behaviors:LeftClickMenuBehavior  Placement="Bottom">
 									<behaviors:LeftClickMenuBehavior.MenuItemsSource>
 
 										<model:MenuData Header="添加好友" />
