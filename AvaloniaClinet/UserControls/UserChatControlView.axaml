@@ -4,6 +4,7 @@
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:local="using:AvaloniaClinet"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:model="using:AvaloniaClinet.Model"
 			 xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
@@ -44,13 +45,16 @@
 							</Border.Styles>
 							<!--点击事件-->
 							<Interaction.Behaviors>
-								<behaviors:LeftClickMenuBehavior Placement="Right" VerticalOffset="32">
+								<behaviors:LeftClickMenuBehavior  Placement="Right" VerticalOffset="-12">
+									<behaviors:LeftClickMenuBehavior.MenuItemsSource>
 
-									<behaviors:LeftClickMenuBehavior.MenuItems>
+										<model:MenuData Header="添加好友" />
 
-										<MenuItem Header="添加好友"/>
-										<MenuItem Header="发起群聊"/>
-									</behaviors:LeftClickMenuBehavior.MenuItems>
+
+										<model:MenuData Header="创建群组" />
+
+
+									</behaviors:LeftClickMenuBehavior.MenuItemsSource>
 								</behaviors:LeftClickMenuBehavior>
 							</Interaction.Behaviors>
 						</Border>

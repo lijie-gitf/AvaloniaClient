@@ -5,6 +5,7 @@ using IM.Core.Client;
 using IM.Model.Entity;
 using ReactiveUI;
 using SqlSugar;
+using System;
 using System.Collections.ObjectModel;
 using System.Reactive;
 using System.Reactive.Linq;
@@ -14,9 +15,28 @@ namespace AvaloniaClinet.ViewModels;
 
 public class MainViewModel : ViewModelBase
 {
+    #region  配置设置菜单弹出内容，这里是用mvvm绑定的示列
+    /// <summary>
+    /// 设置菜单
+    /// </summary>
+    public ObservableCollection<MenuData> SettingMenus { get; } = new()
+    {
+        new MenuData
+        {
+            Header = "设置",
+            Command = new RelayCommand(() => Console.WriteLine("设置"))
+
+        },
+        new MenuData
+        {
+            Header = "意见反馈",
+
+        }
+    };
+    #endregion
 
 
- 
+
     public int _count;
     public int Count
     {
@@ -101,10 +121,6 @@ public class MainViewModel : ViewModelBase
 
 
     }
-
-
-
-
 
 
 }

@@ -1,4 +1,6 @@
+using Avalonia.Controls;
 using AvaloniaClinet.Manager;
+using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
 using IM.Application.Dto;
 using IM.Application.Events;
@@ -6,6 +8,7 @@ using IM.Application.IManager;
 using IM.Application.Publishers;
 using IM.Model.Entity;
 using Oracle.ManagedDataAccess.Types;
+using Prism.Ioc;
 using ReactiveUI;
 using System;
 using System.Collections.ObjectModel;
@@ -16,7 +19,7 @@ namespace AvaloniaClinet.ViewModels
 {
     public class UserChatControlViewModel : ViewModelBase
     {
-
+       
         /// <summary>
         /// 当前导航的页面
         /// </summary>

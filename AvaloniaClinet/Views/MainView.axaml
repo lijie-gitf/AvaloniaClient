@@ -5,6 +5,7 @@
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:local="using:AvaloniaClinet"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:model="using:AvaloniaClinet.Model"
 			 xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
 			 mc:Ignorable="d" d:DesignWidth="940" d:DesignHeight="700"
 
@@ -80,7 +81,7 @@
 
 
 						<custcontrols:ImageBorder Classes="compact"
-											
+
 												  SelectedImagePath="avares://AvaloniaClinet/Assets/images/selectl_addressbook.png"
 												  NormalImagePath="avares://AvaloniaClinet/Assets/images/normal_addressbook.png"
 												  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
@@ -150,7 +151,7 @@
 					<StackPanel Grid.Row="2" VerticalAlignment="Bottom">
 
 						<custcontrols:ImageBorder Classes="compact"
-								                  Margin="0,0,0,20"
+												  Margin="0,0,0,20"
 												  SelectedImagePath="avares://AvaloniaClinet/Assets/images/select_settings.png"
 												  NormalImagePath="avares://AvaloniaClinet/Assets/images/normal_settings.png"
 												  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
@@ -163,14 +164,18 @@
 
 							<!--点击事件-->
 							<Interaction.Behaviors>
-								<behaviors:LeftClickMenuBehavior Placement="Right" VerticalOffset="-12">
+								<behaviors:LeftClickMenuBehavior   Placement="Right" VerticalOffset="-12">
+									<behaviors:LeftClickMenuBehavior.MenuItemsSource>
+
+										<model:MenuData Header="设置" Click="SettingMenuItem_Click" />
+
+		
+										<model:MenuData Header="意见反馈"/>
+
 							
-									<behaviors:LeftClickMenuBehavior.MenuItems>
-									
-										<MenuItem Header="设置" Click="SettingMenuItem_Click"/>
-										<MenuItem Header="意见反馈"/>
-										</behaviors:LeftClickMenuBehavior.MenuItems>
-									</behaviors:LeftClickMenuBehavior>
+									</behaviors:LeftClickMenuBehavior.MenuItemsSource>
+
+								</behaviors:LeftClickMenuBehavior>
 							</Interaction.Behaviors>
 						</custcontrols:ImageBorder>
 
