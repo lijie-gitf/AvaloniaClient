@@ -49,6 +49,8 @@ public class MainViewModel : ViewModelBase
 
     public ReactiveCommand<Unit, Unit> NavigateToChatCommand { get; }
 
+    public ReactiveCommand<Unit, Unit> NavigateAddressBookCommand { get; }
+
     private ViewModelBase _currentPgae;
     public ViewModelBase CurrentPage
     {
@@ -71,7 +73,8 @@ public class MainViewModel : ViewModelBase
             .Select(pageType => new LeftNavigationPageState
             {
                 IsChatPage=CurrentPage is UserChatControlViewModel,
-                IsEmailPage=CurrentPage is Page1Model,
+                IsAddressBook= CurrentPage is AddressBookViewModel,
+                IsEmailPage =CurrentPage is Page1Model,
                 IsFilePage=CurrentPage is Page1Mode2
             }).ToProperty(this,x=>x.PageState,out _pageState);
             
@@ -90,6 +93,10 @@ public class MainViewModel : ViewModelBase
         {
             Count += 1;
             CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
+        });
+        NavigateAddressBookCommand = ReactiveCommand.Create(() =>
+        {
+            CurrentPage = _navigationService.NavigateTo<AddressBookViewModel>();
         });
 
 
