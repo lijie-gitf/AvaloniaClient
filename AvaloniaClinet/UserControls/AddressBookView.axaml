@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:local="using:AvaloniaClinet"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 xmlns:views="clr-namespace:AvaloniaClinet"
+			 x:DataType="viewmodels:UserChatControlViewModel"
+			 x:Class="AvaloniaClinet.AddressBookView">
+
+
+	<UserControl.Resources>
+		<local:VisibilityToCornerRadiusConverter x:Key="VisibilityToCornerRadiusConverter"/>
+		<local:VisibilityToBorderThicknessConverter x:Key="VisibilityToBorderThicknessConverter"/>
+	</UserControl.Resources>
+	<Grid RowDefinitions="50,*" ColumnDefinitions="240,*">
+		<!--顶部-->
+		<Border Grid.Row="0" Grid.Column="1">
+			<views:TopBorderControlView Name="TopBorderControlView"/>
+		</Border>
+		<!--会话联系人列表-->
+		<Border  Grid.Column="0" Grid.RowSpan="2" Background="#F5F7FA"   BorderBrush="#CBCBCD" BorderThickness="0,0,1,0">
+			<StackPanel Orientation="Vertical" Margin="0,25,0,0" Spacing="10">
+				<TextBox BorderBrush="#CBCBCD"  Watermark="搜索" Margin="10,5,10,5">
+					<TextBox.Styles>
+						<Style Selector="TextBlock">
+							<Setter Property="Height" Value="20"></Setter>
+						</Style>
+					</TextBox.Styles>
+
+				</TextBox>
+				<TreeView Margin="10"
+						  ItemsSource="{Binding Nodes}"
+						  SelectedItem="{Binding SelectedNodes}"
+						  SelectionMode="Single">
+					<TreeView.ItemTemplate>
+						<TreeDataTemplate ItemsSource="{Binding SubNodes}">
+							<Border HorizontalAlignment="Stretch"
+			                        Height="35"
+									BorderBrush="#E5E8EA" BorderThickness="0,0,0,0"
+									Padding="15 3">
+								<TextBlock Text="{Binding Title}" />
+							</Border>
+						</TreeDataTemplate>
+					</TreeView.ItemTemplate>
+							<!-- 移除默认的选中样式 -->
+				<TreeView.Styles>
+
+					<Style Selector="TreeViewItem">
+						<Setter Property="Background" Value="Transparent"/>
+						 <Setter Property="Foreground" Value="{DynamicResource TextControlForeground}"/>
+					</Style>
+				</TreeView.Styles>
+				</TreeView>
+			</StackPanel>
+
+		</Border>
+		<!--聊天以及输入窗口-->
+		<Border Grid.Column="1" Grid.Row="1">
+			
+		</Border>
+	</Grid>
+
+</UserControl>
