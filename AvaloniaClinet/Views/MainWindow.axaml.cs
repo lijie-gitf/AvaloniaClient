@@ -102,7 +102,7 @@ public partial class MainWindow : Window
         if (e.Source is Border)
         {
             var border = (Border)e.Source;
-            if (border.Name == "manViewBorder" || border.Name == "leftBorder")
+            if (border.Name == "manViewBorder" || border.Name == "leftBorder" || border.Name== "topBorder")
             {
                 this.BeginMoveDrag(e);
             }
