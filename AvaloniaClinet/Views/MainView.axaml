@@ -30,7 +30,7 @@
 			<Setter Property="Background" Value="#215EA3"/>
 		</Style>
 		<Style Selector="custcontrols|ImageBorder.compact.IsSelected">
-			<Setter Property="Background" Value="#C7DDF7"/>
+			<Setter Property="Background" Value="#215EA3"/>
 
 		</Style>
 
@@ -79,6 +79,27 @@
 						</custcontrols:ImageBorder>
 
 
+						<custcontrols:ImageBorder Classes="compact"
+											
+												  SelectedImagePath="avares://AvaloniaClinet/Assets/images/selectl_addressbook.png"
+												  NormalImagePath="avares://AvaloniaClinet/Assets/images/normal_addressbook.png"
+												  Classes.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource Self}}"
+												  ImageHeight="24"
+												  ImageWidth="24"
+												  Title="通讯录"
+												  IsSelected="{Binding PageState.IsAddressBook, Mode=TwoWay}"
+												  Width="48" Height="48">
+
+							<!--点击事件-->
+							<Interaction.Behaviors>
+								<EventTriggerBehavior EventName="PointerPressed">
+									<InvokeCommandAction
+									Command="{Binding NavigateAddressBookCommand}">
+
+									</InvokeCommandAction>
+								</EventTriggerBehavior>
+							</Interaction.Behaviors>
+						</custcontrols:ImageBorder>
 						<custcontrols:ImageBorder Classes="compact"
 												  SelectedImagePath="avares://AvaloniaClinet/Assets/images/select_email.png"
 												  NormalImagePath="avares://AvaloniaClinet/Assets/images/normal_email.png"
