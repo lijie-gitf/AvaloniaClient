@@ -191,7 +191,7 @@ public partial class App : PrismApplication
         containerRegistry.Register<LoginViewModel>();//登录视图模型
         containerRegistry.Register<SettingsWindowModel>();//设置页面视图模型
         containerRegistry.Register<AccountStorageViewModel>();
-        containerRegistry.Register<ChatViewModel>();//通讯录视图模型
+        containerRegistry.Register<AddressBookViewModel>();//通讯录视图模型
         containerRegistry.RegisterSingleton<PopupHostWindow>();//托盘消息列表
         containerRegistry.RegisterSingleton<MessagePopupViewModel>();//托盘消息列表
 
