@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,6 +12,11 @@ namespace AvaloniaClinet.Model
         /// 是否选中聊天页面
         /// </summary>
         public bool IsChatPage { get; set; }
+
+        /// <summary>
+        /// 是否选中通讯录页面
+        /// </summary>
+        public bool IsAddressBook { get; set; }
 
 
         /// <summary>
