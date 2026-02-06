@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:behaviors="using:AvaloniaClinet.Behaviors"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:local="using:AvaloniaClinet"
@@ -22,14 +23,41 @@
 		<!--会话联系人列表-->
 		<Border  Grid.Column="0" Grid.RowSpan="2" Background="#F5F7FA"   BorderBrush="#CBCBCD" BorderThickness="0,0,1,0">
 			<StackPanel Orientation="Vertical" Margin="0,25,0,0" Spacing="10">
-				<TextBox BorderBrush="#CBCBCD"  Watermark="搜索" Margin="10,5,10,5">
-					<TextBox.Styles>
-						<Style Selector="TextBlock">
-							<Setter Property="Height" Value="20"></Setter>
-						</Style>
-					</TextBox.Styles>
+				<DockPanel>
+					<Grid ColumnDefinitions="*,50">
+						<TextBox Grid.Column="0" Background="#E5E8EC" BorderBrush="#CBCBCD"  Watermark="搜索" Margin="10,5,10,5">
+							<TextBox.Styles>
+								<Style Selector="TextBlock">
+									<Setter Property="Height" Value="20"></Setter>
+								</Style>
+							</TextBox.Styles>
+						</TextBox>
+						<Border Classes="add_btn" Grid.Column="1" Width="32" Height="32" CornerRadius="5,5,5,5">
+							<TextBlock Text="+" HorizontalAlignment="Center" VerticalAlignment="Center"></TextBlock>
+							<Border.Styles>
+								<Style Selector="Border">
+									<Setter Property="Background" Value="#E5E8EC"></Setter>
+								</Style>
+								<Style Selector="Border.add_btn:pointerover">
+									<Setter Property="Background" Value="#CED2E7"/>
+								</Style>
+							</Border.Styles>
+							<!--点击事件-->
+							<Interaction.Behaviors>
+								<behaviors:LeftClickMenuBehavior Placement="Right" VerticalOffset="32">
 
-				</TextBox>
+									<behaviors:LeftClickMenuBehavior.MenuItems>
+
+										<MenuItem Header="添加好友"/>
+										<MenuItem Header="发起群聊"/>
+									</behaviors:LeftClickMenuBehavior.MenuItems>
+								</behaviors:LeftClickMenuBehavior>
+							</Interaction.Behaviors>
+						</Border>
+					</Grid>
+
+				</DockPanel>
+
 				<ListBox ItemsSource="{Binding ConversationsMessages}"
 						 SelectionChanged="OnSelectionChanged"
 						 BorderThickness="0"
@@ -78,8 +106,8 @@
 						<!-- 选中状态样式 -->
 						<Style Selector="ListBoxItem:selected">
 							<Setter Property="Background" Value="#4C92FA"/>
-						
-							
+
+
 						</Style>
 					</ListBox.Styles>
 
