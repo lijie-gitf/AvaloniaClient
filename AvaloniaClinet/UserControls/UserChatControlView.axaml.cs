@@ -5,10 +5,14 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using AvaloniaClinet.Common;
 using AvaloniaClinet.ViewModels;
+using AvaloniaClinet.Views;
 using DynamicData;
 using Microsoft.Extensions.DependencyInjection;
 using Prism.Ioc;
+using Prism.Navigation;
+using Prism.Navigation.Regions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,11 +38,11 @@ public partial class UserChatControlView : UserControl
         this.AttachedToVisualTree += OnAttachedToVisualTree;
         //_chatControlView = this.FindControl<ChatControlView>("ChatControlView");
         //InitSessionsTestData();
-      
+
 
 
     }
-  
+
     public void SetChatView(Control control)
     {
         _chatControlView = (ChatControlView)control;
@@ -47,7 +51,7 @@ public partial class UserChatControlView : UserControl
     private void OnAttachedToVisualTree(object sender, VisualTreeAttachmentEventArgs e)
     {
         // 找到消息列表框
-     
+
 
         if (DataContext is ChatViewModel viewModel)
         {
@@ -74,33 +78,34 @@ public partial class UserChatControlView : UserControl
         var selectedItem = (sender as ListBox)?.SelectedItem as ConversationListViewModel;
         if (selectedItem != null)
         {
-            
-         
+
+
             //var session = keyValuePairs[selectedItem.UserId];
             if (_userChatControlViewModel.ChatViewModel.CurrentSession == null)
             {
                 _userChatControlViewModel.ChatViewModel.CurrentSession = selectedItem.ChatSession;
             }
-            else {
+            else
+            {
                 var listBox = _chatControlView.listBox;
                 if (_userChatControlViewModel.ChatViewModel.CurrentSession.Messages != null && _userChatControlViewModel.ChatViewModel.CurrentSession.Messages.Count > 0)
                 {
                     SaveHistorySessionState(_userChatControlViewModel.ChatViewModel.CurrentSession, listBox);
                 }
-           
+
                 _userChatControlViewModel.ChatViewModel.CurrentSession = selectedItem.ChatSession;
             }
             if (data.CurrentPage != null)
             {
-              
+
                 data.CurrentPage = null;
             }
             if (_chatControlView != null)
             {
-              
+
                 _chatControlView = null;
             }
-           
+
             _userChatControlViewModel.NavigateTo<ChatViewModel>();
         }
     }
@@ -278,7 +283,7 @@ public partial class UserChatControlView : UserControl
                 chatSession.IsAtBottom = isAtBottom;
 
                 //var items = scrollViewer.GetVirtualItems();
-                var items= listBox.GetVirtualItems<ListBoxItem>();
+                var items = listBox.GetVirtualItems<ListBoxItem>();
                 MessageViewModel messages = null;
                 if (items.Count > 1)
                 {
@@ -434,6 +439,48 @@ public partial class UserChatControlView : UserControl
 
 
         }
+    }
+
+    private void AddFriend_Click(object? sender, RoutedEventArgs e)
+    {
+        var manW = App.Current.Container.Resolve<MainWindow>();
+        var regio1n = RegionManager.GetRegionManager(manW);
+        if (!WindowHelper.OpenOrActivate<SearchFriendsView>(App.Current.Container))
+        {
+            var window = App.Current.Container.Resolve<CommonPopupWindow>();
+            window.Width = 250;
+            window.Height = 350;
+            window.Show();
+            window.Loaded += (s, e) =>
+            {
+
+                RegionManager.UpdateRegions();
+
+                var region = RegionManager.GetRegionManager(window);
+
+                region.RequestNavigate(RegionNames.PopupRegion, nameof(SearchFriendsView), (x) => {
+
+                }, new NavigationParameters { { "pwin", window } });
+            };
+        }
+
+      
+    }
+
+    private void AddFriend_Click1(object? sender, RoutedEventArgs e)
+    {
+        var window = App.Current.Container.Resolve<CommonPopupWindow>();
+        window.Width = 250;
+        window.Height = 550;
+        window.Show();
+        window.Loaded += (s, e) =>
+        {
+
+            RegionManager.UpdateRegions();
+            var region = RegionManager.GetRegionManager(window);
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            region.RequestNavigate(RegionNames.PopupRegion, nameof(UserRegisterView));
+        };
     }
 
     #endregion

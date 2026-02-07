@@ -3,6 +3,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
 using AvaloniaClinet.Views;
 using Prism.Ioc;
+using Prism.Navigation.Regions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,8 +23,10 @@ namespace AvaloniaClinet.Common
                 {
                     var windows = desktopLifetime.Windows.ToList();
                     var window = App.Current.Container.Resolve<MainWindow>();
+                    var _regionManager = App.Current.Container.Resolve<IRegionManager>();
                     desktopLifetime.MainWindow = window;
-
+              
+                    _regionManager.RegisterViewWithRegion(RegionNames.MainRegion, nameof(MainView));
                     window.Show();
 
                     foreach (var w in windows)

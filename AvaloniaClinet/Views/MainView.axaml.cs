@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
+using AvaloniaClinet.Common;
 using AvaloniaClinet.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Prism.Ioc;
@@ -54,13 +55,19 @@ public partial class MainView : UserControl
         //};
 
         //popup.IsOpen = true;
-
+       
         SettingsWindow window = _containerProvider.Resolve<SettingsWindow>();
+        if (WindowHelper.IsWindowOpen<SettingsWindow>())
+        {
+            window.Activate();
+        }
+        else{
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-        window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-
-        var parentWindow = this.VisualRoot as Window;
-        window.ShowDialog(parentWindow);
+            var parentWindow = this.VisualRoot as Window;
+            window.ShowDialog(parentWindow);
+        }
+     
 
 
     }

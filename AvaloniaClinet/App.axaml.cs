@@ -162,7 +162,7 @@ public partial class App : PrismApplication
         containerRegistry.Register<ChatControlView>();//聊天视图模型瞬时，共享一个页面，虚拟号列表在大数据量快速切换下会崩溃
         containerRegistry.Register<AddressBookView>();//通讯录视图
 
-        containerRegistry.Register<SettingsWindow>();//设置页面用瞬时
+        containerRegistry.RegisterSingleton<SettingsWindow>();//设置页面用瞬时
         containerRegistry.Register<AccountStorageView>();
         containerRegistry.Register<AttachmentPreView>();
         containerRegistry.Register<ChatInputBoxView>();
@@ -173,7 +173,9 @@ public partial class App : PrismApplication
         containerRegistry.Register<TextMessageView>();
         containerRegistry.Register<TopBorderControlView>();
         containerRegistry.RegisterSingleton<LoginWindow>();
-        
+        containerRegistry.Register<SearchFriendsView>();
+        containerRegistry.Register<CommonPopupWindow>();
+
         #endregion
 
         #region viewModel注入
@@ -194,8 +196,9 @@ public partial class App : PrismApplication
         containerRegistry.Register<AddressBookViewModel>();//通讯录视图模型
         containerRegistry.RegisterSingleton<PopupHostWindow>();//托盘消息列表
         containerRegistry.RegisterSingleton<MessagePopupViewModel>();//托盘消息列表
+        containerRegistry.Register<SearchFriendsViewModel>();
+        containerRegistry.Register<CommonPopupWindowModel>();
 
-     
         #endregion
 
         #region service注入
@@ -286,7 +289,7 @@ public partial class App : PrismApplication
         containerRegistry.RegisterForNavigation<MainView, MainViewModel>(nameof(MainView));
         containerRegistry.RegisterForNavigation<LoginlView, LoginViewModel>(nameof(LoginlView));
         containerRegistry.RegisterForNavigation<UserRegisterView, UserRegisterViewModel>(nameof(UserRegisterView));
-
+        containerRegistry.RegisterForNavigation<SearchFriendsView, SearchFriendsViewModel>(nameof(SearchFriendsView));
         #endregion
 
 
@@ -301,7 +304,8 @@ public partial class App : PrismApplication
         ViewModelLocationProvider.Register<LoginWindow, LoginWindowModel>();
         ViewModelLocationProvider.Register<UserRegisterView, UserRegisterViewModel>();
         ViewModelLocationProvider.Register<MainView, MainViewModel>();
-
+        ViewModelLocationProvider.Register<SearchFriendsView, SearchFriendsViewModel>();
+        ViewModelLocationProvider.Register<CommonPopupWindow, CommonPopupWindowModel>();
     }
 
 

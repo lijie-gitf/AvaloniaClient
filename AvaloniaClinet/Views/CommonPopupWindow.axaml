@@ -1,0 +1,85 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:common="using:AvaloniaClinet.Common"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:local="using:AvaloniaClinet.Converters"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:prism="http://prismlibrary.com/"
+		xmlns:views="using:AvaloniaClinet"
+		mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+		ExtendClientAreaTitleBarHeightHint="-1"
+		ExtendClientAreaChromeHints="NoChrome"
+		ExtendClientAreaToDecorationsHint="False"
+		SystemDecorations="None"
+		Background="Transparent"
+		WindowStartupLocation="CenterScreen"
+		CanResize="False"
+		SizeToContent="WidthAndHeight"
+		TransparencyLevelHint="Transparent"
+		CornerRadius="10"
+
+		x:Class="AvaloniaClinet.CommonPopupWindow"
+		Title="CommonPopupWindow">
+	<Window.Styles>
+		<Style Selector="StackPanel.nav-item">
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+
+		</Style>
+		<Style Selector="StackPanel.nav-item>Border">
+			<Setter Property="Height" Value="40"></Setter>
+			<Setter Property="HorizontalAlignment" Value="Center"></Setter>
+			<Setter Property="VerticalAlignment" Value="Center"></Setter>
+			<Setter Property="Margin" Value="10,0,0,0"></Setter>
+			<Setter Property="CornerRadius" Value="10"/>
+		</Style>
+		<Style Selector="Border.full-width">
+			<Setter Property="HorizontalAlignment" Value="Stretch"></Setter>
+			<Setter Property="IsHitTestVisible" Value="True"/>
+			<!-- 必须设置背景才能捕获鼠标事件 -->
+			<Setter Property="Background" Value="Transparent"/>
+		</Style>
+		<!-- 悬停效果样式 -->
+		<Style Selector="Border.full-width:pointerover">
+			<Setter Property="Background" Value="#E4E4E4"/>
+		</Style>
+		<Style Selector="Border.full-width.active">
+			<Setter Property="Background" Value="#E4E4E4"/>
+		</Style>
+		<Style Selector="DockPanel.nav-dockPanel>TextBlock">
+			<Setter Property="HorizontalAlignment" Value="Center"></Setter>
+			<Setter Property="VerticalAlignment" Value="Center"></Setter>
+			<Setter Property="FontSize" Value="15"></Setter>
+		</Style>
+	</Window.Styles>
+
+	<Border CornerRadius="10,10,10,10" ClipToBounds="True"  Background="White" BorderBrush="Gray" BorderThickness="1,1,1,1" >
+		<Grid   RowDefinitions="40,*">
+			<Border Grid.Row="0" Grid.Column="1" Name="top_border" Background="White" CornerRadius="10,10,10,10">
+				<StackPanel HorizontalAlignment="Right"  VerticalAlignment="Top" Orientation="Horizontal">
+
+					<Button x:Name="CloseButton"
+							Click="CloseWindow"
+							ToolTip.Tip="关闭"
+							>
+						<Path Data="M4,4 L12,12 M12,4 L4,12"
+							  Stroke="Gray"
+							  StrokeThickness="1"
+							  HorizontalAlignment="Center"
+							  VerticalAlignment="Center"/>
+					</Button>
+				</StackPanel>
+			</Border>
+
+			<StackPanel  Grid.Row="1"  Classes="nav-item"  VerticalAlignment="Top">
+
+				<ContentControl prism:RegionManager.RegionName="{x:Static common:RegionNames.PopupRegion}" Name="navigateContent" />
+
+			</StackPanel>
+
+		</Grid>
+
+
+	</Border>
+
+
+</Window>

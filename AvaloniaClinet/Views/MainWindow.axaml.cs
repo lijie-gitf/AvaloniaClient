@@ -6,6 +6,7 @@ using AvaloniaClinet.Common;
 using AvaloniaClinet.ViewModels;
 using IM.Application.Publishers;
 using Prism.Ioc;
+using Prism.Navigation.Regions;
 using System;
 using System.Threading.Tasks;
 
@@ -28,9 +29,12 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         this.PropertyChanged += OnWindowStateChanged;
+        RegionManager.SetRegionManager(this, App.Current.Container.Resolve<IRegionManager>());
+        RegionManager.UpdateRegions();
+
     }
 
-  
+
     private void OnWindowStateChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
         // 只有当窗口不是最小化状态时，才更新保存的状态

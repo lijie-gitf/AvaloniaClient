@@ -48,10 +48,10 @@
 								<behaviors:LeftClickMenuBehavior  Placement="Bottom">
 									<behaviors:LeftClickMenuBehavior.MenuItemsSource>
 
-										<model:MenuData Header="添加好友" />
+										<model:MenuData Header="添加好友" Click="AddFriend_Click" />
 
 
-										<model:MenuData Header="创建群组" />
+										<model:MenuData Header="创建群组" Click="AddFriend_Click1" />
 
 
 									</behaviors:LeftClickMenuBehavior.MenuItemsSource>
