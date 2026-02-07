@@ -24,11 +24,6 @@
 	  <ProjectReference Include="..\IM.Application\IM.Application.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-	  <Compile Update="UserControls\AddressBookView.axaml.cs">
-	    <DependentUpon>AddressBookView.axaml</DependentUpon>
-	  </Compile>
-	</ItemGroup>
-	<ItemGroup>
 	  <None Update="appsettings.json">
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </None>
