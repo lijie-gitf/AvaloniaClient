@@ -7,6 +7,9 @@
 			 Height="350"
 			 x:Class="AvaloniaClinet.SearchFriendsView">
 	<Border>
+		<StackPanel>
 		<Button Content="test" Click="Button_Click"></Button>
+		<TextBlock Text="{Binding Text}"></TextBlock>
+		</StackPanel>
 	</Border>
 </UserControl>
