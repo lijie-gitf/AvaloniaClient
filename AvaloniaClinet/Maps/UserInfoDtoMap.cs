@@ -13,7 +13,7 @@ namespace AvaloniaClinet.Maps
         public static UserInfo Map(this UserInfoDto dto, UserInfo input)
         { 
           input.UserId=dto.UserId;
-          input.UserName=dto.UserName;
+          input.NickName = dto.NickName;
           input.Password=dto.Password;
           input.Email=dto.Email;
           input.Phone=dto.Phone;
