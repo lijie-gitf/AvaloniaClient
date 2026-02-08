@@ -162,6 +162,11 @@ public partial class TopBorderControlView : UserControl
     private void CloseWindow(object sender, RoutedEventArgs e)
     {
         var window = this.VisualRoot as Window;
+        if (window is MainWindow mainWindow)
+        {
+            mainWindow.Hide();
+            return;
+        }
         window?.Close();
     }
 
