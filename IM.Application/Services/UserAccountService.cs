@@ -67,7 +67,7 @@ namespace IM.Application.Services
                 usreName = "王五";
             }
   
-            return new UserInfoDto { UserId = userId, UserName = usreName };
+            return new UserInfoDto { UserId = userId, NickName = usreName };
 
 
         }
@@ -91,6 +91,21 @@ namespace IM.Application.Services
             return result.Data;
         }
 
+        /// <summary>
+        /// 搜索用户
+        /// </summary>
+        /// <param name="keyword"></param>
+        /// <returns></returns>
+        public async Task<List<UserInfoDto>> SeachUserInfoAsync(string keyword)
+        {
+            var resp=await _httpClient.GetAsync($"UserAccount/Search/{keyword}");
+            if (resp.StatusCode != HttpStatusCode.OK)
+            {
+                return null;
+            }
+            var result = await resp.Content.ReadFromJsonAsync<ApiResult<List<UserInfoDto>>>();
+            return result.Data;
+        }
 
         private void RegisterEvent(IEventAggregator eventAggregator)
         {
