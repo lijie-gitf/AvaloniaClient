@@ -42,7 +42,7 @@ namespace AvaloniaClinet.ViewModels
             {
                 Title="张三",
                 Item=new UserInfoDto { 
-                UserName="张三"
+                NickName="张三"
                 }
             });
             subNodes.Add(new Node<UserInfoDto>
@@ -50,7 +50,7 @@ namespace AvaloniaClinet.ViewModels
                 Title = "李四",
                 Item = new UserInfoDto
                 {
-                    UserName = "李四"
+                    NickName = "李四"
                 }
             });
             subNodes.Add(new Node<UserInfoDto>
@@ -58,7 +58,7 @@ namespace AvaloniaClinet.ViewModels
                 Title = "王五",
                 Item = new UserInfoDto
                 {
-                    UserName = "王五"
+                    NickName = "王五"
                 }
             });
             Nodes = new ObservableCollection<Node<UserInfoDto>>
