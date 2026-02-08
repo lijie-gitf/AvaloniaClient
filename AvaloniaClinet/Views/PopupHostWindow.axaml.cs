@@ -187,17 +187,41 @@ public partial class PopupHostWindow: Window
 
         if (_isBlinking)
         {
-        
+
 
             PositionPopup();
             this.Topmost = true;
 
         }
+        else {
+            _isBlinking = false;
+            _blinkCts?.Cancel();
+            _blinkCts?.Dispose();
+            _blinkCts = null;
+            if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
+            {
 
-        _isBlinking = false;
-        _blinkCts?.Cancel();
-        _blinkCts?.Dispose();
-        _blinkCts = null;
+                var window = (Window)desktopLifetime.MainWindow!;
+
+                if (window is LoginWindow)
+                {
+                    window.WindowState = WindowState.Normal;
+                }
+                else
+                {
+                    window.WindowState = GlobalState.Instance.LastWindowStateBeforeMinimized;
+                    if (!window.IsVisible)
+                    {
+                        window.Show();
+                    }
+                }
+                window?.Activate();
+
+
+            }
+        }
+
+     
 
     }
 
