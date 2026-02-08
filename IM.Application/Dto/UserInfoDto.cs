@@ -17,10 +17,18 @@ namespace IM.Application.Dto
         /// </summary>
         public long UserId { get; set; }
 
+
         /// <summary>
-        /// 用户名称
+        /// 昵称 (可修改)
         /// </summary>
-        public string UserName { get; set; }
+
+        public string? NickName { get; set; }
+
+        /// <summary>
+        /// 真实姓名 (可选，用于实名)
+        /// </summary>
+
+        public string? RealName { get; set; }
 
 
         /// <summary>
@@ -39,9 +47,8 @@ namespace IM.Application.Dto
         public string Phone { get; set; }
 
 
-        /// <summary>
-        /// 头像url
-        /// </summary>
-        public string Avatar { get; set; }
+        public string Avatar { get; set; } = "avares://AvaloniaClinet/Assets/images/tx1.png";
+
+
     }
 }
