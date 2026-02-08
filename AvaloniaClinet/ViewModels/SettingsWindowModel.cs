@@ -8,7 +8,7 @@ using System.Security.AccessControl;
 
 namespace AvaloniaClinet.ViewModels
 {
-   
+
     public class SettingsWindowModel : ViewModelBase
     {
 
