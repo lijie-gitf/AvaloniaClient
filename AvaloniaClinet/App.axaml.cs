@@ -39,6 +39,7 @@ using SqlSugar;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -329,7 +330,14 @@ public partial class App : PrismApplication
         {
             socketClient.Stop();
         }
-
+        var openWindows = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
+             ?.Windows
+             .OfType<CommonPopupWindow>()
+             .ToList();
+        if (openWindows != null)
+        {
+            openWindows.ForEach(x => x.Close());
+        }
 
     }
 
