@@ -38,7 +38,7 @@ namespace IM.Application.Services
                        Text = textInput.Text,
                     };
                     var messageId = (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).Ticks / TimeSpan.TicksPerMillisecond;
-                    var packet = ImPacketBuilder.BuildChatMessage(_userManager.UserInfo.UserId, receiverId, _userManager.UserInfo.UserName, conversationId, messageId, ChatMessageType.Text, metadata);
+                    var packet = ImPacketBuilder.BuildChatMessage(_userManager.UserInfo.UserId, receiverId, _userManager.UserInfo.NickName, conversationId, messageId, ChatMessageType.Text, metadata);
                     var msgAck =await _messageHelper.SendMessageWithResponse<MessageAck>(packet);
                     messageAckDto.Success = msgAck.Success;
                     messageAckDto.ErrorMessage= msgAck.ErrorMessage;
