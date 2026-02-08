@@ -68,6 +68,12 @@ public partial class MainWindow : Window
         
 
     }
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        //base.OnClosing(e);
+        e.Cancel = true; // 取消关闭
+        this.Hide();//隐藏到托盘
+    }
 
     #region 重写事件
 
