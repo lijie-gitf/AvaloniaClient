@@ -25,5 +25,12 @@ namespace IM.Application.IServices
         /// <param name="input"></param>
         /// <returns></returns>
         Task<UserRegisterDto> UserRegisterAsync(UserRegisterInput input);
+
+        /// <summary>
+        /// 搜索用户
+        /// </summary>
+        /// <param name="keyword"></param>
+        /// <returns></returns>
+        Task<List<UserInfoDto>> SeachUserInfoAsync(string keyword);
     }
 }
