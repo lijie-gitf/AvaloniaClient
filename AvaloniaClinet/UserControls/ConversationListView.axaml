@@ -8,6 +8,7 @@
 	<UserControl.Resources>
 		<converters:UnreadCountConverter x:Key="UnreadCountConverter">
 		</converters:UnreadCountConverter>
+		<converters:StringToImageSourceConverter x:Key="StringToImageSourceConverter"/>
 	</UserControl.Resources>
 	<Border 
 			Background="Transparent"
@@ -19,14 +20,10 @@
 			<!-- 头像 -->
 			<Border Grid.Column="0"
 					Width="40" Height="40"
-					Background="#1AAD19"
 					CornerRadius="4"
 					Margin="0,0,12,0">
-				<TextBlock Text="{Binding AvatarText}"
-						   Foreground="White"
-						   FontSize="16"
-						   HorizontalAlignment="Center"
-						   VerticalAlignment="Center"/>
+				<Image  Source="{Binding AvatarText,Converter={StaticResource StringToImageSourceConverter}}" Width="40" Height="40"/>
+			
 			</Border>
 
 			<!-- 联系人信息 -->
