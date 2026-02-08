@@ -38,7 +38,7 @@ namespace AvaloniaClinet.Model
         /// </summary>
         public string UserName { get; set; }
 
-
+        public string NickName { get; set; }
         /// <summary>
         /// 密码
         /// </summary>
