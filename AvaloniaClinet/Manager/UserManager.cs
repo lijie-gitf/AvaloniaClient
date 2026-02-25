@@ -20,7 +20,16 @@ namespace AvaloniaClinet.Manager
 
         public ContactState CurrentContactState { get; set; }
 
-        public UserInfoDto UserInfo { get; set; }
+        private UserInfoDto _userInfo;
+
+        public UserInfoDto UserInfo
+        {
+            get
+            {
+                return _userInfo;
+            }
+            set { _userInfo = value; }
+        }
 
       
 
