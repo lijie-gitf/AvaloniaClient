@@ -1,6 +1,7 @@
 using Avalonia;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
+using IM.Application.IManager;
 using IM.Core.Client;
 using IM.Model.Entity;
 using ReactiveUI;
@@ -80,15 +81,23 @@ public class MainViewModel : ViewModelBase
 
     }
 
+    private IUserManager _userManager;
+    public IUserManager UserManager
+    {
+        get => _userManager;
 
+        set => this.RaiseAndSetIfChanged(ref _userManager, value);
+
+    }
     readonly INavigationService _navigationService;
+   
 
-    public MainViewModel(INavigationService navigationService)
+    public MainViewModel(INavigationService navigationService,IUserManager userManager)
     {
         _navigationService = navigationService;
 
         CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
-
+        _userManager= userManager;
         this.WhenAnyValue(x => x.CurrentPage)
             .Select(pageType => new LeftNavigationPageState
             {
