@@ -10,7 +10,7 @@ namespace IM.Application.Dto
     /// <summary>
     /// 用户信息dto
     /// </summary>
-    public record UserInfoDto
+    public class UserInfoDto: BindableBase
     {
         /// <summary>
         /// 用户id
@@ -47,8 +47,13 @@ namespace IM.Application.Dto
         public string Phone { get; set; }
 
 
-        public string Avatar { get; set; } = "avares://AvaloniaClinet/Assets/images/tx1.png";
-
+        private string _avatar = "avares://AvaloniaClinet/Assets/images/tx1.png";
+        public string Avatar
+        {
+            get => _avatar;
+            set => SetProperty(ref _avatar, value);
+        }
+      
 
     }
 }
