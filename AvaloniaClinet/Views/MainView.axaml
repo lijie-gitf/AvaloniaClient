@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:behaviors="using:AvaloniaClinet.Behaviors"
+			 xmlns:converters="using:AvaloniaClinet.Converters"
 			 xmlns:custcontrols="using:AvaloniaClinet.CustControls"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -15,7 +16,7 @@
 
 	<UserControl.Resources>
 		<local:BorderMarginConverter x:Key="BorderMarginConverter"/>
-
+		<converters:StringToImageSourceConverter x:Key="StringToImageSourceConverter"/>
 	</UserControl.Resources>
 	<UserControl.Styles>
 		<Style Selector="custcontrols|ImageBorder.compact">
@@ -34,20 +35,68 @@
 			<Setter Property="Background" Value="#215EA3"/>
 
 		</Style>
+		<Style Selector="Border.setCls:pointerover">
+			<Setter Property="Background" Value="#F3F3F4"/>
 
+
+		</Style>
+		<Style Selector="Border.setCls">
+			<Setter Property="HorizontalAlignment" Value="Center"></Setter>
+			<Setter Property="Margin" Value="0,0,0,10"></Setter>
+			<Setter Property="Height" Value="25"></Setter>
+			<Setter Property="Width" Value="240"></Setter>
+		</Style>
 	</UserControl.Styles>
 
 	<Border Margin="{Binding WindowState,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Converter={StaticResource BorderMarginConverter}}" BoxShadow="0 2 12 3 #38000000"  CornerRadius="{Binding GlobalState.MainViewBorderCornerRadius}"   Name="manViewBorder"  Background="White" BorderBrush="#A0A8B0" BorderThickness="1,1,1,1">
 
 		<!--最左边蓝色边框-->
 		<Grid ColumnDefinitions="60,*">
+			<Popup Name="SettingPopup" Width="250" Placement="Right" IsLightDismissEnabled="True">
+				<Border Background="#FFFFFF"  CornerRadius="10,10,10,10"  BorderBrush="#A0A8B0" BorderThickness="1,1,1,1">
 
+					<StackPanel Spacing="10">
+						<Border  CornerRadius="10,10,0,0" BorderBrush="#A0A8B0" BorderThickness="0,0,0,1">
+							<Grid RowDefinitions="50,*">
+								<DockPanel Grid.Row="0" VerticalAlignment="Center">
+									<Border CornerRadius="5,5,5,5" ClipToBounds="True" Width="50" Height="50" Margin="0,20,0,0" >
+										<Image Classes="im1" Source="{Binding UserManager.UserInfo.Avatar,Converter={StaticResource StringToImageSourceConverter}}">
+
+										</Image>
+
+									</Border>
+									<TextBlock FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0">张三</TextBlock>
+
+								</DockPanel>
+								<Border Grid.Row="1" Margin="0,10,0,20">
+									<Button Content="添加工作签名........" Width="240" HorizontalAlignment="Center"></Button>
+								</Border>
+							</Grid>
+						</Border>
+
+						<Border Classes="setCls"   CornerRadius="3,3,3,3" >
+							<TextBlock>休息一下</TextBlock>
+						</Border>
+
+						<Border Classes="setCls"  CornerRadius="3,3,3,3" >
+							<TextBlock>收藏</TextBlock>
+						</Border>
+						<Border Classes="setCls"    CornerRadius="3,3,3,3" >
+							<TextBlock>设置</TextBlock>
+						</Border>
+					</StackPanel>
+				</Border>
+			</Popup>
 			<Border  Name="leftBorder" Grid.Column="0"  CornerRadius="{Binding GlobalState.MainViewRightBorderCornerRadius}" Background="#2975CC">
 				<Grid RowDefinitions="65,* Auto">
 					<StackPanel Grid.Row="0" Orientation="Vertical" Spacing="20">
-						<Image Classes="im1" Width="40" Height="40" Source="/Assets/avalonia-logo.ico" Margin="0,20,0,0" Tapped="Image_Tapped">
+						<Border CornerRadius="5,5,5,5" ClipToBounds="True" Width="40" Height="40" Margin="0,20,0,0" >
+							<Image Classes="im1" Source="{Binding UserManager.UserInfo.Avatar,Converter={StaticResource StringToImageSourceConverter}}"  Tapped="Image_Tapped">
 
-						</Image>
+							</Image>
+
+						</Border>
+
 
 					</StackPanel>
 
@@ -169,10 +218,10 @@
 
 										<model:MenuData Header="设置" Click="SettingMenuItem_Click" />
 
-		
+
 										<model:MenuData Header="意见反馈"/>
 
-							
+
 									</behaviors:LeftClickMenuBehavior.MenuItemsSource>
 
 								</behaviors:LeftClickMenuBehavior>
