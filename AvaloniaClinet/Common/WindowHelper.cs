@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Prism.Ioc;
@@ -19,6 +19,11 @@ namespace AvaloniaClinet.Common
             return windows.OfType<T>().Any() == true;
         }
 
+        public static Window GetWindow<T>() where T : Window
+        {
+            var windows = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Windows;
+            return windows.OfType<T>().FirstOrDefault();
+        }
 
         public static bool OpenOrActivate<TView>(IContainerProvider container)
          where TView : Control // 建议定义 IView 标记接口，或直接用 UserControl
