@@ -163,7 +163,7 @@ public partial class App : PrismApplication
         containerRegistry.Register<ChatControlView>();//聊天视图模型瞬时，共享一个页面，虚拟号列表在大数据量快速切换下会崩溃
         containerRegistry.Register<AddressBookView>();//通讯录视图
 
-        containerRegistry.RegisterSingleton<SettingsWindow>();//设置页面用瞬时
+        containerRegistry.Register<SettingsWindow>();//设置页面用瞬时
         containerRegistry.Register<AccountStorageView>();
         containerRegistry.Register<AttachmentPreView>();
         containerRegistry.Register<ChatInputBoxView>();
