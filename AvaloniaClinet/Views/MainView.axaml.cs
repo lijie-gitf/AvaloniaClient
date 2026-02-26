@@ -59,12 +59,14 @@ public partial class MainView : UserControl
 
         //popup.IsOpen = true;
        
-        SettingsWindow window = _containerProvider.Resolve<SettingsWindow>();
+       
         if (WindowHelper.IsWindowOpen<SettingsWindow>())
         {
+            var window= WindowHelper.GetWindow<SettingsWindow>();
             window.Activate();
         }
         else{
+            SettingsWindow window = _containerProvider.Resolve<SettingsWindow>();
             window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
             var parentWindow = this.VisualRoot as Window;
