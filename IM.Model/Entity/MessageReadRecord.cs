@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace IM.Model.Entity
 {
-
+    [Tenant("Message")]
     public class MessageReadRecord : Entity<long>
     {
         /// <summary>
