@@ -103,12 +103,14 @@ namespace IM.Core.Protobuf
         /// 构建登录响应包
         /// </summary>
         public static ImPacket BuildLoginResponse(uint requestSequence, bool success,
+            string userId = "",
             string message = "", uint heartbeatInterval = 30)
         {
             var loginResp = new LoginResponse
             {
                 Success = success,
                 Message = message,
+                UserId = userId,
                 SuggestedHeartbeatInterval = heartbeatInterval,
                 SessionId = success ? Guid.NewGuid().ToString("N") : ""
             };
