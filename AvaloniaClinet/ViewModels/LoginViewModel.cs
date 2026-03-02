@@ -5,8 +5,10 @@ using AvaloniaClinet.Maps;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
 using AvaloniaClinet.Views;
+using IM.Application.Dto;
 using IM.Application.IManager;
 using IM.Application.IServices;
+using IM.Application.Result;
 using IM.Application.Services;
 using IM.Core.Client;
 using IM.Model.Entity;
@@ -17,7 +19,12 @@ using Prism.Navigation.Regions;
 using ReactiveUI;
 using SqlSugar;
 using System;
+using System.Collections.Generic;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Json;
 using System.Reactive;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
@@ -123,12 +130,16 @@ namespace AvaloniaClinet.ViewModels
         readonly IRegionManager _regionManager;
 
          readonly IUserManager _userManager;
-        public LoginViewModel(INavigationService navigationService,  IUserAccountService userAccountService, IRegionManager regionManager,IUserManager userManager)
+
+        private readonly HttpClient _httpClient;
+        public LoginViewModel(INavigationService navigationService,  IUserAccountService userAccountService, 
+            IRegionManager regionManager,IUserManager userManager, IHttpClientFactory httpClientFactory)
         {
             _navigationService = navigationService;
             _userAccountService= userAccountService;
             _regionManager= regionManager;
             _userManager= userManager;
+            _httpClient = httpClientFactory.CreateClient("IM_ServerClient");
             NavigateToUserRegisterCommand =ReactiveCommand.Create(UserRegisterNavigation);
               // 创建 Observable 来监听相关属性的变化
               var canLoginObservable = this.WhenAnyValue(
@@ -207,14 +218,26 @@ namespace AvaloniaClinet.ViewModels
                 using (var scop = App.Current.Container.CreateScope())
                 {
                     var db = scop.Resolve<ISqlSugarClient>();
-               
-
-                    db.AsTenant().GetConnection("Message").DbMaintenance.CreateDatabase();//建库
                     db.AsTenant().GetConnection("Session").DbMaintenance.CreateDatabase();//建库
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Conversations>();//建表
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<ConversationMembers>();//建表
-                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Test>();//建表
+                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<UserSyncRecord>();//建表
+                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Users>();//建表
+                    db.AsTenant().GetConnection("Message").DbMaintenance.CreateDatabase();//建库
                     db.AsTenant().GetConnection("Message").CodeFirst.InitTables<Messages>();//建表
+                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Test>();//建表
+                    db.AsTenant().GetConnection("Message").CodeFirst.InitTables<MsgSyncRecord>();//
+
+                    var userDb = db.AsTenant().GetConnection("Session");
+                    await SyncUserDataAsync(userDb, userInfo.UserId);
+                    var user=await userDb.Queryable<Users>().FirstAsync(x => x.UserId == userInfo.UserId);
+                    userInfo.NickName = user.Nickname;
+                    user.RealName = user.RealName;
+                    userInfo.Email = user.Email;
+                    user.AvatarUrl= user.AvatarUrl;
+                    user.Gender= user.Gender;
+                    user.Mobile=user.Mobile;
+                    UserInfo.SetUserInfo(userInfo);
                 }
                 _userManager.UserInfo=userInfoDto;
                 TranslateWindowHelper.TranslateToMainWindow();
@@ -227,6 +250,77 @@ namespace AvaloniaClinet.ViewModels
             Console.WriteLine(UserAccount);
    
         
+        }
+        /// <summary>
+        /// 同步用户数据
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name=""></param>
+        /// <returns></returns>
+        private async Task SyncUserDataAsync(ISqlSugarClient sqlSugarClient, long userId)
+        {
+            long lastTime = 0;
+           
+            var lastRecord = await sqlSugarClient.Queryable<UserSyncRecord>().Where(x => x.Code == "user").OrderByDescending(x => x.LastSysnTime).FirstAsync();
+            if (lastRecord != null)
+            {
+                lastTime = lastRecord.LastSysnTime;
+            }
+            var resp = await _httpClient.GetAsync($"SyncData/Friend/{userId}/user/{lastTime}");
+            if (resp.StatusCode != HttpStatusCode.OK)
+            {
+                throw new Exception("同步用户数据出错");
+            }
+            var result = await resp.Content.ReadFromJsonAsync<ApiResult<List<SyncUserInfoDto>>>();
+            if (result.Code == 1 && result.Data != null)
+            {
+        
+                var oldUsers =  await sqlSugarClient.Queryable<Users>().ToListAsync();
+                List<Users> addUsers = result.Data.Where(f => !oldUsers.Any(x => x.UserId == f.UserId))
+                    .Select(x => new Users
+                    {
+                        UserId = x.UserId,
+                        UserAccount = x.UserAccount,
+                        Nickname = x.NickName,
+                        RealName = x.RealName,
+                        AvatarUrl = x.AvatarUrl??"",
+                        Gender = x.Gender,
+                        Mobile = x.PhoneNumber,
+                        Email = x.Email,
+                        IsContact = true
+                    }).ToList();
+                var deletUserIds = result.Data.Where(x => x.Status == 3).Select(x => x.UserId).ToList();
+                List<Users> deleteUsers = oldUsers.Where(f => deletUserIds.Contains(f.UserId)).ToList();
+                var ids = addUsers.Select(x => x.UserId).ToList();
+                var updateUsers = result.Data.Where(x => !ids.Contains(x.UserId)).ToList();
+                List<Users> updataUsers = new List<Users>();
+
+                foreach (var user in updateUsers)
+                {
+                    var updateUser = oldUsers.FirstOrDefault(x => x.UserId == user.UserId);
+                    if (updateUser != null)
+                    {
+                        updateUser.UserAccount = user.UserAccount;
+                        updateUser.Nickname = user.NickName;
+                        updateUser.RealName = user.RealName;
+                        updateUser.AvatarUrl = user.AvatarUrl??"";
+                        updateUser.Gender = user.Gender;
+                        updateUser.Mobile = user.PhoneNumber;
+                        updateUser.Email = user.Email;
+                        updataUsers.Add(updateUser);
+                    }
+                }
+                sqlSugarClient.DeleteableByObject(deleteUsers).ExecuteCommand();
+                sqlSugarClient.InsertableByObject(addUsers).ExecuteCommand();
+
+                sqlSugarClient.Updateable(updataUsers).ExecuteCommand();
+                sqlSugarClient.InsertableByObject(new UserSyncRecord
+                {
+                    Code = "user",
+                    LastSysnTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                    CreateTime = DateTime.Now
+                }).ExecuteCommand();
+            }
         }
         #endregion
     }
