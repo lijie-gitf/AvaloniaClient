@@ -15,6 +15,7 @@ namespace IM.Model.Entity
     /// <summary>
     /// 用户表
     /// </summary>
+    [Tenant("Session")]
     public class Users : Entity<long>
     {
 
@@ -44,13 +45,15 @@ namespace IM.Model.Entity
         /// <summary>
         /// 头像路径
         /// </summary>
-        public string AvatarUrl { get; set; }
+        [SugarColumn(IsNullable = true)]
+        public string? AvatarUrl { get; set; }
 
 
         /// <summary>
         /// 本地头像路径
         /// </summary>
-        public string AvatarLocalPath { get; set; }
+        [SugarColumn(IsNullable = true)]
+        public string? AvatarLocalPath { get; set; }
 
         /// <summary>
         /// 性别
@@ -87,12 +90,14 @@ namespace IM.Model.Entity
         /// <summary>
         /// 备注
         /// </summary>
-        public string Remark { get; set; }
+        [SugarColumn(IsNullable = true)]
+        public string? Remark { get; set; }
 
         /// <summary>
         /// 拼音
         /// </summary>
-        public string Pinyin { get; set; }
+        [SugarColumn(IsNullable = true)]
+        public string? Pinyin { get; set; }
 
         /// <summary>
         /// 更新时间
@@ -100,10 +105,6 @@ namespace IM.Model.Entity
         [SugarColumn(IsNullable = true)]
         public DateTime? LastUpdateTime { get; set; }
 
-        /// <summary>
-        /// 同步版本
-        /// </summary>
-        public int SyncVersion { get; set; }
 
     }
 }
