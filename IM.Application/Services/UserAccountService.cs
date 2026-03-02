@@ -7,6 +7,8 @@ using IM.Application.Result;
 using IM.Core.Helper;
 using IM.Core.MessageOperate.Handler;
 using IM.Core.Protobuf;
+using IM.Model.Entity;
+using IM.Sqlsugar.Db;
 using IMChat;
 using Newtonsoft.Json;
 using System;
@@ -30,14 +32,18 @@ namespace IM.Application.Services
         private readonly IMessageHelper _messageHelper;
         private readonly HttpClient _httpClient;
 
+
+
         // 用于存储所有的消息处理器
         private List<IMessageHandler>? handlers;
         public UserAccountService(IContainerProvider containerProvider,
-            IEventAggregator eventAggregator, IMessageHelper messageHelper,IHttpClientFactory httpClientFactory)
+            IEventAggregator eventAggregator, IMessageHelper messageHelper,
+            IHttpClientFactory httpClientFactory)
         {
             _containerProvider = containerProvider;
             _eventAggregator = eventAggregator;
             _messageHelper = messageHelper;
+        
             _httpClient = httpClientFactory.CreateClient("IM_ServerClient");
 
         }
@@ -50,24 +56,7 @@ namespace IM.Application.Services
                 return default(UserInfoDto);
             }
             RegisterEvent(_eventAggregator);//登录成功后，开启对消息的监听
-            long userId = 0;
-            string usreName = string.Empty;
-            if (input.UserAccount == "zs")
-            {
-                userId = 0;
-                usreName = "张三";
-            }
-            else if (input.UserAccount == "li")
-            {
-                userId = 1;
-                usreName = "李四";
-            }
-            else {
-                userId = 2;
-                usreName = "王五";
-            }
-  
-            return new UserInfoDto { UserId = userId, NickName = usreName };
+            return new UserInfoDto { UserId =long.Parse(resp.UserId) };
 
 
         }
@@ -113,6 +102,7 @@ namespace IM.Application.Services
             foreach (var handler in handlers)
                 handler.RegisterEvent(eventAggregator);
         }
+
 
     }
 }
