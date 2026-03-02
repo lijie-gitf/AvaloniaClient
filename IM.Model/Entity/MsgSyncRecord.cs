@@ -1,0 +1,32 @@
+using SqlSugar;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IM.Model.Entity
+{
+    /// <summary>
+    /// 消息同步记录表
+    /// </summary>
+    [Tenant("Message")]
+    public class MsgSyncRecord
+    {
+        /// <summary>
+        /// 同步模块，message，read
+        /// </summary>
+        public string Code { get; set; }
+
+        /// <summary>
+        /// 最新同步时间
+        /// </summary>
+        public long LastSysnTime { get; set; }
+
+
+        /// <summary>
+        /// 创建时间
+        /// </summary>
+        public DateTime CreateTime { get; set; }
+    }
+}
