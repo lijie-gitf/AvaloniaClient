@@ -40,7 +40,7 @@
 
 						<!-- 用户名账号 -->
 						<StackPanel Grid.Row="1" Spacing="5" Margin="10,0,10,0">
-							<TextBlock Text="姓名"
+							<TextBlock Text="账号"
 									   FontSize="12"
 									   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
 							<TextBox
