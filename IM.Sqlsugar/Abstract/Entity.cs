@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Linq;
 using SqlSugar;
 using System;
 using System.Collections.Generic;
@@ -39,7 +39,7 @@ namespace IM.Sqlsugar.Abstract
         /// 唯一标识，主键
         /// </summary>
         [SugarColumn(IsPrimaryKey = true)]//通过雪花算法自动赋值
-        public virtual TKey Id { get; private set; }
+        public virtual TKey Id { get;  set; }
 
         public virtual void SetId(TKey id)
         {
