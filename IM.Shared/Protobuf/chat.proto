@@ -50,17 +50,17 @@ message HeartbeatAck {
 message LoginRequest {
     string UserAccount=1;
     string Password=2;
-    string User_Id = 3;
-    string Token = 4;
-    string Client_Version = 5;
-    string Device_Info = 6;
+    string Token = 3;
+    string Client_Version = 4;
+    string Device_Info = 5;
 }
 
 message LoginResponse {
     bool Success = 1;
     string Message = 2;
-    uint32 Suggested_Heartbeat_Interval = 3;
-    string Session_id = 4;
+    string User_Id = 3;
+    uint32 Suggested_Heartbeat_Interval = 4;
+    string Session_id = 5;
 }
 // 聊天消息，使用oneof来包含不同类型的消息
 message ChatMessage  //聊天消息
