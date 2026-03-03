@@ -1,33 +1,33 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
-using AvaloniaClinet.Common;
-using Prism.Ioc;
-using Prism.Navigation;
-using Prism.Navigation.Regions;
+using AvaloniaClinet.ViewModels;
+using System;
 
 namespace AvaloniaClinet;
 
-public partial class AccountStorageView : UserControl
+public partial class AvatarEditingView : UserControl
 {
-    public AccountStorageView()
+    public AvatarEditingView()
     {
         InitializeComponent();
     }
 
-    private void AvatarImg_Tapped(object? sender, Avalonia.Input.TappedEventArgs e)
+    private void OnDragDelta(object? sender, Avalonia.Input.VectorEventArgs e)
     {
-        var window = App.Current.Container.Resolve<CommonPopupWindow>();
-        window.Width = 280;
-        window.Height = 335;
-        window.Show();
-        window.Loaded += (s, e) =>
+        var viewModel = DataContext as AvatarEditingViewModel;
+        if (viewModel != null)
         {
-
-            RegionManager.UpdateRegions();
-            var region = RegionManager.GetRegionManager(window);
-            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-            region.RequestNavigate(RegionNames.PopupRegion, nameof(AvatarEditingView), new NavigationParameters { { "AvatarUrl", "D:\\【气泡案例】QQ聊天气泡框\\test.png" } });
-        };
+            // 调用 MoveImage，传递水平和垂直的移动量
+            viewModel.MoveImage(e.Vector.X, e.Vector.Y);
+        }
     }
+    private void OnImageSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (DataContext is AvatarEditingViewModel vm)
+        {
+            // 更新 ViewModel 中的实际显示尺寸
+            vm.ImageRenderedWidth = e.NewSize.Width;
+            vm.ImageRenderedHeight = e.NewSize.Height;
+        }
+    }
+
 }
