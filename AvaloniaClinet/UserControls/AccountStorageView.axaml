@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -8,120 +8,87 @@
 
 	<UserControl.Styles>
 		<Style Selector="StackPanel.man_panle">
-			 <Setter Property="Margin" Value="20,10,20,10"></Setter>
+			<Setter Property="Margin" Value="0,10,20,10"></Setter>
 		</Style>
 		<Style Selector="StackPanel>Border">
 			<Setter Property="Background" Value="White"></Setter>
 			<Setter Property="HorizontalAlignment" Value="Stretch"></Setter>
 			<Setter Property="CornerRadius" Value="10,10,10,10"></Setter>
-			
+			<Setter Property="Padding" Value="20,0,0,0"></Setter>
 		</Style>
 	</UserControl.Styles>
 	<Border>
-		
-		<ScrollViewer>
+		<StackPanel  Classes="man_panle"  Orientation="Vertical" Spacing="20">
+			<Border>
+				<Grid ColumnDefinitions="*,100">
+					<StackPanel Grid.Row="0"   Spacing="20">
 
-			<StackPanel  Classes="man_panle"  Orientation="Vertical" Spacing="20">
-				<Border>
-					<StackPanel>
+						<StackPanel Orientation="Horizontal">
 
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
+							<TextBlock Text="账号:" Width="80" TextAlignment="Right"></TextBlock>
+							<TextBlock Text="{Binding UserAccount}"  Width="200" Margin="10,0,0,0"></TextBlock>
+
 						</StackPanel>
-						<!-- 分割线 -->
-						<Separator Height="1" Background="#F0F0F0"/>
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
+						<StackPanel Orientation="Horizontal" >
+
+							<TextBlock Text="昵称:" VerticalAlignment="Center" Width="80" TextAlignment="Right"></TextBlock>
+							<TextBox Text="{Binding NickName}" Width="200" VerticalAlignment="Center"   Margin="10,0,0,0"></TextBox>
+
 						</StackPanel>
+						<StackPanel Orientation="Horizontal" >
 
-						<Separator Height="1" Background="#F0F0F0"/>
+							<TextBlock Text="真实姓名:" VerticalAlignment="Center" Width="80" TextAlignment="Right"></TextBlock>
+							<TextBox Text="{Binding RealName}" Width="200" VerticalAlignment="Center"   Margin="10,0,0,0"></TextBox>
 
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
 						</StackPanel>
-					</StackPanel>
-				</Border>
+						<StackPanel Orientation="Horizontal" >
 
-				<Border>
-					<StackPanel>
+							<TextBlock Text="性别:" VerticalAlignment="Center" Width="80" TextAlignment="Right"></TextBlock>
+							<ComboBox ItemsSource="{Binding Genders}" Margin="10,0,0,0" MaxDropDownHeight="300"  SelectedIndex="{Binding GenderSelectIndex}" SelectedItem="{Binding SelectGender}" Width="200">
+								<ComboBox.ItemTemplate>
+									<DataTemplate>
+										<TextBlock Text="{Binding Name}" />
+									</DataTemplate>
+								</ComboBox.ItemTemplate>
+							</ComboBox>
 
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
 						</StackPanel>
-						<!-- 分割线 -->
-						<Separator Height="1" Background="#F0F0F0"/>
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
+						<StackPanel Orientation="Horizontal" >
+
+							<TextBlock Text="手机号:" VerticalAlignment="Center" Width="80" TextAlignment="Right"></TextBlock>
+							<TextBox Text="{Binding PhoneNumber}" Width="200" VerticalAlignment="Center"   Margin="10,0,0,0"></TextBox>
+
 						</StackPanel>
+						<StackPanel Orientation="Horizontal" >
 
-						<Separator Height="1" Background="#F0F0F0"/>
+							<TextBlock Text="邮箱:" VerticalAlignment="Center" Width="80" TextAlignment="Right"></TextBlock>
+							<TextBox Text="{Binding Email}" Width="200" VerticalAlignment="Center"   Margin="10,0,0,0"></TextBox>
 
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
-						</StackPanel>
-					</StackPanel>
-				</Border>
-				<Border>
-					<StackPanel>
-
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
-						</StackPanel>
-						<!-- 分割线 -->
-						<Separator Height="1" Background="#F0F0F0"/>
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
-						</StackPanel>
-
-						<Separator Height="1" Background="#F0F0F0"/>
-
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
 						</StackPanel>
 					</StackPanel>
-				</Border>
+					<Border Grid.Column="1" Grid.ColumnSpan="2">
+						<Border CornerRadius="5,5,5,5" ClipToBounds="True" Width="60" Height="60" VerticalAlignment="Top">
 
-					<Border>
-					<StackPanel>
+							<Grid>
+								<!-- 底层背景图片，Stretch 属性控制其填充方式 -->
+								<Image Source="avares://AvaloniaClinet/Assets/images/tx1.png" x:Name="Avatar_Img" Stretch="UniformToFill" Tapped="AvatarImg_Tapped"/>
 
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
-						</StackPanel>
-						<!-- 分割线 -->
-						<Separator Height="1" Background="#F0F0F0"/>
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
-						</StackPanel>
+								<!-- 上层图片，通过对齐方式定位到右下角，并设置边距 (Margin) 来调整偏移 -->
+								<Image Source="avares://AvaloniaClinet/Assets/images/xj.png"
+									   Width="20" Height="20"
+									   HorizontalAlignment="Right"
+									   VerticalAlignment="Bottom"
+									  />
+								</Grid>
+						</Border>
 
-						<Separator Height="1" Background="#F0F0F0"/>
+					</Border>
+				</Grid>
 
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
-						</StackPanel>
-					</StackPanel>
-				</Border>
-					<Border>
-					<StackPanel>
+			</Border>
+		</StackPanel>
 
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目1" VerticalAlignment="Center" Margin="16,0"/>
-						</StackPanel>
-						<!-- 分割线 -->
-						<Separator Height="1" Background="#F0F0F0"/>
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目2" VerticalAlignment="Center" Margin="16,0"/>
-						</StackPanel>
 
-						<Separator Height="1" Background="#F0F0F0"/>
-
-						<StackPanel Orientation="Horizontal" Height="50">
-							<TextBlock Text="项目3" VerticalAlignment="Center" Margin="16,0"/>
-						</StackPanel>
-					</StackPanel>
-				</Border>
-			</StackPanel>
-
-		</ScrollViewer>
 
 	</Border>
 
