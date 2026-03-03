@@ -33,6 +33,11 @@ public partial class SettingsWindow : Window
 
         base.OnPointerPressed(e);
     }
+    private void CloseWindow(object sender, RoutedEventArgs e)
+    {
+        var window = this.VisualRoot as Window;
+        window?.Close();
+    }
     protected override void OnLoaded(RoutedEventArgs e)
     {
         base.OnLoaded(e);
