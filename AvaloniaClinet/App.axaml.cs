@@ -176,7 +176,7 @@ public partial class App : PrismApplication
         containerRegistry.RegisterSingleton<LoginWindow>();
         containerRegistry.Register<SearchFriendsView>();
         containerRegistry.Register<CommonPopupWindow>();
-
+        containerRegistry.Register<AvatarEditingView>();
         #endregion
 
         #region viewModel注入
@@ -199,7 +199,7 @@ public partial class App : PrismApplication
         containerRegistry.RegisterSingleton<MessagePopupViewModel>();//托盘消息列表
         containerRegistry.Register<SearchFriendsViewModel>();
         containerRegistry.Register<CommonPopupWindowModel>();
-
+        containerRegistry.Register<AvatarEditingViewModel>();
         #endregion
 
         #region service注入
@@ -291,6 +291,7 @@ public partial class App : PrismApplication
         containerRegistry.RegisterForNavigation<LoginlView, LoginViewModel>(nameof(LoginlView));
         containerRegistry.RegisterForNavigation<UserRegisterView, UserRegisterViewModel>(nameof(UserRegisterView));
         containerRegistry.RegisterForNavigation<SearchFriendsView, SearchFriendsViewModel>(nameof(SearchFriendsView));
+        containerRegistry.RegisterForNavigation<AvatarEditingView, AvatarEditingViewModel>(nameof(AvatarEditingView));
         #endregion
 
 
