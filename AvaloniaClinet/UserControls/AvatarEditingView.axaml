@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:converters="using:AvaloniaClinet.Converters"
+			 xmlns:custcontrols="clr-namespace:AvaloniaClinet.CustControls"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
+			 xmlns:views="using:AvaloniaClinet"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:DataType="viewmodels:AvatarEditingViewModel"
+
+			 x:Class="AvaloniaClinet.AvatarEditingView">
+	<UserControl.Resources>
+
+		<converters:StringToLoadImageSoureConverter x:Key="StringToLoadImageSoureConverter"/>
+	</UserControl.Resources>
+
+	<Border Width="280" Height="335">
+		<Canvas HorizontalAlignment="Center" VerticalAlignment="Top"
+
+				Width="200" Height="200"
+				Name="RootCanvas">
+			<Canvas.Clip>
+				<RectangleGeometry Rect="0,0,200,200"/>
+			</Canvas.Clip>
+			<Image Height="{Binding ImageDisplayHeight}" Width="{Binding ImageDisplayWidth}"  Stretch="UniformToFill"  SizeChanged="OnImageSizeChanged"  Canvas.Left="{Binding ImageLeft, Mode=TwoWay}"
+				   Canvas.Top="{Binding ImageTop, Mode=TwoWay}"  Source="{Binding Avatar}"></Image>
+			<!-- 裁剪窗口遮罩：一个半透明的层，中间挖空显示裁剪区域 -->
+
+			<!-- 透明层用于接收拖动事件 -->
+			<Thumb Name="DragThumb"
+				   Width="{Binding ImageRenderedWidth}" Height="{Binding ImageRenderedHeight}"
+				   Canvas.Left="{Binding ImageLeft}"
+				   Canvas.Top="{Binding ImageTop}"
+
+				   DragDelta="OnDragDelta">
+				<Thumb.Template>
+					<ControlTemplate TargetType="Thumb">
+						<!-- 使用 Border 或 Rectangle 作为命中测试区域 -->
+						<Border
+
+						Background="Transparent"
+						HorizontalAlignment="Stretch"
+						VerticalAlignment="Stretch"/>
+					</ControlTemplate>
+				</Thumb.Template>
+			</Thumb>
+		</Canvas>
+	</Border>
+
+</UserControl>
