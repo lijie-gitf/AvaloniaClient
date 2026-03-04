@@ -6,7 +6,7 @@
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
 			 xmlns:views="using:AvaloniaClinet"
-			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 mc:Ignorable="d" d:DesignWidth="280" d:DesignHeight="350"
 			 x:DataType="viewmodels:AvatarEditingViewModel"
 
 			 x:Class="AvaloniaClinet.AvatarEditingView">
@@ -16,36 +16,61 @@
 	</UserControl.Resources>
 
 	<Border Width="280" Height="335">
-		<Canvas HorizontalAlignment="Center" VerticalAlignment="Top"
+		<StackPanel>
+			<Canvas HorizontalAlignment="Center" VerticalAlignment="Top"
 
-				Width="200" Height="200"
-				Name="RootCanvas">
-			<Canvas.Clip>
-				<RectangleGeometry Rect="0,0,200,200"/>
-			</Canvas.Clip>
-			<Image Height="{Binding ImageDisplayHeight}" Width="{Binding ImageDisplayWidth}"  Stretch="UniformToFill"  SizeChanged="OnImageSizeChanged"  Canvas.Left="{Binding ImageLeft, Mode=TwoWay}"
-				   Canvas.Top="{Binding ImageTop, Mode=TwoWay}"  Source="{Binding Avatar}"></Image>
-			<!-- 裁剪窗口遮罩：一个半透明的层，中间挖空显示裁剪区域 -->
+					Width="200" Height="200"
+					Name="RootCanvas">
+				<Canvas.Clip>
+					<RectangleGeometry Rect="0,0,200,200"/>
+				</Canvas.Clip>
 
-			<!-- 透明层用于接收拖动事件 -->
-			<Thumb Name="DragThumb"
-				   Width="{Binding ImageRenderedWidth}" Height="{Binding ImageRenderedHeight}"
-				   Canvas.Left="{Binding ImageLeft}"
-				   Canvas.Top="{Binding ImageTop}"
+				<Image x:Name="acImage" Height="{Binding ImageDisplayHeight}" Width="{Binding ImageDisplayWidth}"    SizeChanged="OnImageSizeChanged"
+					   Canvas.Left="{Binding ImageLeft, Mode=TwoWay}"
+					   Canvas.Top="{Binding ImageTop, Mode=TwoWay}"  RenderTransformOrigin="0.0, 0.0" Source="{Binding Avatar}">
+					<Image.RenderTransform>
+						<ScaleTransform  ScaleX="{Binding ScaleFactor}" ScaleY="{Binding ScaleFactor}" />
+					</Image.RenderTransform>
+				</Image>
+				<!-- 裁剪窗口遮罩：一个半透明的层，中间挖空显示裁剪区域 -->
 
-				   DragDelta="OnDragDelta">
-				<Thumb.Template>
-					<ControlTemplate TargetType="Thumb">
-						<!-- 使用 Border 或 Rectangle 作为命中测试区域 -->
-						<Border
+				<!-- 透明层用于接收拖动事件 -->
+				<Thumb Name="DragThumb"
+					   RenderTransformOrigin="0.0, 0.0"
+					   Canvas.Left="{Binding ImageLeft}"
+					   Canvas.Top="{Binding ImageTop}"
+					   Width="{Binding ImageRenderedWidth}"
+					   Height="{Binding ImageRenderedHeight}"
+					   DragDelta="OnDragDelta">
+					<Thumb.Template>
+						<ControlTemplate TargetType="Thumb">
+							<!-- 使用 Border 或 Rectangle 作为命中测试区域 -->
+							<Border
 
-						Background="Transparent"
-						HorizontalAlignment="Stretch"
-						VerticalAlignment="Stretch"/>
-					</ControlTemplate>
-				</Thumb.Template>
-			</Thumb>
-		</Canvas>
+							Background="Transparent"
+							HorizontalAlignment="Stretch"
+							VerticalAlignment="Stretch"/>
+						</ControlTemplate>
+					</Thumb.Template>
+					<Thumb.RenderTransform>
+						<ScaleTransform ScaleX="{Binding ScaleFactor}" ScaleY="{Binding ScaleFactor}"/>
+					</Thumb.RenderTransform>
+				</Thumb>
+			</Canvas>
+			<DockPanel>
+
+				<Button Content="-" Command="{Binding ReduceScaleFactor}"></Button>
+				<Slider x:Name="slider" Value="{Binding ScaleFactor}" Minimum="1" Width="150" ValueChanged="slider_ValueChanged" Maximum="10" Margin="20,0,20,0" />
+				<Button Content="+" Command="{Binding PlusScaleFactor}"></Button>
+
+			</DockPanel>
+
+			<DockPanel Margin="20,0,20,0">
+				<Button Content="上传图片" Click="UploadFile_Click" HorizontalAlignment="Left"></Button>
+				<Button Content="保存" HorizontalAlignment="Right"></Button>
+			</DockPanel>
+		</StackPanel>
+
 	</Border>
 
 </UserControl>
