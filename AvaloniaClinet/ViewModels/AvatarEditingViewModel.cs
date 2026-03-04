@@ -4,6 +4,7 @@ using ReactiveUI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reactive;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -11,6 +12,9 @@ namespace AvaloniaClinet.ViewModels
 {
     public class AvatarEditingViewModel : ViewModelBase, INavigationAware
     {
+        public ReactiveCommand<Unit, Unit> PlusScaleFactor { get; }
+
+        public ReactiveCommand<Unit,Unit> ReduceScaleFactor { get; }
         /// <summary>
         /// 头像路径
         /// </summary>
@@ -67,28 +71,78 @@ namespace AvaloniaClinet.ViewModels
             set => this.RaiseAndSetIfChanged(ref _imageRenderedHeight, value);
         }
 
+        private double _scaleFactor=1; // 默认缩放系数为1，即原始大小
+        public double ScaleFactor
+        {
+            get => _scaleFactor;
+
+            set {
+                if (_scaleFactor != value)
+                {
+                    this.RaiseAndSetIfChanged(ref _scaleFactor, value);
+                    ClampPosition();
+
+                }
+          
+            } 
+          
+        }
+
+        public AvatarEditingViewModel()
+        {
+            PlusScaleFactor = ReactiveCommand.Create(() =>
+            {
+                if (ScaleFactor < 10)
+                {
+                    ScaleFactor += 0.5;
+                }
+            });
+            ReduceScaleFactor = ReactiveCommand.Create(() =>
+            {
+                if (ScaleFactor > 1)
+                {
+                    ScaleFactor -= 0.5;
+                }
+            });
+        }
+
         // 在拖动事件处理方法中调用此函数更新位置
         public void MoveImage(double deltaX, double deltaY)
         {
-            // 假设这些值来自 ViewModel 或从 UI 元素获取
-
-            double imageWidth = ImageRenderedWidth;
-            double imageHeight = ImageRenderedHeight;
-
-            double newLeft = ImageLeft + deltaX;
+            // 视觉尺寸 = 布局尺寸 × 缩放系数
+            double visualWidth = ImageRenderedWidth* ScaleFactor;
+            double visualHeight = ImageRenderedHeight* ScaleFactor;
+            double canvasMinusVisual = CanvasWidth - visualWidth;
+            double newLeft = ImageLeft+ deltaX;
             double newTop = ImageTop + deltaY;
 
-            // 左右边界限制
-            double minLeft = Math.Min(0, CanvasWidth - imageWidth);
-            double maxLeft = Math.Max(0, CanvasWidth - imageWidth);
+      
+            double minLeft = Math.Min(0, CanvasWidth - visualWidth);
+            double maxLeft = Math.Max(0, CanvasWidth - visualWidth);
             ImageLeft = Math.Max(minLeft, Math.Min(maxLeft, newLeft));
 
-            // 上下边界限制
-            double minTop = Math.Min(0, CanvasHeight - imageHeight);
-            double maxTop = Math.Max(0, CanvasHeight - imageHeight);
-            ImageTop = Math.Max(minTop, Math.Min(maxTop, newTop));
-        }
 
+            // 上下边界限制
+            double minTop = Math.Min(0, CanvasHeight - visualHeight);
+            double maxTop = Math.Max(0, CanvasHeight - visualHeight);
+            ImageTop = Math.Max(minTop, Math.Min(maxTop, newTop));
+            //Console.WriteLine($"deltaX:{deltaX}");
+            //Console.WriteLine($"ScaleFactor={ScaleFactor}, RenderedWidth={ImageRenderedWidth}, visualWidth={visualWidth}, canvasMinusVisual={canvasMinusVisual}, minLeft={minLeft}, maxLeft={maxLeft}，ImageLeft={ImageLeft}");
+        }
+        private void ClampPosition()
+        {
+            double visualWidth = ImageRenderedWidth * ScaleFactor;
+            double visualHeight = ImageRenderedHeight * ScaleFactor;
+
+            double minLeft = Math.Min(0, CanvasWidth - visualWidth);
+            double maxLeft = Math.Max(0, CanvasWidth - visualWidth);
+
+            ImageLeft = Math.Max(minLeft, Math.Min(maxLeft, ImageLeft));
+
+            double minTop = Math.Min(0, CanvasHeight - visualHeight);
+            double maxTop = Math.Max(0, CanvasHeight - visualHeight);
+            ImageTop = Math.Max(minTop, Math.Min(maxTop, ImageTop));
+        }
 
         public bool IsNavigationTarget(NavigationContext navigationContext)
         {
