@@ -1,5 +1,9 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Platform.Storage;
 using AvaloniaClinet.ViewModels;
+using Google.Protobuf.WellKnownTypes;
 using System;
 
 namespace AvaloniaClinet;
@@ -16,7 +20,7 @@ public partial class AvatarEditingView : UserControl
         var viewModel = DataContext as AvatarEditingViewModel;
         if (viewModel != null)
         {
-            // 调用 MoveImage，传递水平和垂直的移动量
+
             viewModel.MoveImage(e.Vector.X, e.Vector.Y);
         }
     }
@@ -25,9 +29,59 @@ public partial class AvatarEditingView : UserControl
         if (DataContext is AvatarEditingViewModel vm)
         {
             // 更新 ViewModel 中的实际显示尺寸
+
             vm.ImageRenderedWidth = e.NewSize.Width;
             vm.ImageRenderedHeight = e.NewSize.Height;
         }
     }
 
+    private void slider_ValueChanged(object? sender, Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+    {
+
+        if (DataContext is AvatarEditingViewModel vm)
+        {
+
+
+            //vm.ImageRenderedHeight = vm.ImageRenderedHeight * e.NewValue;
+
+        }
+    }
+
+    private async void UploadFile_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel == null)
+            return;
+
+        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = "选择图片",
+            AllowMultiple = false,
+            FileTypeFilter = new[]
+          {
+                    new FilePickerFileType("图片文件")
+                    {
+                        Patterns = new[] { "*.jpg", "*.jpeg", "*.png", "*.gif", "*.bmp", "*.webp", "*.tiff" },
+                        MimeTypes = new[] { "image/jpeg", "image/png", "image/gif", "image/bmp", "image/webp", "image/tiff" }
+                    }
+                }
+        });
+        var count = files.Count;
+        if (files != null && files.Count > 0)
+        {
+            if (DataContext is AvatarEditingViewModel vm)
+            {
+                // 更新 ViewModel 中的实际显示尺寸
+                if (vm.Avatar != null)
+                {
+                    vm.Avatar.Dispose();
+                    vm.Avatar = null;
+                }
+                await using var stream = await files[0].OpenReadAsync();
+                vm.Avatar = new Avalonia.Media.Imaging.Bitmap(stream);
+                
+            }
+        }
+
+    }
 }
