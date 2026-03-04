@@ -18,7 +18,7 @@
 	<Border Width="280" Height="335">
 		<StackPanel>
 			<Canvas HorizontalAlignment="Center" VerticalAlignment="Top"
-
+					
 					Width="200" Height="200"
 					Name="RootCanvas">
 				<Canvas.Clip>
@@ -67,7 +67,7 @@
 
 			<DockPanel Margin="20,0,20,0">
 				<Button Content="上传图片" Click="UploadFile_Click" HorizontalAlignment="Left"></Button>
-				<Button Content="保存" HorizontalAlignment="Right"></Button>
+				<Button Content="保存" HorizontalAlignment="Right" Click="OnSave_Click"></Button>
 			</DockPanel>
 		</StackPanel>
 
