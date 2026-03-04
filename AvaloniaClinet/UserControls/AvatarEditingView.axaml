@@ -16,8 +16,8 @@
 	</UserControl.Resources>
 
 	<Border Width="280" Height="335">
-		<StackPanel>
-			<Canvas HorizontalAlignment="Center" VerticalAlignment="Top"
+		<StackPanel Width="200" HorizontalAlignment="Center">
+			<Canvas HorizontalAlignment="Left" VerticalAlignment="Top"
 					
 					Width="200" Height="200"
 					Name="RootCanvas">
@@ -57,10 +57,11 @@
 					</Thumb.RenderTransform>
 				</Thumb>
 			</Canvas>
-			<DockPanel>
+
+			<DockPanel  HorizontalAlignment="Center">
 
 				<Button Content="-" Command="{Binding ReduceScaleFactor}"></Button>
-				<Slider x:Name="slider" Value="{Binding ScaleFactor}" Minimum="1" Width="150" ValueChanged="slider_ValueChanged" Maximum="10" Margin="20,0,20,0" />
+				<Slider x:Name="slider" Value="{Binding ScaleFactor}" Minimum="1" Width="100" ValueChanged="slider_ValueChanged" Maximum="10" Margin="5,0,5,0" />
 				<Button Content="+" Command="{Binding PlusScaleFactor}"></Button>
 
 			</DockPanel>

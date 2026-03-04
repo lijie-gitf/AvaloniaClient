@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
@@ -8,6 +9,7 @@ using AvaloniaClinet.ViewModels;
 using Google.Protobuf.WellKnownTypes;
 using System;
 using System.IO;
+using System.Reflection;
 
 namespace AvaloniaClinet;
 
@@ -90,22 +92,25 @@ public partial class AvatarEditingView : UserControl
 
     public void OnSave_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        //// 获取 Canvas 的实际尺寸（应为 200x200）
+        ////// 获取 Canvas 的实际尺寸（应为 200x200）
         var pixelSize = new PixelSize((int)RootCanvas.Bounds.Width, (int)RootCanvas.Bounds.Height);
         var dpi = 96.0; // 通常使用 96 DPI
-
+        
         using (var bitmap = new RenderTargetBitmap(pixelSize, new Vector(dpi, dpi)))
         {
             // 将 Canvas 渲染到 bitmap
             bitmap.Render(RootCanvas);
 
             // 保存为 PNG 文件
-            using (var stream = File.OpenWrite("D:\\【气泡案例】QQ聊天气泡框\\123.png"))
+            using (var stream = File.OpenWrite("D:\\TestImage\\123.jpg"))
             {
                 bitmap.Save(stream);
             }
         }
 
 
+
+
     }
+  
 }

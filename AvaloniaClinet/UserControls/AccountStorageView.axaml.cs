@@ -31,7 +31,7 @@ public partial class AccountStorageView : UserControl
                 RegionManager.UpdateRegions();
                 var region = RegionManager.GetRegionManager(window);
                 window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-                region.RequestNavigate(RegionNames.PopupRegion, nameof(AvatarEditingView), new NavigationParameters { { "AvatarUrl", "D:\\【气泡案例】QQ聊天气泡框\\test.png" } });
+                region.RequestNavigate(RegionNames.PopupRegion, nameof(AvatarEditingView), new NavigationParameters { { "AvatarUrl", "D:\\TestImage\\test.png" } });
             };
 
         }

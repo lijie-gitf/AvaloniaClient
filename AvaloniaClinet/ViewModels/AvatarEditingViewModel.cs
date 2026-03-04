@@ -87,6 +87,20 @@ namespace AvaloniaClinet.ViewModels
             } 
           
         }
+        private double _offsetX;
+        private double _offsetY;
+
+        public double OffsetX
+        {
+            get => _offsetX;
+            set => this.RaiseAndSetIfChanged(ref _offsetX, value);
+        }
+
+        public double OffsetY
+        {
+            get => _offsetY;
+            set => this.RaiseAndSetIfChanged(ref _offsetY, value);
+        }
 
         public AvatarEditingViewModel()
         {
