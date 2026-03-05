@@ -234,10 +234,15 @@ namespace AvaloniaClinet.ViewModels
                     userInfo.NickName = user.Nickname;
                     user.RealName = user.RealName;
                     userInfo.Email = user.Email;
-                    user.AvatarUrl= user.AvatarUrl;
+                    user.AvatarUrl= user.AvatarLocalPath;
                     user.Gender= user.Gender;
                     user.Mobile=user.Mobile;
                     UserInfo.SetUserInfo(userInfo);
+                    userInfoDto.NickName = user.Nickname;
+                    userInfoDto.RealName = user.RealName;
+                    userInfoDto.Avatar = user.AvatarLocalPath;
+                    userInfoDto.Email = user.Email;
+                  
                 }
                 _userManager.UserInfo=userInfoDto;
                 TranslateWindowHelper.TranslateToMainWindow();
