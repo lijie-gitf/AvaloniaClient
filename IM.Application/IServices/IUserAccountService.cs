@@ -32,5 +32,20 @@ namespace IM.Application.IServices
         /// <param name="keyword"></param>
         /// <returns></returns>
         Task<List<UserInfoDto>> SeachUserInfoAsync(string keyword);
+
+        /// <summary>
+        /// 上传头像
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        Task<UploadAvatarDto> UploadAvatarAsync(long userId,UploadAvatarInput input);
+
+        /// <summary>
+        /// 编辑用户信息
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        Task<bool> UpdateUserInfoAsync(long userId, UserInfoIntput intput);
     }
 }
