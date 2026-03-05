@@ -1,10 +1,12 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using AvaloniaClinet.Common;
 using AvaloniaClinet.ViewModels;
+using IM.Core.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Prism.Ioc;
 using System;
@@ -58,22 +60,37 @@ public partial class MainView : UserControl
         //};
 
         //popup.IsOpen = true;
-       
-       
+
+
         if (WindowHelper.IsWindowOpen<SettingsWindow>())
         {
-            var window= WindowHelper.GetWindow<SettingsWindow>();
+            var window = WindowHelper.GetWindow<SettingsWindow>();
             window.Activate();
         }
-        else{
+        else
+        {
             SettingsWindow window = _containerProvider.Resolve<SettingsWindow>();
             window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
             var parentWindow = this.VisualRoot as Window;
             window.ShowDialog(parentWindow);
         }
-     
 
 
+
+    }
+
+    private void Exit_Click(object? sender, RoutedEventArgs e)
+    {
+        if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
+        {
+            var socketClient = App.Current.Container.Resolve<ISocketClient>();
+            if (socketClient != null)
+            {
+                socketClient.Stop();
+            }
+
+            desktopLifetime.Shutdown();
+        }
     }
 }
