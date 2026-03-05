@@ -89,6 +89,15 @@ public class MainViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _userManager, value);
 
     }
+
+    private string _acitUrl;
+    public string AcitUrl
+    {
+        get => _acitUrl;
+
+        set => this.RaiseAndSetIfChanged(ref _acitUrl, value);
+    }
+
     readonly INavigationService _navigationService;
    
 
