@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:converters="using:AvaloniaClinet.Converters"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -17,10 +18,14 @@
 			<Setter Property="Padding" Value="20,0,0,0"></Setter>
 		</Style>
 	</UserControl.Styles>
-	<Border>
+	<UserControl.Resources>
+
+		<converters:StringToLoadImageSoureConverter x:Key="StringToLoadImageSoureConverter"/>
+	</UserControl.Resources>
+	<Border Margin="20,0,0,0">
 		<StackPanel  Classes="man_panle"  Orientation="Vertical" Spacing="20">
 			<Border>
-				<Grid ColumnDefinitions="*,100">
+				<Grid ColumnDefinitions="*,100" Margin="20,0,20,0" RowDefinitions="400,*" HorizontalAlignment="Center">
 					<StackPanel Grid.Row="0"   Spacing="20">
 
 						<StackPanel Orientation="Horizontal">
@@ -66,26 +71,34 @@
 
 						</StackPanel>
 					</StackPanel>
-					<Border Grid.Column="1" Grid.ColumnSpan="2">
+					<Border Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="2">
 						<Border CornerRadius="5,5,5,5" ClipToBounds="True" Width="60" Height="60" VerticalAlignment="Top">
 
 							<Grid>
 								<!-- 底层背景图片，Stretch 属性控制其填充方式 -->
-								<Image Source="avares://AvaloniaClinet/Assets/images/tx1.png" x:Name="Avatar_Img" Stretch="UniformToFill" Tapped="AvatarImg_Tapped"/>
+								<Image Source="{Binding AvatarUrl,Converter={StaticResource StringToLoadImageSoureConverter}}" x:Name="Avatar_Img" Stretch="UniformToFill" Tapped="AvatarImg_Tapped"/>
 
 								<!-- 上层图片，通过对齐方式定位到右下角，并设置边距 (Margin) 来调整偏移 -->
 								<Image Source="avares://AvaloniaClinet/Assets/images/xj.png"
 									   Width="20" Height="20"
 									   HorizontalAlignment="Right"
 									   VerticalAlignment="Bottom"
-									  />
-								</Grid>
+									   Tapped="AvatarImg_Tapped"
+									   />
+							</Grid>
 						</Border>
 
+					</Border>
+					<Border  Grid.ColumnSpan="2" Grid.Row="1">
+						<DockPanel  HorizontalAlignment="Right" VerticalAlignment="Bottom" HorizontalSpacing="20" >
+							<Button Content="取消" Click="Cancel_Click" Background="#2975CC"></Button>
+							<Button Content="保存"  Background="#2975CC" Click="Save_Click"></Button>
+						</DockPanel>
 					</Border>
 				</Grid>
 
 			</Border>
+
 		</StackPanel>
 
 
