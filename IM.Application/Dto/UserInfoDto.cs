@@ -1,3 +1,4 @@
+using IM.Shared.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +23,12 @@ namespace IM.Application.Dto
         /// 昵称 (可修改)
         /// </summary>
 
-        public string? NickName { get; set; }
+        private string? _nickName;
+        public string? NickName
+        {
+            get => _nickName;
+            set => SetProperty(ref _nickName, value);
+        }
 
         /// <summary>
         /// 真实姓名 (可选，用于实名)
@@ -30,6 +36,7 @@ namespace IM.Application.Dto
 
         public string? RealName { get; set; }
 
+        public Gender Gender { get; set; }
 
         /// <summary>
         /// 密码
@@ -46,8 +53,11 @@ namespace IM.Application.Dto
         /// </summary>
         public string Phone { get; set; }
 
+        public string? AvatarServerPath { get; set; }
 
-        private string _avatar = "avares://AvaloniaClinet/Assets/images/tx1.png";
+        public string UserAccount { get; set; }
+
+        private string _avatar;
         public string Avatar
         {
             get => _avatar;
