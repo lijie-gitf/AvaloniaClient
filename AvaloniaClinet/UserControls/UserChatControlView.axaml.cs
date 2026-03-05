@@ -166,8 +166,52 @@ public partial class UserChatControlView : UserControl
     //    }
     //}
 
+    /// <summary>
+    /// 分割线开始拖动
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void GridSplitter_DragStarted(object? sender, Avalonia.Input.VectorEventArgs e)
+    {
+       
+         Console.WriteLine(leftBorder.Bounds.Width);
+    }
 
+    /// <summary>
+    /// 分割线拖动中
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void GridSplitter_DragDelta(object? sender, Avalonia.Input.VectorEventArgs e)
+    {
+        //var splitter = sender as GridSplitter;
+        //var grid = splitter?.Parent as Grid;
+        //if (grid == null) return;
 
+        //int colIndex = Grid.GetColumn(splitter) - 1;
+        //if (colIndex < 0) return;
+        //var col = grid.ColumnDefinitions[colIndex];
+
+        //if (col.Width.Value >= col.MaxWidth)
+        //{
+        //    col.Width = new GridLength(col.MaxWidth);
+        //}
+        //else if (col.Width.Value <= col.MinWidth)
+        //{
+        //    col.Width = new GridLength(col.MinWidth);
+        //}
+        //Console.WriteLine(col.Width);
+    }
+
+    /// <summary>
+    /// 分割线拖动完成
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void GridSplitter_DragCompleted(object? sender, Avalonia.Input.VectorEventArgs e)
+    {
+
+    }
     #region 辅助方法
 
 
@@ -458,13 +502,14 @@ public partial class UserChatControlView : UserControl
 
                 var region = RegionManager.GetRegionManager(window);
 
-                region.RequestNavigate(RegionNames.PopupRegion, nameof(SearchFriendsView), (x) => {
+                region.RequestNavigate(RegionNames.PopupRegion, nameof(SearchFriendsView), (x) =>
+                {
 
                 }, new NavigationParameters { { "pwin", window } });
             };
         }
 
-      
+
     }
 
     private void AddFriend_Click1(object? sender, RoutedEventArgs e)
@@ -482,6 +527,8 @@ public partial class UserChatControlView : UserControl
             region.RequestNavigate(RegionNames.PopupRegion, nameof(UserRegisterView));
         };
     }
+
+
 
     #endregion
 }
