@@ -1,8 +1,12 @@
 using Avalonia.Media.Imaging;
+using AvaloniaClinet.Manager;
+using IM.Application.IManager;
+using IM.Application.IServices;
 using Prism.Navigation.Regions;
 using ReactiveUI;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reactive;
 using System.Text;
@@ -102,7 +106,14 @@ namespace AvaloniaClinet.ViewModels
             set => this.RaiseAndSetIfChanged(ref _offsetY, value);
         }
 
-        public AvatarEditingViewModel()
+
+        private readonly IUserAccountService _userAccountService;
+
+        private readonly IUserManager _userManager;
+
+        private readonly ILocalUserService _localUserService;
+
+        public AvatarEditingViewModel(IUserAccountService userAccountService, IUserManager userManager, ILocalUserService localUserService)
         {
             PlusScaleFactor = ReactiveCommand.Create(() =>
             {
@@ -118,8 +129,25 @@ namespace AvaloniaClinet.ViewModels
                     ScaleFactor -= 0.5;
                 }
             });
+            _userAccountService= userAccountService;
+            _userManager= userManager;
+            _localUserService = localUserService;
         }
 
+        public async Task UploadAvatarAsync(string avatarPath)
+        {
+            if (File.Exists(avatarPath))
+            {
+                var imageBytes = File.ReadAllBytes(avatarPath);
+                string base64String = Convert.ToBase64String(imageBytes);
+                var result=await _userAccountService.UploadAvatarAsync(_userManager.UserInfo.UserId,new IM.Application.Inputs.UploadAvatarInput { 
+                 Base64=base64String
+                });
+               await _localUserService.UpdateAvatarAsync(_userManager.UserInfo.UserId,avatarPath,result.AvatarUrl);
+               _userManager.UserInfo.Avatar = avatarPath;
+            }
+          
+        }
         // 在拖动事件处理方法中调用此函数更新位置
         public void MoveImage(double deltaX, double deltaY)
         {
