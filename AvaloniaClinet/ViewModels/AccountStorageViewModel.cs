@@ -1,4 +1,8 @@
+using AvaloniaClinet.Manager;
 using AvaloniaClinet.Model;
+using IM.Application.IManager;
+using IM.Application.IServices;
+using IM.Application.Services;
 using IM.Shared.Enums;
 using ReactiveUI;
 using System;
@@ -15,7 +19,7 @@ namespace AvaloniaClinet.ViewModels
         /// 全局唯一用户名 (用于登录和展示，唯一索引)
         /// </summary>
 
-        private string _userAccount="李四";
+        private string _userAccount;
         public string UserAccount
         {
             get => _userAccount;
@@ -23,6 +27,13 @@ namespace AvaloniaClinet.ViewModels
 
         }
 
+        private string _avatarUrl;
+
+        public string AvatarUrl
+        {
+            get => _avatarUrl;
+            set => this.RaiseAndSetIfChanged(ref _avatarUrl, value);
+        }
 
         /// <summary>
         /// 昵称 (可修改)
@@ -89,5 +100,66 @@ namespace AvaloniaClinet.ViewModels
         }
 
         public List<SelectItem<Gender>> Genders => new List<SelectItem<Gender>> { new SelectItem<Gender> { Name = "男", Value = Gender.Male }, new SelectItem<Gender> { Name = "女", Value = Gender.Female } };
+        public ReactiveCommand<uint, uint> UpdateUserInfo;
+        private readonly IUserManager _userManager;
+        private readonly ILocalUserService _localUserService;
+        private readonly IUserAccountService _userAccountService;
+        public AccountStorageViewModel(IUserManager userManager, ILocalUserService localUserService, IUserAccountService userAccountService) :base()
+        {
+            _userManager= userManager;
+            _localUserService = localUserService;
+            AvatarUrl = _userManager.UserInfo?.Avatar;
+            _userAccountService= userAccountService;
+            InitData();
+        }
+        public AccountStorageViewModel()
+        {
+            
+        }
+        private void InitData()
+        {
+            var userInfo = _localUserService.GetUserById(_userManager.UserInfo.UserId);
+            if (userInfo != null)
+            {
+                UserAccount = userInfo.UserAccount;
+                NickName = userInfo.NickName;
+                RealName = userInfo.RealName;
+                SelectGender = Genders.FirstOrDefault(x=>x.Value==userInfo.Gender);
+                GenderSelectIndex = Genders.FindIndex(x=>x.Value==SelectGender.Value);
+                PhoneNumber = userInfo.Phone;
+                Email=userInfo.Email;
+
+            }
+        }
+        public async Task<bool> UpdateUserInfoAsync()
+        {
+            var bl= await _userAccountService.UpdateUserInfoAsync(_userManager.UserInfo.UserId, new IM.Application.Inputs.UserInfoIntput
+            {
+                NickName = this.NickName,
+                RealName = this.RealName,
+                Gender=SelectGender.Value,
+                Phone=this.PhoneNumber,
+                Email=this.Email
+            });
+            if (bl)
+            { 
+                _userManager.UserInfo.NickName= this.NickName;
+                _userManager.UserInfo.RealName= this.RealName;
+                _userManager.UserInfo.Gender=SelectGender.Value;
+                _userManager.UserInfo.Phone = this.PhoneNumber;
+                _userManager.UserInfo.Email = this.Email;
+                await _localUserService.UpdateUserInfoAsync(_userManager.UserInfo.UserId, new IM.Application.Inputs.UserInfoIntput
+                {
+                    NickName = this.NickName,
+                    RealName = this.RealName,
+                    Gender = SelectGender.Value,
+                    Phone = this.PhoneNumber,
+                    Email = this.Email
+                });
+            }
+            return bl;
+        }
+
+
     }
 }
