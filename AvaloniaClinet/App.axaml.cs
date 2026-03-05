@@ -206,6 +206,7 @@ public partial class App : PrismApplication
         containerRegistry.RegisterSingleton<INavigationService, NavigationService>();//单例，在桌面程序中，不干预的话，只会在应用程序关闭释放，用瞬时有内存溢出风险
         containerRegistry.Register<IUserAccountService, UserAccountService>();
         containerRegistry.Register<IChatService, ChatService>();
+        containerRegistry.Register<ILocalUserService, LocalUserService>();
         #endregion
 
         #region 当前登录用户信息注入
