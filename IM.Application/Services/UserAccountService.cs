@@ -102,7 +102,38 @@ namespace IM.Application.Services
             foreach (var handler in handlers)
                 handler.RegisterEvent(eventAggregator);
         }
+        /// <summary>
+        /// 上传头像
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        public async Task<UploadAvatarDto> UploadAvatarAsync(long userId,UploadAvatarInput input)
+        {
+            var resp = await _httpClient.PostAsJsonAsync<UploadAvatarInput>($"UserAccount/UploadAvatar/{userId}",input);
+            if (resp.StatusCode != HttpStatusCode.OK)
+            {
+                return null;
+            }
+            var result = await resp.Content.ReadFromJsonAsync<ApiResult<UploadAvatarDto>>();
+            return result.Data;
+        }
 
-
+        /// <summary>
+        /// 编辑用户信息
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        public async Task<bool> UpdateUserInfoAsync(long userId, UserInfoIntput intput)
+        {
+            var resp = await _httpClient.PutAsJsonAsync<UserInfoIntput>($"UserAccount/Update/{userId}", intput);
+            if (resp.StatusCode != HttpStatusCode.OK)
+            {
+                return false;
+            }
+            var result = await resp.Content.ReadFromJsonAsync<ApiResult<bool>>();
+            return result.Data;
+        }
     }
 }
