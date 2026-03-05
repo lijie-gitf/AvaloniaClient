@@ -16,13 +16,19 @@
 		<local:VisibilityToCornerRadiusConverter x:Key="VisibilityToCornerRadiusConverter"/>
 		<local:VisibilityToBorderThicknessConverter x:Key="VisibilityToBorderThicknessConverter"/>
 	</UserControl.Resources>
-	<Grid RowDefinitions="50,*" ColumnDefinitions="240,*">
+	<Grid RowDefinitions="50,*">
+		<Grid.ColumnDefinitions>
+			<!-- 左侧列最小宽度 150，最大宽度 400 -->
+			<ColumnDefinition  Width="240" MinWidth="240" MaxWidth="450"/>
+			<ColumnDefinition Width="2"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
 		<!--顶部-->
-		<Border Grid.Row="0" Grid.Column="1">
+		<Border Grid.Row="0" Grid.Column="2">
 			<views:TopBorderControlView Name="TopBorderControlView"/>
 		</Border>
 		<!--会话联系人列表-->
-		<Border  Grid.Column="0" Grid.RowSpan="2" Background="#F5F7FA"   BorderBrush="#CBCBCD" BorderThickness="0,0,1,0">
+		<Border  Grid.Column="0"  Grid.RowSpan="2" Background="#F5F7FA" Name="leftBorder"   BorderBrush="#CBCBCD" BorderThickness="0,0,0,0">
 			<StackPanel Orientation="Vertical" Margin="0,25,0,0" Spacing="10">
 				<DockPanel>
 					<Grid ColumnDefinitions="*,50">
@@ -119,8 +125,9 @@
 			</StackPanel>
 
 		</Border>
+		<GridSplitter Grid.Column="1" Background="#F5F7FA" BorderBrush="#CBCBCD"  BorderThickness="0,0,1,0" DragCompleted="GridSplitter_DragCompleted" DragStarted="GridSplitter_DragStarted" DragDelta="GridSplitter_DragDelta"  Grid.RowSpan="2" Margin="0,0,2,0"  ResizeDirection="Columns"/>
 		<!--聊天以及输入窗口-->
-		<Border Grid.Column="1" Grid.Row="1">
+		<Border Grid.Column="2" Grid.Row="1">
 			<Grid>
 				<Border>
 					<DockPanel LastChildFill="True">
@@ -131,7 +138,7 @@
 						</Border>
 						<!--中间聊天区域-->
 						<!--  BorderThickness="{Binding ElementName=RightPanel,Path=IsVisible,, Converter={StaticResource VisibilityToCornerRadiusConverter}}" -->
-						<Border DockPanel.Dock="Left"
+						<Border DockPanel.Dock="Left" 
 								CornerRadius="{Binding ElementName=RightPanel, Path=IsVisible, Converter={StaticResource VisibilityToCornerRadiusConverter}}">
 							<ContentControl Content="{Binding CurrentPage}" />
 							<!--<views:ChatControlView Name="ChatControlView"/>-->
