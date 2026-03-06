@@ -112,9 +112,9 @@ public partial class PopupHostWindow: Window
         {
             trayIcon.ToolTipText = $"{eventArgs.Data.Title},你有未读消息,最新消息{eventArgs.Data.Message}";
            var message = ((MessagePopupViewModel)this.DataContext).Messages;
-        if (eventArgs.Data.MessageType == IMChat.MessageType.ChatMs)
-        {
-            var currentMessage = message.FirstOrDefault(x => x.ConversationId == eventArgs.Data.ConversationId);
+            if (eventArgs.Data.MessageType == IMChat.MessageType.ChatMs)
+            {
+                var currentMessage = message.FirstOrDefault(x => x.ConversationId == eventArgs.Data.ConversationId);
                 message.Add(new MessagePopupModel
                 {
                     ConversationId = eventArgs.Data.ConversationId,
@@ -124,6 +124,18 @@ public partial class PopupHostWindow: Window
                     LatestMessage = eventArgs.Data.Message,
                     MessageType = eventArgs.Data.MessageType
                 });
+            }
+            else if (eventArgs.Data.MessageType == IMChat.MessageType.Friend)
+            {
+                message.Add(new MessagePopupModel
+                {
+                 
+                    Title = eventArgs.Data.Title,
+                    Time = eventArgs.Data.Time,
+                    LatestMessage = eventArgs.Data.Message,
+                    MessageType = eventArgs.Data.MessageType
+                });
+
             }
            
         });
