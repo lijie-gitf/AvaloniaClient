@@ -27,12 +27,12 @@ namespace AvaloniaClinet.ViewModels
 
         }
 
-        private string _avatarUrl;
+        private string _vatarLocalPath;
 
-        public string AvatarUrl
+        public string AvatarLocalPath
         {
-            get => _avatarUrl;
-            set => this.RaiseAndSetIfChanged(ref _avatarUrl, value);
+            get => _vatarLocalPath;
+            set => this.RaiseAndSetIfChanged(ref _vatarLocalPath, value);
         }
 
         /// <summary>
@@ -108,7 +108,7 @@ namespace AvaloniaClinet.ViewModels
         {
             _userManager= userManager;
             _localUserService = localUserService;
-            AvatarUrl = _userManager.UserInfo?.Avatar;
+            AvatarLocalPath = _userManager.UserInfo?.AvatarLocalPath;
             _userAccountService= userAccountService;
             InitData();
         }
@@ -126,7 +126,7 @@ namespace AvaloniaClinet.ViewModels
                 RealName = userInfo.RealName;
                 SelectGender = Genders.FirstOrDefault(x=>x.Value==userInfo.Gender);
                 GenderSelectIndex = Genders.FindIndex(x=>x.Value==SelectGender.Value);
-                PhoneNumber = userInfo.Phone;
+                PhoneNumber = userInfo.PhoneNumber;
                 Email=userInfo.Email;
 
             }
@@ -146,7 +146,7 @@ namespace AvaloniaClinet.ViewModels
                 _userManager.UserInfo.NickName= this.NickName;
                 _userManager.UserInfo.RealName= this.RealName;
                 _userManager.UserInfo.Gender=SelectGender.Value;
-                _userManager.UserInfo.Phone = this.PhoneNumber;
+                _userManager.UserInfo.PhoneNumber = this.PhoneNumber;
                 _userManager.UserInfo.Email = this.Email;
                 await _localUserService.UpdateUserInfoAsync(_userManager.UserInfo.UserId, new IM.Application.Inputs.UserInfoIntput
                 {
