@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:asyncImageLoader="using:AsyncImageLoader"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:local="using:AvaloniaClinet"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
+			 mc:Ignorable="d" d:DesignWidth="250" d:DesignHeight="350"
+			 xmlns:views="clr-namespace:AvaloniaClinet"
+			 Width="250"
+			 Height="350"
+			 x:DataType="viewmodels:AddFriendViewModel"
+			 x:Class="AvaloniaClinet.AddFriendView">
+
+
+	<Border>
+		<StackPanel Spacing="10">
+			<Border HorizontalAlignment="Center" CornerRadius="5,5,5,5" ClipToBounds="True" Width="50" Height="50" Margin="0,20,0,0" >
+				<Image asyncImageLoader:ImageLoader.Source="{Binding AvatarUrl}"
+					   Width="50" Height="50" />
+
+			</Border>
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+				<TextBlock Text="账号"></TextBlock>
+				<TextBlock Text="{Binding UserAccount}"></TextBlock>
+			</DockPanel>
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+				<TextBlock Text="姓名"></TextBlock>
+				<TextBlock Text="{Binding RealName}"></TextBlock>
+			</DockPanel>
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+				<TextBlock Text="昵称"></TextBlock>
+				<TextBlock Text="{Binding NickName}"></TextBlock>
+			</DockPanel>
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+				<TextBlock Text="性别"></TextBlock>
+				<TextBlock Text="{Binding GenderName}"></TextBlock>
+			</DockPanel>
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+				<TextBlock Text="邮箱"></TextBlock>
+				<TextBlock Text="{Binding Email}"></TextBlock>
+			</DockPanel>
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+				<TextBlock Text="手机号"></TextBlock>
+				<TextBlock Text="{Binding PhoneNumber}"></TextBlock>
+			</DockPanel>
+			<Border Margin="20,0,20,0">
+				<TextBox Height="50" AcceptsReturn="True" Text="{Binding Note}"></TextBox>
+			</Border>
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+			    <Button HorizontalAlignment="Left" Command="{Binding GoBackCommand}" HorizontalContentAlignment="Center" Foreground="White" >取消申请</Button>
+				<Button HorizontalAlignment="Right" HorizontalContentAlignment="Center" Command="{Binding ApplyFriendCommand}" Foreground="White" Background="#2975CC">申请好友</Button>
+			</DockPanel>
+		</StackPanel>
+
+	</Border>
+</UserControl>
