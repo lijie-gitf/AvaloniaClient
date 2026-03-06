@@ -7,6 +7,7 @@ using IM.Application.Dto;
 using IM.Application.IManager;
 using IM.Application.Publishers;
 using IM.Core.Events;
+using IM.Core.Helper;
 using IM.Model.Entity;
 using IMChat;
 using Newtonsoft.Json;
@@ -45,6 +46,11 @@ namespace IM.Application.MessageHandler
             var token2= eventAggregator.GetEvent<ResponseEvent<HeartbeatAck>>()
                 .Subscribe(d => ExecuteInScope(d, OnHeartbeatAck));//心跳检查
 
+            //订阅好友申请事件
+            var token3 = eventAggregator.GetEvent<ResponseEvent<FriendRequests>>()
+                .Subscribe(d => ExecuteInScope(d, ApplyFriendRequests));//好友申请
+
+
 
         }
 
@@ -67,7 +73,7 @@ namespace IM.Application.MessageHandler
                 {
 
                     SenderName = chatMessage.SenderName,
-                    Timestamp = DateTimeOffset.FromUnixTimeMilliseconds(chatMessage.Timestamp).DateTime,
+                    Timestamp = DatetimeHelper.ConvertTimestampDateTime(chatMessage.Timestamp),
                     SendUserId = chatMessage.SenderId,
                     Type = MessageType.ChatMs,
                     ConversationId = chatMessage.ConversationId,
@@ -84,8 +90,8 @@ namespace IM.Application.MessageHandler
                 {
                     Title = "消息通知",
                     ConversationId = chatMessage.ConversationId,
-                    Time= DateTimeOffset.FromUnixTimeMilliseconds(chatMessage.Timestamp).DateTime,
-                    MessageType=MessageType.ChatMs,
+                    Time = DatetimeHelper.ConvertTimestampDateTime(chatMessage.Timestamp),
+                    MessageType =MessageType.ChatMs,
                     Message = textDto.Content.ToString()
                 });//发布托盘消息
 
@@ -107,6 +113,17 @@ namespace IM.Application.MessageHandler
         {
             Console.WriteLine($"心跳检查{heartbeatAck.ServerTime}");
             return Task.CompletedTask;
+        }
+
+        private async Task ApplyFriendRequests(IScopedProvider scopedProvider, FriendRequests friendRequests)
+        {
+            await _publisher.PushTrayIconAsync(new TrayIconMessageDto
+            {
+                Title = "好友申请",
+                Time = DatetimeHelper.ConvertTimestampDateTime(friendRequests.Timestamp),
+                MessageType = MessageType.Friend,
+                Message = friendRequests.Note
+            });//发布托盘消息
         }
 
         // 辅助方法：判断是否应该显示时间（时间间隔超过5分钟）
