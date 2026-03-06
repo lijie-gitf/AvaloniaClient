@@ -162,7 +162,65 @@ namespace IM.Core.Protobuf
 
             return BuildPacket(MessageType.MsAck, heartbeatAck, requestSequence, false);
         }
+        /// <summary>
+        /// 构建好友申请包
+        /// </summary>
+        /// <param name="requestSequence"></param>
+        /// <param name="requestId">唯一业务id</param>
+        /// <param name="from_UserId">发起人</param>
+        /// <param name="to_UserId">好友id</param>
+        /// <param name="note">申请内容</param>
+        /// <returns></returns>
+        public static ImPacket BuildFriendRequest(string requestId, long fromUserId, long toUserId, string note, FriendRequestSource source)
+        {
+            var friendRequest = new IMChat.FriendRequests
+            {
+                RequestId = requestId,
+                FromUserId = fromUserId,
+                ToUserId = toUserId,
+                Note = note,
+                Timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                Status = FriendRequestStatus.Pending,
+                Source = source
+            };
+            return BuildPacket(MessageType.Friend, friendRequest);
+        }
+        /// <summary>
+        /// 构建好于申请回复
+        /// </summary>
+        /// <param name="requestSequence"></param>
+        /// <param name="requestId"></param>
+        /// <param name="source"></param>
+        /// <param name="status"></param>
+        /// <returns></returns>
+        public static ImPacket BuildReplyFriendRequests(string requestId, FriendRequestSource source, FriendRequestStatus status)
+        {
+            var replyFriendRequests = new ReplyFriendRequests
+            {
+                RequestId = requestId,
+                Source = source,
+                Status = status
+            };
+            return BuildPacket(MessageType.ReplyFriend, replyFriendRequests);
+        }
 
+        /// <summary>
+        /// 构建好友申请回执
+        /// </summary>
+        /// <param name="requestSequence"></param>
+        /// <param name="requestId"></param>
+        /// <param name="status"></param>
+        /// <returns></returns>
+        public static ImPacket BuildFriendRequestAck(uint requestSequence, string requestId, int status)
+        {
+            var friendRequestAck = new FriendRequestAck
+            {
+                RequestId = requestId,
+                ServerTime = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                Status = status
+            };
+            return BuildPacket(MessageType.FriendAck, friendRequestAck, requestSequence, false);
+        }
         private static uint GetNextSequence()
         {
             return (uint)System.Threading.Interlocked.Increment(ref _globalSequence);
