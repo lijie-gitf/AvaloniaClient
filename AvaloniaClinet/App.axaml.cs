@@ -177,6 +177,7 @@ public partial class App : PrismApplication
         containerRegistry.Register<SearchFriendsView>();
         containerRegistry.Register<CommonPopupWindow>();
         containerRegistry.Register<AvatarEditingView>();
+        containerRegistry.Register<AddFriendView>();
         #endregion
 
         #region viewModel注入
@@ -200,6 +201,7 @@ public partial class App : PrismApplication
         containerRegistry.Register<SearchFriendsViewModel>();
         containerRegistry.Register<CommonPopupWindowModel>();
         containerRegistry.Register<AvatarEditingViewModel>();
+        containerRegistry.Register<AddFriendViewModel>();
         #endregion
 
         #region service注入
@@ -293,6 +295,7 @@ public partial class App : PrismApplication
         containerRegistry.RegisterForNavigation<UserRegisterView, UserRegisterViewModel>(nameof(UserRegisterView));
         containerRegistry.RegisterForNavigation<SearchFriendsView, SearchFriendsViewModel>(nameof(SearchFriendsView));
         containerRegistry.RegisterForNavigation<AvatarEditingView, AvatarEditingViewModel>(nameof(AvatarEditingView));
+        containerRegistry.RegisterForNavigation<AddFriendView, AddFriendViewModel>(nameof(AddFriendView));
         #endregion
 
 
