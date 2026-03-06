@@ -144,7 +144,7 @@ namespace AvaloniaClinet.ViewModels
                  Base64=base64String
                 });
                await _localUserService.UpdateAvatarAsync(_userManager.UserInfo.UserId,avatarPath,result.AvatarUrl);
-               _userManager.UserInfo.Avatar = avatarPath;
+               _userManager.UserInfo.AvatarLocalPath = avatarPath;
             }
           
         }
@@ -199,19 +199,25 @@ namespace AvaloniaClinet.ViewModels
         public void OnNavigatedTo(NavigationContext navigationContext)
         {
             var  avatarUrl = navigationContext.Parameters.GetValue<string>("AvatarUrl");
-             Avatar = new Bitmap(avatarUrl);
-            if (Avatar != null)
+            if (!string.IsNullOrEmpty(avatarUrl) && File.Exists(avatarUrl))
             {
-                if (Avatar.PixelSize.Width < Avatar.PixelSize.Height)
+                Avatar = new Bitmap(avatarUrl);
+                if (Avatar != null)
                 {
-                    ImageDisplayWidth = 200;
-                    ImageDisplayHeight = double.NaN;
-                }
-                else {
-                    ImageDisplayHeight = 200;
-                    ImageDisplayWidth = double.NaN;
+                    if (Avatar.PixelSize.Width < Avatar.PixelSize.Height)
+                    {
+                        ImageDisplayWidth = 200;
+                        ImageDisplayHeight = double.NaN;
+                    }
+                    else
+                    {
+                        ImageDisplayHeight = 200;
+                        ImageDisplayWidth = double.NaN;
+                    }
                 }
             }
+           
+            
         }
     }
 }
