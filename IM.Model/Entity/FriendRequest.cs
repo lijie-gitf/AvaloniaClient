@@ -23,9 +23,9 @@ namespace IM.Model.Entity
         public long FromUserId { get; set; }
         public long ToUserId { get; set; }
         public string? Note { get; set; }
-        public FriendRequestSource Source { get; set; }
+        public IMChat.FriendRequestSource Source { get; set; }
         public string? SourceInfo { get; set; }
-        public FriendRequestStatus Status { get; set; }
+        public IMChat.FriendRequestStatus Status { get; set; }
         public string? RejectReason { get; set; }
         public DateTime RequestTime { get; set; }
         public DateTime? HandleTime { get; set; }
