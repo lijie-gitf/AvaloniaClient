@@ -4,6 +4,8 @@ using IM.Application.Inputs;
 using IM.Application.IServices;
 using IM.Core.Helper;
 using IM.Core.Protobuf;
+using IM.Model.Entity;
+using IM.Sqlsugar.Db;
 using IMChat;
 using System;
 using System.Collections.Generic;
@@ -21,10 +23,11 @@ namespace IM.Application.Services
         private readonly IMessageHelper _messageHelper;
 
         private readonly IUserManager _userManager;
+
         public ChatService(IMessageHelper messageHelper, IUserManager userManager) 
         {
             _messageHelper= messageHelper;
-            _userManager= userManager;
+            _userManager = userManager;
         }
         public async Task<MessageAckDto> SendMessageAsync(ChatMessageInput input,long receiverId, string conversationId)
         {
@@ -46,6 +49,19 @@ namespace IM.Application.Services
                     break;
             }
             return messageAckDto;
+        }
+
+        public async Task<ApplyFriendAckDto> ApplyFriendAsync(ApplyFriendInput input)
+        {
+            ApplyFriendAckDto dto= new ApplyFriendAckDto();
+            var requestId = Guid.NewGuid().ToString();
+            var packet = ImPacketBuilder.BuildFriendRequest(requestId.ToString(),input.FromUserId,input.ToUserId,input.Note,input.Source);
+            var msgAck = await _messageHelper.SendMessageWithResponse<FriendRequestAck>(packet);
+            dto.RequestId = msgAck.RequestId;
+            dto.ServerTime= msgAck.ServerTime;
+            dto.Status = msgAck.Status;
+            return dto;
+
         }
     }
 }
