@@ -1,7 +1,9 @@
 using Avalonia.Controls;
+using AvaloniaClinet.Common;
 using IM.Application.Dto;
 using IM.Application.IServices;
 using IM.Application.Services;
+using Prism.Navigation;
 using Prism.Navigation.Regions;
 using ReactiveUI;
 using System;
@@ -15,10 +17,10 @@ using System.Threading.Tasks;
 namespace AvaloniaClinet.ViewModels
 {
     
-    public class SearchFriendsViewModel : ViewModelBase
+    public class SearchFriendsViewModel : ViewModelBase, INavigationAware
     {
+        private Window parntWindow;
 
-    
         /// <summary>
         /// 搜索的关键字
         /// </summary>
@@ -34,6 +36,8 @@ namespace AvaloniaClinet.ViewModels
         /// 搜索用户
         /// </summary>
         public ReactiveCommand<string, Unit> SeachUserCommand { get; }
+
+        public ReactiveCommand<UserInfoDto, Unit> NavigateToAddFriendCommand { get; }
         /// <summary>
         /// 搜索到的用户集合
         /// </summary>
@@ -51,7 +55,9 @@ namespace AvaloniaClinet.ViewModels
         {
             _userAccountService= userAccountService;
             SeachUserCommand = ReactiveCommand.CreateFromTask<string>(SeachUserAsync);
-  
+            NavigateToAddFriendCommand = ReactiveCommand.Create<UserInfoDto>(NavigateToAddFriend);
+
+
         }
 
 
@@ -67,6 +73,30 @@ namespace AvaloniaClinet.ViewModels
            
 
         }
+        private void NavigateToAddFriend(UserInfoDto userInfoDto)
+        {
+            var reiong = RegionManager.GetRegionManager(parntWindow);
+            reiong.RequestNavigate(RegionNames.PopupRegion, nameof(AddFriendView), (x) =>
+            {
+
+            }, new NavigationParameters { { "pwin", parntWindow },{"userInfo",userInfoDto} });
+        }
         #endregion
+
+        public bool IsNavigationTarget(NavigationContext navigationContext)
+        {
+            return true;
+        }
+
+        public void OnNavigatedFrom(NavigationContext navigationContext)
+        {
+
+        }
+
+        public void OnNavigatedTo(NavigationContext navigationContext)
+        {
+            parntWindow = navigationContext.Parameters.GetValue<Window>("pwin");
+
+        }
     }
 }
