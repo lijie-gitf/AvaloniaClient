@@ -35,13 +35,13 @@ public partial class AccountStorageView : UserControl
                 var region = RegionManager.GetRegionManager(window);
                 window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
                 var vm = this.DataContext as AccountStorageViewModel;
-                region.RequestNavigate(RegionNames.PopupRegion, nameof(AvatarEditingView), new NavigationParameters { { "AvatarUrl", vm.AvatarUrl } });
+                region.RequestNavigate(RegionNames.PopupRegion, nameof(AvatarEditingView), new NavigationParameters { { "AvatarUrl", vm.AvatarLocalPath } });
             };
             var result = await window.ShowDialog<string>(root);
             if (!string.IsNullOrEmpty(result))
             {
                 var viewModel = this.DataContext as AccountStorageViewModel;
-                viewModel.AvatarUrl = result;
+                viewModel.AvatarLocalPath = result;
             }
 
         }
