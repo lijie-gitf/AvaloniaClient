@@ -22,6 +22,9 @@ enum MessageType {
   LoginR=4;//登录返回
   ChatMs=5;//消息
   MsAck=6;//消息返回
+  Friend=7;//好友申请
+  FriendAck=8;//好友申请回执
+  ReplyFriend=9;//好友申请回复
 }
 //聊天消息类型枚举
 enum ChatMessageType{
@@ -142,15 +145,26 @@ message FriendRequests
     string RequestId=1;//唯一业务id
     int64 From_UserId=2;//发起用户id
     int64 To_UserId=3;//申请接收用户id
-    string Note=4;//申请内容
+    string Note=4;//申请内容,
+    FriendRequestStatus Status=5;//状态
+    FriendRequestSource Source=6;//来源
+    int64 Timestamp=7;//申请时间
 }
 
-//好友请求返回
-message FriendResponse
+//回复好友请求
+message ReplyFriendRequests
 {
      string RequestId=1;//唯一业务id
-     int32 Source=2;
-     int32 Status=3;
+     FriendRequestSource Source=2;
+     FriendRequestStatus Status=3;
+}
+//好友相关返回
+message FriendRequestAck
+{
+   string RequestId=1;//唯一业务id
+   int64 Server_time = 2;
+   int32  Status=3;
+
 }
 //好友请求状态
 enum FriendRequestStatus
