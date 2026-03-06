@@ -31,10 +31,10 @@ namespace IM.Application.Services
                 UserId=userInfo.UserId,
                 NickName=userInfo.Nickname,
                 RealName=userInfo.RealName,
-                Avatar=userInfo.AvatarLocalPath,
-                AvatarServerPath=userInfo.AvatarUrl,
+                AvatarLocalPath = userInfo.AvatarLocalPath,
+                AvatarUrl=userInfo.AvatarUrl,
                 Email=userInfo.Email,
-                Phone=userInfo.Mobile,
+                PhoneNumber=userInfo.PhoneNumber,
                 UserAccount=userInfo.UserAccount,
                 Gender=userInfo.Gender
             };
@@ -56,7 +56,7 @@ namespace IM.Application.Services
             userInfo.Nickname = intput.NickName;
             userInfo.Email = intput.Email;
             userInfo.Gender= intput.Gender;
-            userInfo.Mobile = intput.Phone;
+            userInfo.PhoneNumber = intput.Phone;
             userInfo.LastUpdateTime= DateTime.Now;
             await _userRepository.UpdateAsync(userInfo);
             return true;
