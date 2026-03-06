@@ -87,7 +87,17 @@ public partial class AvatarEditingView : UserControl
                 }
                 await using var stream = await files[0].OpenReadAsync();
                 vm.Avatar = new Avalonia.Media.Imaging.Bitmap(stream);
-                
+                if (vm.Avatar.PixelSize.Width < vm.Avatar.PixelSize.Height)
+                {
+                    vm.ImageDisplayWidth = 200;
+                    vm.ImageDisplayHeight = double.NaN;
+                }
+                else
+                {
+                    vm.ImageDisplayHeight = 200;
+                    vm.ImageDisplayWidth = double.NaN;
+                }
+
             }
         }
 
