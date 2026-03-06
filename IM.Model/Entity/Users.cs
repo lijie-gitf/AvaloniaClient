@@ -66,7 +66,7 @@ namespace IM.Model.Entity
         /// 手机号
         /// </summary>
         [SugarColumn(IsNullable = true)]
-        public string Mobile { get; set; }
+        public string PhoneNumber { get; set; }
 
 
         /// <summary>
