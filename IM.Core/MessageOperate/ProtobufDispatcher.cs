@@ -113,6 +113,14 @@ namespace IM.Core.MessageOperate
                     var heackMessage = obj.GetBody<HeartbeatAck>();
                     eventAggregator.GetEvent<ResponseEvent<HeartbeatAck>>().Publish(heackMessage);
                     break;
+                case MessageType.Friend:
+                    var friendMessage = obj.GetBody<FriendRequests>();
+                    eventAggregator.GetEvent<ResponseEvent<FriendRequests>>().Publish(friendMessage);
+                    break;
+                case MessageType.FriendAck:
+                    var friendAckMessage = obj.GetBody<FriendRequestAck>();
+                    eventAggregator.GetEvent<ResponseEvent<FriendRequestAck>>().Publish(friendAckMessage);
+                    break;
             }
              await Task.CompletedTask;
             //// 获取消息处理器，根据IMessage类型获取对应的处理器
