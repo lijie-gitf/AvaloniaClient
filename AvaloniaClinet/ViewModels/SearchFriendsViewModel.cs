@@ -51,21 +51,7 @@ namespace AvaloniaClinet.ViewModels
         {
             _userAccountService= userAccountService;
             SeachUserCommand = ReactiveCommand.CreateFromTask<string>(SeachUserAsync);
-            //SeaceUserSoures.Add(new UserInfoDto
-            //{
-            //    UserName = "黑山老妖",
-            //    Avatar= "avares://AvaloniaClinet/Assets/images/tx1.png"
-            //});
-            //SeaceUserSoures.Add(new UserInfoDto
-            //{
-            //    UserName = "燕赤霞",
-            //    Avatar = "avares://AvaloniaClinet/Assets/images/tx2.png"
-            //});
-            //SeaceUserSoures.Add(new UserInfoDto
-            //{
-            //    UserName = "宁采臣",
-            //    Avatar = "avares://AvaloniaClinet/Assets/images/tx3.png"
-            //});
+  
         }
 
 
