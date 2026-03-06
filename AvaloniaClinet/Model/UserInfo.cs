@@ -58,6 +58,6 @@ namespace AvaloniaClinet.Model
         /// <summary>
         /// 头像url
         /// </summary>
-        public string Avatar { get; set; }
+        public string AvatarLocalPath { get; set; }
     }
 }
