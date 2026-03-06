@@ -4,6 +4,7 @@ using IM.Application.IManager;
 using IM.Application.Inputs;
 using IM.Application.IServices;
 using IM.Application.Result;
+using IM.Core.Config;
 using IM.Core.Helper;
 using IM.Core.MessageOperate.Handler;
 using IM.Core.Protobuf;
@@ -93,6 +94,13 @@ namespace IM.Application.Services
                 return null;
             }
             var result = await resp.Content.ReadFromJsonAsync<ApiResult<List<UserInfoDto>>>();
+            if (result.Data != null)
+            {
+                foreach (var item in result.Data)
+                {
+                    item.AvatarUrl = $"{AppSettings.IM_ServerClient.BaseAddress}Files/Query/{item.AvatarUrl}";
+                }
+            }
             return result.Data;
         }
 
