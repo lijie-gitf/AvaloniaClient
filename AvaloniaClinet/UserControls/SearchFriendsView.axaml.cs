@@ -7,34 +7,16 @@ using Prism.Navigation.Regions;
 
 namespace AvaloniaClinet;
 
-public partial class SearchFriendsView : UserControl, INavigationAware
+public partial class SearchFriendsView : UserControl
 {
-    private Window parntWindow;
+
     public SearchFriendsView()
     {
         InitializeComponent();
   
     }
 
-    public bool IsNavigationTarget(NavigationContext navigationContext)
-    {
-        return false;
-    }
+ 
 
-    public void OnNavigatedFrom(NavigationContext navigationContext)
-    {
-       
-    }
 
-    public void OnNavigatedTo(NavigationContext navigationContext)
-    {
-        parntWindow = navigationContext.Parameters.GetValue<Window>("pwin");
-   
-    }
-
-    private void Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
-       var reiong= RegionManager.GetRegionManager(parntWindow);
-        reiong.RequestNavigate(RegionNames.PopupRegion,nameof(UserRegisterView));
-    }
 }
