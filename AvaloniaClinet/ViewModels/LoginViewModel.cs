@@ -236,11 +236,11 @@ namespace AvaloniaClinet.ViewModels
                     userInfo.Email = user.Email;
                     user.AvatarUrl= user.AvatarLocalPath;
                     user.Gender= user.Gender;
-                    user.Mobile=user.Mobile;
+                    user.PhoneNumber=user.PhoneNumber;
                     UserInfo.SetUserInfo(userInfo);
                     userInfoDto.NickName = user.Nickname;
                     userInfoDto.RealName = user.RealName;
-                    userInfoDto.Avatar = user.AvatarLocalPath;
+                    userInfoDto.AvatarLocalPath = user.AvatarLocalPath;
                     userInfoDto.Email = user.Email;
                   
                 }
@@ -290,7 +290,7 @@ namespace AvaloniaClinet.ViewModels
                         RealName = x.RealName,
                         AvatarUrl = x.AvatarUrl??"",
                         Gender = x.Gender,
-                        Mobile = x.PhoneNumber,
+                        PhoneNumber = x.PhoneNumber,
                         Email = x.Email,
                         IsContact = true
                     }).ToList();
@@ -310,7 +310,7 @@ namespace AvaloniaClinet.ViewModels
                         updateUser.RealName = user.RealName;
                         updateUser.AvatarUrl = user.AvatarUrl??"";
                         updateUser.Gender = user.Gender;
-                        updateUser.Mobile = user.PhoneNumber;
+                        updateUser.PhoneNumber = user.PhoneNumber;
                         updateUser.Email = user.Email;
                         updataUsers.Add(updateUser);
                     }
