@@ -5,7 +5,7 @@
 			 xmlns:local="using:AvaloniaClinet.Converters"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:viewmodels="using:AvaloniaClinet.ViewModels"
-			  xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+			 xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
 			 xmlns:views="using:AvaloniaClinet"
 			 mc:Ignorable="d" d:DesignWidth="250" d:DesignHeight="350"
 			 Width="250"
@@ -27,7 +27,7 @@
 				<ItemsControl ItemsSource="{Binding SeaceUserSoures}">
 					<ItemsControl.ItemTemplate>
 						<DataTemplate>
-							<Border  Height="45" VerticalAlignment="Center" BorderThickness="0,0,0,1" BorderBrush="#E5E8EA">
+							<Border  Height="45" VerticalAlignment="Center" BorderThickness="0,0,0,1" Background="Transparent" BorderBrush="#E5E8EA">
 								<DockPanel>
 									<Image asyncImageLoader:ImageLoader.Source="{Binding AvatarUrl}"
 										   Width="45" Height="45" />
@@ -35,16 +35,16 @@
 										<DockPanel>
 											<TextBlock Text="昵称:"  ></TextBlock>
 											<TextBlock  Margin="10,0,0,0" Text="{Binding NickName}"
-													   FontSize="14"
-													   Foreground="#000000"
-													   FontWeight="SemiBold"/>
+														FontSize="14"
+														Foreground="#000000"
+														FontWeight="SemiBold"/>
 										</DockPanel>
 										<DockPanel>
 											<TextBlock Text="真实姓名:"  ></TextBlock>
 											<TextBlock  Margin="10,0,0,0" Text="{Binding RealName}"
-													   FontSize="14"
-													   Foreground="#000000"
-													   FontWeight="SemiBold"/>
+														FontSize="14"
+														Foreground="#000000"
+														FontWeight="SemiBold"/>
 										</DockPanel>
 									</StackPanel>
 
@@ -56,7 +56,18 @@
 								</DockPanel>
 
 
+								<!--点击事件-->
+								<Interaction.Behaviors>
+									<EventTriggerBehavior EventName="PointerPressed">
+										<InvokeCommandAction
+										Command="{Binding DataContext.NavigateToAddFriendCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+										 CommandParameter="{Binding}">
+
+										</InvokeCommandAction>
+									</EventTriggerBehavior>
+								</Interaction.Behaviors>
 							</Border>
+
 
 						</DataTemplate>
 					</ItemsControl.ItemTemplate>
