@@ -16,8 +16,8 @@ namespace AvaloniaClinet.Maps
           input.NickName = dto.NickName;
           input.Password=dto.Password;
           input.Email=dto.Email;
-          input.Phone=dto.Phone;
-          input.Avatar=dto.Avatar;
+          input.Phone=dto.PhoneNumber;
+          input.AvatarLocalPath = dto.AvatarLocalPath;
           return input;
         }
     }
