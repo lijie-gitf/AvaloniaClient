@@ -76,7 +76,7 @@
 
 							<Grid>
 								<!-- 底层背景图片，Stretch 属性控制其填充方式 -->
-								<Image Source="{Binding AvatarUrl,Converter={StaticResource StringToLoadImageSoureConverter}}" x:Name="Avatar_Img" Stretch="UniformToFill" Tapped="AvatarImg_Tapped"/>
+								<Image Source="{Binding AvatarLocalPath,Converter={StaticResource StringToLoadImageSoureConverter}}" x:Name="Avatar_Img" Stretch="UniformToFill" Tapped="AvatarImg_Tapped"/>
 
 								<!-- 上层图片，通过对齐方式定位到右下角，并设置边距 (Margin) 来调整偏移 -->
 								<Image Source="avares://AvaloniaClinet/Assets/images/xj.png"
