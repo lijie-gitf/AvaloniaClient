@@ -51,17 +51,17 @@ namespace IM.Application.Dto
         /// <summary>
         /// 电话
         /// </summary>
-        public string Phone { get; set; }
+        public string PhoneNumber { get; set; }
 
-        public string? AvatarServerPath { get; set; }
+        public string? AvatarUrl { get; set; }
 
         public string UserAccount { get; set; }
 
-        private string _avatar;
-        public string Avatar
+        private string _avatarLocalPath;
+        public string AvatarLocalPath
         {
-            get => _avatar;
-            set => SetProperty(ref _avatar, value);
+            get => _avatarLocalPath;
+            set => SetProperty(ref _avatarLocalPath, value);
         }
       
 
