@@ -79,9 +79,7 @@ public partial class App : PrismApplication
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
 
-            var popupWindow = base.Container.Resolve<PopupHostWindow>();
-            var popupModel = base.Container.Resolve<MessagePopupViewModel>();//托盘列表在初始的时候就设置好
-            popupWindow.DataContext= popupModel;
+       
 
             var vm = Container.Resolve<LoginWindowModel>();
             desktop.MainWindow = (Window)shell;
@@ -178,11 +176,11 @@ public partial class App : PrismApplication
         containerRegistry.Register<CommonPopupWindow>();
         containerRegistry.Register<AvatarEditingView>();
         containerRegistry.Register<AddFriendView>();
+        containerRegistry.Register<ReplyFriendView>();
         #endregion
 
         #region viewModel注入
         //主窗体model注入,单例
-        containerRegistry.RegisterSingleton<MainWindowModel>();
         containerRegistry.Register<Page1Model>();
         containerRegistry.Register<LoginWindowModel>();
 
@@ -202,13 +200,14 @@ public partial class App : PrismApplication
         containerRegistry.Register<CommonPopupWindowModel>();
         containerRegistry.Register<AvatarEditingViewModel>();
         containerRegistry.Register<AddFriendViewModel>();
+        containerRegistry.Register<ReplyFriendViewModel>();
         #endregion
 
         #region service注入
         containerRegistry.RegisterSingleton<INavigationService, NavigationService>();//单例，在桌面程序中，不干预的话，只会在应用程序关闭释放，用瞬时有内存溢出风险
         containerRegistry.Register<IUserAccountService, UserAccountService>();
         containerRegistry.Register<IChatService, ChatService>();
-        containerRegistry.Register<ILocalUserService, LocalUserService>();
+        containerRegistry.Register<ILocalService, LocalService>();
         #endregion
 
         #region 当前登录用户信息注入
@@ -296,6 +295,7 @@ public partial class App : PrismApplication
         containerRegistry.RegisterForNavigation<SearchFriendsView, SearchFriendsViewModel>(nameof(SearchFriendsView));
         containerRegistry.RegisterForNavigation<AvatarEditingView, AvatarEditingViewModel>(nameof(AvatarEditingView));
         containerRegistry.RegisterForNavigation<AddFriendView, AddFriendViewModel>(nameof(AddFriendView));
+        containerRegistry.RegisterForNavigation<ReplyFriendView, ReplyFriendViewModel>(nameof(ReplyFriendView));
         #endregion
 
 
@@ -312,6 +312,7 @@ public partial class App : PrismApplication
         ViewModelLocationProvider.Register<MainView, MainViewModel>();
         ViewModelLocationProvider.Register<SearchFriendsView, SearchFriendsViewModel>();
         ViewModelLocationProvider.Register<CommonPopupWindow, CommonPopupWindowModel>();
+        ViewModelLocationProvider.Register<ReplyFriendView, ReplyFriendViewModel>();
     }
 
 

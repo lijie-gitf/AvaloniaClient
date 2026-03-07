@@ -29,64 +29,67 @@ namespace IMChat
             byte[] descriptorData = global::System.Convert.FromBase64String(
                 string.Concat(
                   "ChNQcm90b2J1Zi9jaGF0LnByb3RvEgZJTUNoYXQaH2dvb2dsZS9wcm90b2J1",
-                  "Zi90aW1lc3RhbXAucHJvdG8ikQEKEUZyaWVuZENoYXRNZXNzYWdlEhIKClVz",
-                  "ZXJGcm9tSWQYASABKAMSFAoMVXNlclRhcmdldElkGAIgASgDEigKBFRpbWUY",
-                  "AyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEigKC0NoYXRNZXNz",
-                  "YWdlGAQgAygLMhMuSU1DaGF0LkNoYXRNZXNzYWdlIiAKCUhlYXJ0YmVhdBIT",
-                  "CgtDbGllbnRfVGltZRgBIAEoAyIjCgxIZWFydGJlYXRBY2sSEwoLU2VydmVy",
-                  "X3RpbWUYASABKAMicQoMTG9naW5SZXF1ZXN0EhMKC1VzZXJBY2NvdW50GAEg",
-                  "ASgJEhAKCFBhc3N3b3JkGAIgASgJEg0KBVRva2VuGAMgASgJEhYKDkNsaWVu",
-                  "dF9WZXJzaW9uGAQgASgJEhMKC0RldmljZV9JbmZvGAUgASgJInwKDUxvZ2lu",
-                  "UmVzcG9uc2USDwoHU3VjY2VzcxgBIAEoCBIPCgdNZXNzYWdlGAIgASgJEg8K",
-                  "B1VzZXJfSWQYAyABKAkSJAocU3VnZ2VzdGVkX0hlYXJ0YmVhdF9JbnRlcnZh",
-                  "bBgEIAEoDRISCgpTZXNzaW9uX2lkGAUgASgJIsACCgtDaGF0TWVzc2FnZRIq",
-                  "CglDaGF0X3R5cGUYASABKA4yFy5JTUNoYXQuQ2hhdE1lc3NhZ2VUeXBlEhIK",
-                  "Ck1lc3NhZ2VfSWQYAiABKAMSFwoPQ29udmVyc2F0aW9uX0lkGAMgASgJEhEK",
-                  "CVNlbmRlcl9JZBgEIAEoAxITCgtSZWNlaXZlcl9pZBgFIAEoAxIRCglUaW1l",
-                  "c3RhbXAYBiABKAMSEwoLU2VuZGVyX05hbWUYByABKAkSFwoPQ29udGVudF9Q",
-                  "cmV2aWV3GAggASgJEhgKEFBhcmVudF9NZXNzYWdlSWQYCSABKAkSEAoIU2Vx",
-                  "dWVuY2UYCiABKAMSGAoQTWVudGlvbmVkVXNlcklkcxgLIAMoAxIpCghNZXRh",
-                  "ZGF0YRgMIAEoCzIXLklNQ2hhdC5NZXNzYWdlTWV0YWRhdGEi7QEKD01lc3Nh",
-                  "Z2VNZXRhZGF0YRIMCgRUZXh0GAEgASgJEh4KBEZpbGUYAiABKAsyEC5JTUNo",
-                  "YXQuRmlsZUluZm8SIAoFSW1hZ2UYAyABKAsyES5JTUNoYXQuSW1hZ2VJbmZv",
-                  "EiYKCExvY2F0aW9uGAQgASgLMhQuSU1DaGF0LkxvY2F0aW9uSW5mbxIzCgZD",
-                  "dXN0b20YBSADKAsyIy5JTUNoYXQuTWVzc2FnZU1ldGFkYXRhLkN1c3RvbUVu",
-                  "dHJ5Gi0KC0N1c3RvbUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEo",
-                  "CToCOAEieQoIRmlsZUluZm8SDwoHRmlsZV9JZBgBIAEoCRIRCglGaWxlX05h",
-                  "bWUYAiABKAkSEAoIRmlsZV9VcmwYAyABKAkSEQoJRmlsZV9TaXplGAQgASgB",
-                  "EhEKCU1pbWVfVHlwZRgFIAEoCRIRCglQYWdlQ291bnQYBiABKAUihwEKCUlt",
-                  "YWdlSW5mbxIPCgdGaWxlX0lkGAEgASgJEhAKCEZpbGVfVXJsGAIgASgJEhUK",
-                  "DVRodW1ibmFpbF9VcmwYAyABKAkSDQoFV2lkdGgYBCABKAUSDgoGSGVpZ2h0",
-                  "GAUgASgFEg4KBkZvcm1hdBgGIAEoCRIRCglGaWxlX1NpemUYByABKAEibQoM",
-                  "TG9jYXRpb25JbmZvEhAKCExhdGl0dWRlGAEgASgBEhEKCUxvbmdpdHVkZRgC",
-                  "IAEoARIPCgdBZGRyZXNzGAMgASgJEhAKCFBPSV9OYW1lGAQgASgJEhUKDVRo",
-                  "dW1ibmFpbF9VcmwYBSABKAkiXQoKTWVzc2FnZUFjaxISCgpNZXNzYWdlX0lk",
-                  "GAEgASgDEg8KB1N1Y2Nlc3MYAiABKAgSEwoLU2VydmVyX1RpbWUYAyABKAMS",
-                  "FQoNRXJyb3JfTWVzc2FnZRgEIAEoCSJiChFNZXNzYWdlUmVhZFJlY29yZBIS",
-                  "CgpNZXNzYWdlX0lkGAEgASgDEhcKD0NvbnZlcnNhdGlvbl9JZBgCIAEoCRIO",
-                  "CgZVc2VySWQYAyABKAMSEAoIRGV2aWNlSWQYBCABKAkixgEKDkZyaWVuZFJl",
-                  "cXVlc3RzEhEKCVJlcXVlc3RJZBgBIAEoCRITCgtGcm9tX1VzZXJJZBgCIAEo",
-                  "AxIRCglUb19Vc2VySWQYAyABKAMSDAoETm90ZRgEIAEoCRIrCgZTdGF0dXMY",
-                  "BSABKA4yGy5JTUNoYXQuRnJpZW5kUmVxdWVzdFN0YXR1cxIrCgZTb3VyY2UY",
-                  "BiABKA4yGy5JTUNoYXQuRnJpZW5kUmVxdWVzdFNvdXJjZRIRCglUaW1lc3Rh",
-                  "bXAYByABKAMiggEKE1JlcGx5RnJpZW5kUmVxdWVzdHMSEQoJUmVxdWVzdElk",
-                  "GAEgASgJEisKBlNvdXJjZRgCIAEoDjIbLklNQ2hhdC5GcmllbmRSZXF1ZXN0",
-                  "U291cmNlEisKBlN0YXR1cxgDIAEoDjIbLklNQ2hhdC5GcmllbmRSZXF1ZXN0",
-                  "U3RhdHVzIkoKEEZyaWVuZFJlcXVlc3RBY2sSEQoJUmVxdWVzdElkGAEgASgJ",
-                  "EhMKC1NlcnZlcl90aW1lGAIgASgDEg4KBlN0YXR1cxgDIAEoBSqPAQoLTWVz",
-                  "c2FnZVR5cGUSCwoHVU5LTk9XThAAEgoKBkhlYXJ0YhABEg0KCUhlYXJ0YkFj",
-                  "axACEgkKBUxvZ2luEAMSCgoGTG9naW5SEAQSCgoGQ2hhdE1zEAUSCQoFTXNB",
-                  "Y2sQBhIKCgZGcmllbmQQBxINCglGcmllbmRBY2sQCBIPCgtSZXBseUZyaWVu",
-                  "ZBAJKlcKD0NoYXRNZXNzYWdlVHlwZRIICgRUZXh0EAASCQoFSW1hZ2UQARIP",
-                  "CgtDb21iaW5hdGlvbhACEggKBEZpbGUQAxIJCgVWb2ljZRAEEgkKBVZpZGVv",
-                  "EAUqKQoQQ29udmVyc2F0aW9uVHlwZRIKCgZTaW5nbGUQABIJCgVHcm91cBAB",
-                  "KloKE0ZyaWVuZFJlcXVlc3RTdGF0dXMSCwoHUGVuZGluZxAAEgwKCEFjY2Vw",
-                  "dGVkEAESDAoIUmVqZWN0ZWQQAhILCgdFeHBpcmVkEAMSDQoJQ2FuY2VsbGVk",
-                  "EAQqbgoTRnJpZW5kUmVxdWVzdFNvdXJjZRIKCgZTZWFyY2gQABIKCgZRUkNv",
-                  "ZGUQARINCglHcm91cENoYXQQAhIQCgxQaG9uZUNvbnRhY3QQAxINCglSZWNv",
-                  "bW1lbmQQBBIPCgtDYXJkU2hhcmluZxAFYgZwcm90bzM="));
+                  "Zi90aW1lc3RhbXAucHJvdG8aHmdvb2dsZS9wcm90b2J1Zi93cmFwcGVycy5w",
+                  "cm90byKRAQoRRnJpZW5kQ2hhdE1lc3NhZ2USEgoKVXNlckZyb21JZBgBIAEo",
+                  "AxIUCgxVc2VyVGFyZ2V0SWQYAiABKAMSKAoEVGltZRgDIAEoCzIaLmdvb2ds",
+                  "ZS5wcm90b2J1Zi5UaW1lc3RhbXASKAoLQ2hhdE1lc3NhZ2UYBCADKAsyEy5J",
+                  "TUNoYXQuQ2hhdE1lc3NhZ2UiIAoJSGVhcnRiZWF0EhMKC0NsaWVudF9UaW1l",
+                  "GAEgASgDIiMKDEhlYXJ0YmVhdEFjaxITCgtTZXJ2ZXJfdGltZRgBIAEoAyJx",
+                  "CgxMb2dpblJlcXVlc3QSEwoLVXNlckFjY291bnQYASABKAkSEAoIUGFzc3dv",
+                  "cmQYAiABKAkSDQoFVG9rZW4YAyABKAkSFgoOQ2xpZW50X1ZlcnNpb24YBCAB",
+                  "KAkSEwoLRGV2aWNlX0luZm8YBSABKAkifAoNTG9naW5SZXNwb25zZRIPCgdT",
+                  "dWNjZXNzGAEgASgIEg8KB01lc3NhZ2UYAiABKAkSDwoHVXNlcl9JZBgDIAEo",
+                  "CRIkChxTdWdnZXN0ZWRfSGVhcnRiZWF0X0ludGVydmFsGAQgASgNEhIKClNl",
+                  "c3Npb25faWQYBSABKAkiwAIKC0NoYXRNZXNzYWdlEioKCUNoYXRfdHlwZRgB",
+                  "IAEoDjIXLklNQ2hhdC5DaGF0TWVzc2FnZVR5cGUSEgoKTWVzc2FnZV9JZBgC",
+                  "IAEoAxIXCg9Db252ZXJzYXRpb25fSWQYAyABKAkSEQoJU2VuZGVyX0lkGAQg",
+                  "ASgDEhMKC1JlY2VpdmVyX2lkGAUgASgDEhEKCVRpbWVzdGFtcBgGIAEoAxIT",
+                  "CgtTZW5kZXJfTmFtZRgHIAEoCRIXCg9Db250ZW50X1ByZXZpZXcYCCABKAkS",
+                  "GAoQUGFyZW50X01lc3NhZ2VJZBgJIAEoCRIQCghTZXF1ZW5jZRgKIAEoAxIY",
+                  "ChBNZW50aW9uZWRVc2VySWRzGAsgAygDEikKCE1ldGFkYXRhGAwgASgLMhcu",
+                  "SU1DaGF0Lk1lc3NhZ2VNZXRhZGF0YSLtAQoPTWVzc2FnZU1ldGFkYXRhEgwK",
+                  "BFRleHQYASABKAkSHgoERmlsZRgCIAEoCzIQLklNQ2hhdC5GaWxlSW5mbxIg",
+                  "CgVJbWFnZRgDIAEoCzIRLklNQ2hhdC5JbWFnZUluZm8SJgoITG9jYXRpb24Y",
+                  "BCABKAsyFC5JTUNoYXQuTG9jYXRpb25JbmZvEjMKBkN1c3RvbRgFIAMoCzIj",
+                  "LklNQ2hhdC5NZXNzYWdlTWV0YWRhdGEuQ3VzdG9tRW50cnkaLQoLQ3VzdG9t",
+                  "RW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASJ5CghGaWxl",
+                  "SW5mbxIPCgdGaWxlX0lkGAEgASgJEhEKCUZpbGVfTmFtZRgCIAEoCRIQCghG",
+                  "aWxlX1VybBgDIAEoCRIRCglGaWxlX1NpemUYBCABKAESEQoJTWltZV9UeXBl",
+                  "GAUgASgJEhEKCVBhZ2VDb3VudBgGIAEoBSKHAQoJSW1hZ2VJbmZvEg8KB0Zp",
+                  "bGVfSWQYASABKAkSEAoIRmlsZV9VcmwYAiABKAkSFQoNVGh1bWJuYWlsX1Vy",
+                  "bBgDIAEoCRINCgVXaWR0aBgEIAEoBRIOCgZIZWlnaHQYBSABKAUSDgoGRm9y",
+                  "bWF0GAYgASgJEhEKCUZpbGVfU2l6ZRgHIAEoASJtCgxMb2NhdGlvbkluZm8S",
+                  "EAoITGF0aXR1ZGUYASABKAESEQoJTG9uZ2l0dWRlGAIgASgBEg8KB0FkZHJl",
+                  "c3MYAyABKAkSEAoIUE9JX05hbWUYBCABKAkSFQoNVGh1bWJuYWlsX1VybBgF",
+                  "IAEoCSJdCgpNZXNzYWdlQWNrEhIKCk1lc3NhZ2VfSWQYASABKAMSDwoHU3Vj",
+                  "Y2VzcxgCIAEoCBITCgtTZXJ2ZXJfVGltZRgDIAEoAxIVCg1FcnJvcl9NZXNz",
+                  "YWdlGAQgASgJImIKEU1lc3NhZ2VSZWFkUmVjb3JkEhIKCk1lc3NhZ2VfSWQY",
+                  "ASABKAMSFwoPQ29udmVyc2F0aW9uX0lkGAIgASgJEg4KBlVzZXJJZBgDIAEo",
+                  "AxIQCghEZXZpY2VJZBgEIAEoCSK0AgoORnJpZW5kUmVxdWVzdHMSEQoJUmVx",
+                  "dWVzdElkGAEgASgJEhMKC0Zyb21fVXNlcklkGAIgASgDEhEKCVRvX1VzZXJJ",
+                  "ZBgDIAEoAxIMCgROb3RlGAQgASgJEisKBlN0YXR1cxgFIAEoDjIbLklNQ2hh",
+                  "dC5GcmllbmRSZXF1ZXN0U3RhdHVzEisKBlNvdXJjZRgGIAEoDjIbLklNQ2hh",
+                  "dC5GcmllbmRSZXF1ZXN0U291cmNlEhEKCVRpbWVzdGFtcBgHIAEoAxI2ChBG",
+                  "cm9tVXNlclNuYXBzaG90GAggASgLMhwuZ29vZ2xlLnByb3RvYnVmLlN0cmlu",
+                  "Z1ZhbHVlEjQKDlRvVXNlclNuYXBzaG90GAkgASgLMhwuZ29vZ2xlLnByb3Rv",
+                  "YnVmLlN0cmluZ1ZhbHVlIoIBChNSZXBseUZyaWVuZFJlcXVlc3RzEhEKCVJl",
+                  "cXVlc3RJZBgBIAEoCRIrCgZTb3VyY2UYAiABKA4yGy5JTUNoYXQuRnJpZW5k",
+                  "UmVxdWVzdFNvdXJjZRIrCgZTdGF0dXMYAyABKA4yGy5JTUNoYXQuRnJpZW5k",
+                  "UmVxdWVzdFN0YXR1cyJKChBGcmllbmRSZXF1ZXN0QWNrEhEKCVJlcXVlc3RJ",
+                  "ZBgBIAEoCRITCgtTZXJ2ZXJfdGltZRgCIAEoAxIOCgZTdGF0dXMYAyABKAUq",
+                  "jwEKC01lc3NhZ2VUeXBlEgsKB1VOS05PV04QABIKCgZIZWFydGIQARINCglI",
+                  "ZWFydGJBY2sQAhIJCgVMb2dpbhADEgoKBkxvZ2luUhAEEgoKBkNoYXRNcxAF",
+                  "EgkKBU1zQWNrEAYSCgoGRnJpZW5kEAcSDQoJRnJpZW5kQWNrEAgSDwoLUmVw",
+                  "bHlGcmllbmQQCSpXCg9DaGF0TWVzc2FnZVR5cGUSCAoEVGV4dBAAEgkKBUlt",
+                  "YWdlEAESDwoLQ29tYmluYXRpb24QAhIICgRGaWxlEAMSCQoFVm9pY2UQBBIJ",
+                  "CgVWaWRlbxAFKikKEENvbnZlcnNhdGlvblR5cGUSCgoGU2luZ2xlEAASCQoF",
+                  "R3JvdXAQASpaChNGcmllbmRSZXF1ZXN0U3RhdHVzEgsKB1BlbmRpbmcQABIM",
+                  "CghBY2NlcHRlZBABEgwKCFJlamVjdGVkEAISCwoHRXhwaXJlZBADEg0KCUNh",
+                  "bmNlbGxlZBAEKm4KE0ZyaWVuZFJlcXVlc3RTb3VyY2USCgoGU2VhcmNoEAAS",
+                  "CgoGUVJDb2RlEAESDQoJR3JvdXBDaGF0EAISEAoMUGhvbmVDb250YWN0EAMS",
+                  "DQoJUmVjb21tZW5kEAQSDwoLQ2FyZFNoYXJpbmcQBWIGcHJvdG8z"));
             descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-                new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, },
+                new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.WrappersReflection.Descriptor, },
                 new pbr::GeneratedClrTypeInfo(new[] { typeof(global::IMChat.MessageType), typeof(global::IMChat.ChatMessageType), typeof(global::IMChat.ConversationType), typeof(global::IMChat.FriendRequestStatus), typeof(global::IMChat.FriendRequestSource), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendChatMessage), global::IMChat.FriendChatMessage.Parser, new[]{ "UserFromId", "UserTargetId", "Time", "ChatMessage" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.Heartbeat), global::IMChat.Heartbeat.Parser, new[]{ "ClientTime" }, null, null, null, null),
@@ -100,7 +103,7 @@ namespace IMChat
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.LocationInfo), global::IMChat.LocationInfo.Parser, new[]{ "Latitude", "Longitude", "Address", "POIName", "ThumbnailUrl" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.MessageAck), global::IMChat.MessageAck.Parser, new[]{ "MessageId", "Success", "ServerTime", "ErrorMessage" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.MessageReadRecord), global::IMChat.MessageReadRecord.Parser, new[]{ "MessageId", "ConversationId", "UserId", "DeviceId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendRequests), global::IMChat.FriendRequests.Parser, new[]{ "RequestId", "FromUserId", "ToUserId", "Note", "Status", "Source", "Timestamp" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendRequests), global::IMChat.FriendRequests.Parser, new[]{ "RequestId", "FromUserId", "ToUserId", "Note", "Status", "Source", "Timestamp", "FromUserSnapshot", "ToUserSnapshot" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ReplyFriendRequests), global::IMChat.ReplyFriendRequests.Parser, new[]{ "RequestId", "Source", "Status" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendRequestAck), global::IMChat.FriendRequestAck.Parser, new[]{ "RequestId", "ServerTime", "Status" }, null, null, null, null)
                 }));
@@ -5083,6 +5086,8 @@ namespace IMChat
             status_ = other.status_;
             source_ = other.source_;
             timestamp_ = other.timestamp_;
+            FromUserSnapshot = other.FromUserSnapshot;
+            ToUserSnapshot = other.ToUserSnapshot;
             _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
         }
 
@@ -5212,6 +5217,44 @@ namespace IMChat
             }
         }
 
+        /// <summary>Field number for the "FromUserSnapshot" field.</summary>
+        public const int FromUserSnapshotFieldNumber = 8;
+        private static readonly pb::FieldCodec<string> _single_fromUserSnapshot_codec = pb::FieldCodec.ForClassWrapper<string>(66);
+        private string fromUserSnapshot_;
+        /// <summary>
+        ///发送请求用户快照json字符串
+        /// </summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public string FromUserSnapshot
+        {
+            get { return fromUserSnapshot_; }
+            set
+            {
+                fromUserSnapshot_ = value;
+            }
+        }
+
+
+        /// <summary>Field number for the "ToUserSnapshot" field.</summary>
+        public const int ToUserSnapshotFieldNumber = 9;
+        private static readonly pb::FieldCodec<string> _single_toUserSnapshot_codec = pb::FieldCodec.ForClassWrapper<string>(74);
+        private string toUserSnapshot_;
+        /// <summary>
+        ///接收用户快照json字符串
+        /// </summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public string ToUserSnapshot
+        {
+            get { return toUserSnapshot_; }
+            set
+            {
+                toUserSnapshot_ = value;
+            }
+        }
+
+
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public override bool Equals(object other)
@@ -5238,6 +5281,8 @@ namespace IMChat
             if (Status != other.Status) return false;
             if (Source != other.Source) return false;
             if (Timestamp != other.Timestamp) return false;
+            if (FromUserSnapshot != other.FromUserSnapshot) return false;
+            if (ToUserSnapshot != other.ToUserSnapshot) return false;
             return Equals(_unknownFields, other._unknownFields);
         }
 
@@ -5253,6 +5298,8 @@ namespace IMChat
             if (Status != global::IMChat.FriendRequestStatus.Pending) hash ^= Status.GetHashCode();
             if (Source != global::IMChat.FriendRequestSource.Search) hash ^= Source.GetHashCode();
             if (Timestamp != 0L) hash ^= Timestamp.GetHashCode();
+            if (fromUserSnapshot_ != null) hash ^= FromUserSnapshot.GetHashCode();
+            if (toUserSnapshot_ != null) hash ^= ToUserSnapshot.GetHashCode();
             if (_unknownFields != null)
             {
                 hash ^= _unknownFields.GetHashCode();
@@ -5302,6 +5349,12 @@ namespace IMChat
         output.WriteRawTag(56);
         output.WriteInt64(Timestamp);
       }
+      if (fromUserSnapshot_ != null) {
+        _single_fromUserSnapshot_codec.WriteTagAndValue(output, FromUserSnapshot);
+      }
+      if (toUserSnapshot_ != null) {
+        _single_toUserSnapshot_codec.WriteTagAndValue(output, ToUserSnapshot);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -5348,6 +5401,14 @@ namespace IMChat
                 output.WriteRawTag(56);
                 output.WriteInt64(Timestamp);
             }
+            if (fromUserSnapshot_ != null)
+            {
+                _single_fromUserSnapshot_codec.WriteTagAndValue(ref output, FromUserSnapshot);
+            }
+            if (toUserSnapshot_ != null)
+            {
+                _single_toUserSnapshot_codec.WriteTagAndValue(ref output, ToUserSnapshot);
+            }
             if (_unknownFields != null)
             {
                 _unknownFields.WriteTo(ref output);
@@ -5387,6 +5448,14 @@ namespace IMChat
             if (Timestamp != 0L)
             {
                 size += 1 + pb::CodedOutputStream.ComputeInt64Size(Timestamp);
+            }
+            if (fromUserSnapshot_ != null)
+            {
+                size += _single_fromUserSnapshot_codec.CalculateSizeWithTag(FromUserSnapshot);
+            }
+            if (toUserSnapshot_ != null)
+            {
+                size += _single_toUserSnapshot_codec.CalculateSizeWithTag(ToUserSnapshot);
             }
             if (_unknownFields != null)
             {
@@ -5431,6 +5500,20 @@ namespace IMChat
             {
                 Timestamp = other.Timestamp;
             }
+            if (other.fromUserSnapshot_ != null)
+            {
+                if (fromUserSnapshot_ == null || other.FromUserSnapshot != "")
+                {
+                    FromUserSnapshot = other.FromUserSnapshot;
+                }
+            }
+            if (other.toUserSnapshot_ != null)
+            {
+                if (toUserSnapshot_ == null || other.ToUserSnapshot != "")
+                {
+                    ToUserSnapshot = other.ToUserSnapshot;
+                }
+            }
             _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
         }
 
@@ -5473,6 +5556,20 @@ namespace IMChat
           }
           case 56: {
             Timestamp = input.ReadInt64();
+            break;
+          }
+          case 66: {
+            string value = _single_fromUserSnapshot_codec.Read(input);
+            if (fromUserSnapshot_ == null || value != "") {
+              FromUserSnapshot = value;
+            }
+            break;
+          }
+          case 74: {
+            string value = _single_toUserSnapshot_codec.Read(input);
+            if (toUserSnapshot_ == null || value != "") {
+              ToUserSnapshot = value;
+            }
             break;
           }
         }
@@ -5526,6 +5623,24 @@ namespace IMChat
                     case 56:
                         {
                             Timestamp = input.ReadInt64();
+                            break;
+                        }
+                    case 66:
+                        {
+                            string value = _single_fromUserSnapshot_codec.Read(ref input);
+                            if (fromUserSnapshot_ == null || value != "")
+                            {
+                                FromUserSnapshot = value;
+                            }
+                            break;
+                        }
+                    case 74:
+                        {
+                            string value = _single_toUserSnapshot_codec.Read(ref input);
+                            if (toUserSnapshot_ == null || value != "")
+                            {
+                                ToUserSnapshot = value;
+                            }
                             break;
                         }
                 }

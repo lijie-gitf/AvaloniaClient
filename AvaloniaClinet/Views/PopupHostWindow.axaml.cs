@@ -49,6 +49,16 @@ public partial class PopupHostWindow: Window
         trayIcon.Clicked += TrayIcon_Clicked;
         var publisher =App.Current.Container.Resolve<IChatMessagePublisher>();
         publisher.SubscribeTrayIconMessage(ShowNewMessagesNotificationAsync);//订阅托盘事件
+        publisher.SubscribeStopIconFlicker((obj,e) => {
+            if (_blinkCts != null)
+            {
+
+                _blinkCts.Cancel();
+                _blinkCts.Dispose();
+                _isBlinking = false;
+            }
+            return Task.CompletedTask;
+        });
         this.Deactivated += (s, e) =>
         {
             this.Topmost = false;
@@ -56,7 +66,8 @@ public partial class PopupHostWindow: Window
         };
 
     }
-   
+
+
     /// <summary>
     /// 显示窗口
     /// </summary>
@@ -110,11 +121,12 @@ public partial class PopupHostWindow: Window
         // 可选：更新 Tooltip
         Dispatcher.UIThread.Invoke(() =>
         {
+      
             trayIcon.ToolTipText = $"{eventArgs.Data.Title},你有未读消息,最新消息{eventArgs.Data.Message}";
            var message = ((MessagePopupViewModel)this.DataContext).Messages;
             if (eventArgs.Data.MessageType == IMChat.MessageType.ChatMs)
             {
-                var currentMessage = message.FirstOrDefault(x => x.ConversationId == eventArgs.Data.ConversationId);
+             
                 message.Add(new MessagePopupModel
                 {
                     ConversationId = eventArgs.Data.ConversationId,
@@ -127,11 +139,13 @@ public partial class PopupHostWindow: Window
             }
             else if (eventArgs.Data.MessageType == IMChat.MessageType.Friend)
             {
-                message.Add(new MessagePopupModel
+                message.Add(new MessagePopupFriendModel
                 {
                  
                     Title = eventArgs.Data.Title,
                     Time = eventArgs.Data.Time,
+                    RequestId = eventArgs.Data.RequestId,
+                    FromUserId=eventArgs.Data.FromUserId,
                     LatestMessage = eventArgs.Data.Message,
                     MessageType = eventArgs.Data.MessageType
                 });
@@ -207,9 +221,9 @@ public partial class PopupHostWindow: Window
         }
         else {
             _isBlinking = false;
-            _blinkCts?.Cancel();
-            _blinkCts?.Dispose();
-            _blinkCts = null;
+            //_blinkCts?.Cancel();
+            //_blinkCts?.Dispose();
+            //_blinkCts = null;
             if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
             {
 

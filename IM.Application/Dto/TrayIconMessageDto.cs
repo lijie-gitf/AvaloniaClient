@@ -23,6 +23,20 @@ namespace IM.Application.Dto
         public MessageType MessageType { get; set; }
         public DateTime Time { get; set; }
 
+        /// <summary>
+        /// 唯一业务id
+        /// </summary>
+
+        public string RequestId { get; set; }
+
+
+        /// <summary>
+        /// 申请人id
+        /// </summary>
+
+        public long FromUserId { get; set; }
+
+
 
     }
 }

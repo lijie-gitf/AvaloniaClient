@@ -12,7 +12,7 @@ namespace IM.Application.MessageHandler
     public delegate Task MessageEvent<T>(IScopedProvider scopedProvider, T message);
     public abstract class MessageHandlerBase : IMessageHandler
     {
-        private readonly IContainerProvider _containerProvider;
+        protected readonly IContainerProvider _containerProvider;
         protected readonly IUserManager _userManager;
 
         protected readonly List<SubscriptionToken> _subscriptionTokens = new();

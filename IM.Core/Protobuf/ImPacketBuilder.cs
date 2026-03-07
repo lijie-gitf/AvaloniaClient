@@ -162,6 +162,7 @@ namespace IM.Core.Protobuf
 
             return BuildPacket(MessageType.MsAck, heartbeatAck, requestSequence, false);
         }
+
         /// <summary>
         /// 构建好友申请包
         /// </summary>
@@ -171,7 +172,7 @@ namespace IM.Core.Protobuf
         /// <param name="to_UserId">好友id</param>
         /// <param name="note">申请内容</param>
         /// <returns></returns>
-        public static ImPacket BuildFriendRequest(string requestId, long fromUserId, long toUserId, string note, FriendRequestSource source)
+        public static ImPacket BuildFriendRequest(string requestId, long fromUserId, long toUserId, string note, FriendRequestSource source, string fromUserSnapshot = null, string toUserSnapshot=null)
         {
             var friendRequest = new IMChat.FriendRequests
             {
@@ -181,7 +182,9 @@ namespace IM.Core.Protobuf
                 Note = note,
                 Timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
                 Status = FriendRequestStatus.Pending,
-                Source = source
+                Source = source,
+                FromUserSnapshot = fromUserSnapshot,
+                ToUserSnapshot = toUserSnapshot
             };
             return BuildPacket(MessageType.Friend, friendRequest);
         }

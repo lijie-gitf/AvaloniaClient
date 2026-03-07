@@ -42,6 +42,14 @@ namespace IM.Application.Publishers
     public delegate Task ToolTaskMessageHandler(object obj, EventArgs eventArgs);
 
     /// <summary>
+    /// 停止闪烁
+    /// </summary>
+    /// <param name="obj"></param>
+    /// <param name="eventArgs"></param>
+    /// <returns></returns>
+    public delegate Task StopIconFlickerHandler(object obj, EventArgs eventArgs);
+
+    /// <summary>
     /// 与ui相关的消息发布，这里指与聊天相关的消息
     /// </summary>
     public interface IChatMessagePublisher
@@ -77,6 +85,12 @@ namespace IM.Application.Publishers
         /// <returns></returns>
         Task PushToolTaskMessageAsync();
 
+        /// <summary>
+        /// 停止闪烁
+        /// </summary>
+        /// <returns></returns>
+        Task PushStopIconFlickerAsync();
+
 
         /// <summary>
         /// 订阅聊天处理消息
@@ -107,6 +121,11 @@ namespace IM.Application.Publishers
         /// <returns></returns>
         Task SubscribeToolTaskMessage(ToolTaskMessageHandler handler);
 
+        /// <summary>
+        /// 订阅停止闪烁
+        /// </summary>
+        /// <returns></returns>
+        Task SubscribeStopIconFlicker(StopIconFlickerHandler handler);
 
 
     }

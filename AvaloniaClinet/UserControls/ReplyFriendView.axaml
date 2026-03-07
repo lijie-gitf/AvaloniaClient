@@ -1,0 +1,37 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:asyncImageLoader="using:AsyncImageLoader"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="250" d:DesignHeight="250"
+			  Width="250"
+			 Height="250"
+             x:Class="AvaloniaClinet.ReplyFriendView">
+ <Border>
+		<StackPanel Spacing="10">
+			<Border HorizontalAlignment="Center" CornerRadius="5,5,5,5" ClipToBounds="True" Width="50" Height="50" Margin="0,20,0,0" >
+				<Image asyncImageLoader:ImageLoader.Source="{Binding AvatarUrl}"
+					   Width="50" Height="50" />
+
+			</Border>
+
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+				<TextBlock Text="昵称"></TextBlock>
+				<TextBlock Text="{Binding NickName}"></TextBlock>
+			</DockPanel>
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+				<TextBlock Text="性别"></TextBlock>
+				<TextBlock Text="{Binding GenderName}"></TextBlock>
+			</DockPanel>
+			
+			<Border Margin="20,0,20,0">
+				<TextBox Height="50" IsReadOnly="True" AcceptsReturn="True" Text="{Binding Note}"></TextBox>
+			</Border>
+			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
+			    <Button HorizontalAlignment="Left"  HorizontalContentAlignment="Center" Foreground="White" >拒绝</Button>
+				<Button HorizontalAlignment="Right" HorizontalContentAlignment="Center" Foreground="White" Background="#2975CC">同意</Button>
+			</DockPanel>
+		</StackPanel>
+
+	</Border>
+</UserControl>

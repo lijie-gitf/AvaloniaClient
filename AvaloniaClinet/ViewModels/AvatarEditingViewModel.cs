@@ -111,9 +111,9 @@ namespace AvaloniaClinet.ViewModels
 
         private readonly IUserManager _userManager;
 
-        private readonly ILocalUserService _localUserService;
+        private readonly ILocalService _localUserService;
 
-        public AvatarEditingViewModel(IUserAccountService userAccountService, IUserManager userManager, ILocalUserService localUserService)
+        public AvatarEditingViewModel(IUserAccountService userAccountService, IUserManager userManager, ILocalService localUserService)
         {
             PlusScaleFactor = ReactiveCommand.Create(() =>
             {

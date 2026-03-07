@@ -1,6 +1,7 @@
 syntax = "proto3";
 
 import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
 
 package IMChat;
 
@@ -149,6 +150,8 @@ message FriendRequests
     FriendRequestStatus Status=5;//状态
     FriendRequestSource Source=6;//来源
     int64 Timestamp=7;//申请时间
+    google.protobuf.StringValue FromUserSnapshot=8;//发送请求用户快照json字符串
+    google.protobuf.StringValue ToUserSnapshot=9;//接收用户快照json字符串
 }
 
 //回复好友请求
@@ -166,6 +169,8 @@ message FriendRequestAck
    int32  Status=3;
 
 }
+
+
 //好友请求状态
 enum FriendRequestStatus
 {

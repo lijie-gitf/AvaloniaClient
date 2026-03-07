@@ -130,8 +130,8 @@ namespace AvaloniaClinet.ViewModels
         readonly IRegionManager _regionManager;
 
          readonly IUserManager _userManager;
-
         private readonly HttpClient _httpClient;
+
         public LoginViewModel(INavigationService navigationService,  IUserAccountService userAccountService, 
             IRegionManager regionManager,IUserManager userManager, IHttpClientFactory httpClientFactory)
         {
@@ -226,6 +226,7 @@ namespace AvaloniaClinet.ViewModels
                     db.AsTenant().GetConnection("Message").DbMaintenance.CreateDatabase();//建库
                     db.AsTenant().GetConnection("Message").CodeFirst.InitTables<Messages>();//建表
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Test>();//建表
+                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<FriendRequest>();//建表
                     db.AsTenant().GetConnection("Message").CodeFirst.InitTables<MsgSyncRecord>();//
 
                     var userDb = db.AsTenant().GetConnection("Session");

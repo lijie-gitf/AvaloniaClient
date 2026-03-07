@@ -34,6 +34,11 @@ namespace IM.Application.Publishers
         /// 工具栏提醒
         /// </summary>
         protected event ToolTaskMessageHandler ToolTaskMessageEvent;
+
+        /// <summary>
+        /// 停止闪烁
+        /// </summary>
+        protected event StopIconFlickerHandler StopIconFlickerMessageEvent;
         #endregion
 
         public async Task PushChatMessageAsync(MessageBaseDto dto)
@@ -72,7 +77,19 @@ namespace IM.Application.Publishers
             }
             return Task.CompletedTask;
         }
-
+        /// <summary>
+        /// 停止闪烁
+        /// </summary>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public Task PushStopIconFlickerAsync()
+        {
+            if (StopIconFlickerMessageEvent != null)
+            {
+                StopIconFlickerMessageEvent.Invoke(this,new EventArgs());
+            }
+            return Task.CompletedTask;
+        }
 
         /// <summary>
         /// 订阅聊天处理消息
@@ -120,5 +137,17 @@ namespace IM.Application.Publishers
                  return Task.CompletedTask;
         }
 
+
+
+        /// <summary>
+        /// 订阅停止闪烁
+        /// </summary>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public Task SubscribeStopIconFlicker(StopIconFlickerHandler handler)
+        {
+            StopIconFlickerMessageEvent += handler;
+            return Task.CompletedTask;
+        }
     }
 }

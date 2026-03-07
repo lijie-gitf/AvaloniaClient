@@ -9,8 +9,11 @@ using IM.Application.Publishers;
 using IM.Core.Events;
 using IM.Core.Helper;
 using IM.Model.Entity;
+using IM.Model.Model;
+using IM.Sqlsugar.Db;
 using IMChat;
 using Newtonsoft.Json;
+using Prism.Ioc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,18 +25,20 @@ namespace IM.Application.MessageHandler
 {
     public class ChatMessageHandler : MessageHandlerBase
     {
-     
+
         private readonly IUserManager _userDtoManager;
 
         private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
         private readonly SemaphoreSlim _semaphoreSlim2 = new(1, 1);
         private readonly IChatMessagePublisher _publisher;
+
         public ChatMessageHandler(IContainerProvider containerProvider, IUserManager userDtoManager, IChatMessagePublisher publisher) :
             base(containerProvider)
         {
-           
+
             _userDtoManager = userDtoManager;
-            _publisher= publisher;
+            _publisher = publisher;
+
         }
 
         protected override void OnRegisterEvent(IEventAggregator eventAggregator)
@@ -43,7 +48,7 @@ namespace IM.Application.MessageHandler
                 .Subscribe(d => ExecuteInScope(d, TextChatMessage));
             _subscriptionTokens.Add(token1);//将订阅加入集合
 
-            var token2= eventAggregator.GetEvent<ResponseEvent<HeartbeatAck>>()
+            var token2 = eventAggregator.GetEvent<ResponseEvent<HeartbeatAck>>()
                 .Subscribe(d => ExecuteInScope(d, OnHeartbeatAck));//心跳检查
 
             //订阅好友申请事件
@@ -91,14 +96,14 @@ namespace IM.Application.MessageHandler
                     Title = "消息通知",
                     ConversationId = chatMessage.ConversationId,
                     Time = DatetimeHelper.ConvertTimestampDateTime(chatMessage.Timestamp),
-                    MessageType =MessageType.ChatMs,
+                    MessageType = MessageType.ChatMs,
                     Message = textDto.Content.ToString()
                 });//发布托盘消息
 
                 await _publisher.PushToolTaskMessageAsync();//触发工具栏消息提醒
             }
-           
-           
+
+
 
             _semaphoreSlim2.Release();
         }
@@ -109,7 +114,7 @@ namespace IM.Application.MessageHandler
         /// <param name="scopedProvider"></param>
         /// <param name="heartbeatAck"></param>
         /// <returns></returns>
-        private  Task OnHeartbeatAck(IScopedProvider scopedProvider, HeartbeatAck heartbeatAck)
+        private Task OnHeartbeatAck(IScopedProvider scopedProvider, HeartbeatAck heartbeatAck)
         {
             Console.WriteLine($"心跳检查{heartbeatAck.ServerTime}");
             return Task.CompletedTask;
@@ -117,13 +122,33 @@ namespace IM.Application.MessageHandler
 
         private async Task ApplyFriendRequests(IScopedProvider scopedProvider, FriendRequests friendRequests)
         {
+            using (var scop = _containerProvider.CreateScope())
+            {
+                var _FriendRequestRepository = scop.Resolve<Repository<FriendRequest>>();
+                await _FriendRequestRepository.InsertAsync(new FriendRequest
+                {
+                    RequestId = friendRequests.RequestId,
+                    FromUserId = friendRequests.FromUserId,
+                    ToUserId = friendRequests.ToUserId,
+                    Note = friendRequests.Note,
+                    Source = friendRequests.Source,
+                    Status = friendRequests.Status,
+                    FromUserSnapshot = friendRequests.FromUserSnapshot == null ? null : JsonConvert.DeserializeObject<UserSnapshot>(friendRequests.FromUserSnapshot),
+                    ToUserSnapshot = friendRequests.FromUserSnapshot == null ? null : JsonConvert.DeserializeObject<UserSnapshot>(friendRequests.ToUserSnapshot),
+                    RequestTime = DatetimeHelper.ConvertTimestampDateTime(friendRequests.Timestamp)
+                });
+            }
             await _publisher.PushTrayIconAsync(new TrayIconMessageDto
             {
                 Title = "好友申请",
                 Time = DatetimeHelper.ConvertTimestampDateTime(friendRequests.Timestamp),
                 MessageType = MessageType.Friend,
+                RequestId = friendRequests.RequestId,
+                FromUserId = friendRequests.FromUserId,
                 Message = friendRequests.Note
             });//发布托盘消息
+        
+
         }
 
         // 辅助方法：判断是否应该显示时间（时间间隔超过5分钟）

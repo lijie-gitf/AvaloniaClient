@@ -102,9 +102,9 @@ namespace AvaloniaClinet.ViewModels
         public List<SelectItem<Gender>> Genders => new List<SelectItem<Gender>> { new SelectItem<Gender> { Name = "男", Value = Gender.Male }, new SelectItem<Gender> { Name = "女", Value = Gender.Female } };
         public ReactiveCommand<uint, uint> UpdateUserInfo;
         private readonly IUserManager _userManager;
-        private readonly ILocalUserService _localUserService;
+        private readonly ILocalService _localUserService;
         private readonly IUserAccountService _userAccountService;
-        public AccountStorageViewModel(IUserManager userManager, ILocalUserService localUserService, IUserAccountService userAccountService) :base()
+        public AccountStorageViewModel(IUserManager userManager, ILocalService localUserService, IUserAccountService userAccountService) :base()
         {
             _userManager= userManager;
             _localUserService = localUserService;

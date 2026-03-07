@@ -10,7 +10,8 @@ using System.Threading.Tasks;
 
 namespace IM.Model.Entity
 {
-  
+
+    [Tenant("Session")]
     public class FriendRequest : Entity<long>
     {
         // ===== 与服务端同步的字段 =====
@@ -24,11 +25,16 @@ namespace IM.Model.Entity
         public long ToUserId { get; set; }
         public string? Note { get; set; }
         public IMChat.FriendRequestSource Source { get; set; }
+
+        [SugarColumn(IsNullable = true)]
         public string? SourceInfo { get; set; }
         public IMChat.FriendRequestStatus Status { get; set; }
+        [SugarColumn(IsNullable = true)]
         public string? RejectReason { get; set; }
         public DateTime RequestTime { get; set; }
+        [SugarColumn(IsNullable = true)]
         public DateTime? HandleTime { get; set; }
+        [SugarColumn(IsNullable = true)]
         public DateTime? ExpireTime { get; set; }
         public long Version { get; set; } = 1;
 
@@ -36,6 +42,7 @@ namespace IM.Model.Entity
         /// <summary>
         /// 本地同步状态
         /// </summary>
+        
         public SyncStatus SyncStatus { get; set; } = SyncStatus.Synced;
 
         /// <summary>

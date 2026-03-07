@@ -19,13 +19,36 @@
             <TextBlock Text="未读消息" FontWeight="SemiBold"/>
         </Border>
 
-        <ListBox Grid.Row="1" ItemsSource="{Binding Messages}"  ScrollViewer.VerticalScrollBarVisibility="Auto">
+        <ListBox Grid.Row="1" ItemsSource="{Binding Messages}"    ScrollViewer.VerticalScrollBarVisibility="Auto">
             <!-- ItemTemplate 同上 -->
 
             <ListBox.DataTemplates>
 				 <DataTemplate  DataType="vm:MessagePopupModel">
                     
-                    <Border Margin="0,2">
+                    <Border Margin="0,2" PointerPressed="Item_PointerPressed" Background="Transparent" >
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" 
+                                       FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <DockPanel>
+								 <TextBlock  Text="{Binding LatestMessage}" 
+                                       Foreground="#666"
+                                       TextWrapping="NoWrap"
+                                       MaxWidth="280"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Time, StringFormat='{}{0:HH:mm}'}"
+                                       Foreground="#999"
+                                       FontSize="11"
+                                       HorizontalAlignment="Right"
+                                       Margin="0,4,0,0"/>
+                            </DockPanel>
+                           
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+                <DataTemplate  DataType="vm:MessagePopupFriendModel">
+                    
+                    <Border Margin="0,2" PointerPressed="Item_PointerPressed" Background="Transparent" >
                         <StackPanel>
                             <TextBlock Text="{Binding Title}" 
                                        FontWeight="SemiBold"
