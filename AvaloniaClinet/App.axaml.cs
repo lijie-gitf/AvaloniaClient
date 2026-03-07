@@ -208,6 +208,7 @@ public partial class App : PrismApplication
         containerRegistry.Register<IUserAccountService, UserAccountService>();
         containerRegistry.Register<IChatService, ChatService>();
         containerRegistry.Register<ILocalService, LocalService>();
+        containerRegistry.Register<IFriendService, FriendService>();
         #endregion
 
         #region 当前登录用户信息注入

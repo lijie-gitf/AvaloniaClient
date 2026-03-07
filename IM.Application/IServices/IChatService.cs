@@ -16,6 +16,6 @@ namespace IM.Application.IServices
     {
         Task<MessageAckDto> SendMessageAsync(ChatMessageInput input,long receiverId, string conversationId);
 
-        Task<ApplyFriendAckDto> ApplyFriendAsync(ApplyFriendInput input);
+       
     }
 }

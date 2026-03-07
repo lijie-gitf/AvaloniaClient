@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="250" d:DesignHeight="250"
+              xmlns:imchat="using:IMChat"
 			  Width="250"
 			 Height="250"
              x:Class="AvaloniaClinet.ReplyFriendView">
@@ -28,8 +29,8 @@
 				<TextBox Height="50" IsReadOnly="True" AcceptsReturn="True" Text="{Binding Note}"></TextBox>
 			</Border>
 			<DockPanel Margin="20,0,20,0" HorizontalSpacing="10">
-			    <Button HorizontalAlignment="Left"  HorizontalContentAlignment="Center" Foreground="White" >拒绝</Button>
-				<Button HorizontalAlignment="Right" HorizontalContentAlignment="Center" Foreground="White" Background="#2975CC">同意</Button>
+			    <Button CommandParameter="{ x:Static imchat:FriendRequestStatus.Rejected}" HorizontalAlignment="Left"  Command="{Binding ReplyFriendCommand}"  HorizontalContentAlignment="Center"  Foreground="White" >拒绝</Button>
+				<Button CommandParameter="{x:Static imchat:FriendRequestStatus.Accepted}" HorizontalAlignment="Right" HorizontalContentAlignment="Center" Command="{Binding ReplyFriendCommand}" Foreground="White" Background="#2975CC">同意</Button>
 			</DockPanel>
 		</StackPanel>
 

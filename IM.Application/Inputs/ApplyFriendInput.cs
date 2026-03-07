@@ -11,9 +11,11 @@ namespace IM.Application.Inputs
     /// 好友申请参数
     /// </summary>
     public class ApplyFriendInput
-    { /// <summary>
-      /// 申请人id
-      /// </summary>
+    {
+        public string RequestId { get; set; }
+        /// <summary>
+        /// 申请人id
+        /// </summary>
         public long FromUserId { get; set; }
 
         /// <summary>

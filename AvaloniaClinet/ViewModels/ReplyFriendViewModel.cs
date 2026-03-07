@@ -5,6 +5,7 @@ using ReactiveUI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reactive;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -13,6 +14,8 @@ namespace AvaloniaClinet.ViewModels
     public class ReplyFriendViewModel: ViewModelBase, INavigationAware
     {
         public long UserId { get; set; }
+
+        public string RequestId { get; set; }
         /// <summary>
         /// 昵称 (可修改)
         /// </summary>
@@ -49,12 +52,17 @@ namespace AvaloniaClinet.ViewModels
             set => this.RaiseAndSetIfChanged(ref _genderName, value);
         }
 
+        public ReactiveCommand<IMChat.FriendRequestStatus, Unit> ReplyFriendCommand { get; }
+        readonly IFriendService _friendService;
         readonly ILocalService _localService;
-        public ReplyFriendViewModel(ILocalService localService)
+        public ReplyFriendViewModel(ILocalService localService, IFriendService friendService)
         {
             _localService=localService;
+            _friendService=friendService;
+            ReplyFriendCommand = ReactiveCommand.CreateFromTask<IMChat.FriendRequestStatus>(ReplyFriendAsync);
 
         }
+
 
         public void OnNavigatedTo(NavigationContext navigationContext)
         {
@@ -68,9 +76,18 @@ namespace AvaloniaClinet.ViewModels
                     this.AvatarUrl = dto.AvatarUrl;
                     this.UserId= dto.UserId;
                     this.GenderName = dto.GenderName;
+                    RequestId = resuestId;
                 }
             });
          
+        }
+
+        private async Task ReplyFriendAsync(IMChat.FriendRequestStatus status)
+        {
+           var dto= await _friendService.ReplyFriendAsync(new IM.Application.Inputs.ReplyFriendInput { 
+               RequestId=this.RequestId,
+               Status=status
+            });
         }
 
         public bool IsNavigationTarget(NavigationContext navigationContext)

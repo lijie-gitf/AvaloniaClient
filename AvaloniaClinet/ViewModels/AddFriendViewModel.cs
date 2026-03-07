@@ -121,11 +121,11 @@ namespace AvaloniaClinet.ViewModels
 
         private IUserManager _userManager;
 
-        readonly IChatService _chatService;
-        public AddFriendViewModel(IChatService chatService, IUserManager userManager)
+        readonly IFriendService  _friendService;
+        public AddFriendViewModel(IFriendService friendService, IUserManager userManager)
         {
             this.WhenAnyValue(x => x.Gender).Select(gen =>gen==Gender.Male?"男":"女").ToProperty(this, x =>x.GenderName, out _genderName);
-            _chatService=chatService;
+            _friendService = friendService;
             _userManager=userManager;
             GoBackCommand = ReactiveCommand.Create(GoBack);
             ApplyFriendCommand = ReactiveCommand.CreateFromTask(ApplyFriendAsync);
@@ -146,7 +146,7 @@ namespace AvaloniaClinet.ViewModels
 
         private async Task ApplyFriendAsync()
         {
-           var ack= await _chatService.ApplyFriendAsync(new IM.Application.Inputs.ApplyFriendInput {
+           var ack= await _friendService.ApplyFriendAsync(new IM.Application.Inputs.ApplyFriendInput {
             FromUserId= _userManager.UserInfo.UserId,
             ToUserId=this.UserId,
             Note=this.Note,
@@ -154,7 +154,7 @@ namespace AvaloniaClinet.ViewModels
             Source=IMChat.FriendRequestSource.Search
 
            });
-            GoBack();
+           GoBack();
         }
 
         public void OnNavigatedTo(NavigationContext navigationContext)

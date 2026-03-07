@@ -51,17 +51,5 @@ namespace IM.Application.Services
             return messageAckDto;
         }
 
-        public async Task<ApplyFriendAckDto> ApplyFriendAsync(ApplyFriendInput input)
-        {
-            ApplyFriendAckDto dto= new ApplyFriendAckDto();
-            var requestId = Guid.NewGuid().ToString();
-            var packet = ImPacketBuilder.BuildFriendRequest(requestId.ToString(),input.FromUserId,input.ToUserId,input.Note,input.Source);
-            var msgAck = await _messageHelper.SendMessageWithResponse<FriendRequestAck>(packet);
-            dto.RequestId = msgAck.RequestId;
-            dto.ServerTime= msgAck.ServerTime;
-            dto.Status = msgAck.Status;
-            return dto;
-
-        }
     }
 }
