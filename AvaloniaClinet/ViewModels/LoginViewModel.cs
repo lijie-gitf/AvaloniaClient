@@ -219,8 +219,8 @@ namespace AvaloniaClinet.ViewModels
                 {
                     var db = scop.Resolve<ISqlSugarClient>();
                     db.AsTenant().GetConnection("Session").DbMaintenance.CreateDatabase();//建库
-                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Conversations>();//建表
-                    db.AsTenant().GetConnection("Session").CodeFirst.InitTables<ConversationMembers>();//建表
+                    db.AsTenant().GetConnection("Message").CodeFirst.InitTables<Conversations>();//建表
+                    db.AsTenant().GetConnection("Message").CodeFirst.InitTables<ConversationMembers>();//建表
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<UserSyncRecord>();//建表
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Users>();//建表
                     db.AsTenant().GetConnection("Message").DbMaintenance.CreateDatabase();//建库

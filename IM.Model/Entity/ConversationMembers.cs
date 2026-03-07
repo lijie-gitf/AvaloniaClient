@@ -12,7 +12,7 @@ namespace IM.Model.Entity
     /// <summary>
     /// 会话成员表
     /// </summary>
-    [Tenant("Session")]
+    [Tenant("Message")]
     public class ConversationMembers:Entity<long>
     {
         /// <summary>

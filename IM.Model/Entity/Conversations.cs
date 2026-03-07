@@ -16,7 +16,7 @@ namespace IM.Model.Entity
     /// <summary>
     /// 会话表
     /// </summary>
-    [Tenant("Session")]
+    [Tenant("Message")]
     public class Conversations : Entity<long>
     {
         /// <summary>
