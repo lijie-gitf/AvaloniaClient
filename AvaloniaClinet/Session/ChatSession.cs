@@ -15,6 +15,7 @@ namespace AvaloniaClinet
         /// </summary>
         public string ConversationId { get; set; }
 
+
         public long ReceiverId { get; set; }
 
         public int FocusedIndex { get; set; }     // 用户正在看的那条消息索引（如最近可见的消息）

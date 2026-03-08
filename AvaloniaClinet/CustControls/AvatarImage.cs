@@ -20,6 +20,7 @@ namespace AvaloniaClinet.CustControls
 {
     public class AvatarImage : Image
     {
+        private bool _isInitialized = false;
         // 依赖属性：图片URL
 
         public static readonly StyledProperty<string> ImageUrlProperty =
@@ -66,13 +67,12 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
 
 
             _cacheFolder = Path.Combine(StorageManagement.StoragePathBase,"Avatar");
-    
-            // 点击选
-            // 监听ImageUrl变化
-            this.GetObservable(ImageUrlProperty).Subscribe(async url =>
+            if (!Directory.Exists(_cacheFolder))
             {
-                await LoadImageAsync(url);
-            });
+                Directory.CreateDirectory(_cacheFolder);
+            }
+    
+           
         }
 
         public string ImageUrl
@@ -118,15 +118,41 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
             get => GetValue(CommandParameterProperty);
             set => SetValue(CommandParameterProperty, value);
         }
+        protected override void OnInitialized()
+        {
+            base.OnInitialized();
+          
+            // 🔥 关键：控件完全初始化后才处理待处理的URL
+            _isInitialized = true;
+             // 监听Source变化，释放旧资源
+        SourceProperty.Changed.AddClassHandler<AvatarImage>((image, e) =>
+        {
+            if (e.OldValue is Bitmap oldBitmap && oldBitmap is IDisposable disposable)
+            {
+                disposable.Dispose();
+                Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] 释放旧Bitmap");
+            }
+        });
 
+            // 监听ImageUrl变化
+            this.GetObservable(ImageUrlProperty).Subscribe(async url =>
+            {
+                await LoadImageAsync(url);
+            });
+        }
         private async Task LoadImageAsync(string url)
         {
             try
             {
+
+                if (!_isInitialized)
+                {
+                    return;
+                }
                 LoadStatus = ImageLoadStatus.Loading;
 
-                // 1. 如果URL为空，显示默认头像
-                if (string.IsNullOrEmpty(url))
+                // 1. 如果URL和服务器地址都为空，显示默认头像
+                if (string.IsNullOrEmpty(url) && string.IsNullOrEmpty(DowloadUrl))
                 {
                     if (!string.IsNullOrEmpty(DefaultAvatar))
                     {
@@ -135,24 +161,41 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
                        
                     LoadStatus = ImageLoadStatus.CompletedWithDefault;
 
-                    // 🔥 执行加载完成命令
-                    ExecuteLoadedCommand(false, "使用默认头像", null);
                     return;
                 }
 
-                // 2. 检查缓存
-                var cachePath = GetCachePath(url);
-                if (File.Exists(cachePath))
+                if (string.IsNullOrEmpty(url))//图片本地没有，但是有下载地址
                 {
-                    await LoadFromCacheAsync(cachePath, url);
+                    if (!string.IsNullOrEmpty(DefaultAvatar))
+                    {
+                        Source = new Bitmap(AssetLoader.Open(new Uri(DefaultAvatar)));
+                    }
 
-                    // 🔥 执行加载完成命令
-                    //ExecuteLoadedCommand(true, cachePath, null);
-                    return;
+                    LoadStatus = ImageLoadStatus.CompletedWithDefault;
+                    var cachePath = GetCachePath();//设置一个临时地址
+                    // 下载图片
+                    await DownloadImageAsync(DowloadUrl, cachePath);
                 }
+                else {
+                    if (File.Exists(url))//如果本地有缓存
+                    {
+                        Source = new Bitmap(url);//直接使用本地图片
+                    }
+                    else {
+                        //如果没有暂时使用默认图片，接着下载图片
+                        if (!string.IsNullOrEmpty(DefaultAvatar))
+                        {
+                            Source = new Bitmap(AssetLoader.Open(new Uri(DefaultAvatar)));
+                        }
 
-                // 3. 下载图片
-                await DownloadImageAsync(DowloadUrl, cachePath);
+                        LoadStatus = ImageLoadStatus.CompletedWithDefault;
+
+                        var cachePath = GetCachePath();//设置一个临时地址
+                        await DownloadImageAsync(DowloadUrl, cachePath);
+
+                    }
+                }
+                  
             }
             catch (Exception ex)
             {
@@ -188,20 +231,24 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
             });
         }
 
-        private async Task DownloadImageAsync(string url, string cachePath)
+        private async Task DownloadImageAsync(string dowloadUrl, string cachePath)
         {
-            var bl = await DowloadImageHelper.DowloadImageAsync(cachePath,url);
-           
+            var bl = await DowloadImageHelper.DowloadImageAsync(cachePath, dowloadUrl);
 
-            await LoadFromCacheAsync(cachePath, url);
+            if (bl)
+            {
+              
+                await LoadFromCacheAsync(cachePath, dowloadUrl);
+            }
+   
         }
 
-        private string GetCachePath(string url)
+        private string GetCachePath()
         {
 
             //var hash = url.GetHashCode().ToString("X8");
-            //return Path.Combine(_cacheFolder, $"{hash}.png");
-            return url;
+            return Path.Combine(_cacheFolder, $"{Guid.NewGuid().ToString()}.png");
+            //return url;
         }
 
         // 🔥 新增：执行加载完成命令
@@ -239,6 +286,7 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
                 FailedCommand.Execute(parameter);
             }
         }
+       
     }
 }
 public class ImageLoadedCommandParameter

@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:converters="using:AvaloniaClinet.Converters"
+             xmlns:custcontrols="using:AvaloniaClinet.CustControls"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -22,7 +23,14 @@
 					Width="40" Height="40"
 					CornerRadius="4"
 					Margin="0,0,12,0">
-				<Image  Source="{Binding AvatarLocalPath,Converter={StaticResource StringToImageSourceConverter}}" Width="40" Height="40"/>
+							<custcontrols:AvatarImage
+							DowloadUrl="{Binding AvatarUrl}"
+							Width="40" Height="40"
+							DefaultAvatar="avares://AvaloniaClinet/Assets/images/defatAvatar.png"
+							LoadedCommand="{Binding AvatarLoadedCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+							CommandParameter="{Binding UserId}"
+							ImageUrl="{Binding AvatarLocalPath}"/>
+				
 			
 			</Border>
 

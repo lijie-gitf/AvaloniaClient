@@ -3,6 +3,7 @@ using ReactiveUI;
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Reactive;
 using System.Reactive.Linq;
 using System.Threading.Tasks;
 
@@ -125,8 +126,6 @@ namespace AvaloniaClinet.ViewModels
    
 
         }
-
-       
 
     }
 }

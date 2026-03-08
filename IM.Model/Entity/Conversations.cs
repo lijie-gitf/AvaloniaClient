@@ -32,11 +32,13 @@ namespace IM.Model.Entity
         /// <summary>
         /// 会话名称
         /// </summary>
+        [SugarColumn(IsNullable = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// 会话头像
         /// </summary>
+        [SugarColumn(IsNullable = true)]
         public string AvatarUrl { get; set; }
 
         /// <summary>
@@ -47,18 +49,20 @@ namespace IM.Model.Entity
         /// <summary>
         /// 最大成员数
         /// </summary>
+        [SugarColumn(IsNullable = true)]
         public int MaxMembers { get; set; }
 
 
         /// <summary>
         /// 是否全员禁言
         /// </summary>
-        public bool IsMuted { get; set; }
+
+        public bool IsMuted { get; set; } = false;
 
         /// <summary>
         /// 是否删除
         /// </summary>
-        public bool IsDeleted { get; set; }
+        public bool IsDeleted { get; set; } = false;
 
         /// <summary>
         /// 最后一条消息id
@@ -82,6 +86,7 @@ namespace IM.Model.Entity
         /// <summary>
         /// 更新时间
         /// </summary>
+        [SugarColumn(IsNullable = true)]
         public DateTime? UpdatedAt { get; set; }
 
         /// <summary>

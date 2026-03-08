@@ -10,7 +10,7 @@ namespace IM.Core.Helper
     public static class DowloadImageHelper
     {
         private static readonly SemaphoreSlim _semaphore = new SemaphoreSlim(5); // 允许5个并发
-        private static object lockObj;
+        private static object lockObj=new object();
         private static HttpClient _httpClient;
          static DowloadImageHelper() {
             lock (lockObj)
@@ -24,8 +24,9 @@ namespace IM.Core.Helper
         {
             try
             {
+              
                 await _semaphore.WaitAsync(); // 等待信号量
-                var response = await _httpClient.GetAsync($"api/Query/{serverPath}");
+                var response = await _httpClient.GetAsync($"Files/Query/{serverPath}");
                 response.EnsureSuccessStatusCode();
                 var imageBytes = await response.Content.ReadAsByteArrayAsync();
                 // 4. 保存到文件系统

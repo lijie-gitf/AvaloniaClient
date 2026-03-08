@@ -7,12 +7,14 @@ using IM.Application.Events;
 using IM.Application.IManager;
 using IM.Application.Publishers;
 using IM.Model.Entity;
+using IM.Shared.Enums;
 using Oracle.ManagedDataAccess.Types;
 using Prism.Ioc;
 using ReactiveUI;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Reactive;
 using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
@@ -59,6 +61,13 @@ namespace AvaloniaClinet.ViewModels
 
         private readonly IUserManager _userManager;
 
+
+
+        // 加载成功命令
+        public ReactiveCommand<ImageLoadedCommandParameter, Unit> AvatarLoadedCommand { get; }
+
+        public ReactiveCommand<ImageLoadedCommandParameter, Unit> AvatarFailedCommand { get; }
+
         public UserChatControlViewModel(INavigationService navigationService, ChatViewModel chatViewModel, IUserManager userManager, IChatMessagePublisher publisher)
         {
             _navigationService = navigationService;
@@ -68,23 +77,24 @@ namespace AvaloniaClinet.ViewModels
             _userManager= userManager;
             _publisher.SubscribeConversation(AddConversationAsync);
             _publisher.SubscribeChatMessage(AddChatMessageAsync);
-            //ConversationsMessages.Add(new ConversationListViewModel { UserId = 0, UnreadCount=0, Name = "李四",AvatarText = "头像", LastTime = DateTime.Now, LastMessage = "消息1",ChatSession=new ChatSession {ReceiveUserId="1",SendUserId="0" } });
-            //if (_userManager.UserInfo.UserId == 0)
-            //{
+            AvatarLoadedCommand = ReactiveCommand.CreateFromTask<ImageLoadedCommandParameter>(async (p) =>
+            {
+                if (p.Success)
+                {
+                    if (p.LoadStatus == ImageLoadStatus.Loaded)
+                    {
+                        var userId = (long)p.CommandParameter;
+                        
+                    }
+                }
+                Console.WriteLine(p);
 
-            //}
-            //else if (_userManager.UserInfo.UserId == 1)
-            //{
-            //    ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 10, Name ="张三", AvatarText = "avares://AvaloniaClinet/Assets/images/tx1.png", LastTime = DateTime.Now, LastMessage = "消息1", ConversationId = "sing_0_1", ChatSession = new ChatSession { ConversationId = "sing_0_1",ReceiverId=0 } });
-            //    ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 0, Name = "王五", AvatarText = "avares://AvaloniaClinet/Assets/images/tx3.png", LastTime = DateTime.Now, LastMessage = "消息1" , ConversationId = "sing_1_2", ChatSession = new ChatSession { ConversationId = "sing_1_2",ReceiverId=2 } });
-            //}
-            //else if (_userManager.UserInfo.UserId == 2)
-            //{
-            //    ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 10, Name = "张三", AvatarText = "avares://AvaloniaClinet/Assets/images/tx1.png", LastTime = DateTime.Now, LastMessage = "消息1", ConversationId = "sing_0_2", ChatSession = new ChatSession { ConversationId = "sing_0_2",ReceiverId=0 } });
-            //    ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 0, Name = "李四", AvatarText = "avares://AvaloniaClinet/Assets/images/tx2.png", LastTime = DateTime.Now, LastMessage = "消息1", ConversationId = "sing_1_2", ChatSession = new ChatSession { ConversationId = "sing_1_2",ReceiverId=1 } });
-            //}
-           // ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 5, Name = "李四", AvatarText = "avares://AvaloniaClinet/Assets/images/tx2.png", LastTime = DateTime.Now, LastMessage = "消息1", ConversationId = "sing_0_1", ChatSession = new ChatSession { ConversationId = "sing_0_1", ReceiverId = 1 } });
-            //ConversationsMessages.Add(new ConversationListViewModel { UserId = _userManager.UserInfo.UserId, UnreadCount = 0, Name = "王五", AvatarText = "avares://AvaloniaClinet/Assets/images/tx3.png", LastTime = DateTime.Now, LastMessage = "消息1", ConversationId = "sing_0_2", ChatSession = new ChatSession { ConversationId = "sing_0_2", ReceiverId = 2 } });
+            });
+            AvatarFailedCommand = ReactiveCommand.CreateFromTask<ImageLoadedCommandParameter>((p) =>
+            {
+                Console.WriteLine(p);
+                return Task.CompletedTask;
+            });
         }
 
         public void NavigateTo<T>() where T : ViewModelBase

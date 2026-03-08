@@ -16,7 +16,12 @@ namespace IM.Application.Dto
         /// <summary>
         /// 用户id
         /// </summary>
-        public long UserId { get; set; }
+        private long _userId;
+        public long UserId
+        {
+            get => _userId;
+            set => SetProperty(ref _userId, value);
+        }
 
 
         /// <summary>

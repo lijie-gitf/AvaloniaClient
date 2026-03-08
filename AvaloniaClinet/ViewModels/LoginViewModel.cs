@@ -237,7 +237,6 @@ namespace AvaloniaClinet.ViewModels
                     userInfo.NickName = user.Nickname;
                     user.RealName = user.RealName;
                     userInfo.Email = user.Email;
-                    user.AvatarUrl= user.AvatarLocalPath;
                     user.Gender= user.Gender;
                     user.PhoneNumber=user.PhoneNumber;
                     UserInfo.SetUserInfo(userInfo);
@@ -245,7 +244,7 @@ namespace AvaloniaClinet.ViewModels
                     userInfoDto.RealName = user.RealName;
                     userInfoDto.AvatarLocalPath = user.AvatarLocalPath;
                     userInfoDto.Email = user.Email;
-                    userInfoDto.AvatarUrl = "Avatar\\ce1661c7-586e-4be5-905d-7ed01802d571.png";
+                    userInfoDto.AvatarUrl = user.AvatarUrl ;
 
 
                 }

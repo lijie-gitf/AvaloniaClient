@@ -75,7 +75,7 @@
 							</Grid>
 						</Border>
 						<Border Classes="setCls"   CornerRadius="3,3,3,3" >
-								<Button Content="退出登录" Click="Exit_Click" Background="#2975CC" HorizontalContentAlignment="Center" Width="240" HorizontalAlignment="Center"></Button>
+							<Button Content="退出登录" Click="Exit_Click" Background="#2975CC" HorizontalContentAlignment="Center" Width="240" HorizontalAlignment="Center"></Button>
 						</Border>
 					</StackPanel>
 				</Border>
@@ -84,14 +84,14 @@
 				<Grid RowDefinitions="65,* Auto">
 					<StackPanel Grid.Row="0" Orientation="Vertical" Spacing="20">
 						<Border CornerRadius="5,5,5,5" ClipToBounds="True" Width="40" Height="40" Margin="0,20,0,0" >
-						 <custcontrols:AvatarImage
-						   DowloadUrl="{Binding UserManager.UserInfo.AvatarUrl}"
-						 ImageUrl="{Binding UserManager.UserInfo.AvatarLocalPath}"
-                          Width="50" Height="50"
-						  Tapped="Image_Tapped"
-						  DefaultAvatar="avares://AvaloniaClinet/Assets/images/defatAvatar.png"
-						  LoadedCommand="{Binding AvatarLoadedCommand}"
-                          CommandParameter="{Binding UserId}"/>
+							<custcontrols:AvatarImage
+							DowloadUrl="{Binding UserManager.UserInfo.AvatarUrl}"
+							Width="50" Height="50"
+							Tapped="Image_Tapped"
+							DefaultAvatar="avares://AvaloniaClinet/Assets/images/defatAvatar.png"
+							LoadedCommand="{Binding AvatarLoadedCommand}"
+							CommandParameter="{Binding UserManager.UserInfo.UserId}"
+							ImageUrl="{Binding UserManager.UserInfo.AvatarLocalPath}"/>
 
 						</Border>
 
