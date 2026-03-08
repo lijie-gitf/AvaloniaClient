@@ -176,8 +176,9 @@ public class MainViewModel : ViewModelBase
             {
                 if (p.LoadStatus == ImageLoadStatus.Loaded)
                 {
+                    var rr = this.UserManager.UserInfo.AvatarLocalPath;
                     var userId = (long)p.CommandParameter;
-                    this.UserManager.UserInfo.AvatarLocalPath = p.LocalPath;
+                    //this.UserManager.UserInfo.AvatarLocalPath = p.LocalPath;
 
                     await _localServicel.UpdateAvatarAsync(userId,p.LocalPath,p.ImageUrl);
                 }

@@ -1,5 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using AvaloniaClinet.Common;
@@ -26,7 +27,7 @@ namespace AvaloniaClinet.CustControls
         // 依赖属性：图片URL
 
         public static readonly StyledProperty<string> ImageUrlProperty =
-   AvaloniaProperty.Register<AvatarImage, string>(nameof(ImageUrl), "");
+   AvaloniaProperty.Register<AvatarImage, string>(nameof(ImageUrl), "",defaultBindingMode: BindingMode.TwoWay);
 
         // 依赖属性：服务器图片URL
  
@@ -220,6 +221,7 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
         {
             await Task.Run(() =>
             {
+               
                 var bitmap = new Bitmap(cachePath);
                 Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                 {
@@ -238,7 +240,7 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
             tokenSource.Cancel();
             if (bl)
             {
-              
+                ImageUrl = cachePath;
                 await LoadFromCacheAsync(cachePath, dowloadUrl);
             }
    
