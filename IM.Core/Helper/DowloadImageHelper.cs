@@ -20,7 +20,7 @@ namespace IM.Core.Helper
             }
            
         }
-        public static async Task<bool> DowloadImageAsync(string localPath,string serverPath)
+        public static async Task<bool> DowloadImageAsync(string localPath,string serverPath, CancellationToken cancellationToken=default(CancellationToken))
         {
             try
             {
@@ -30,7 +30,7 @@ namespace IM.Core.Helper
                 response.EnsureSuccessStatusCode();
                 var imageBytes = await response.Content.ReadAsByteArrayAsync();
                 // 4. 保存到文件系统
-                await File.WriteAllBytesAsync(localPath, imageBytes);
+                await File.WriteAllBytesAsync(localPath, imageBytes, cancellationToken);
                 return true;
             }
             catch (Exception ex) {

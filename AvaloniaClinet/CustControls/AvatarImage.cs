@@ -13,6 +13,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -20,7 +21,8 @@ namespace AvaloniaClinet.CustControls
 {
     public class AvatarImage : Image
     {
-        private bool _isInitialized = false;
+
+        private CancellationTokenSource _cts;
         // 依赖属性：图片URL
 
         public static readonly StyledProperty<string> ImageUrlProperty =
@@ -71,8 +73,9 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
             {
                 Directory.CreateDirectory(_cacheFolder);
             }
-    
-           
+
+            this.DetachedFromVisualTree += OnDetachedFromVisualTree;
+            this.AttachedToVisualTree += OnAttachedToVisualTree;
         }
 
         public string ImageUrl
@@ -121,11 +124,10 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
         protected override void OnInitialized()
         {
             base.OnInitialized();
-          
+
             // 🔥 关键：控件完全初始化后才处理待处理的URL
-            _isInitialized = true;
-             // 监听Source变化，释放旧资源
-        SourceProperty.Changed.AddClassHandler<AvatarImage>((image, e) =>
+            // 监听Source变化，释放旧资源
+            SourceProperty.Changed.AddClassHandler<AvatarImage>((image, e) =>
         {
             if (e.OldValue is Bitmap oldBitmap && oldBitmap is IDisposable disposable)
             {
@@ -144,11 +146,10 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
         {
             try
             {
+   
 
-                if (!_isInitialized)
-                {
-                    return;
-                }
+                _cts?.Cancel();
+                _cts = new CancellationTokenSource();
                 LoadStatus = ImageLoadStatus.Loading;
 
                 // 1. 如果URL和服务器地址都为空，显示默认头像
@@ -174,7 +175,7 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
                     LoadStatus = ImageLoadStatus.CompletedWithDefault;
                     var cachePath = GetCachePath();//设置一个临时地址
                     // 下载图片
-                    await DownloadImageAsync(DowloadUrl, cachePath);
+                    await DownloadImageAsync(DowloadUrl, cachePath,_cts);
                 }
                 else {
                     if (File.Exists(url))//如果本地有缓存
@@ -191,7 +192,7 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
                         LoadStatus = ImageLoadStatus.CompletedWithDefault;
 
                         var cachePath = GetCachePath();//设置一个临时地址
-                        await DownloadImageAsync(DowloadUrl, cachePath);
+                        await DownloadImageAsync(DowloadUrl, cachePath, _cts);
 
                     }
                 }
@@ -231,10 +232,10 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
             });
         }
 
-        private async Task DownloadImageAsync(string dowloadUrl, string cachePath)
+        private async Task DownloadImageAsync(string dowloadUrl, string cachePath, CancellationTokenSource tokenSource)
         {
-            var bl = await DowloadImageHelper.DowloadImageAsync(cachePath, dowloadUrl);
-
+            var bl = await DowloadImageHelper.DowloadImageAsync(cachePath, dowloadUrl,tokenSource.Token);
+            tokenSource.Cancel();
             if (bl)
             {
               
@@ -286,8 +287,41 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
                 FailedCommand.Execute(parameter);
             }
         }
-       
+        private void OnDetachedFromVisualTree(object sender, VisualTreeAttachmentEventArgs e)
+        {
+            Console.WriteLine("控件移出可视区域");
+          
+
+            // 🔥 关键：移出可视区域时立即释放Source
+            ReleaseSource();
+            
+        }
+        private void ReleaseSource()
+        {
+            if (Source is IDisposable disposable)
+            {
+                disposable.Dispose();
+                Source = null;
+                Console.WriteLine("控件移出可视区域，释放Source");
+            }
+            this.DetachedFromVisualTree -= OnDetachedFromVisualTree;
+            this.AttachedToVisualTree -= OnAttachedToVisualTree;
+        }
+
+        private void OnAttachedToVisualTree(object sender, VisualTreeAttachmentEventArgs e)
+        {
+            Console.WriteLine("控件进入可视区域");
+
+
+            // 重新加载图片（如果有URL且没有Source）
+            if (!string.IsNullOrEmpty(ImageUrl) && Source == null)
+            {
+                _ = LoadImageAsync(ImageUrl);
+            }
+        }
     }
+
+
 }
 public class ImageLoadedCommandParameter
 {
