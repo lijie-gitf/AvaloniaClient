@@ -50,6 +50,14 @@ namespace IM.Application.Publishers
     public delegate Task StopIconFlickerHandler(object obj, EventArgs eventArgs);
 
     /// <summary>
+    /// 好友申请回复
+    /// </summary>
+    /// <param name="obj"></param>
+    /// <param name="eventArgs"></param>
+    /// <returns></returns>
+    public delegate Task ReplyFriendEventHandler(object obj, ReplyFriendEventArgs eventArgs);
+
+    /// <summary>
     /// 与ui相关的消息发布，这里指与聊天相关的消息
     /// </summary>
     public interface IChatMessagePublisher
@@ -93,6 +101,13 @@ namespace IM.Application.Publishers
 
 
         /// <summary>
+        /// 发布好友申请回复
+        /// </summary>
+        /// <returns></returns>
+        Task PushReplyFriendAsync(ReplyFriendDto dto);
+
+
+        /// <summary>
         /// 订阅聊天处理消息
         /// </summary>
         /// <param name="handler"></param>
@@ -128,5 +143,11 @@ namespace IM.Application.Publishers
         Task SubscribeStopIconFlicker(StopIconFlickerHandler handler);
 
 
+        /// <summary>
+        /// 订阅好友申请回复
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        Task SubscribeReplyFriend(ReplyFriendEventHandler  handler);
     }
 }

@@ -121,6 +121,14 @@ namespace IM.Core.MessageOperate
                     var friendAckMessage = obj.GetBody<FriendRequestAck>();
                     eventAggregator.GetEvent<ResponseEvent<FriendRequestAck>>().Publish(friendAckMessage);
                     break;
+                case MessageType.FriendRead:
+                    var friendReadMessage = obj.GetBody<FriendRequestRead>();
+                    eventAggregator.GetEvent<ResponseEvent<FriendRequestRead>>().Publish(friendReadMessage);
+                    break;
+                case MessageType.ReplyFriend:
+                    var replyFriendMessage = obj.GetBody<ReplyFriendRequests>();
+                    eventAggregator.GetEvent<ResponseEvent<ReplyFriendRequests>>().Publish(replyFriendMessage);
+                    break;
             }
              await Task.CompletedTask;
             //// 获取消息处理器，根据IMessage类型获取对应的处理器

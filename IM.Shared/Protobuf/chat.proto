@@ -26,6 +26,8 @@ enum MessageType {
   Friend=7;//好友申请
   FriendAck=8;//好友申请回执
   ReplyFriend=9;//好友申请回复
+  FriendRead=10;//好友已读 
+
 }
 //聊天消息类型枚举
 enum ChatMessageType{
@@ -160,6 +162,15 @@ message ReplyFriendRequests
      string RequestId=1;//唯一业务id
      FriendRequestSource Source=2;
      FriendRequestStatus Status=3;
+     google.protobuf.StringValue Notice=4;
+     google.protobuf.StringValue ReplyMessage=5;
+     int64 Server_time =6;
+}
+//好友已读
+message FriendRequestRead 
+{
+      string RequestId=1;//唯一业务id
+      int64 Timestamp=7;//已读时间
 }
 //好友相关返回
 message FriendRequestAck

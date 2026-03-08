@@ -1,4 +1,5 @@
 using IM.Sqlsugar.Abstract;
+using IMChat;
 using SqlSugar;
 using System;
 using System.Collections.Generic;
@@ -27,7 +28,7 @@ namespace IM.Model.Entity
         /// <summary>
         /// '会话类型：1-单聊，2-群聊
         /// </summary>
-        public int Type { get; set; }
+        public ConversationType Type { get; set; }
         /// <summary>
         /// 会话名称
         /// </summary>
@@ -86,8 +87,8 @@ namespace IM.Model.Entity
         /// <summary>
         /// 导航属性，对应的成员
         /// </summary>
-        [Navigate(NavigateType.OneToMany, nameof(IM.Model.Entity.ConversationMembers.ConversationId))]
-        public List<ConversationMembers> ConversationMembers { get; set; }
+        [Navigate(NavigateType.OneToMany, nameof(IM.Model.Entity.ConversationMember.ConversationId))]
+        public List<ConversationMember> ConversationMembers { get; set; }
 
         /// <summary>
         /// 导航属性，对应的消息

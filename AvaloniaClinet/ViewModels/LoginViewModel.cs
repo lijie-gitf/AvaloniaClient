@@ -12,6 +12,7 @@ using IM.Application.Result;
 using IM.Application.Services;
 using IM.Core.Client;
 using IM.Model.Entity;
+using IM.Shared.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using NetTaste;
 using Prism.Ioc;
@@ -20,11 +21,12 @@ using ReactiveUI;
 using SqlSugar;
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Reactive;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
@@ -220,7 +222,7 @@ namespace AvaloniaClinet.ViewModels
                     var db = scop.Resolve<ISqlSugarClient>();
                     db.AsTenant().GetConnection("Session").DbMaintenance.CreateDatabase();//建库
                     db.AsTenant().GetConnection("Message").CodeFirst.InitTables<Conversations>();//建表
-                    db.AsTenant().GetConnection("Message").CodeFirst.InitTables<ConversationMembers>();//建表
+                    db.AsTenant().GetConnection("Message").CodeFirst.InitTables<ConversationMember>();//建表
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<UserSyncRecord>();//建表
                     db.AsTenant().GetConnection("Session").CodeFirst.InitTables<Users>();//建表
                     db.AsTenant().GetConnection("Message").DbMaintenance.CreateDatabase();//建库
@@ -243,7 +245,9 @@ namespace AvaloniaClinet.ViewModels
                     userInfoDto.RealName = user.RealName;
                     userInfoDto.AvatarLocalPath = user.AvatarLocalPath;
                     userInfoDto.Email = user.Email;
-                  
+                    userInfoDto.AvatarUrl = "Avatar\\ce1661c7-586e-4be5-905d-7ed01802d571.png";
+
+
                 }
                 _userManager.UserInfo=userInfoDto;
                 TranslateWindowHelper.TranslateToMainWindow();
@@ -290,6 +294,7 @@ namespace AvaloniaClinet.ViewModels
                         Nickname = x.NickName,
                         RealName = x.RealName,
                         AvatarUrl = x.AvatarUrl??"",
+                        //AvatarLocalPath = Path.Combine(StorageManagement.StoragePathBase, "Avatar", $"{Guid.NewGuid().ToString()}.png"),
                         Gender = x.Gender,
                         PhoneNumber = x.PhoneNumber,
                         Email = x.Email,
@@ -300,7 +305,7 @@ namespace AvaloniaClinet.ViewModels
                 var ids = addUsers.Select(x => x.UserId).ToList();
                 var updateUsers = result.Data.Where(x => !ids.Contains(x.UserId)).ToList();
                 List<Users> updataUsers = new List<Users>();
-
+              
                 foreach (var user in updateUsers)
                 {
                     var updateUser = oldUsers.FirstOrDefault(x => x.UserId == user.UserId);
@@ -309,6 +314,10 @@ namespace AvaloniaClinet.ViewModels
                         updateUser.UserAccount = user.UserAccount;
                         updateUser.Nickname = user.NickName;
                         updateUser.RealName = user.RealName;
+                        if (updateUser.AvatarUrl != user.AvatarUrl)
+                        {
+                            updateUser.AvatarLocalPath = string.Empty;
+                        }
                         updateUser.AvatarUrl = user.AvatarUrl??"";
                         updateUser.Gender = user.Gender;
                         updateUser.PhoneNumber = user.PhoneNumber;

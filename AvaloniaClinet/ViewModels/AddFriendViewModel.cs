@@ -122,11 +122,13 @@ namespace AvaloniaClinet.ViewModels
         private IUserManager _userManager;
 
         readonly IFriendService  _friendService;
-        public AddFriendViewModel(IFriendService friendService, IUserManager userManager)
+        readonly ILocalService _localService;
+        public AddFriendViewModel(IFriendService friendService, IUserManager userManager, ILocalService localService)
         {
             this.WhenAnyValue(x => x.Gender).Select(gen =>gen==Gender.Male?"男":"女").ToProperty(this, x =>x.GenderName, out _genderName);
             _friendService = friendService;
             _userManager=userManager;
+            _localService= localService;
             GoBackCommand = ReactiveCommand.Create(GoBack);
             ApplyFriendCommand = ReactiveCommand.CreateFromTask(ApplyFriendAsync);
         }
@@ -154,6 +156,10 @@ namespace AvaloniaClinet.ViewModels
             Source=IMChat.FriendRequestSource.Search
 
            });
+            if (ack.Status == 1)
+            { 
+              
+            }
            GoBack();
         }
 

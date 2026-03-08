@@ -53,7 +53,13 @@ namespace IM.Application.Dto
         /// </summary>
         public string PhoneNumber { get; set; }
 
-        public string? AvatarUrl { get; set; }
+        private string? _avatarUrl;
+        public string? AvatarUrl
+        {
+                get => _avatarUrl;
+                set => SetProperty(ref _avatarUrl, value);
+            
+        }
 
         public string UserAccount { get; set; }
 

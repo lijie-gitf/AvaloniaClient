@@ -1,4 +1,5 @@
 using Avalonia.Threading;
+using Dm.util;
 using DotNetty.Common.Utilities;
 using DryIoc.ImTools;
 using Google.Protobuf.WellKnownTypes;
@@ -55,7 +56,14 @@ namespace IM.Application.MessageHandler
             var token3 = eventAggregator.GetEvent<ResponseEvent<FriendRequests>>()
                 .Subscribe(d => ExecuteInScope(d, ApplyFriendRequests));//好友申请
 
+            //订阅好友已读事件
 
+            var token4 = eventAggregator.GetEvent<ResponseEvent<FriendRequestRead>>()
+           .Subscribe(d => ExecuteInScope(d, FriendRequestReadAsync));//好友申请已读
+
+            //订阅好友申请回复事件
+            var token5 = eventAggregator.GetEvent<ResponseEvent<ReplyFriendRequests>>()
+        .Subscribe(d => ExecuteInScope(d, ReplyFriendRequestsAsync));//好友申请
 
         }
 
@@ -138,17 +146,55 @@ namespace IM.Application.MessageHandler
                     RequestTime = DatetimeHelper.ConvertTimestampDateTime(friendRequests.Timestamp)
                 });
             }
-            await _publisher.PushTrayIconAsync(new TrayIconMessageDto
+            if (_userManager.UserInfo.UserId != friendRequests.FromUserId)
             {
-                Title = "好友申请",
-                Time = DatetimeHelper.ConvertTimestampDateTime(friendRequests.Timestamp),
-                MessageType = MessageType.Friend,
-                RequestId = friendRequests.RequestId,
-                FromUserId = friendRequests.FromUserId,
-                Message = friendRequests.Note
-            });//发布托盘消息
+                await _publisher.PushTrayIconAsync(new TrayIconMessageDto
+                {
+                    Title = "好友申请",
+                    Time = DatetimeHelper.ConvertTimestampDateTime(friendRequests.Timestamp),
+                    MessageType = MessageType.Friend,
+                    RequestId = friendRequests.RequestId,
+                    FromUserId = friendRequests.FromUserId,
+                    Message = friendRequests.Note
+                });//发布托盘消息
+            }
+     
         
 
+        }
+        /// <summary>
+        /// 对方已读
+        /// </summary>
+        /// <returns></returns>
+        private async Task FriendRequestReadAsync(IScopedProvider scopedProvider,FriendRequestRead friendRequestRead)
+        {
+            using (var scop = _containerProvider.CreateScope())
+            {
+                var friendRequestRepository = scop.Resolve<Repository<FriendRequest>>();
+                var friendRequest = await friendRequestRepository.GetFirstAsync(x => x.RequestId == friendRequestRead.RequestId);
+                if (friendRequest != null)
+                { 
+                    friendRequest.IsReadLocally= true;
+                    friendRequest.HandleTime = new DateTime(friendRequestRead.Timestamp);
+                    await friendRequestRepository.UpdateAsync(friendRequest);
+                }
+
+
+            }
+
+        }
+
+        private async Task ReplyFriendRequestsAsync(IScopedProvider scopedProvider, ReplyFriendRequests replyFriendRequests)
+        {
+            await _publisher.PushReplyFriendAsync(new ReplyFriendDto { 
+             ReplyMessage = replyFriendRequests.ReplyMessage,
+             RequestId=replyFriendRequests.RequestId,
+             Source=replyFriendRequests.Source,
+             Status=replyFriendRequests.Status,
+             Notice=replyFriendRequests.Notice,
+             ServerTime=replyFriendRequests.ServerTime,
+            });
+      
         }
 
         // 辅助方法：判断是否应该显示时间（时间间隔超过5分钟）

@@ -16,6 +16,8 @@ namespace AvaloniaClinet.ViewModels
             var popupModel = _containerProvider.Resolve<MessagePopupViewModel>();//托盘列表在初始的时候就设置好
             popupWindow.DataContext = popupModel;
         }
+
+      
       
     
     }

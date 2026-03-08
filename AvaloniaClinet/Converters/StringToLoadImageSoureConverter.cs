@@ -21,8 +21,8 @@ namespace AvaloniaClinet.Converters
                 {
                     if (!File.Exists(path))
                     {
-                        Console.WriteLine("文件未找到");
-                        return null;
+                        
+                        return new Bitmap(AssetLoader.Open(new Uri("avares://AvaloniaClinet/Assets/images/defatAvatar.png")));
                     }
                   
                     return new Bitmap(path);

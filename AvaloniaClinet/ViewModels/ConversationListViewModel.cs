@@ -1,7 +1,10 @@
+using IM.Core.Helper;
 using ReactiveUI;
 using System;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Reactive.Linq;
+using System.Threading.Tasks;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -15,16 +18,32 @@ namespace AvaloniaClinet.ViewModels
         /// </summary>
         public string ConversationId { get; set; }
 
-  
+
+        /// <summary>
+        /// 本地头像地址
+        /// </summary>
+        private string _avatarLocalPath;
+        public string AvatarLocalPath
+        {
+
+            get => _avatarLocalPath;
+            set {
+              
+                this.RaiseAndSetIfChanged(ref _avatarLocalPath, value);
+       
+            }
+        }
+
+
         /// <summary>
         /// 头像
         /// </summary>
-        private string _avatarText;
+        private string _avatarUrl;
 
-        public string AvatarText
+        public string AvatarUrl
         {
-            get => _avatarText;
-            set => this.RaiseAndSetIfChanged(ref _avatarText, value);
+            get => _avatarUrl;
+            set => this.RaiseAndSetIfChanged(ref _avatarUrl, value);
         }
 
         /// <summary>
@@ -97,14 +116,17 @@ namespace AvaloniaClinet.ViewModels
         /// </summary>
         public ObservableAsPropertyHelper<bool> _hasUnread;
         public bool HasUnread => _hasUnread.Value;
-       
+
         public ConversationListViewModel()
         {
             //监听未读数量，变更是否未读
             this.WhenAnyValue(x => x.UnreadCount).Select(x => UnreadCount > 0)
                  .ToProperty(this, x => x.HasUnread, out _hasUnread);
-                
+   
+
         }
+
+       
 
     }
 }

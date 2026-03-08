@@ -196,13 +196,16 @@ namespace IM.Core.Protobuf
         /// <param name="source"></param>
         /// <param name="status"></param>
         /// <returns></returns>
-        public static ImPacket BuildReplyFriendRequests(string requestId, FriendRequestSource source, FriendRequestStatus status)
+        public static ImPacket BuildReplyFriendRequests(string requestId, FriendRequestSource source, FriendRequestStatus status, long serverTime, string notice = null, string replyMessage = null)
         {
             var replyFriendRequests = new ReplyFriendRequests
             {
                 RequestId = requestId,
                 Source = source,
-                Status = status
+                Status = status,
+                Notice = notice,
+                ReplyMessage = replyMessage,
+                ServerTime = serverTime
             };
             return BuildPacket(MessageType.ReplyFriend, replyFriendRequests);
         }
@@ -223,6 +226,22 @@ namespace IM.Core.Protobuf
                 Status = status
             };
             return BuildPacket(MessageType.FriendAck, friendRequestAck, requestSequence, false);
+        }
+
+        /// <summary>
+        /// 好友已读
+        /// </summary>
+        /// <param name="requestId"></param>
+        /// <param name="Timestamp"></param>
+        /// <returns></returns>
+        public static ImPacket BuildFriendRequestRead(string requestId, long Timestamp)
+        {
+            var replyFriendRequests = new FriendRequestRead
+            {
+                RequestId = requestId,
+                Timestamp = Timestamp
+            };
+            return BuildPacket(MessageType.FriendRead, replyFriendRequests);
         }
         private static uint GetNextSequence()
         {

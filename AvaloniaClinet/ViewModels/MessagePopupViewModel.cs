@@ -1,5 +1,7 @@
+using AvaloniaClinet.Manager;
 using DynamicData;
 using IM.Application.Dto;
+using IM.Application.IManager;
 using IM.Application.IServices;
 using IM.Application.Publishers;
 using IM.Application.Services;
@@ -33,18 +35,20 @@ namespace AvaloniaClinet.ViewModels
         }
 
         readonly IContainerProvider _containerProvider;
-
-        public MessagePopupViewModel(IContainerProvider containerProvider)
+        readonly IFriendService _friendService;
+        readonly IUserManager _userManager;
+        public MessagePopupViewModel(IContainerProvider containerProvider, IFriendService friendService, IUserManager userManager)
         {
             _containerProvider = containerProvider;
-
+            _friendService= friendService;
+            _userManager= userManager;
             Task.Run(async () =>
             {
                 using (var scop = _containerProvider.CreateScope())
                 {
                     var _localService = scop.Resolve<ILocalService>();
                     var iPublisher= scop.Resolve<IChatMessagePublisher>(); 
-                    var dtos = await _localService.GetMessagePopupFriendListAsync();
+                    var dtos = await _localService.GetMessagePopupFriendListAsync(_userManager.UserInfo.UserId);
                     if (dtos != null)
                     {
                         var models = dtos.Select(x => new TrayIconMessageDto
@@ -77,8 +81,15 @@ namespace AvaloniaClinet.ViewModels
 
             using (var scop = _containerProvider.CreateScope())
             {
-                var _localService = scop.Resolve<ILocalService>();
-               await _localService.ReadFriendRequestAsync(requestId);
+                var friendService = scop.Resolve<IFriendService>();
+                var bl =await friendService.ApplyFriendReadAsync(requestId);
+                if (bl)
+                {
+                    var _localService = scop.Resolve<ILocalService>();
+                    await _localService.ReadFriendRequestAsync(requestId);
+                }
+             
+           
             }
             return true;
 

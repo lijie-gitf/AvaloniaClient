@@ -41,6 +41,25 @@ namespace IM.Application.Services
          
             return result.Data;
         }
+
+        /// <summary>
+        /// 好友申请已读
+        /// </summary>
+        /// <param name="requestId"></param>
+        /// <returns></returns>
+        public async Task<bool> ApplyFriendReadAsync(string requestId)
+        {
+            var resp = await _httpClient.GetAsync($"Friend/ApplyFriendRead/{requestId}");
+
+            if (resp.StatusCode != HttpStatusCode.OK)
+            {
+                return default(bool);
+            }
+
+            var result = await resp.Content.ReadFromJsonAsync<ApiResult<bool>>();
+
+            return result.Data;
+        }
         /// <summary>
         /// 回复好友请求
         /// </summary>

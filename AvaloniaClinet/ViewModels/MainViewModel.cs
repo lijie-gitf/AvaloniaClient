@@ -1,16 +1,30 @@
 using Avalonia;
+using AvaloniaClinet.Common;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
+using IM.Application.Events;
 using IM.Application.IManager;
+using IM.Application.Inputs;
+using IM.Application.IServices;
+using IM.Application.Publishers;
+using IM.Application.Services;
 using IM.Core.Client;
+using IM.Core.Helper;
 using IM.Model.Entity;
+using IM.Sqlsugar.Db;
+using IMChat;
+using Prism.Ioc;
 using ReactiveUI;
 using SqlSugar;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
+using System.Net.NetworkInformation;
 using System.Reactive;
 using System.Reactive.Linq;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace AvaloniaClinet.ViewModels;
 
@@ -72,6 +86,12 @@ public class MainViewModel : ViewModelBase
 
     public ReactiveCommand<Unit, Unit> NavigateAddressBookCommand { get; }
 
+    // 加载成功命令
+    public ReactiveCommand <ImageLoadedCommandParameter,Unit> AvatarLoadedCommand { get; }
+
+    public ReactiveCommand<ImageLoadedCommandParameter, Unit> AvatarFailedCommand { get; }
+
+
     private ViewModelBase _currentPgae;
     public ViewModelBase CurrentPage
     {
@@ -99,14 +119,22 @@ public class MainViewModel : ViewModelBase
     }
 
     readonly INavigationService _navigationService;
-   
 
-    public MainViewModel(INavigationService navigationService,IUserManager userManager)
+    readonly IChatMessagePublisher _publisher;
+
+    readonly ILocalService _localServicel;
+
+
+    public MainViewModel(INavigationService navigationService,IUserManager userManager, 
+        IChatMessagePublisher publisher, ILocalService localServicel)
     {
         _navigationService = navigationService;
 
         CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
         _userManager= userManager;
+        _publisher= publisher;
+        _localServicel= localServicel;
+   
         this.WhenAnyValue(x => x.CurrentPage)
             .Select(pageType => new LeftNavigationPageState
             {
@@ -136,8 +164,97 @@ public class MainViewModel : ViewModelBase
         {
             CurrentPage = _navigationService.NavigateTo<AddressBookViewModel>();
         });
+        //订阅好友同意
+        _publisher.SubscribeReplyFriend(SubscribeReplyFriendAsync);
+        AvatarLoadedCommand = ReactiveCommand.CreateFromTask<ImageLoadedCommandParameter>((p) =>
+        {
+            Console.WriteLine(p);
+            return Task.CompletedTask;
+        });
+        AvatarFailedCommand = ReactiveCommand.CreateFromTask<ImageLoadedCommandParameter>((p) =>
+        {
+            Console.WriteLine(p);
+            return Task.CompletedTask;
+        });
 
+    
+    }
 
+    private async Task SubscribeReplyFriendAsync(object obj,ReplyFriendEventArgs args)
+    {
+        
+      
+        
+        if (await _localServicel.FriendRequestAnyAsync(args.Data.RequestId))
+        {
+           await _localServicel.ReplyFriendAsync(new IM.Application.Inputs.ReplyFriendAckInput {
+            Status = args.Data.Status,
+               ServerTime = args.Data.ServerTime,
+               Notice = args.Data.Notice,
+               RequestId= args.Data.RequestId,
+               ReplyMessage = args.Data.ReplyMessage,
+
+           });
+           
+            if (args.Data.Status == FriendRequestStatus.Accepted)
+            {
+                //如果是同意，建立本地会话
+                var friendRequest =await _localServicel.GetFriendRequestAsync(args.Data.RequestId);
+                var conversationId = ChatHelper.GenerateConversationId(ConversationType.Single, friendRequest.FromUserId, friendRequest.ToUserId);
+                if (!await _localServicel.ConversationIsAnyAsync(conversationId))
+                {
+                    var conversations = new Conversations
+                    {
+                        ConversationId = ChatHelper.GenerateConversationId(ConversationType.Single, friendRequest.FromUserId, friendRequest.ToUserId),
+                        Type = ConversationType.Single,
+                        CreatorId = friendRequest.FromUserId,
+                    };
+                    //建立会话成员
+                    var fromUserMember = new AddConversationMemberInput
+                    {
+        
+                        ConversationId = conversations.ConversationId,
+                        UserId = friendRequest.FromUserId,
+                        Alias = friendRequest.FromUserSnapshot.NickName,
+                        //CustomAvatar = Path.Combine(StorageManagement.StoragePathBase, "Avatar", $"{Guid.NewGuid().ToString()}.png"),
+                        ServerCustomAvatar = friendRequest.ToUserSnapshot.AvatarUrl
+
+                    };
+                    var toUserMember = new AddConversationMemberInput
+                    {
+                      
+                        ConversationId = conversations.ConversationId,
+                        UserId = friendRequest.ToUserId,
+                        Alias = friendRequest.ToUserSnapshot.NickName,
+                        //CustomAvatar =Path.Combine(StorageManagement.StoragePathBase,"Avatar",$"{Guid.NewGuid().ToString()}.png"),
+                        ServerCustomAvatar=  friendRequest.ToUserSnapshot.AvatarUrl
+
+                    };
+                    await _localServicel.AddConversationMemberAsync(new List<AddConversationMemberInput> { fromUserMember, toUserMember });
+                    //拉取好友信息
+            
+                    //往ui会话列表写入数据
+                    var userChatViewModel= App.Current.Container.Resolve<UserChatControlViewModel>();
+                    var curreUserMember = fromUserMember;
+                    var rectUserMember = toUserMember;
+                    if (fromUserMember.UserId != _userManager.UserInfo.UserId)
+                    {
+                        rectUserMember = fromUserMember;
+                        curreUserMember = toUserMember;
+                    }
+                    
+                    
+                    userChatViewModel.ConversationsMessages.Insert(0,new ConversationListViewModel {
+                        UserId = curreUserMember.UserId, UnreadCount = 0, Name = rectUserMember.Alias, 
+                        AvatarLocalPath = rectUserMember.CustomAvatar, LastTime = DateTime.Now, LastMessage = "", 
+                        ConversationId = conversations.ConversationId, ChatSession = new ChatSession { ConversationId = conversations.ConversationId, ReceiverId = rectUserMember.UserId } }
+                    );
+                    CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
+                    userChatViewModel.SelectIndex = 0;
+                }
+
+            }
+        }
     }
 
 

@@ -20,11 +20,22 @@ namespace IM.Application.IServices
         /// <param name="input"></param>
         /// <returns></returns>
         Task<ApplyFriendDto> ApplyFriendAsync(ApplyFriendInput input);
+
         /// <summary>
-        /// 回复好友请求
+        /// 好友申请已读
+        /// </summary>
+        /// <param name="requestId"></param>
+        /// <returns></returns>
+        public Task<bool> ApplyFriendReadAsync(string requestId);
+
+
+        /// <summary>
+        /// 好友申请回复
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
-        public Task<bool> ReplyFriendAsync(ReplyFriendInput input);
+        Task<bool> ReplyFriendAsync(ReplyFriendInput input);
+
+
     }
 }

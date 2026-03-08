@@ -72,22 +72,27 @@ namespace IMChat
                   "dC5GcmllbmRSZXF1ZXN0U291cmNlEhEKCVRpbWVzdGFtcBgHIAEoAxI2ChBG",
                   "cm9tVXNlclNuYXBzaG90GAggASgLMhwuZ29vZ2xlLnByb3RvYnVmLlN0cmlu",
                   "Z1ZhbHVlEjQKDlRvVXNlclNuYXBzaG90GAkgASgLMhwuZ29vZ2xlLnByb3Rv",
-                  "YnVmLlN0cmluZ1ZhbHVlIoIBChNSZXBseUZyaWVuZFJlcXVlc3RzEhEKCVJl",
+                  "YnVmLlN0cmluZ1ZhbHVlIvkBChNSZXBseUZyaWVuZFJlcXVlc3RzEhEKCVJl",
                   "cXVlc3RJZBgBIAEoCRIrCgZTb3VyY2UYAiABKA4yGy5JTUNoYXQuRnJpZW5k",
                   "UmVxdWVzdFNvdXJjZRIrCgZTdGF0dXMYAyABKA4yGy5JTUNoYXQuRnJpZW5k",
-                  "UmVxdWVzdFN0YXR1cyJKChBGcmllbmRSZXF1ZXN0QWNrEhEKCVJlcXVlc3RJ",
-                  "ZBgBIAEoCRITCgtTZXJ2ZXJfdGltZRgCIAEoAxIOCgZTdGF0dXMYAyABKAUq",
-                  "jwEKC01lc3NhZ2VUeXBlEgsKB1VOS05PV04QABIKCgZIZWFydGIQARINCglI",
-                  "ZWFydGJBY2sQAhIJCgVMb2dpbhADEgoKBkxvZ2luUhAEEgoKBkNoYXRNcxAF",
-                  "EgkKBU1zQWNrEAYSCgoGRnJpZW5kEAcSDQoJRnJpZW5kQWNrEAgSDwoLUmVw",
-                  "bHlGcmllbmQQCSpXCg9DaGF0TWVzc2FnZVR5cGUSCAoEVGV4dBAAEgkKBUlt",
-                  "YWdlEAESDwoLQ29tYmluYXRpb24QAhIICgRGaWxlEAMSCQoFVm9pY2UQBBIJ",
-                  "CgVWaWRlbxAFKikKEENvbnZlcnNhdGlvblR5cGUSCgoGU2luZ2xlEAASCQoF",
-                  "R3JvdXAQASpaChNGcmllbmRSZXF1ZXN0U3RhdHVzEgsKB1BlbmRpbmcQABIM",
-                  "CghBY2NlcHRlZBABEgwKCFJlamVjdGVkEAISCwoHRXhwaXJlZBADEg0KCUNh",
-                  "bmNlbGxlZBAEKm4KE0ZyaWVuZFJlcXVlc3RTb3VyY2USCgoGU2VhcmNoEAAS",
-                  "CgoGUVJDb2RlEAESDQoJR3JvdXBDaGF0EAISEAoMUGhvbmVDb250YWN0EAMS",
-                  "DQoJUmVjb21tZW5kEAQSDwoLQ2FyZFNoYXJpbmcQBWIGcHJvdG8z"));
+                  "UmVxdWVzdFN0YXR1cxIsCgZOb3RpY2UYBCABKAsyHC5nb29nbGUucHJvdG9i",
+                  "dWYuU3RyaW5nVmFsdWUSMgoMUmVwbHlNZXNzYWdlGAUgASgLMhwuZ29vZ2xl",
+                  "LnByb3RvYnVmLlN0cmluZ1ZhbHVlEhMKC1NlcnZlcl90aW1lGAYgASgDIjkK",
+                  "EUZyaWVuZFJlcXVlc3RSZWFkEhEKCVJlcXVlc3RJZBgBIAEoCRIRCglUaW1l",
+                  "c3RhbXAYByABKAMiSgoQRnJpZW5kUmVxdWVzdEFjaxIRCglSZXF1ZXN0SWQY",
+                  "ASABKAkSEwoLU2VydmVyX3RpbWUYAiABKAMSDgoGU3RhdHVzGAMgASgFKp8B",
+                  "CgtNZXNzYWdlVHlwZRILCgdVTktOT1dOEAASCgoGSGVhcnRiEAESDQoJSGVh",
+                  "cnRiQWNrEAISCQoFTG9naW4QAxIKCgZMb2dpblIQBBIKCgZDaGF0TXMQBRIJ",
+                  "CgVNc0FjaxAGEgoKBkZyaWVuZBAHEg0KCUZyaWVuZEFjaxAIEg8KC1JlcGx5",
+                  "RnJpZW5kEAkSDgoKRnJpZW5kUmVhZBAKKlcKD0NoYXRNZXNzYWdlVHlwZRII",
+                  "CgRUZXh0EAASCQoFSW1hZ2UQARIPCgtDb21iaW5hdGlvbhACEggKBEZpbGUQ",
+                  "AxIJCgVWb2ljZRAEEgkKBVZpZGVvEAUqKQoQQ29udmVyc2F0aW9uVHlwZRIK",
+                  "CgZTaW5nbGUQABIJCgVHcm91cBABKloKE0ZyaWVuZFJlcXVlc3RTdGF0dXMS",
+                  "CwoHUGVuZGluZxAAEgwKCEFjY2VwdGVkEAESDAoIUmVqZWN0ZWQQAhILCgdF",
+                  "eHBpcmVkEAMSDQoJQ2FuY2VsbGVkEAQqbgoTRnJpZW5kUmVxdWVzdFNvdXJj",
+                  "ZRIKCgZTZWFyY2gQABIKCgZRUkNvZGUQARINCglHcm91cENoYXQQAhIQCgxQ",
+                  "aG9uZUNvbnRhY3QQAxINCglSZWNvbW1lbmQQBBIPCgtDYXJkU2hhcmluZxAF",
+                  "YgZwcm90bzM="));
             descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
                 new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.WrappersReflection.Descriptor, },
                 new pbr::GeneratedClrTypeInfo(new[] { typeof(global::IMChat.MessageType), typeof(global::IMChat.ChatMessageType), typeof(global::IMChat.ConversationType), typeof(global::IMChat.FriendRequestStatus), typeof(global::IMChat.FriendRequestSource), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -104,7 +109,8 @@ namespace IMChat
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.MessageAck), global::IMChat.MessageAck.Parser, new[]{ "MessageId", "Success", "ServerTime", "ErrorMessage" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.MessageReadRecord), global::IMChat.MessageReadRecord.Parser, new[]{ "MessageId", "ConversationId", "UserId", "DeviceId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendRequests), global::IMChat.FriendRequests.Parser, new[]{ "RequestId", "FromUserId", "ToUserId", "Note", "Status", "Source", "Timestamp", "FromUserSnapshot", "ToUserSnapshot" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ReplyFriendRequests), global::IMChat.ReplyFriendRequests.Parser, new[]{ "RequestId", "Source", "Status" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ReplyFriendRequests), global::IMChat.ReplyFriendRequests.Parser, new[]{ "RequestId", "Source", "Status", "Notice", "ReplyMessage", "ServerTime" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendRequestRead), global::IMChat.FriendRequestRead.Parser, new[]{ "RequestId", "Timestamp" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FriendRequestAck), global::IMChat.FriendRequestAck.Parser, new[]{ "RequestId", "ServerTime", "Status" }, null, null, null, null)
                 }));
         }
@@ -154,6 +160,10 @@ namespace IMChat
         ///好友申请回复
         /// </summary>
         [pbr::OriginalName("ReplyFriend")] ReplyFriend = 9,
+        /// <summary>
+        ///好友已读 
+        /// </summary>
+        [pbr::OriginalName("FriendRead")] FriendRead = 10,
     }
 
     /// <summary>
@@ -5694,6 +5704,9 @@ namespace IMChat
             requestId_ = other.requestId_;
             source_ = other.source_;
             status_ = other.status_;
+            Notice = other.Notice;
+            ReplyMessage = other.ReplyMessage;
+            serverTime_ = other.serverTime_;
             _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
         }
 
@@ -5749,6 +5762,52 @@ namespace IMChat
             }
         }
 
+        /// <summary>Field number for the "Notice" field.</summary>
+        public const int NoticeFieldNumber = 4;
+        private static readonly pb::FieldCodec<string> _single_notice_codec = pb::FieldCodec.ForClassWrapper<string>(34);
+        private string notice_;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public string Notice
+        {
+            get { return notice_; }
+            set
+            {
+                notice_ = value;
+            }
+        }
+
+
+        /// <summary>Field number for the "ReplyMessage" field.</summary>
+        public const int ReplyMessageFieldNumber = 5;
+        private static readonly pb::FieldCodec<string> _single_replyMessage_codec = pb::FieldCodec.ForClassWrapper<string>(42);
+        private string replyMessage_;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public string ReplyMessage
+        {
+            get { return replyMessage_; }
+            set
+            {
+                replyMessage_ = value;
+            }
+        }
+
+
+        /// <summary>Field number for the "Server_time" field.</summary>
+        public const int ServerTimeFieldNumber = 6;
+        private long serverTime_;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public long ServerTime
+        {
+            get { return serverTime_; }
+            set
+            {
+                serverTime_ = value;
+            }
+        }
+
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public override bool Equals(object other)
@@ -5771,6 +5830,9 @@ namespace IMChat
             if (RequestId != other.RequestId) return false;
             if (Source != other.Source) return false;
             if (Status != other.Status) return false;
+            if (Notice != other.Notice) return false;
+            if (ReplyMessage != other.ReplyMessage) return false;
+            if (ServerTime != other.ServerTime) return false;
             return Equals(_unknownFields, other._unknownFields);
         }
 
@@ -5782,6 +5844,9 @@ namespace IMChat
             if (RequestId.Length != 0) hash ^= RequestId.GetHashCode();
             if (Source != global::IMChat.FriendRequestSource.Search) hash ^= Source.GetHashCode();
             if (Status != global::IMChat.FriendRequestStatus.Pending) hash ^= Status.GetHashCode();
+            if (notice_ != null) hash ^= Notice.GetHashCode();
+            if (replyMessage_ != null) hash ^= ReplyMessage.GetHashCode();
+            if (ServerTime != 0L) hash ^= ServerTime.GetHashCode();
             if (_unknownFields != null)
             {
                 hash ^= _unknownFields.GetHashCode();
@@ -5815,6 +5880,16 @@ namespace IMChat
         output.WriteRawTag(24);
         output.WriteEnum((int) Status);
       }
+      if (notice_ != null) {
+        _single_notice_codec.WriteTagAndValue(output, Notice);
+      }
+      if (replyMessage_ != null) {
+        _single_replyMessage_codec.WriteTagAndValue(output, ReplyMessage);
+      }
+      if (ServerTime != 0L) {
+        output.WriteRawTag(48);
+        output.WriteInt64(ServerTime);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -5841,6 +5916,19 @@ namespace IMChat
                 output.WriteRawTag(24);
                 output.WriteEnum((int)Status);
             }
+            if (notice_ != null)
+            {
+                _single_notice_codec.WriteTagAndValue(ref output, Notice);
+            }
+            if (replyMessage_ != null)
+            {
+                _single_replyMessage_codec.WriteTagAndValue(ref output, ReplyMessage);
+            }
+            if (ServerTime != 0L)
+            {
+                output.WriteRawTag(48);
+                output.WriteInt64(ServerTime);
+            }
             if (_unknownFields != null)
             {
                 _unknownFields.WriteTo(ref output);
@@ -5864,6 +5952,18 @@ namespace IMChat
             if (Status != global::IMChat.FriendRequestStatus.Pending)
             {
                 size += 1 + pb::CodedOutputStream.ComputeEnumSize((int)Status);
+            }
+            if (notice_ != null)
+            {
+                size += _single_notice_codec.CalculateSizeWithTag(Notice);
+            }
+            if (replyMessage_ != null)
+            {
+                size += _single_replyMessage_codec.CalculateSizeWithTag(ReplyMessage);
+            }
+            if (ServerTime != 0L)
+            {
+                size += 1 + pb::CodedOutputStream.ComputeInt64Size(ServerTime);
             }
             if (_unknownFields != null)
             {
@@ -5892,6 +5992,24 @@ namespace IMChat
             {
                 Status = other.Status;
             }
+            if (other.notice_ != null)
+            {
+                if (notice_ == null || other.Notice != "")
+                {
+                    Notice = other.Notice;
+                }
+            }
+            if (other.replyMessage_ != null)
+            {
+                if (replyMessage_ == null || other.ReplyMessage != "")
+                {
+                    ReplyMessage = other.ReplyMessage;
+                }
+            }
+            if (other.ServerTime != 0L)
+            {
+                ServerTime = other.ServerTime;
+            }
             _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
         }
 
@@ -5918,6 +6036,24 @@ namespace IMChat
           }
           case 24: {
             Status = (global::IMChat.FriendRequestStatus) input.ReadEnum();
+            break;
+          }
+          case 34: {
+            string value = _single_notice_codec.Read(input);
+            if (notice_ == null || value != "") {
+              Notice = value;
+            }
+            break;
+          }
+          case 42: {
+            string value = _single_replyMessage_codec.Read(input);
+            if (replyMessage_ == null || value != "") {
+              ReplyMessage = value;
+            }
+            break;
+          }
+          case 48: {
+            ServerTime = input.ReadInt64();
             break;
           }
         }
@@ -5953,6 +6089,299 @@ namespace IMChat
                             Status = (global::IMChat.FriendRequestStatus)input.ReadEnum();
                             break;
                         }
+                    case 34:
+                        {
+                            string value = _single_notice_codec.Read(ref input);
+                            if (notice_ == null || value != "")
+                            {
+                                Notice = value;
+                            }
+                            break;
+                        }
+                    case 42:
+                        {
+                            string value = _single_replyMessage_codec.Read(ref input);
+                            if (replyMessage_ == null || value != "")
+                            {
+                                ReplyMessage = value;
+                            }
+                            break;
+                        }
+                    case 48:
+                        {
+                            ServerTime = input.ReadInt64();
+                            break;
+                        }
+                }
+            }
+        }
+#endif
+
+    }
+
+    /// <summary>
+    ///好友已读
+    /// </summary>
+    public sealed partial class FriendRequestRead : pb::IMessage<FriendRequestRead>
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        , pb::IBufferMessage
+#endif
+    {
+        private static readonly pb::MessageParser<FriendRequestRead> _parser = new pb::MessageParser<FriendRequestRead>(() => new FriendRequestRead());
+        private pb::UnknownFieldSet _unknownFields;
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pb::MessageParser<FriendRequestRead> Parser { get { return _parser; } }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public static pbr::MessageDescriptor Descriptor
+        {
+            get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[14]; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        pbr::MessageDescriptor pb::IMessage.Descriptor
+        {
+            get { return Descriptor; }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public FriendRequestRead()
+        {
+            OnConstruction();
+        }
+
+        partial void OnConstruction();
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public FriendRequestRead(FriendRequestRead other) : this()
+        {
+            requestId_ = other.requestId_;
+            timestamp_ = other.timestamp_;
+            _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public FriendRequestRead Clone()
+        {
+            return new FriendRequestRead(this);
+        }
+
+        /// <summary>Field number for the "RequestId" field.</summary>
+        public const int RequestIdFieldNumber = 1;
+        private string requestId_ = "";
+        /// <summary>
+        ///唯一业务id
+        /// </summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public string RequestId
+        {
+            get { return requestId_; }
+            set
+            {
+                requestId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+
+        /// <summary>Field number for the "Timestamp" field.</summary>
+        public const int TimestampFieldNumber = 7;
+        private long timestamp_;
+        /// <summary>
+        ///已读时间
+        /// </summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public long Timestamp
+        {
+            get { return timestamp_; }
+            set
+            {
+                timestamp_ = value;
+            }
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override bool Equals(object other)
+        {
+            return Equals(other as FriendRequestRead);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public bool Equals(FriendRequestRead other)
+        {
+            if (ReferenceEquals(other, null))
+            {
+                return false;
+            }
+            if (ReferenceEquals(other, this))
+            {
+                return true;
+            }
+            if (RequestId != other.RequestId) return false;
+            if (Timestamp != other.Timestamp) return false;
+            return Equals(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override int GetHashCode()
+        {
+            int hash = 1;
+            if (RequestId.Length != 0) hash ^= RequestId.GetHashCode();
+            if (Timestamp != 0L) hash ^= Timestamp.GetHashCode();
+            if (_unknownFields != null)
+            {
+                hash ^= _unknownFields.GetHashCode();
+            }
+            return hash;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public override string ToString()
+        {
+            return pb::JsonFormatter.ToDiagnosticString(this);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void WriteTo(pb::CodedOutputStream output)
+        {
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+            output.WriteRawMessage(this);
+#else
+      if (RequestId.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(RequestId);
+      }
+      if (Timestamp != 0L) {
+        output.WriteRawTag(56);
+        output.WriteInt64(Timestamp);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+#endif
+        }
+
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output)
+        {
+            if (RequestId.Length != 0)
+            {
+                output.WriteRawTag(10);
+                output.WriteString(RequestId);
+            }
+            if (Timestamp != 0L)
+            {
+                output.WriteRawTag(56);
+                output.WriteInt64(Timestamp);
+            }
+            if (_unknownFields != null)
+            {
+                _unknownFields.WriteTo(ref output);
+            }
+        }
+#endif
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public int CalculateSize()
+        {
+            int size = 0;
+            if (RequestId.Length != 0)
+            {
+                size += 1 + pb::CodedOutputStream.ComputeStringSize(RequestId);
+            }
+            if (Timestamp != 0L)
+            {
+                size += 1 + pb::CodedOutputStream.ComputeInt64Size(Timestamp);
+            }
+            if (_unknownFields != null)
+            {
+                size += _unknownFields.CalculateSize();
+            }
+            return size;
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(FriendRequestRead other)
+        {
+            if (other == null)
+            {
+                return;
+            }
+            if (other.RequestId.Length != 0)
+            {
+                RequestId = other.RequestId;
+            }
+            if (other.Timestamp != 0L)
+            {
+                Timestamp = other.Timestamp;
+            }
+            _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+        }
+
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public void MergeFrom(pb::CodedInputStream input)
+        {
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+            input.ReadRawMessage(this);
+#else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            RequestId = input.ReadString();
+            break;
+          }
+          case 56: {
+            Timestamp = input.ReadInt64();
+            break;
+          }
+        }
+      }
+#endif
+        }
+
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input)
+        {
+            uint tag;
+            while ((tag = input.ReadTag()) != 0)
+            {
+                switch (tag)
+                {
+                    default:
+                        _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+                        break;
+                    case 10:
+                        {
+                            RequestId = input.ReadString();
+                            break;
+                        }
+                    case 56:
+                        {
+                            Timestamp = input.ReadInt64();
+                            break;
+                        }
                 }
             }
         }
@@ -5978,7 +6407,7 @@ namespace IMChat
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public static pbr::MessageDescriptor Descriptor
         {
-            get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[14]; }
+            get { return global::IMChat.ChatReflection.Descriptor.MessageTypes[15]; }
         }
 
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

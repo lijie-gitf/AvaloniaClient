@@ -46,8 +46,20 @@ namespace IM.Application.IServices
         /// 获取需要托盘显示的好友信息
         /// </summary>
         /// <returns></returns>
-        Task<List<MessagePopupFriendDto>> GetMessagePopupFriendListAsync();
+        Task<List<MessagePopupFriendDto>> GetMessagePopupFriendListAsync(long fromUserId);
 
+        /// <summary>
+        /// 好友申请是否存在
+        /// </summary>
+        /// <param name="requestId"></param>
+        /// <returns></returns>
+        Task<bool> FriendRequestAnyAsync(string requestId);
+
+        /// <summary>
+        /// 回复好友申请
+        /// </summary>
+        /// <returns></returns>
+        Task<bool> ReplyFriendAsync(ReplyFriendAckInput input);
 
         /// <summary>
         /// 已读好友申请
@@ -55,5 +67,36 @@ namespace IM.Application.IServices
         /// <param name="requestId"></param>
         /// <returns></returns>
         Task<bool> ReadFriendRequestAsync(string requestId);
+
+        /// <summary>
+        /// 会话列表是否存在
+        /// </summary>
+        /// <param name="conversationId"></param>
+        /// <returns></returns>
+        Task<bool> ConversationIsAnyAsync(string conversationId);
+
+
+        /// <summary>
+        /// 新增会话列表
+        /// </summary>
+        /// <returns></returns>
+        Task<bool> AddConversationAsync(AddConversationInput input);
+
+
+        /// <summary>
+        /// 新增会话成员
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        Task<bool> AddConversationMemberAsync(List<AddConversationMemberInput> input);
+
+        /// <summary>
+        /// 获取好友申请
+        /// </summary>
+        /// <param name="requestId"></param>
+        /// <returns></returns>
+        Task<FriendRequestDto> GetFriendRequestAsync(string requestId);
+
+
     }
 }

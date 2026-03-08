@@ -1,3 +1,4 @@
+using Avalonia.Animation;
 using Avalonia.Threading;
 using IM.Application.Dto;
 using IM.Application.Events;
@@ -39,6 +40,12 @@ namespace IM.Application.Publishers
         /// 停止闪烁
         /// </summary>
         protected event StopIconFlickerHandler StopIconFlickerMessageEvent;
+
+
+        /// <summary>
+        /// 好友申请回复
+        /// </summary>
+        public event ReplyFriendEventHandler ReplyFriendEvent;
         #endregion
 
         public async Task PushChatMessageAsync(MessageBaseDto dto)
@@ -91,6 +98,19 @@ namespace IM.Application.Publishers
             return Task.CompletedTask;
         }
 
+        /// <summary>
+        /// 发布好友申请回复
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        public Task PushReplyFriendAsync(ReplyFriendDto dto)
+        {
+            if (ReplyFriendEvent != null)
+            {
+                ReplyFriendEvent.Invoke(this, new ReplyFriendEventArgs { Data = dto });
+            }
+            return Task.CompletedTask;
+        }
         /// <summary>
         /// 订阅聊天处理消息
         /// </summary>
@@ -147,6 +167,18 @@ namespace IM.Application.Publishers
         public Task SubscribeStopIconFlicker(StopIconFlickerHandler handler)
         {
             StopIconFlickerMessageEvent += handler;
+            return Task.CompletedTask;
+        }
+
+
+        /// <summary>
+        /// 订阅好友申请回复
+        /// </summary>
+        /// <param name="handler"></param>
+        /// <returns></returns>
+        public Task SubscribeReplyFriend(ReplyFriendEventHandler  handler)
+        {
+            ReplyFriendEvent += handler;
             return Task.CompletedTask;
         }
     }

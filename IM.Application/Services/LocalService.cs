@@ -1,3 +1,4 @@
+using DryIoc;
 using IM.Application.Dto;
 using IM.Application.Inputs;
 using IM.Application.IServices;
@@ -6,6 +7,7 @@ using IM.Core.Helper;
 using IM.Model.Entity;
 using IM.Shared.Enums;
 using IM.Sqlsugar.Db;
+using IMChat;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,10 +20,17 @@ namespace IM.Application.Services
     {
         readonly Repository<Users> _userRepository;
         readonly Repository<FriendRequest> _friendRequestRepository;
-        public LocalService(Repository<Users> userRepository, Repository<FriendRequest> friendRequestRepository)
+
+        readonly Repository<Conversations> _conversationsRepository;
+
+        readonly Repository<ConversationMember> _conversationMemberRepository;
+        public LocalService(Repository<Users> userRepository, Repository<FriendRequest> friendRequestRepository, 
+            Repository<Conversations> conversationsRepository, Repository<ConversationMember> conversationMemberRepository)
         {
             _userRepository = userRepository;
             _friendRequestRepository = friendRequestRepository;
+            _conversationsRepository= conversationsRepository;
+            _conversationMemberRepository = conversationMemberRepository;
         }
         public UserInfoDto GetUserById(long userId)
         {
@@ -93,9 +102,9 @@ namespace IM.Application.Services
         /// </summary>
         /// <returns></returns>
 
-        public async Task<List<MessagePopupFriendDto>> GetMessagePopupFriendListAsync()
+        public async Task<List<MessagePopupFriendDto>> GetMessagePopupFriendListAsync(long fromUserId)
         {
-            var friendRequests = await _friendRequestRepository.GetListAsync(x => x.IsReadLocally == false);
+            var friendRequests = await _friendRequestRepository.GetListAsync(x => x.IsReadLocally == false && x.FromUserId!=fromUserId);
 
             if (friendRequests != null)
             {
@@ -115,19 +124,118 @@ namespace IM.Application.Services
         }
 
         /// <summary>
+        /// 好友申请是否存在
+        /// </summary>
+        /// <param name="requestId"></param>
+        /// <returns></returns>
+        public async Task<bool> FriendRequestAnyAsync(string requestId)
+        {
+            return await _friendRequestRepository.IsAnyAsync(x => x.RequestId == requestId && x.Status == IMChat.FriendRequestStatus.Pending);
+        }
+        /// <summary>
         /// 已读好友请求
         /// </summary>
         /// <param name="requestId"></param>
         /// <returns></returns>
         public async Task<bool> ReadFriendRequestAsync(string requestId)
         {
-            var friendRequest = await _friendRequestRepository.GetFirstAsync(x => x.RequestId == requestId);
+            var friendRequest = await _friendRequestRepository.GetFirstAsync(x => x.RequestId == requestId && x.IsReadLocally==false);
             if (friendRequest != null)
             {
                 friendRequest.IsReadLocally = true;
                 await _friendRequestRepository.UpdateAsync(friendRequest);
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 回复好友申请
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        public async Task<bool> ReplyFriendAsync(ReplyFriendAckInput input)
+        {
+            var friendRequest = await _friendRequestRepository.GetFirstAsync(x => x.RequestId == input.RequestId);
+            if (friendRequest != null)
+            {
+                friendRequest.Status = input.Status;
+                friendRequest.HandleTime = new DateTime(input.ServerTime);
+                if (input.Status == IMChat.FriendRequestStatus.Rejected)
+                {
+                    friendRequest.RejectReason = input.ReplyMessage;
+                }
+              return  await _friendRequestRepository.UpdateAsync(friendRequest);
             }
             return true;
         }
+        /// <summary>
+        /// 会话列表是否存在
+        /// </summary>
+        /// <param name="conversationId"></param>
+        /// <returns></returns>
+        public async Task<bool> ConversationIsAnyAsync(string conversationId)
+        {
+            return await _conversationsRepository.IsAnyAsync(x => x.ConversationId == conversationId);
+        }
+
+
+        /// <summary>
+        /// 新增会话列表
+        /// </summary>
+        /// <returns></returns>
+        public async Task<bool> AddConversationAsync(AddConversationInput input)
+        {
+            var conversations = new Conversations
+            {
+                ConversationId = input.ConversationId,
+                Type = input.Type,
+                CreatorId = input.CreateUserId
+            };
+          return await _conversationsRepository.InsertAsync(conversations);
+        }
+
+
+        /// <summary>
+        /// 新增会话成员
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        public Task<bool> AddConversationMemberAsync(List<AddConversationMemberInput> input)
+        {
+            var listMembers= new List<ConversationMember>();
+            foreach (var item in input)
+            {
+                listMembers.Add(new ConversationMember {
+                    ConversationId = item.ConversationId,
+                    UserId = item.UserId,
+                    Alias = item.Alias,
+                    CustomAvatar = item.CustomAvatar
+                });
+            }
+          return _conversationMemberRepository.InsertRangeAsync(listMembers);
+        }
+
+        public async Task<FriendRequestDto> GetFriendRequestAsync(string requestId)
+        {
+            var friendRequest =await _friendRequestRepository.GetFirstAsync(x => x.RequestId == requestId);
+
+            if (friendRequest != null)
+            {
+                return new FriendRequestDto
+                {
+                    RequestId=friendRequest.RequestId,
+                    FromUserId=friendRequest.FromUserId,
+                    FromUserSnapshot=friendRequest.FromUserSnapshot,
+                    ToUserId=friendRequest.ToUserId,
+                    ToUserSnapshot=friendRequest.ToUserSnapshot,
+                    Status = friendRequest.Status,
+                    LocalStatus = friendRequest.LocalStatus,
+                    Source=friendRequest.Source
+                };
+            }
+            return null;
+        }
+
     }
 }

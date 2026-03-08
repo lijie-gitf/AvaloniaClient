@@ -16,9 +16,9 @@ namespace IM.Application.Dto
         /// <summary>
         /// 头像
         /// </summary>
-        private string _avatarText;
+        private string _avatarLocalPath;
 
-        public string AvatarText { get; set; }
+        public string AvatarLocalPath { get; set; }
        
 
         /// <summary>

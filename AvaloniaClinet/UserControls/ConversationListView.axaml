@@ -22,7 +22,7 @@
 					Width="40" Height="40"
 					CornerRadius="4"
 					Margin="0,0,12,0">
-				<Image  Source="{Binding AvatarText,Converter={StaticResource StringToImageSourceConverter}}" Width="40" Height="40"/>
+				<Image  Source="{Binding AvatarLocalPath,Converter={StaticResource StringToImageSourceConverter}}" Width="40" Height="40"/>
 			
 			</Border>
 
