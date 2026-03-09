@@ -128,19 +128,6 @@ namespace AvaloniaClinet.ViewModels
         private TextMessageViewModel BuilderTextMessage(MessageStatus status)
         {
             var senderName = string.Empty;
-            if (_userManager.UserInfo.UserId== 0)
-            {
-                senderName = "张三";
-            }
-            else if (_userManager.UserInfo.UserId == 1)
-            {
-                senderName = "李四";
-            }
-            else if (_userManager.UserInfo.UserId == 2)
-            {
-                senderName = "王五";
-            }
-
 
             var message = new TextMessageViewModel
             {
