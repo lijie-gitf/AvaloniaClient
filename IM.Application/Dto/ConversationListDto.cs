@@ -16,7 +16,7 @@ namespace IM.Application.Dto
         /// <summary>
         /// 头像
         /// </summary>
-        private string _avatarLocalPath;
+        public string ServerCustomAvatar { get; set; }
 
         public string AvatarLocalPath { get; set; }
        
@@ -58,7 +58,8 @@ namespace IM.Application.Dto
 
         public long UserId { get; set; }
       
+        public ChatSessionDto ChatSession { get; set; }
 
-   
+
     }
 }
