@@ -76,7 +76,7 @@ namespace IM.Application.Services
                     Message = "注册失败，服务器异常"
                 };
             }
-
+            var json = await resp.Content.ReadAsStringAsync();
             var result = await resp.Content.ReadFromJsonAsync<ApiResult<UserRegisterDto>>();
             return result.Data;
         }
@@ -143,5 +143,24 @@ namespace IM.Application.Services
             var result = await resp.Content.ReadFromJsonAsync<ApiResult<bool>>();
             return result.Data;
         }
+
+        /// <summary>
+        /// 获取用户
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
+        public async Task<UserInfoDto> GetUserByIdAsync(long userId)
+        {
+            var resp = await _httpClient.GetAsync($"UserAccount/Get/{userId}");
+            if (resp.StatusCode != HttpStatusCode.OK)
+            {
+                return default(UserInfoDto);
+            }
+            var result = await resp.Content.ReadFromJsonAsync<ApiResult<UserInfoDto>>();
+            return result.Data;
+        }
+
+
+ 
     }
 }
