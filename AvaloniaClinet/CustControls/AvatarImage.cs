@@ -1,4 +1,4 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Media.Imaging;
@@ -22,7 +22,7 @@ namespace AvaloniaClinet.CustControls
 {
     public class AvatarImage : Image
     {
-
+        private bool _isInitialized = false;
         private CancellationTokenSource _cts;
         // 依赖属性：图片URL
 
@@ -125,7 +125,7 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
         protected override void OnInitialized()
         {
             base.OnInitialized();
-
+            _isInitialized = true;
             // 🔥 关键：控件完全初始化后才处理待处理的URL
             // 监听Source变化，释放旧资源
             SourceProperty.Changed.AddClassHandler<AvatarImage>((image, e) =>
@@ -147,8 +147,11 @@ AvaloniaProperty.Register<AvatarImage, string>(nameof(DefaultAvatar), "");
         {
             try
             {
-   
 
+                if (!_isInitialized)
+                {
+                    return;
+                }
                 _cts?.Cancel();
                 _cts = new CancellationTokenSource();
                 LoadStatus = ImageLoadStatus.Loading;
