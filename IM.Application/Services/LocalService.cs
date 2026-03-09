@@ -24,12 +24,12 @@ namespace IM.Application.Services
         readonly Repository<Conversations> _conversationsRepository;
 
         readonly Repository<ConversationMember> _conversationMemberRepository;
-        public LocalService(Repository<Users> userRepository, Repository<FriendRequest> friendRequestRepository, 
+        public LocalService(Repository<Users> userRepository, Repository<FriendRequest> friendRequestRepository,
             Repository<Conversations> conversationsRepository, Repository<ConversationMember> conversationMemberRepository)
         {
             _userRepository = userRepository;
             _friendRequestRepository = friendRequestRepository;
-            _conversationsRepository= conversationsRepository;
+            _conversationsRepository = conversationsRepository;
             _conversationMemberRepository = conversationMemberRepository;
         }
         public UserInfoDto GetUserById(long userId)
@@ -69,7 +69,7 @@ namespace IM.Application.Services
             userInfo.Nickname = intput.NickName;
             userInfo.Email = intput.Email;
             userInfo.Gender = intput.Gender;
-            userInfo.PhoneNumber = intput.Phone;
+            userInfo.PhoneNumber = intput.PhoneNumber;
             userInfo.LastUpdateTime = DateTime.Now;
             await _userRepository.UpdateAsync(userInfo);
             return true;
@@ -77,7 +77,7 @@ namespace IM.Application.Services
 
 
         /// <summary>
-        /// »ñÈ¡ºÃÓÑÉêÇë¿ìÕÕ
+        /// è·å–å¥½å‹ç”³è¯·å¿«ç…§
         /// </summary>
         /// <param name="requestId"></param>
         /// <returns></returns>
@@ -92,25 +92,25 @@ namespace IM.Application.Services
                     NickName = friendRequest.FromUserSnapshot?.NickName,
                     AvatarUrl = $"{AppSettings.IM_ServerClient.BaseAddress}Files/Query/{friendRequest.FromUserSnapshot?.AvatarUrl}",
                     Note = friendRequest.Note,
-                    GenderName = friendRequest.FromUserSnapshot?.Gender == Gender.Male ? "ÄĞ" : "Å®"
+                    GenderName = friendRequest.FromUserSnapshot?.Gender == Gender.Male ? "ç”·" : "å¥³"
                 };
             }
             return null;
         }
         /// <summary>
-        /// »ñÈ¡ĞèÒªÍĞÅÌÏÔÊ¾µÄºÃÓÑĞÅÏ¢
+        /// è·å–éœ€è¦æ‰˜ç›˜æ˜¾ç¤ºçš„å¥½å‹ä¿¡æ¯
         /// </summary>
         /// <returns></returns>
 
         public async Task<List<MessagePopupFriendDto>> GetMessagePopupFriendListAsync(long fromUserId)
         {
-            var friendRequests = await _friendRequestRepository.GetListAsync(x => x.IsReadLocally == false && x.FromUserId!=fromUserId);
+            var friendRequests = await _friendRequestRepository.GetListAsync(x => x.IsReadLocally == false && x.FromUserId != fromUserId);
 
             if (friendRequests != null)
             {
                 var dtos = friendRequests.OrderByDescending(x => x.RequestTime).Select(x => new MessagePopupFriendDto
                 {
-                    Title = "ºÃÓÑÉêÇë",
+                    Title = "å¥½å‹ç”³è¯·",
                     Note = x.Note,
                     MessageType = IMChat.MessageType.Friend,
                     Time = x.RequestTime,
@@ -124,7 +124,7 @@ namespace IM.Application.Services
         }
 
         /// <summary>
-        /// ºÃÓÑÉêÇëÊÇ·ñ´æÔÚ
+        /// å¥½å‹ç”³è¯·æ˜¯å¦å­˜åœ¨
         /// </summary>
         /// <param name="requestId"></param>
         /// <returns></returns>
@@ -133,13 +133,13 @@ namespace IM.Application.Services
             return await _friendRequestRepository.IsAnyAsync(x => x.RequestId == requestId && x.Status == IMChat.FriendRequestStatus.Pending);
         }
         /// <summary>
-        /// ÒÑ¶ÁºÃÓÑÇëÇó
+        /// å·²è¯»å¥½å‹è¯·æ±‚
         /// </summary>
         /// <param name="requestId"></param>
         /// <returns></returns>
         public async Task<bool> ReadFriendRequestAsync(string requestId)
         {
-            var friendRequest = await _friendRequestRepository.GetFirstAsync(x => x.RequestId == requestId && x.IsReadLocally==false);
+            var friendRequest = await _friendRequestRepository.GetFirstAsync(x => x.RequestId == requestId && x.IsReadLocally == false);
             if (friendRequest != null)
             {
                 friendRequest.IsReadLocally = true;
@@ -150,7 +150,7 @@ namespace IM.Application.Services
         }
 
         /// <summary>
-        /// »Ø¸´ºÃÓÑÉêÇë
+        /// å›å¤å¥½å‹ç”³è¯·
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
@@ -165,12 +165,12 @@ namespace IM.Application.Services
                 {
                     friendRequest.RejectReason = input.ReplyMessage;
                 }
-              return  await _friendRequestRepository.UpdateAsync(friendRequest);
+                return await _friendRequestRepository.UpdateAsync(friendRequest);
             }
             return true;
         }
         /// <summary>
-        /// »á»°ÁĞ±íÊÇ·ñ´æÔÚ
+        /// ä¼šè¯åˆ—è¡¨æ˜¯å¦å­˜åœ¨
         /// </summary>
         /// <param name="conversationId"></param>
         /// <returns></returns>
@@ -181,7 +181,7 @@ namespace IM.Application.Services
 
 
         /// <summary>
-        /// ĞÂÔö»á»°ÁĞ±í
+        /// æ–°å¢ä¼šè¯åˆ—è¡¨
         /// </summary>
         /// <returns></returns>
         public async Task<bool> AddConversationAsync(AddConversationInput input)
@@ -192,18 +192,18 @@ namespace IM.Application.Services
                 Type = input.Type,
                 CreatorId = input.CreateUserId
             };
-          return await _conversationsRepository.InsertAsync(conversations);
+            return await _conversationsRepository.InsertAsync(conversations);
         }
 
 
         /// <summary>
-        /// ĞÂÔö»á»°³ÉÔ±
+        /// æ–°å¢ä¼šè¯æˆå‘˜
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
         public Task<bool> AddConversationMemberAsync(List<AddConversationMemberInput> input)
         {
-            var listMembers= new List<ConversationMember>();
+            var listMembers = new List<ConversationMember>();
             foreach (var item in input)
             {
                 listMembers.Add(new ConversationMember {
@@ -213,28 +213,100 @@ namespace IM.Application.Services
                     CustomAvatar = item.CustomAvatar
                 });
             }
-          return _conversationMemberRepository.InsertRangeAsync(listMembers);
+            return _conversationMemberRepository.InsertRangeAsync(listMembers);
         }
 
         public async Task<FriendRequestDto> GetFriendRequestAsync(string requestId)
         {
-            var friendRequest =await _friendRequestRepository.GetFirstAsync(x => x.RequestId == requestId);
+            var friendRequest = await _friendRequestRepository.GetFirstAsync(x => x.RequestId == requestId);
 
             if (friendRequest != null)
             {
                 return new FriendRequestDto
                 {
-                    RequestId=friendRequest.RequestId,
-                    FromUserId=friendRequest.FromUserId,
-                    FromUserSnapshot=friendRequest.FromUserSnapshot,
-                    ToUserId=friendRequest.ToUserId,
-                    ToUserSnapshot=friendRequest.ToUserSnapshot,
+                    RequestId = friendRequest.RequestId,
+                    FromUserId = friendRequest.FromUserId,
+                    FromUserSnapshot = friendRequest.FromUserSnapshot,
+                    ToUserId = friendRequest.ToUserId,
+                    ToUserSnapshot = friendRequest.ToUserSnapshot,
                     Status = friendRequest.Status,
                     LocalStatus = friendRequest.LocalStatus,
-                    Source=friendRequest.Source
+                    Source = friendRequest.Source
                 };
             }
             return null;
+        }
+
+        /// <summary>
+        /// æ–°å¢ç”¨æˆ·
+        /// </summary>
+        /// <param name="intput"></param>
+        /// <returns></returns>
+        public async Task<bool> AddContactAsync(AddUserInfoInput input)
+        {
+            var user = new Users
+            {
+                UserAccount = input.UserAccount,
+                UserId = input.UserId,
+                Nickname = input.NickName,
+                RealName = input.RealName,
+                AvatarUrl = input.AvatarUrl,
+                Gender = input.Gender,
+                PhoneNumber = input.PhoneNumber,
+                IsContact = true,
+                Email = input.Email
+            };
+            await _userRepository.InsertAsync(user);
+            return true;
+        }
+
+        /// <summary>
+        /// è·å–ä¼šè¯åˆ—è¡¨
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<ConversationListDto>> GetConversationsAsync(long notUserId)
+        {
+            var conversations=await _conversationsRepository.AsQueryable().Where(x=>x.IsDeleted==false).OrderByDescending(x => x.LastMessageTime).ToListAsync();
+            var ids = conversations.Select(x => x.ConversationId).ToList();
+            //è·å–æˆå‘˜
+            var members =await _conversationMemberRepository.GetListAsync(x => ids.Contains(x.ConversationId) && x.Status == ConversationMemberStatus.Normal && x.UserId != notUserId);
+            List<ConversationListDto> results=new List<ConversationListDto>();
+            foreach (var item in conversations)
+            {
+                results.Add(new ConversationListDto
+                {
+                    UserId = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.UserId ?? 0,
+                    Name = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.Alias ?? "",
+                    ServerCustomAvatar = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.ServerCustomAvatar ?? "",
+                    ConversationId = item.ConversationId,
+                    AvatarLocalPath = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.CustomAvatar ?? "",
+                    ChatSession = new ChatSessionDto
+                    {
+                        ConversationId=item.ConversationId,
+                        ReceiverId = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.UserId ?? 0
+                    }
+                });
+            }
+        
+            return results;
+        }
+
+        /// <summary>
+        /// æ›´æ–°ä¼šè¯æˆå‘˜å¤´åƒ
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="url"></param>
+        /// <returns></returns>
+        public async Task<bool> UpdateConversationMemberAvatarAsync(long userId, string url)
+        {
+            var member=await _conversationMemberRepository.GetFirstAsync(x => x.UserId == userId);
+            if (member != null)
+            {
+                member.CustomAvatar = url;
+                member.LastUpdatedTime = DateTime.Now;
+               await _conversationMemberRepository.UpdateAsync(member);
+            }
+            return true;
         }
 
     }
