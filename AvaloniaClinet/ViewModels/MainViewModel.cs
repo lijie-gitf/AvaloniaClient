@@ -135,7 +135,7 @@ public class MainViewModel : ViewModelBase
         _navigationService = navigationService;
 
         CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
-        _userManager= userManager;
+        UserManager = userManager;
         _publisher= publisher;
         _localServicel= localServicel;
         _userAccountService= userAccountService;
