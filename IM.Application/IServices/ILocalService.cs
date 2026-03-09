@@ -97,6 +97,25 @@ namespace IM.Application.IServices
         /// <returns></returns>
         Task<FriendRequestDto> GetFriendRequestAsync(string requestId);
 
+        /// <summary>
+        /// 添加联系人
+        /// </summary>
+        /// <param name="intput"></param>
+        /// <returns></returns>
+        Task<bool> AddContactAsync(AddUserInfoInput input);
 
+        /// <summary>
+        /// 获取会话列表,notUserId排除的会话成员，这里只自己
+        /// </summary>
+        /// <returns></returns>
+        Task<List<ConversationListDto>> GetConversationsAsync(long notUserId);
+
+        /// <summary>
+        /// 更新会话成员头像
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="url"></param>
+        /// <returns></returns>
+        Task<bool> UpdateConversationMemberAvatarAsync(long userId,string url);
     }
 }
