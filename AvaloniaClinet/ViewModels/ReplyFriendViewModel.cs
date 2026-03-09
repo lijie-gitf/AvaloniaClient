@@ -1,4 +1,4 @@
-﻿using IM.Application.IServices;
+using IM.Application.IServices;
 using IM.Shared.Enums;
 using Prism.Navigation.Regions;
 using ReactiveUI;
@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reactive;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace AvaloniaClinet.ViewModels
 {
@@ -53,12 +54,15 @@ namespace AvaloniaClinet.ViewModels
         }
 
         public ReactiveCommand<IMChat.FriendRequestStatus, Unit> ReplyFriendCommand { get; }
+        public event EventHandler CloseRequested;
+      
         readonly IFriendService _friendService;
         readonly ILocalService _localService;
         public ReplyFriendViewModel(ILocalService localService, IFriendService friendService)
         {
             _localService=localService;
             _friendService=friendService;
+          
             ReplyFriendCommand = ReactiveCommand.CreateFromTask<IMChat.FriendRequestStatus>(ReplyFriendAsync);
 
         }
@@ -88,6 +92,7 @@ namespace AvaloniaClinet.ViewModels
                RequestId=this.RequestId,
                Status=status
             });
+            CloseRequested?.Invoke(this,EventArgs.Empty);
         }
 
         public bool IsNavigationTarget(NavigationContext navigationContext)
