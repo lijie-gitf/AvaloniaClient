@@ -138,7 +138,7 @@ namespace AvaloniaClinet.ViewModels
                 NickName = this.NickName,
                 RealName = this.RealName,
                 Gender=SelectGender.Value,
-                Phone=this.PhoneNumber,
+                PhoneNumber=this.PhoneNumber,
                 Email=this.Email
             });
             if (bl)
@@ -153,7 +153,7 @@ namespace AvaloniaClinet.ViewModels
                     NickName = this.NickName,
                     RealName = this.RealName,
                     Gender = SelectGender.Value,
-                    Phone = this.PhoneNumber,
+                    PhoneNumber = this.PhoneNumber,
                     Email = this.Email
                 });
             }
