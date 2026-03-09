@@ -15,17 +15,34 @@ namespace AvaloniaClinet.Converters
     {
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
+            if (value == null)
+            {
+                if (parameter is string param)
+                {
+                    return new Bitmap(AssetLoader.Open(new Uri(param)));
+                }
+               
+            }
             if (value is string path)
             {
                 try
                 {
                     if (!File.Exists(path))
                     {
-                        
-                        return new Bitmap(AssetLoader.Open(new Uri("avares://AvaloniaClinet/Assets/images/defatAvatar.png")));
+                        {
+                            if (parameter is string param)
+                            {
+                                return new Bitmap(AssetLoader.Open(new Uri(param)));
+                            }
+
+                        }
                     }
+                    else {
+                        return new Bitmap(path);
+                    }
+                    
                   
-                    return new Bitmap(path);
+                   
                 }
                 catch
                 {
