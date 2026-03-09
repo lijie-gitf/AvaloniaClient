@@ -36,12 +36,15 @@ namespace IM.Application.Inputs
         /// 手机号 (唯一索引，用于登录和找回)
         /// </summary>
 
-        public string? Phone { get; set; }
+        public string? PhoneNumber { get; set; }
 
         /// <summary>
         /// 邮箱 (唯一索引，用于登录和通知)
         /// </summary>
 
         public string? Email { get; set; }
+
+
+
     }
 }
