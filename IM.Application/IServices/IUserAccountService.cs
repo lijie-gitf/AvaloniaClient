@@ -47,5 +47,15 @@ namespace IM.Application.IServices
         /// <param name="dto"></param>
         /// <returns></returns>
         Task<bool> UpdateUserInfoAsync(long userId, UserInfoIntput intput);
+
+
+        /// <summary>
+        /// 获取用户
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
+        Task<UserInfoDto> GetUserByIdAsync(long userId);
+
+    
     }
 }
