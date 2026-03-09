@@ -259,9 +259,8 @@ public class MainViewModel : ViewModelBase
                     { 
                     
                     }
-         
-                    //拉取好友信息
-                    
+
+                 
                     //往ui会话列表写入数据
                     var userChatViewModel= App.Current.Container.Resolve<UserChatControlViewModel>();
                     var curreUserMember = fromUserMember;
@@ -271,8 +270,20 @@ public class MainViewModel : ViewModelBase
                         rectUserMember = fromUserMember;
                         curreUserMember = toUserMember;
                     }
-                    
-                    
+                    //拉取好友信息
+                    var toUser =await _userAccountService.GetUserByIdAsync(rectUserMember.UserId);
+                    await _localServicel.AddContactAsync(new AddUserInfoInput
+                    {
+                        UserAccount=toUser.UserAccount,
+                        UserId= toUser.UserId,
+                        NickName=toUser.NickName,
+                        RealName=toUser.RealName,
+                        Gender=toUser.Gender,
+                        AvatarUrl=toUser.AvatarUrl,
+                        PhoneNumber=toUser.PhoneNumber,
+                        Email=toUser.Email
+                    });
+
                     userChatViewModel.ConversationsMessages.Insert(0,new ConversationListViewModel {
                         UserId = rectUserMember.UserId, UnreadCount = 0, Name = rectUserMember.Alias, 
                         AvatarUrl= rectUserMember.ServerCustomAvatar,
