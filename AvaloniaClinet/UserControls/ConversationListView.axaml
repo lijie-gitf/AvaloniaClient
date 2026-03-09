@@ -27,7 +27,7 @@
 							DowloadUrl="{Binding AvatarUrl}"
 							Width="40" Height="40"
 							DefaultAvatar="avares://AvaloniaClinet/Assets/images/defatAvatar.png"
-							LoadedCommand="{Binding DataContext.AvatarLoadedCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+							LoadedCommand="{Binding DataContext.AvatarLoadedCommand,RelativeSource={RelativeSource AncestorType=UserControl, AncestorLevel=2}}"
 							CommandParameter="{Binding UserId}"
 							ImageUrl="{Binding AvatarLocalPath}"/>
 				
