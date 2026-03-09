@@ -5,13 +5,16 @@ using AvaloniaClinet.Service;
 using IM.Application.Dto;
 using IM.Application.Events;
 using IM.Application.IManager;
+using IM.Application.IServices;
 using IM.Application.Publishers;
+using IM.Application.Services;
 using IM.Model.Entity;
 using IM.Shared.Enums;
 using Oracle.ManagedDataAccess.Types;
 using Prism.Ioc;
 using ReactiveUI;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reactive;
@@ -68,15 +71,21 @@ namespace AvaloniaClinet.ViewModels
 
         public ReactiveCommand<ImageLoadedCommandParameter, Unit> AvatarFailedCommand { get; }
 
-        public UserChatControlViewModel(INavigationService navigationService, ChatViewModel chatViewModel, IUserManager userManager, IChatMessagePublisher publisher)
+        readonly ILocalService _localService;
+        public UserChatControlViewModel(INavigationService navigationService, ChatViewModel chatViewModel, IUserManager userManager, IChatMessagePublisher publisher, ILocalService localService)
         {
             _navigationService = navigationService;
             _chatViewModel = chatViewModel;
 
             _publisher = publisher;
             _userManager= userManager;
+            _localService= localService;
             _publisher.SubscribeConversation(AddConversationAsync);
             _publisher.SubscribeChatMessage(AddChatMessageAsync);
+            Task.Run(async () =>
+            {
+                await InitDataAsync();
+            });
             AvatarLoadedCommand = ReactiveCommand.CreateFromTask<ImageLoadedCommandParameter>(async (p) =>
             {
                 if (p.Success)
@@ -84,7 +93,7 @@ namespace AvaloniaClinet.ViewModels
                     if (p.LoadStatus == ImageLoadStatus.Loaded)
                     {
                         var userId = (long)p.CommandParameter;
-                        
+                        await _localService.UpdateConversationMemberAvatarAsync(userId,p.LocalPath);
                     }
                 }
                 Console.WriteLine(p);
@@ -95,6 +104,30 @@ namespace AvaloniaClinet.ViewModels
                 Console.WriteLine(p);
                 return Task.CompletedTask;
             });
+        }
+
+        private async Task InitDataAsync()
+        {
+            var conversations=await _localService.GetConversationsAsync(_userManager.UserInfo.UserId);
+            var conversationList = conversations?.Select(x => new ConversationListViewModel
+            {
+                UserId= x.UserId,
+                ConversationId= x.ConversationId,
+                UnreadCount=0,
+                Name= x.Name,
+                AvatarUrl=x.ServerCustomAvatar,
+                AvatarLocalPath=x.AvatarLocalPath,
+                ChatSession=new ChatSession { 
+                 ConversationId=x.ConversationId,
+                 ReceiverId=x.UserId
+                }
+            }).ToList();
+            if (conversationList != null && conversationList.Count > 0)
+            {
+                ConversationsMessages.AddRange(conversationList);
+            }
+
+
         }
 
         public void NavigateTo<T>() where T : ViewModelBase
@@ -117,7 +150,8 @@ namespace AvaloniaClinet.ViewModels
                 LastTime = dto.Data.LastTime,
                 UserId = dto.Data.UserId,
                 LastMessage = dto.Data.LastMessage,
-                UnreadCount = 0
+                UnreadCount = 0,
+               
             });
             return Task.CompletedTask;
         }
