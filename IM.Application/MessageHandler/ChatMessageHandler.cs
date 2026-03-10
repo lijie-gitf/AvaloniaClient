@@ -6,6 +6,7 @@ using Google.Protobuf.WellKnownTypes;
 using IM.Application.Data;
 using IM.Application.Dto;
 using IM.Application.IManager;
+using IM.Application.IServices;
 using IM.Application.Publishers;
 using IM.Core.Events;
 using IM.Core.Helper;
@@ -76,17 +77,35 @@ namespace IM.Application.MessageHandler
         {
             await _semaphoreSlim2.WaitAsync();
 
-            //步骤1、存入数据库
 
-            // 步骤2、生效消息Dto
-            if (chatMessage.ChatType == ChatMessageType.Text)
+            //步骤1、写入数据库
+            using (var scop = _containerProvider.CreateScope())
+            {
+               
+                var localSrevice = scop.Resolve<ILocalService>();
+                var message = new Inputs.AddChatMessagesInput
+                {
+                    MessageId=chatMessage.MessageId.toString(),
+                    ConversationId=chatMessage.ConversationId,
+                    SenderId=chatMessage.SenderId,
+                    Type=chatMessage.ChatType,
+                    Content= chatMessage.Content,
+                    ContentShort=chatMessage.ContentPreview,
+                    Metadata=chatMessage.Metadata,
+                    SentTime=chatMessage.Timestamp
+
+                };
+               await localSrevice.AddChatMessagesAsync(message);
+            }
+                // 步骤2、生效消息Dto
+                if (chatMessage.ChatType == ChatMessageType.Text)
             {
                 var json = JsonConvert.SerializeObject(chatMessage);
                 var textDto = new TextMessageDto
                 {
 
                     SenderName = chatMessage.SenderName,
-                    Timestamp = DatetimeHelper.ConvertTimestampDateTime(chatMessage.Timestamp),
+                    Timestamp = chatMessage.Timestamp,
                     SendUserId = chatMessage.SenderId,
                     Type = MessageType.ChatMs,
                     ConversationId = chatMessage.ConversationId,
