@@ -1,5 +1,6 @@
 using DryIoc;
 using IM.Application.Dto;
+using IM.Application.IManager;
 using IM.Application.Inputs;
 using IM.Application.IServices;
 using IM.Core.Config;
@@ -24,13 +25,20 @@ namespace IM.Application.Services
         readonly Repository<Conversations> _conversationsRepository;
 
         readonly Repository<ConversationMember> _conversationMemberRepository;
+
+        readonly Repository<Messages> _messageRepository;
+
+        readonly IUserManager _userManager;
         public LocalService(Repository<Users> userRepository, Repository<FriendRequest> friendRequestRepository,
-            Repository<Conversations> conversationsRepository, Repository<ConversationMember> conversationMemberRepository)
+            Repository<Conversations> conversationsRepository, Repository<ConversationMember> conversationMemberRepository, 
+            IUserManager userManager, Repository<Messages> messageRepository)
         {
             _userRepository = userRepository;
             _friendRequestRepository = friendRequestRepository;
             _conversationsRepository = conversationsRepository;
             _conversationMemberRepository = conversationMemberRepository;
+            _userManager= userManager;
+            _messageRepository= messageRepository;
         }
         public UserInfoDto GetUserById(long userId)
         {
@@ -308,6 +316,63 @@ namespace IM.Application.Services
             }
             return true;
         }
+
+        /// <summary>
+        /// 获取消息
+        /// </summary>
+        /// <param name="conversationId"></param>
+        /// <returns></returns>
+
+        public async Task<List<MessageBaseDto>> GetChatMessagesAsync(string conversationId)
+        {
+            var messages =await _messageRepository.AsQueryable().OrderBy(x=>x.SentTime).Where(x=>x.ConversationId==conversationId && x.IsWithdrawn==false).Take(100).ToListAsync();
+            var result=new List<MessageBaseDto>();
+            var contacts =await _userRepository.GetListAsync(x => x.IsContact == true);
+            foreach (var message in messages) 
+            {
+                switch (message.Type)
+                {
+                    case ChatMessageType.Text:
+
+                        result.Add(new TextMessageDto
+                        {
+                            IsSelf=_userManager.UserInfo.UserId==message.SenderId,
+                            SenderName=(_userManager.UserInfo.UserId == message.SenderId)?_userManager.UserInfo.NickName: contacts.FirstOrDefault(x=>x.UserId==message.SenderId)?.Nickname,
+                            SendUserId=message.SenderId,
+                            Type=MessageType.ChatMs,
+                            
+                            Content=message.Metadata?.Text
+                        });
+                        break;
+                }
+            
+            };
+            return result;
+        }
+
+        /// <summary>
+        /// 新增聊天信息
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        public async Task<bool> AddChatMessagesAsync(AddChatMessagesInput input)
+        {
+            var message = new Messages
+            {
+                MessageId = input.MessageId,
+                ConversationId = input.ConversationId,
+                SenderId = input.SenderId,
+                Type = input.Type,
+                Content = input.Content,
+                ContentShort = input.ContentShort,
+                Metadata = input.Metadata,
+                SentTime = input.SentTime
+
+            };
+          await  _messageRepository.InsertAsync(message);
+            return true;
+        }
+
 
     }
 }
