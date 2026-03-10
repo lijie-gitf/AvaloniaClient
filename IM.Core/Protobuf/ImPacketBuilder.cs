@@ -77,7 +77,7 @@ namespace IM.Core.Protobuf
         /// <param name="parent_MessageId">引用的消息id</param>
         /// <returns></returns>
         public static ImPacket BuildChatMessage(long sender, long receiverId, string senderName, string conversationId, long messageId,
-       ChatMessageType chatMessageType, MessageMetadata metadata, List<long> mentionedUserIds = null, string parentMessageId = "")
+       ChatMessageType chatMessageType, MessageMetadata metadata, string content, long timestamp, List<long> mentionedUserIds = null, string parentMessageId = "")
         {
 
             var chatMsg = new ChatMessage
@@ -90,6 +90,8 @@ namespace IM.Core.Protobuf
                 ConversationId = conversationId,
                 Metadata = metadata,
                 Sequence = GetNextSequence(),
+                Content = content,
+                Timestamp = timestamp,
                 ParentMessageId = parentMessageId
             };
 
@@ -99,6 +101,7 @@ namespace IM.Core.Protobuf
             }
             return BuildPacket(MessageType.ChatMs, chatMsg);
         }
+        /// <su
         /// <summary>
         /// 构建登录响应包
         /// </summary>
