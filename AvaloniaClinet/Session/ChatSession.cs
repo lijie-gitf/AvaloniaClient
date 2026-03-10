@@ -3,6 +3,7 @@ using Avalonia.Threading;
 using AvaloniaClinet.ViewModels;
 using ReactiveUI;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 
@@ -23,7 +24,7 @@ namespace AvaloniaClinet
         public double RelativeOffset { get; set; } // 它距离可视区域顶部的比例（0 = 顶部，0.5 = 中间，1 = 底部）
         public bool IsAtBottom { get; set; }      // 是否在底部（用于新消息自动滚动）
 
-        public DateTime RecordTimestamp { get; set; }
+        public long RecordTimestamp { get; set; }
 
         public bool IsRecord { get; set; }  //是否记录过位置，第一次加载后就改为true，后续改数据库存储，从数据库第一次取出时，代表没有记录
 
@@ -32,7 +33,7 @@ namespace AvaloniaClinet
         public string SessionId { get; set; }
         public string Title { get; set; }
 
-        private ObservableCollection<MessageViewModel> _message = new ObservableCollection<MessageViewModel>();
+        private ObservableCollection<MessageViewModel> _message;
        
 
         public ObservableCollection<MessageViewModel> Messages
@@ -104,6 +105,21 @@ namespace AvaloniaClinet
             
             });
        ;
+        }
+
+        public void AddNewMessageRange(List<MessageViewModel> viewModels)
+        {
+            Dispatcher.UIThread.Post(() =>
+            {
+                Messages.AddRange(viewModels);
+                if (MessageChange != null)
+                {
+                    MessageChange.Invoke();
+                }
+
+
+            });
+            ;
         }
     }
 }
