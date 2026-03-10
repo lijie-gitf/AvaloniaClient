@@ -3,6 +3,7 @@ using AvaloniaClinet.Manager;
 using AvaloniaClinet.Service;
 using IM.Application.IManager;
 using IM.Application.IServices;
+using IM.Application.Services;
 using IM.Core.Helper;
 using IM.Core.Protobuf;
 using IM.Model.Entity;
@@ -12,6 +13,7 @@ using Newtonsoft.Json;
 using ReactiveUI;
 using SqlSugar;
 using System;
+using System.Collections.Generic;
 using System.Reactive;
 using System.Threading.Tasks;
 
@@ -57,20 +59,23 @@ namespace AvaloniaClinet.ViewModels
 
 
 
-        private Repository<Test> _repository;
 
         readonly IChatService _chatService;
 
+
         readonly IUserManager _userManager;
-        public ChatViewModel(Repository<Test> repository, IChatService chatService, IUserManager userManager)
+
+        readonly ILocalService _localService;
+        public ChatViewModel(IChatService chatService, IUserManager userManager, ILocalService LocalService)
         {
-            _repository=repository;
+
 
             _chatService = chatService;
             _userManager=userManager;
+      
             //var josn = "{\"Name\":\"李四\"}";
             //var onk = JsonConvert.DeserializeObject<Test>(josn);
-            _repository.Insert(new Test { Name = "张三" });//在实体创建时就通过雪花算法给id赋值了，否则使用InsertReturnSnowflakeId
+
             // 发送消息命令
             var canSendMessage = this.WhenAnyValue(
                 x => x.InputText,
@@ -78,12 +83,13 @@ namespace AvaloniaClinet.ViewModels
                 (text, session) => !string.IsNullOrWhiteSpace(text) && session != null);
 
             SendMessageCommand = ReactiveCommand.CreateFromTask(SendMessage, canSendMessage);
-
+            _localService = LocalService;
             // 切换会话命令
             //SwitchSessionCommand = ReactiveCommand.Create<ChatSession>(SwitchSession);
 
         }
 
+     
         /// 发送消息
         /// </summary>
         /// <returns></returns>
@@ -96,29 +102,42 @@ namespace AvaloniaClinet.ViewModels
             if (CurrentSession == null || string.IsNullOrWhiteSpace(InputText))
                 return;
 
-
-    
-
-
-      
             var messageModel = new TextMessageViewModel();
+            var messageId = (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).Ticks / TimeSpan.TicksPerMillisecond;
             messageModel.IsSelf = true;
             messageModel.Text = InputText;
-            messageModel.Timestamp= DateTime.Now;
+            messageModel.Timestamp= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             messageModel.Status = MessageStatus.Sending;
             messageModel.SenderName = _userManager.UserInfo.NickName;
             CurrentSession.AddNewMessage(messageModel);
-            var ackMsg = await _chatService.SendMessageAsync(new IM.Application.Inputs.TextMessageInput
+            var metadata = new MessageMetadata
             {
                 Text = InputText,
+            };
+            var textInput = new IM.Application.Inputs.TextMessageInput
+            {
+                MessageId = messageId,
+                Text = InputText,
                 Type = MessageType.ChatMs,
-            }, CurrentSession.ReceiverId, CurrentSession.ConversationId);
+                Metadata= metadata,
+                Timestamp = messageModel.Timestamp,
+            };
+            var ackMsg = await _chatService.SendMessageAsync(textInput, CurrentSession.ReceiverId, CurrentSession.ConversationId);
 
             if (ackMsg.Success)
             {
                 messageModel.Status = MessageStatus.Sent;
-         
-              
+
+                await _localService.AddChatMessagesAsync(new IM.Application.Inputs.AddChatMessagesInput {
+                    MessageId = messageId.ToString(),
+                    ConversationId = CurrentSession.ConversationId,
+                    SenderId = _userManager.UserInfo.UserId,
+                    Type = ChatMessageType.Text,
+                    Content = InputText,
+                    ContentShort = string.Empty,
+                    Metadata = metadata,
+                    SentTime = textInput.Timestamp
+                });
             }
             else
             {
