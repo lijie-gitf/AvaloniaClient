@@ -12,9 +12,9 @@ namespace IM.Application.Inputs
         /// <summary>
         /// 发送时间
         /// </summary>
-        public DateTime Timestamp { get; set; } = DateTime.Now;
+        public long Timestamp { get; set; } = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
-
+        public long MessageId { get; set; }
 
         /// <summary>
         /// 发送者
@@ -26,6 +26,8 @@ namespace IM.Application.Inputs
         /// 消息类型
         /// </summary>
         public MessageType Type { get; set; }
+
+        public MessageMetadata Metadata { get; set; }
 
 
     }
