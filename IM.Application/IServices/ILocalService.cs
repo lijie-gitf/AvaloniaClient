@@ -117,5 +117,18 @@ namespace IM.Application.IServices
         /// <param name="url"></param>
         /// <returns></returns>
         Task<bool> UpdateConversationMemberAvatarAsync(long userId,string url);
+
+
+        /// <summary>
+        /// 获取聊天消息
+        /// </summary>
+        /// <returns></returns>
+        Task<List<MessageBaseDto>> GetChatMessagesAsync(string conversationId);
+
+        /// <summary>
+        /// 新增聊天消息
+        /// </summary>
+        /// <returns></returns>
+        Task<bool> AddChatMessagesAsync(AddChatMessagesInput input);
     }
 }
