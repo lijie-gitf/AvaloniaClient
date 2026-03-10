@@ -1,3 +1,4 @@
+using Avalonia.Threading;
 using AvaloniaClinet.Manager;
 using AvaloniaClinet.Service;
 using IM.Application.IManager;
@@ -96,21 +97,36 @@ namespace AvaloniaClinet.ViewModels
                 return;
 
 
-            var ackMsg= await _chatService.SendMessageAsync(new IM.Application.Inputs.TextMessageInput { 
-               Text=InputText,
-               Type= MessageType.ChatMs
+    
+
+
+      
+            var messageModel = new TextMessageViewModel();
+            messageModel.IsSelf = true;
+            messageModel.Text = InputText;
+            messageModel.Timestamp= DateTime.Now;
+            messageModel.Status = MessageStatus.Sending;
+            messageModel.SenderName = _userManager.UserInfo.NickName;
+            CurrentSession.AddNewMessage(messageModel);
+            var ackMsg = await _chatService.SendMessageAsync(new IM.Application.Inputs.TextMessageInput
+            {
+                Text = InputText,
+                Type = MessageType.ChatMs,
             }, CurrentSession.ReceiverId, CurrentSession.ConversationId);
 
-            MessageViewModel message = null;
-            if (!ackMsg.Success)
+            if (ackMsg.Success)
             {
-                message = BuilderTextMessage(MessageStatus.Failed);
-               
+                messageModel.Status = MessageStatus.Sent;
+         
+              
             }
-            else {
-                message = BuilderTextMessage(MessageStatus.Sending);
+            else
+            {
+                messageModel.Status = MessageStatus.Failed;
+             
+       
             }
-            CurrentSession.AddNewMessage(InputText.Trim(), true);
+
             this.InputText = string.Empty;
        
         }
