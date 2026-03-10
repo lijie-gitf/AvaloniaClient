@@ -41,7 +41,7 @@
 
 				</Grid.ColumnDefinitions>
 							<!-- 自己消息显示发送状态 -->
-			<TextBlock VerticalAlignment="Center"  Grid.Column="0"  Text="{Binding Status, Converter={x:Static converters:MessageStatusConverter.Instance}, Mode=OneTime}"
+			<TextBlock VerticalAlignment="Center"  Grid.Column="0"  Text="{Binding Status, Converter={x:Static converters:MessageStatusConverter.Instance}, Mode=OneWay}"
 					   FontSize="10" Foreground="Gray"
 					   IsVisible="{Binding IsSelf}"
 					   />
