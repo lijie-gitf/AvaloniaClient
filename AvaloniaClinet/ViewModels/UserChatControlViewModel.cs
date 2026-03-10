@@ -64,6 +64,8 @@ namespace AvaloniaClinet.ViewModels
 
         private readonly IUserManager _userManager;
 
+        public Dictionary<string, ChatSession> keyValuePairs = new Dictionary<string, ChatSession>();//测试数据
+
 
 
         // 加载成功命令
@@ -120,6 +122,7 @@ namespace AvaloniaClinet.ViewModels
                 ChatSession=new ChatSession { 
                  ConversationId=x.ConversationId,
                  ReceiverId=x.UserId
+                
                 }
             }).ToList();
             if (conversationList != null && conversationList.Count > 0)
@@ -129,7 +132,24 @@ namespace AvaloniaClinet.ViewModels
 
 
         }
-
+        public async Task<List<MessageViewModel>> GetChatMessagesAsync(string conversationId)
+        {
+            var messages = await _localService.GetChatMessagesAsync(ChatViewModel.CurrentSession?.ConversationId);
+            List<MessageViewModel> textMessageViewModels = new List<MessageViewModel>();
+            foreach (var message in messages)
+            {
+                textMessageViewModels.Add(new TextMessageViewModel
+                {
+                    IsSelf = message.IsSelf,
+                    Text = (string)message.Content,
+                    Timestamp = message.Timestamp,
+                    Status = MessageStatus.Sent,
+                    SenderName = message.SenderName
+                });
+            }
+            return textMessageViewModels;
+        }
+     
         public void NavigateTo<T>() where T : ViewModelBase
         {
             CurrentPage = _navigationService.NavigateTo<T>();
@@ -165,6 +185,7 @@ namespace AvaloniaClinet.ViewModels
             var chatMessages = this.ConversationsMessages.FirstOrDefault(x =>x.ConversationId==dto.Data.ConversationId);
             if (chatMessages != null)
             {
+                chatMessages.ChatSession.Messages = chatMessages.ChatSession.Messages ?? new ObservableCollection<MessageViewModel>();
                 chatMessages.ChatSession.Messages.Add(new TextMessageViewModel
                 {
                     Timestamp = dto.Data.Timestamp,
