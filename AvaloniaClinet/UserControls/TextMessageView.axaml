@@ -10,6 +10,8 @@
 	<UserControl.Resources>
 		<converters:MessageColumnWidthConverter x:Key="MessageColumnWidthConverter" />
 		<converters:MessageColumnIndexConverter x:Key="MessageColumnIndexConverter"/>
+		<converters:UtcTimestampToDatetimeConverter x:Key="UtcTimestampToDatetimeConverter"/>
+		
 	</UserControl.Resources>
 	<DockPanel>
 		<Border DockPanel.Dock="Top" Height="15"
@@ -21,7 +23,7 @@
 						   FontSize="11" Foreground="Gray"
 
 						   IsVisible="{Binding IsSelf, Converter={x:Static converters:InverseBoolConverter.Instance}, Mode=OneTime}"/>
-				<TextBlock Text="{Binding Timestamp, StringFormat='MM/dd HH:mm:ss'}"
+				<TextBlock Text="{Binding Timestamp,Converter={StaticResource UtcTimestampToDatetimeConverter}, StringFormat='MM/dd HH:mm:ss'}"
 						   FontSize="10" Foreground="Gray"
 
 						   IsVisible="{Binding IstVisibleTimestamp}"/>
