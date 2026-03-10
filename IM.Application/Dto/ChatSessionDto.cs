@@ -14,5 +14,7 @@ namespace IM.Application.Dto
         public string ConversationId { get; set; }
 
         public long ReceiverId { get; set; }
+
+
     }
 }
