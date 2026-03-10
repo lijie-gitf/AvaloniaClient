@@ -4,6 +4,7 @@ using AvaloniaClinet.ViewModels;
 using ReactiveUI;
 using System;
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 
 namespace AvaloniaClinet
 {
@@ -90,22 +91,17 @@ namespace AvaloniaClinet
         }
 
         // 添加新消息
-        public void AddNewMessage(string content, bool isSentByMe = true)
+        public void AddNewMessage(MessageViewModel viewModel)
         {
             Dispatcher.UIThread.Post(() =>
             {
-                Messages.Add(new TextMessageViewModel
-                {
-                    Text = content,
-                    IsSelf = isSentByMe
-                });
+                Messages.Add(viewModel);
                 if (MessageChange != null)
                 {
                     MessageChange.Invoke();
-
-
                 }
 
+            
             });
        ;
         }
