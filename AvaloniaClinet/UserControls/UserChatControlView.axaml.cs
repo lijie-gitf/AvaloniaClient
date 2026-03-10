@@ -25,7 +25,7 @@ public partial class UserChatControlView : UserControl
 {
 
 
-    Dictionary<long, ChatSession> keyValuePairs = new Dictionary<long, ChatSession>();//测试数据
+ 
     private ChatControlView _chatControlView;
 
     private UserChatControlViewModel _userChatControlViewModel;
@@ -94,6 +94,11 @@ public partial class UserChatControlView : UserControl
                 }
 
                 _userChatControlViewModel.ChatViewModel.CurrentSession = selectedItem.ChatSession;
+            }
+            if (selectedItem.ChatSession.Messages == null)
+            {
+                var messages= await _userChatControlViewModel.GetChatMessagesAsync(selectedItem.ConversationId);
+                selectedItem.ChatSession.Messages =new System.Collections.ObjectModel.ObservableCollection<MessageViewModel> { messages };
             }
             if (data.CurrentPage != null)
             {
@@ -218,44 +223,44 @@ public partial class UserChatControlView : UserControl
     /// <summary>
     /// 初始化测试数据
     /// </summary>
-    private void InitSessionsTestData()
-    {
-        var names = new List<string> { "张三", "李四", "王五" };
-        Random random = new Random();
-        int j = 0;
-        foreach (var name in names)
-        {
+    //private void InitSessionsTestData()
+    //{
+    //    var names = new List<string> { "张三", "李四", "王五" };
+    //    Random random = new Random();
+    //    int j = 0;
+    //    foreach (var name in names)
+    //    {
 
-            var currentSession = new ChatSession();
-            currentSession.SessionId = Guid.NewGuid().ToString();
-            currentSession.Title = name;
-            for (int i = 0; i < 10000; i++)
-            {
-                var textMessage = new TextMessageViewModel();
+    //        var currentSession = new ChatSession();
+    //        currentSession.SessionId = Guid.NewGuid().ToString();
+    //        currentSession.Title = name;
+    //        for (int i = 0; i < 10000; i++)
+    //        {
+    //            var textMessage = new TextMessageViewModel();
 
-                if (i % 2 > 0)//奇数为别人发的
-                {
-                    var index = random.Next(0, 3);
+    //            if (i % 2 > 0)//奇数为别人发的
+    //            {
+    //                var index = random.Next(0, 3);
 
-                    var snedName = names[index];
-                    textMessage.SenderName = snedName;
-                    textMessage.IsSelf = false;
-                    textMessage.Text = $"{name}你好啊，这是消息{i}1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111";
-                }
-                else
-                {
-                    textMessage.SenderName = name;
-                    textMessage.IsSelf = true;
-                    textMessage.Text = $"我是{name},消息已收到，这是消息{i}";
-                }
-                currentSession.Messages.Add(textMessage);
+    //                var snedName = names[index];
+    //                textMessage.SenderName = snedName;
+    //                textMessage.IsSelf = false;
+    //                textMessage.Text = $"{name}你好啊，这是消息{i}1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111";
+    //            }
+    //            else
+    //            {
+    //                textMessage.SenderName = name;
+    //                textMessage.IsSelf = true;
+    //                textMessage.Text = $"我是{name},消息已收到，这是消息{i}";
+    //            }
+    //            currentSession.Messages.Add(textMessage);
 
-            }
-            keyValuePairs.Add(j, currentSession);
-            j++;
-        }
+    //        }
+    //        keyValuePairs.Add(j, currentSession);
+    //        j++;
+    //    }
 
-    }
+    //}
     private void ScrollToLatestMessage()
     {
         Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
