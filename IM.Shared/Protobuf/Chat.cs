@@ -40,59 +40,59 @@ namespace IMChat
                   "KAkSEwoLRGV2aWNlX0luZm8YBSABKAkifAoNTG9naW5SZXNwb25zZRIPCgdT",
                   "dWNjZXNzGAEgASgIEg8KB01lc3NhZ2UYAiABKAkSDwoHVXNlcl9JZBgDIAEo",
                   "CRIkChxTdWdnZXN0ZWRfSGVhcnRiZWF0X0ludGVydmFsGAQgASgNEhIKClNl",
-                  "c3Npb25faWQYBSABKAkiwAIKC0NoYXRNZXNzYWdlEioKCUNoYXRfdHlwZRgB",
+                  "c3Npb25faWQYBSABKAki0QIKC0NoYXRNZXNzYWdlEioKCUNoYXRfdHlwZRgB",
                   "IAEoDjIXLklNQ2hhdC5DaGF0TWVzc2FnZVR5cGUSEgoKTWVzc2FnZV9JZBgC",
                   "IAEoAxIXCg9Db252ZXJzYXRpb25fSWQYAyABKAkSEQoJU2VuZGVyX0lkGAQg",
                   "ASgDEhMKC1JlY2VpdmVyX2lkGAUgASgDEhEKCVRpbWVzdGFtcBgGIAEoAxIT",
                   "CgtTZW5kZXJfTmFtZRgHIAEoCRIXCg9Db250ZW50X1ByZXZpZXcYCCABKAkS",
                   "GAoQUGFyZW50X01lc3NhZ2VJZBgJIAEoCRIQCghTZXF1ZW5jZRgKIAEoAxIY",
                   "ChBNZW50aW9uZWRVc2VySWRzGAsgAygDEikKCE1ldGFkYXRhGAwgASgLMhcu",
-                  "SU1DaGF0Lk1lc3NhZ2VNZXRhZGF0YSLtAQoPTWVzc2FnZU1ldGFkYXRhEgwK",
-                  "BFRleHQYASABKAkSHgoERmlsZRgCIAEoCzIQLklNQ2hhdC5GaWxlSW5mbxIg",
-                  "CgVJbWFnZRgDIAEoCzIRLklNQ2hhdC5JbWFnZUluZm8SJgoITG9jYXRpb24Y",
-                  "BCABKAsyFC5JTUNoYXQuTG9jYXRpb25JbmZvEjMKBkN1c3RvbRgFIAMoCzIj",
-                  "LklNQ2hhdC5NZXNzYWdlTWV0YWRhdGEuQ3VzdG9tRW50cnkaLQoLQ3VzdG9t",
-                  "RW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASJ5CghGaWxl",
-                  "SW5mbxIPCgdGaWxlX0lkGAEgASgJEhEKCUZpbGVfTmFtZRgCIAEoCRIQCghG",
-                  "aWxlX1VybBgDIAEoCRIRCglGaWxlX1NpemUYBCABKAESEQoJTWltZV9UeXBl",
-                  "GAUgASgJEhEKCVBhZ2VDb3VudBgGIAEoBSKHAQoJSW1hZ2VJbmZvEg8KB0Zp",
-                  "bGVfSWQYASABKAkSEAoIRmlsZV9VcmwYAiABKAkSFQoNVGh1bWJuYWlsX1Vy",
-                  "bBgDIAEoCRINCgVXaWR0aBgEIAEoBRIOCgZIZWlnaHQYBSABKAUSDgoGRm9y",
-                  "bWF0GAYgASgJEhEKCUZpbGVfU2l6ZRgHIAEoASJtCgxMb2NhdGlvbkluZm8S",
-                  "EAoITGF0aXR1ZGUYASABKAESEQoJTG9uZ2l0dWRlGAIgASgBEg8KB0FkZHJl",
-                  "c3MYAyABKAkSEAoIUE9JX05hbWUYBCABKAkSFQoNVGh1bWJuYWlsX1VybBgF",
-                  "IAEoCSJdCgpNZXNzYWdlQWNrEhIKCk1lc3NhZ2VfSWQYASABKAMSDwoHU3Vj",
-                  "Y2VzcxgCIAEoCBITCgtTZXJ2ZXJfVGltZRgDIAEoAxIVCg1FcnJvcl9NZXNz",
-                  "YWdlGAQgASgJImIKEU1lc3NhZ2VSZWFkUmVjb3JkEhIKCk1lc3NhZ2VfSWQY",
-                  "ASABKAMSFwoPQ29udmVyc2F0aW9uX0lkGAIgASgJEg4KBlVzZXJJZBgDIAEo",
-                  "AxIQCghEZXZpY2VJZBgEIAEoCSK0AgoORnJpZW5kUmVxdWVzdHMSEQoJUmVx",
-                  "dWVzdElkGAEgASgJEhMKC0Zyb21fVXNlcklkGAIgASgDEhEKCVRvX1VzZXJJ",
-                  "ZBgDIAEoAxIMCgROb3RlGAQgASgJEisKBlN0YXR1cxgFIAEoDjIbLklNQ2hh",
-                  "dC5GcmllbmRSZXF1ZXN0U3RhdHVzEisKBlNvdXJjZRgGIAEoDjIbLklNQ2hh",
-                  "dC5GcmllbmRSZXF1ZXN0U291cmNlEhEKCVRpbWVzdGFtcBgHIAEoAxI2ChBG",
-                  "cm9tVXNlclNuYXBzaG90GAggASgLMhwuZ29vZ2xlLnByb3RvYnVmLlN0cmlu",
-                  "Z1ZhbHVlEjQKDlRvVXNlclNuYXBzaG90GAkgASgLMhwuZ29vZ2xlLnByb3Rv",
-                  "YnVmLlN0cmluZ1ZhbHVlIvkBChNSZXBseUZyaWVuZFJlcXVlc3RzEhEKCVJl",
-                  "cXVlc3RJZBgBIAEoCRIrCgZTb3VyY2UYAiABKA4yGy5JTUNoYXQuRnJpZW5k",
-                  "UmVxdWVzdFNvdXJjZRIrCgZTdGF0dXMYAyABKA4yGy5JTUNoYXQuRnJpZW5k",
-                  "UmVxdWVzdFN0YXR1cxIsCgZOb3RpY2UYBCABKAsyHC5nb29nbGUucHJvdG9i",
-                  "dWYuU3RyaW5nVmFsdWUSMgoMUmVwbHlNZXNzYWdlGAUgASgLMhwuZ29vZ2xl",
-                  "LnByb3RvYnVmLlN0cmluZ1ZhbHVlEhMKC1NlcnZlcl90aW1lGAYgASgDIjkK",
-                  "EUZyaWVuZFJlcXVlc3RSZWFkEhEKCVJlcXVlc3RJZBgBIAEoCRIRCglUaW1l",
-                  "c3RhbXAYByABKAMiSgoQRnJpZW5kUmVxdWVzdEFjaxIRCglSZXF1ZXN0SWQY",
-                  "ASABKAkSEwoLU2VydmVyX3RpbWUYAiABKAMSDgoGU3RhdHVzGAMgASgFKp8B",
-                  "CgtNZXNzYWdlVHlwZRILCgdVTktOT1dOEAASCgoGSGVhcnRiEAESDQoJSGVh",
-                  "cnRiQWNrEAISCQoFTG9naW4QAxIKCgZMb2dpblIQBBIKCgZDaGF0TXMQBRIJ",
-                  "CgVNc0FjaxAGEgoKBkZyaWVuZBAHEg0KCUZyaWVuZEFjaxAIEg8KC1JlcGx5",
-                  "RnJpZW5kEAkSDgoKRnJpZW5kUmVhZBAKKlcKD0NoYXRNZXNzYWdlVHlwZRII",
-                  "CgRUZXh0EAASCQoFSW1hZ2UQARIPCgtDb21iaW5hdGlvbhACEggKBEZpbGUQ",
-                  "AxIJCgVWb2ljZRAEEgkKBVZpZGVvEAUqKQoQQ29udmVyc2F0aW9uVHlwZRIK",
-                  "CgZTaW5nbGUQABIJCgVHcm91cBABKloKE0ZyaWVuZFJlcXVlc3RTdGF0dXMS",
-                  "CwoHUGVuZGluZxAAEgwKCEFjY2VwdGVkEAESDAoIUmVqZWN0ZWQQAhILCgdF",
-                  "eHBpcmVkEAMSDQoJQ2FuY2VsbGVkEAQqbgoTRnJpZW5kUmVxdWVzdFNvdXJj",
-                  "ZRIKCgZTZWFyY2gQABIKCgZRUkNvZGUQARINCglHcm91cENoYXQQAhIQCgxQ",
-                  "aG9uZUNvbnRhY3QQAxINCglSZWNvbW1lbmQQBBIPCgtDYXJkU2hhcmluZxAF",
-                  "YgZwcm90bzM="));
+                  "SU1DaGF0Lk1lc3NhZ2VNZXRhZGF0YRIPCgdDb250ZW50GA0gASgJIu0BCg9N",
+                  "ZXNzYWdlTWV0YWRhdGESDAoEVGV4dBgBIAEoCRIeCgRGaWxlGAIgASgLMhAu",
+                  "SU1DaGF0LkZpbGVJbmZvEiAKBUltYWdlGAMgASgLMhEuSU1DaGF0LkltYWdl",
+                  "SW5mbxImCghMb2NhdGlvbhgEIAEoCzIULklNQ2hhdC5Mb2NhdGlvbkluZm8S",
+                  "MwoGQ3VzdG9tGAUgAygLMiMuSU1DaGF0Lk1lc3NhZ2VNZXRhZGF0YS5DdXN0",
+                  "b21FbnRyeRotCgtDdXN0b21FbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUY",
+                  "AiABKAk6AjgBInkKCEZpbGVJbmZvEg8KB0ZpbGVfSWQYASABKAkSEQoJRmls",
+                  "ZV9OYW1lGAIgASgJEhAKCEZpbGVfVXJsGAMgASgJEhEKCUZpbGVfU2l6ZRgE",
+                  "IAEoARIRCglNaW1lX1R5cGUYBSABKAkSEQoJUGFnZUNvdW50GAYgASgFIocB",
+                  "CglJbWFnZUluZm8SDwoHRmlsZV9JZBgBIAEoCRIQCghGaWxlX1VybBgCIAEo",
+                  "CRIVCg1UaHVtYm5haWxfVXJsGAMgASgJEg0KBVdpZHRoGAQgASgFEg4KBkhl",
+                  "aWdodBgFIAEoBRIOCgZGb3JtYXQYBiABKAkSEQoJRmlsZV9TaXplGAcgASgB",
+                  "Im0KDExvY2F0aW9uSW5mbxIQCghMYXRpdHVkZRgBIAEoARIRCglMb25naXR1",
+                  "ZGUYAiABKAESDwoHQWRkcmVzcxgDIAEoCRIQCghQT0lfTmFtZRgEIAEoCRIV",
+                  "Cg1UaHVtYm5haWxfVXJsGAUgASgJIl0KCk1lc3NhZ2VBY2sSEgoKTWVzc2Fn",
+                  "ZV9JZBgBIAEoAxIPCgdTdWNjZXNzGAIgASgIEhMKC1NlcnZlcl9UaW1lGAMg",
+                  "ASgDEhUKDUVycm9yX01lc3NhZ2UYBCABKAkiYgoRTWVzc2FnZVJlYWRSZWNv",
+                  "cmQSEgoKTWVzc2FnZV9JZBgBIAEoAxIXCg9Db252ZXJzYXRpb25fSWQYAiAB",
+                  "KAkSDgoGVXNlcklkGAMgASgDEhAKCERldmljZUlkGAQgASgJIrQCCg5Gcmll",
+                  "bmRSZXF1ZXN0cxIRCglSZXF1ZXN0SWQYASABKAkSEwoLRnJvbV9Vc2VySWQY",
+                  "AiABKAMSEQoJVG9fVXNlcklkGAMgASgDEgwKBE5vdGUYBCABKAkSKwoGU3Rh",
+                  "dHVzGAUgASgOMhsuSU1DaGF0LkZyaWVuZFJlcXVlc3RTdGF0dXMSKwoGU291",
+                  "cmNlGAYgASgOMhsuSU1DaGF0LkZyaWVuZFJlcXVlc3RTb3VyY2USEQoJVGlt",
+                  "ZXN0YW1wGAcgASgDEjYKEEZyb21Vc2VyU25hcHNob3QYCCABKAsyHC5nb29n",
+                  "bGUucHJvdG9idWYuU3RyaW5nVmFsdWUSNAoOVG9Vc2VyU25hcHNob3QYCSAB",
+                  "KAsyHC5nb29nbGUucHJvdG9idWYuU3RyaW5nVmFsdWUi+QEKE1JlcGx5RnJp",
+                  "ZW5kUmVxdWVzdHMSEQoJUmVxdWVzdElkGAEgASgJEisKBlNvdXJjZRgCIAEo",
+                  "DjIbLklNQ2hhdC5GcmllbmRSZXF1ZXN0U291cmNlEisKBlN0YXR1cxgDIAEo",
+                  "DjIbLklNQ2hhdC5GcmllbmRSZXF1ZXN0U3RhdHVzEiwKBk5vdGljZRgEIAEo",
+                  "CzIcLmdvb2dsZS5wcm90b2J1Zi5TdHJpbmdWYWx1ZRIyCgxSZXBseU1lc3Nh",
+                  "Z2UYBSABKAsyHC5nb29nbGUucHJvdG9idWYuU3RyaW5nVmFsdWUSEwoLU2Vy",
+                  "dmVyX3RpbWUYBiABKAMiOQoRRnJpZW5kUmVxdWVzdFJlYWQSEQoJUmVxdWVz",
+                  "dElkGAEgASgJEhEKCVRpbWVzdGFtcBgHIAEoAyJKChBGcmllbmRSZXF1ZXN0",
+                  "QWNrEhEKCVJlcXVlc3RJZBgBIAEoCRITCgtTZXJ2ZXJfdGltZRgCIAEoAxIO",
+                  "CgZTdGF0dXMYAyABKAUqnwEKC01lc3NhZ2VUeXBlEgsKB1VOS05PV04QABIK",
+                  "CgZIZWFydGIQARINCglIZWFydGJBY2sQAhIJCgVMb2dpbhADEgoKBkxvZ2lu",
+                  "UhAEEgoKBkNoYXRNcxAFEgkKBU1zQWNrEAYSCgoGRnJpZW5kEAcSDQoJRnJp",
+                  "ZW5kQWNrEAgSDwoLUmVwbHlGcmllbmQQCRIOCgpGcmllbmRSZWFkEAoqVwoP",
+                  "Q2hhdE1lc3NhZ2VUeXBlEggKBFRleHQQABIJCgVJbWFnZRABEg8KC0NvbWJp",
+                  "bmF0aW9uEAISCAoERmlsZRADEgkKBVZvaWNlEAQSCQoFVmlkZW8QBSopChBD",
+                  "b252ZXJzYXRpb25UeXBlEgoKBlNpbmdsZRAAEgkKBUdyb3VwEAEqWgoTRnJp",
+                  "ZW5kUmVxdWVzdFN0YXR1cxILCgdQZW5kaW5nEAASDAoIQWNjZXB0ZWQQARIM",
+                  "CghSZWplY3RlZBACEgsKB0V4cGlyZWQQAxINCglDYW5jZWxsZWQQBCpuChNG",
+                  "cmllbmRSZXF1ZXN0U291cmNlEgoKBlNlYXJjaBAAEgoKBlFSQ29kZRABEg0K",
+                  "CUdyb3VwQ2hhdBACEhAKDFBob25lQ29udGFjdBADEg0KCVJlY29tbWVuZBAE",
+                  "Eg8KC0NhcmRTaGFyaW5nEAViBnByb3RvMw=="));
             descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
                 new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.WrappersReflection.Descriptor, },
                 new pbr::GeneratedClrTypeInfo(new[] { typeof(global::IMChat.MessageType), typeof(global::IMChat.ChatMessageType), typeof(global::IMChat.ConversationType), typeof(global::IMChat.FriendRequestStatus), typeof(global::IMChat.FriendRequestSource), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -101,7 +101,7 @@ namespace IMChat
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.HeartbeatAck), global::IMChat.HeartbeatAck.Parser, new[]{ "ServerTime" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.LoginRequest), global::IMChat.LoginRequest.Parser, new[]{ "UserAccount", "Password", "Token", "ClientVersion", "DeviceInfo" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.LoginResponse), global::IMChat.LoginResponse.Parser, new[]{ "Success", "Message", "UserId", "SuggestedHeartbeatInterval", "SessionId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ChatMessage), global::IMChat.ChatMessage.Parser, new[]{ "ChatType", "MessageId", "ConversationId", "SenderId", "ReceiverId", "Timestamp", "SenderName", "ContentPreview", "ParentMessageId", "Sequence", "MentionedUserIds", "Metadata" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ChatMessage), global::IMChat.ChatMessage.Parser, new[]{ "ChatType", "MessageId", "ConversationId", "SenderId", "ReceiverId", "Timestamp", "SenderName", "ContentPreview", "ParentMessageId", "Sequence", "MentionedUserIds", "Metadata", "Content" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.MessageMetadata), global::IMChat.MessageMetadata.Parser, new[]{ "Text", "File", "Image", "Location", "Custom" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.FileInfo), global::IMChat.FileInfo.Parser, new[]{ "FileId", "FileName", "FileUrl", "FileSize", "MimeType", "PageCount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::IMChat.ImageInfo), global::IMChat.ImageInfo.Parser, new[]{ "FileId", "FileUrl", "ThumbnailUrl", "Width", "Height", "Format", "FileSize" }, null, null, null, null),
@@ -1897,6 +1897,7 @@ namespace IMChat
             sequence_ = other.sequence_;
             mentionedUserIds_ = other.mentionedUserIds_.Clone();
             metadata_ = other.metadata_ != null ? other.metadata_.Clone() : null;
+            content_ = other.content_;
             _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
         }
 
@@ -2109,6 +2110,23 @@ namespace IMChat
             }
         }
 
+        /// <summary>Field number for the "Content" field.</summary>
+        public const int ContentFieldNumber = 13;
+        private string content_ = "";
+        /// <summary>
+        ///原始消息内容
+        /// </summary>
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+        [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+        public string Content
+        {
+            get { return content_; }
+            set
+            {
+                content_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+            }
+        }
+
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public override bool Equals(object other)
@@ -2140,6 +2158,7 @@ namespace IMChat
             if (Sequence != other.Sequence) return false;
             if (!mentionedUserIds_.Equals(other.mentionedUserIds_)) return false;
             if (!object.Equals(Metadata, other.Metadata)) return false;
+            if (Content != other.Content) return false;
             return Equals(_unknownFields, other._unknownFields);
         }
 
@@ -2160,6 +2179,7 @@ namespace IMChat
             if (Sequence != 0L) hash ^= Sequence.GetHashCode();
             hash ^= mentionedUserIds_.GetHashCode();
             if (metadata_ != null) hash ^= Metadata.GetHashCode();
+            if (Content.Length != 0) hash ^= Content.GetHashCode();
             if (_unknownFields != null)
             {
                 hash ^= _unknownFields.GetHashCode();
@@ -2225,6 +2245,10 @@ namespace IMChat
       if (metadata_ != null) {
         output.WriteRawTag(98);
         output.WriteMessage(Metadata);
+      }
+      if (Content.Length != 0) {
+        output.WriteRawTag(106);
+        output.WriteString(Content);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -2293,6 +2317,11 @@ namespace IMChat
                 output.WriteRawTag(98);
                 output.WriteMessage(Metadata);
             }
+            if (Content.Length != 0)
+            {
+                output.WriteRawTag(106);
+                output.WriteString(Content);
+            }
             if (_unknownFields != null)
             {
                 _unknownFields.WriteTo(ref output);
@@ -2349,6 +2378,10 @@ namespace IMChat
             if (metadata_ != null)
             {
                 size += 1 + pb::CodedOutputStream.ComputeMessageSize(Metadata);
+            }
+            if (Content.Length != 0)
+            {
+                size += 1 + pb::CodedOutputStream.ComputeStringSize(Content);
             }
             if (_unknownFields != null)
             {
@@ -2413,6 +2446,10 @@ namespace IMChat
                     Metadata = new global::IMChat.MessageMetadata();
                 }
                 Metadata.MergeFrom(other.Metadata);
+            }
+            if (other.Content.Length != 0)
+            {
+                Content = other.Content;
             }
             _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
         }
@@ -2480,6 +2517,10 @@ namespace IMChat
               Metadata = new global::IMChat.MessageMetadata();
             }
             input.ReadMessage(Metadata);
+            break;
+          }
+          case 106: {
+            Content = input.ReadString();
             break;
           }
         }
@@ -2563,6 +2604,11 @@ namespace IMChat
                                 Metadata = new global::IMChat.MessageMetadata();
                             }
                             input.ReadMessage(Metadata);
+                            break;
+                        }
+                    case 106:
+                        {
+                            Content = input.ReadString();
                             break;
                         }
                 }
