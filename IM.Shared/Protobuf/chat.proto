@@ -83,6 +83,7 @@ message ChatMessage  //聊天消息
     int64 Sequence=10;//消息序号
     repeated int64 MentionedUserIds=11;//@的用户，群组使用
     MessageMetadata Metadata =12;//消息元数据
+    string Content=13;//原始消息内容
 }
 
 //消息元数据
