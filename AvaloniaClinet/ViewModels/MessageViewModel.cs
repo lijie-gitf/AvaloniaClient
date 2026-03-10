@@ -22,7 +22,12 @@ namespace AvaloniaClinet.ViewModels
         /// <summary>
         /// 消息发送状态
         /// </summary>
-        public MessageStatus Status { get; set; }
+        private MessageStatus _status;
+        public MessageStatus Status
+        {
+            get => _status;
+            set => this.RaiseAndSetIfChanged(ref _status, value);
+        }
 
         /// <summary>
         /// 消息类型
