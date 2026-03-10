@@ -9,7 +9,7 @@ namespace AvaloniaClinet.ViewModels
         /// <summary>
         /// 发送时间
         /// </summary>
-        public DateTime Timestamp { get; set; } = DateTime.Now;
+        public long Timestamp { get; set; } = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
 
 
