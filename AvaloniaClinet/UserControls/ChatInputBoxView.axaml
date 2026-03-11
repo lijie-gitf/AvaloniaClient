@@ -44,7 +44,7 @@
 			<Setter Property="Margin" Value="8,0,0,0"/>
 		</Style>
 	</UserControl.Styles>
-	<Grid RowDefinitions="Auto, Auto,*" Margin="15,0,0,0">
+	<Grid RowDefinitions="Auto, *,Auto" Margin="15,0,0,0">
 
 		<!-- 工具栏区域 -->
 		<Border Grid.Row="0"
@@ -147,11 +147,10 @@
 						 BorderThickness="0,0,0,0"
 						 Padding="12"
 						 FontSize="14"
+						 MinHeight="40"
 						 BorderBrush="Transparent"
-						 Text="{Binding MessageText, ElementName=ChatInputControl, Mode=TwoWay}"
-						 Height="40"
-						 VerticalContentAlignment="Center">
-
+						 VerticalContentAlignment="Top"
+						 Text="{Binding MessageText, ElementName=ChatInputControl, Mode=TwoWay}">
 				</TextBox>
 
 			</Grid>
