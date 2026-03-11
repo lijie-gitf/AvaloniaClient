@@ -1,4 +1,5 @@
 using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using AvaloniaClinet.Manager;
 using IM.Application.IManager;
 using IM.Application.IServices;
@@ -202,6 +203,23 @@ namespace AvaloniaClinet.ViewModels
             if (!string.IsNullOrEmpty(avatarUrl) && File.Exists(avatarUrl))
             {
                 Avatar = new Bitmap(avatarUrl);
+                if (Avatar != null)
+                {
+                    if (Avatar.PixelSize.Width < Avatar.PixelSize.Height)
+                    {
+                        ImageDisplayWidth = 200;
+                        ImageDisplayHeight = double.NaN;
+                    }
+                    else
+                    {
+                        ImageDisplayHeight = 200;
+                        ImageDisplayWidth = double.NaN;
+                    }
+                }
+            }
+            else
+            {
+                Avatar = new Bitmap(AssetLoader.Open(new Uri("avares://AvaloniaClinet/Assets/images/defatAvatar.png")));
                 if (Avatar != null)
                 {
                     if (Avatar.PixelSize.Width < Avatar.PixelSize.Height)
