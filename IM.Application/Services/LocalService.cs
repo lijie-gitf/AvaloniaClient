@@ -218,6 +218,7 @@ namespace IM.Application.Services
                     ConversationId = item.ConversationId,
                     UserId = item.UserId,
                     Alias = item.Alias,
+                    ServerCustomAvatar=item.ServerCustomAvatar,
                     CustomAvatar = item.CustomAvatar
                 });
             }
