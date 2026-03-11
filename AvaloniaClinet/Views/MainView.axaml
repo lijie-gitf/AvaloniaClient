@@ -8,7 +8,7 @@
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:model="using:AvaloniaClinet.Model"
 			 xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
-			 mc:Ignorable="d" d:DesignWidth="940" d:DesignHeight="700"
+			 mc:Ignorable="d" d:DesignWidth="985" d:DesignHeight="665"
 
 			 x:Class="AvaloniaClinet.Views.MainView"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
