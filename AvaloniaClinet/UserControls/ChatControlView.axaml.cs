@@ -31,7 +31,7 @@ public partial class ChatControlView : UserControl
 
         this.AttachedToVisualTree += OnAttachedToVisualTree;
         this.DetachedFromVisualTree += OnDetachedFromVisualTree;
-      
+
     }
 
 
@@ -69,7 +69,7 @@ public partial class ChatControlView : UserControl
 
         Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(async () =>
         {
-        
+
             if (!data.CurrentSession.IsRecord || data.CurrentSession.IsAtBottom)
             {
                 listBox.ScrollIntoView(listBox.ItemCount - 1);
@@ -78,14 +78,16 @@ public partial class ChatControlView : UserControl
                 {
                     data.CurrentSession.MessageChange = ScrollToLatestMessage;
                 }
-                else {
+                else
+                {
                     data.CurrentSession.MessageChange -= ScrollToLatestMessage;
                     data.CurrentSession.MessageChange = ScrollToLatestMessage;
                 }
             }
-     
-            else {
-               await SwitchSessionState(data);
+
+            else
+            {
+                await SwitchSessionState(data);
             }
 
             if (listBox.Opacity == 0)
@@ -98,28 +100,28 @@ public partial class ChatControlView : UserControl
         //{
         //    if (!data.CurrentSession.IsRecord || data.CurrentSession.IsAtBottom)
         //    {
-            
+
 
         //    }
         //};
     }
     private void ScrollToLatestMessage()
     {
-    
-            
-            if (listBox?.Items != null && listBox.Items.Count > 0)
+
+
+        if (listBox?.Items != null && listBox.Items.Count > 0)
+        {
+
+
+            if (listBox.IsAttachedToVisualTree())
             {
+                var scrollViewer = listBox.GetScrollViewer();
 
-
-                if (listBox.IsAttachedToVisualTree())
-                {
-                    var scrollViewer = listBox.GetScrollViewer();
-
-                    scrollViewer.ScrollToEnd();
-                    double maxY = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;
-                    scrollViewer.Offset = new Vector(scrollViewer.Offset.X, maxY);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
-                Console.WriteLine("滚动111111");                  
-                Avalonia.Threading.Dispatcher.UIThread.Invoke( () =>
+                scrollViewer.ScrollToEnd();
+                double maxY = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;
+                scrollViewer.Offset = new Vector(scrollViewer.Offset.X, maxY);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
+                Console.WriteLine("滚动111111");
+                Avalonia.Threading.Dispatcher.UIThread.Invoke(() =>
                     {
 
 
@@ -146,10 +148,10 @@ public partial class ChatControlView : UserControl
 
 
 
-                }
-
-
             }
+
+
+        }
 
 
     }
@@ -162,14 +164,15 @@ public partial class ChatControlView : UserControl
     {
 
 
-    
+
         var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
 
         if (chatViewModel.CurrentSession.MessageChange == null)
         {
             chatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
         }
-        else {
+        else
+        {
             chatViewModel.CurrentSession.MessageChange -= ScrollToLatestMessage;
             chatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
         }
@@ -224,7 +227,7 @@ public partial class ChatControlView : UserControl
                 // 如果目标不在可视区，就信任 ScrollIntoView 的结果，不再重试！
                 Console.WriteLine("[ScrollRestore] 目标项不在可视区域，放弃微调");
             }
-          
+
 
 
         }
@@ -266,7 +269,7 @@ public partial class ChatControlView : UserControl
     protected override void OnUnloaded(RoutedEventArgs e)
     {
         base.OnUnloaded(e);
-        this.AttachedToVisualTree-=OnAttachedToVisualTree;
+        this.AttachedToVisualTree -= OnAttachedToVisualTree;
         this.DetachedFromVisualTree -= OnDetachedFromVisualTree;
     }
     private void OnSendClicked(object? sender, MessageSentEventArgs e)
@@ -310,5 +313,16 @@ public partial class ChatControlView : UserControl
     private void OnListBoxScrollChanged(object? sender, ScrollChangedEventArgs e)
     {
         Console.WriteLine($"触发滚动事件:{32131}");
+    }
+    private void GridSplitter_DragDelta(object? sender, Avalonia.Input.VectorEventArgs e)
+    {
+        //判断是否在底部
+        var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
+
+        if (scrollViewer.Extent.Height - scrollViewer.Viewport.Height - scrollViewer.Offset.Y < 20)
+        {
+            listBox.ScrollIntoView(listBox.ItemCount - 1);
+        }
+
     }
 }
