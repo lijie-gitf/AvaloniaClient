@@ -138,7 +138,7 @@
 						</Border>
 						<!--中间聊天区域-->
 						<!--  BorderThickness="{Binding ElementName=RightPanel,Path=IsVisible,, Converter={StaticResource VisibilityToCornerRadiusConverter}}" -->
-						<Border DockPanel.Dock="Left" 
+						<Border DockPanel.Dock="Left" Background="#F6F6F7"
 								CornerRadius="{Binding ElementName=RightPanel, Path=IsVisible, Converter={StaticResource VisibilityToCornerRadiusConverter}}">
 							<ContentControl Content="{Binding CurrentPage}" />
 							<!--<views:ChatControlView Name="ChatControlView"/>-->
