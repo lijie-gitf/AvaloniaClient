@@ -123,17 +123,17 @@ public partial class ChatControlView : UserControl
                 Console.WriteLine("滚动111111");
                 Avalonia.Threading.Dispatcher.UIThread.Invoke(() =>
                     {
-
+                        listBox.ScrollIntoView(listBox.Items[^1]);
 
                         var newMaxy = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;//第二次获取高度，如果比第一次高，再次进行修正
                         if (newMaxy > maxY)
                         {
 
-                            //var items = scrollViewer.GetVirtualItems();
+                            var items = scrollViewer.GetVirtualItems();
 
-                            //scrollViewer.Offset = new Vector(scrollViewer.Offset.X, newMaxy);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
+                            scrollViewer.Offset = new Vector(scrollViewer.Offset.X, newMaxy);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
 
-                            listBox.ScrollIntoView(listBox.Items[^1]);
+                            //listBox.ScrollIntoView(listBox.Items[^1]);
 
 
                         }
