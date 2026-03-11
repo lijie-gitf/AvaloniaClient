@@ -1,220 +1,183 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="using:AvaloniaClinet"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Name="ChatInputControl"
-             xmlns:converters="clr-namespace:AvaloniaClinet"
-             x:Class="AvaloniaClinet.ChatInputBoxView">
-    <UserControl.Resources>
-         <converters:FileSizeConverter x:Key="FileSizeConverter"/>
-         <converters:AttachmentTypeToIconConverter x:Key="AttachmentIconConverter"/>
-      
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:local="using:AvaloniaClinet"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="180"
+			 x:Name="ChatInputControl"
+			 xmlns:converters="clr-namespace:AvaloniaClinet"
+			 x:Class="AvaloniaClinet.ChatInputBoxView">
+	<UserControl.Resources>
+		<converters:FileSizeConverter x:Key="FileSizeConverter"/>
+		<converters:AttachmentTypeToIconConverter x:Key="AttachmentIconConverter"/>
 
-  </UserControl.Resources>
-   <UserControl.Styles>
-	 <Style Selector="Button.TransparentIconButton">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Padding" Value="8"/>
-            <Setter Property="Width" Value="36"/>
-            <Setter Property="Height" Value="36"/>
-        </Style>
-        
-        <Style Selector="Button.TransparentIconButton:hover">
-            <Setter Property="Background" Value="#F0F0F0"/>
-        </Style>
-        
-        <Style Selector="Border.InputBorder">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#DCDFE6"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="4"/>
-        </Style>
-        
-        <Style Selector="TextBlock.AttachmentCount">
-            <Setter Property="Foreground" Value="#909399"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="8,0,0,0"/>
-        </Style>
-   </UserControl.Styles>
-    <Grid RowDefinitions="Auto, Auto" Margin="15,10,0,0">
-        
-        <!-- 工具栏区域 -->
-        <Border Grid.Row="0"
-                Height="44"
-                BorderBrush="#E4E7ED"
-                BorderThickness="0,0,0,0">
-            <StackPanel Orientation="Horizontal"
-                        Spacing="4"
-                        Margin="12,0">
-                
-                <!-- 表情按钮 -->
-                <Button x:Name="EmojiButton"
-                        Classes="TransparentIconButton"
-                        ToolTip.Tip="表情">
-                    <Image Source="avares://AvaloniaClinet/Assets/Icons/emoji.png"
-                           Width="20"
-                           Height="20"/>
-                </Button>
-                
-                <!-- 图片按钮 -->
-                <Button x:Name="ImageButton"
-                        Classes="TransparentIconButton"
-                        ToolTip.Tip="图片"
-                        IsVisible="{Binding AllowImages, ElementName=ChatInputControl}">
-                    <Image Source="avares://AvaloniaClinet/Assets/Icons/image.png"
-                           Width="20"
-                           Height="20"/>
-                </Button>
-                
-                <!-- 文件按钮 -->
-                <Button x:Name="FileButton"
-                        Classes="TransparentIconButton"
-                        ToolTip.Tip="文件"
-                        IsVisible="{Binding AllowFiles, ElementName=ChatInputControl}">
-                    <Image Source="avares://AvaloniaClinet/Assets/Icons/file.png"
-                           Width="20"
-                           Height="20"/>
-                </Button>
-                
-                <!-- 截图按钮 -->
-                <Button x:Name="ScreenshotButton"
-                        Classes="TransparentIconButton"
-                        ToolTip.Tip="截图"
-                        IsVisible="{Binding AllowImages, ElementName=ChatInputControl}">
-                    <Image Source="avares://AvaloniaClinet/Assets/Icons/camera.png"
-                           Width="20"
-                           Height="20"/>
-                </Button>
-                
-                <!-- 分隔线 -->
-                <Rectangle Width="1"
-                           Height="20"
-                           Fill="#E4E7ED"
-                           Margin="8,0"
-                           VerticalAlignment="Center"/>
-                
-                <!-- 更多功能按钮 -->
-                <Button x:Name="MoreButton"
-                        Classes="TransparentIconButton"
-                        ToolTip.Tip="更多">
-                    <Image Source="avares://AvaloniaClinet/Assets/Icons/more.png"
-                           Width="20"
-                           Height="20"/>
-                </Button>
-                
-                <!-- 附件数量提示 -->
-                <TextBlock Classes="AttachmentCount"
-                           Text="{Binding Attachments.Count, ElementName=ChatInputControl, StringFormat='已添加 {0} 个附件'}"
-                           IsVisible="{Binding HasAttachments, ElementName=ChatInputControl}"/>
-                
-            </StackPanel>
-        </Border>
-        
-        <!-- 主输入区域 -->
-        <Grid Grid.Row="1"
-              Margin="12,8,12,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            
-            <!-- 文本输入框 -->
-            <Border Classes="InputBorder"
-                    Margin="0,0,8,0">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    
-                    <!-- 附件预览区域 -->
-                    <Border Grid.Row="0"
-                            Background="#F7F8FA"
-                            BorderBrush="#E4E7ED"
-                            BorderThickness="0,0,0,1"
-                            CornerRadius="4,4,0,0"
-                            Padding="8"
-                            MinHeight="60"
-                            MaxHeight="100"
-                            IsVisible="{Binding HasAttachments, ElementName=ChatInputControl}">
-                        
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                                      VerticalScrollBarVisibility="Disabled">
-                            <ItemsControl x:Name="AttachmentsControl">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" Spacing="8"/>
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <local:AttachmentPreView/>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                        
-                    </Border>
-                    
-                    <!-- 文本输入框 -->
-                    <TextBox x:Name="MessageTextBox"
-                             Grid.Row="1"
-                             AcceptsReturn="True"
-                             TextWrapping="Wrap"
-                             Watermark="输入消息... (Ctrl+V 粘贴图片/文件, Ctrl+Enter 换行)"
-                             BorderThickness="0,0,0,0"
-                             Padding="12"
-                             FontSize="14"
-                             BorderBrush="Transparent"
-                             Text="{Binding MessageText, ElementName=ChatInputControl, Mode=TwoWay}"
-                             MinHeight="36"
-                             MaxHeight="120"
-                          
-                             VerticalContentAlignment="Center"/>
-                    
-                </Grid>
-            </Border>
-            
-            <!-- 发送按钮区域 -->
-            <StackPanel Grid.Column="1"
-                        Spacing="8"
-                        VerticalAlignment="Bottom">
-                
-                <!-- 发送按钮 -->
-                <Button x:Name="SendButton"
-                        Width="60"
-                        Height="36"
-                        Background="#07C160"
-                        BorderBrush="#07C160"
-                        BorderThickness="1"
-                        CornerRadius="4"
-                        FontSize="13"
-                        FontWeight="Medium"
-                        Foreground="White"
-                        ToolTip.Tip="发送 (Enter)">
-                    发送
-                </Button>
-                
-                <!-- 语音输入按钮 -->
-                <Button x:Name="VoiceButton"
-                        Classes="TransparentIconButton"
-                        Width="60"
-                        Height="36"
-                        ToolTip.Tip="语音输入">
-                    <Image Source="avares://AvaloniaClinet/Assets/Icons/microphone.png"
-                           Width="18"
-                           Height="18"/>
-                </Button>
-                
-            </StackPanel>
-            
-        </Grid>
-        
-    </Grid>
- 
+
+	</UserControl.Resources>
+	<UserControl.Styles>
+		<Style Selector="Button.TransparentIconButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="Cursor" Value="Hand"/>
+
+			<Setter Property="Width" Value="36"/>
+			<Setter Property="Height" Value="36"/>
+		</Style>
+
+		<Style Selector="Button.TransparentIconButton:hover">
+			<Setter Property="Background" Value="#F0F0F0"/>
+		</Style>
+
+		<Style Selector="Border.InputBorder">
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="BorderBrush" Value="#DCDFE6"/>
+			<Setter Property="BorderThickness" Value="0,0,0,0"/>
+			<Setter Property="CornerRadius" Value="4"/>
+		</Style>
+		<Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
+		</Style>
+		<Style Selector="TextBlock.AttachmentCount">
+			<Setter Property="Foreground" Value="#909399"/>
+			<Setter Property="FontSize" Value="12"/>
+			<Setter Property="VerticalAlignment" Value="Center"/>
+			<Setter Property="Margin" Value="8,0,0,0"/>
+		</Style>
+	</UserControl.Styles>
+	<Grid RowDefinitions="Auto, Auto,45" Margin="15,0,0,0">
+
+		<!-- 工具栏区域 -->
+		<Border Grid.Row="0"
+				Height="44">
+			<StackPanel Orientation="Horizontal"
+						VerticalAlignment="Top"
+						Spacing="4">
+
+				<!-- 表情按钮 -->
+				<Button x:Name="EmojiButton"
+						Classes="TransparentIconButton"
+						ToolTip.Tip="表情">
+					<Image Source="avares://AvaloniaClinet/Assets/Icons/emoji.png"
+						   Width="20"
+						   Height="20"/>
+				</Button>
+				<!-- 截图按钮 -->
+				<Button x:Name="ScreenshotButton"
+						Classes="TransparentIconButton"
+						ToolTip.Tip="截图"
+						IsVisible="{Binding AllowImages, ElementName=ChatInputControl}">
+					<Image Source="avares://AvaloniaClinet/Assets/Icons/screen.png"
+						   Width="20"
+						   Height="20"/>
+				</Button>
+				<!-- 图片按钮 -->
+				<Button x:Name="ImageButton"
+						Classes="TransparentIconButton"
+						ToolTip.Tip="图片"
+						IsVisible="{Binding AllowImages, ElementName=ChatInputControl}">
+					<Image Source="avares://AvaloniaClinet/Assets/Icons/image.png"
+						   Width="20"
+						   Height="20"/>
+				</Button>
+
+				<!-- 文件按钮 -->
+				<Button x:Name="FileButton"
+						Classes="TransparentIconButton"
+						ToolTip.Tip="文件"
+						IsVisible="{Binding AllowFiles, ElementName=ChatInputControl}">
+					<Image Source="avares://AvaloniaClinet/Assets/Icons/file.png"
+						   Width="20"
+						   Height="20"/>
+				</Button>
+
+
+
+				<!-- 附件数量提示 -->
+				<TextBlock Classes="AttachmentCount"
+						   Text="{Binding Attachments.Count, ElementName=ChatInputControl, StringFormat='已添加 {0} 个附件'}"
+						   IsVisible="{Binding HasAttachments, ElementName=ChatInputControl}"/>
+
+			</StackPanel>
+		</Border>
+
+		<!-- 文本输入框 -->
+		<Border Grid.Row="1" Classes="InputBorder"
+				Margin="0,0,8,0">
+			<Grid>
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="*"/>
+				</Grid.RowDefinitions>
+
+				<!-- 附件预览区域 -->
+				<Border Grid.Row="0"
+						Background="#F7F8FA"
+						BorderBrush="#E4E7ED"
+						BorderThickness="0,0,0,1"
+						CornerRadius="4,4,0,0"
+						Padding="8"
+						MinHeight="40"
+						MaxHeight="40"
+						IsVisible="{Binding HasAttachments, ElementName=ChatInputControl}">
+
+					<ScrollViewer HorizontalScrollBarVisibility="Auto"
+								  VerticalScrollBarVisibility="Disabled">
+						<ItemsControl x:Name="AttachmentsControl">
+							<ItemsControl.ItemsPanel>
+								<ItemsPanelTemplate>
+									<StackPanel Orientation="Horizontal" Spacing="8"/>
+								</ItemsPanelTemplate>
+							</ItemsControl.ItemsPanel>
+							<ItemsControl.ItemTemplate>
+								<DataTemplate>
+									<local:AttachmentPreView/>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+				</Border>
+
+				<!-- 文本输入框 -->
+				<TextBox x:Name="MessageTextBox"
+						 Grid.Row="1"
+						 AcceptsReturn="True"
+						 TextWrapping="Wrap"
+						 Watermark="输入消息... (Ctrl+V 粘贴图片/文件, Ctrl+Enter 换行)"
+						 BorderThickness="0,0,0,0"
+						 Padding="12"
+						 FontSize="14"
+						 BorderBrush="Transparent"
+						 Text="{Binding MessageText, ElementName=ChatInputControl, Mode=TwoWay}"
+						 Height="40"
+						 VerticalContentAlignment="Center">
+
+				</TextBox>
+
+			</Grid>
+		</Border>
+
+		<!-- 发送按钮区域 -->
+		<DockPanel Grid.Row="2"
+				   HorizontalAlignment="Right"
+				   VerticalAlignment="Bottom">
+			<!-- 发送按钮 -->
+			<Button x:Name="SendButton"
+					Margin="0,0,20,20"
+					Width="60"
+					Height="36"
+					Background="Transparent"
+					CornerRadius="4"
+					FontSize="13"
+					HorizontalContentAlignment="Center"
+					VerticalContentAlignment="Center"
+					FontWeight="Medium"
+					Foreground="#7C8B9D"
+					ToolTip.Tip="发送 (Enter)">
+				发送
+			</Button>
+		</DockPanel>
+
+
+	</Grid>
 </UserControl>
