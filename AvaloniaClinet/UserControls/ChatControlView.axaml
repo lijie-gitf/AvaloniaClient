@@ -12,10 +12,15 @@
 			 x:Class="AvaloniaClinet.ChatControlView">
 
 
-	<Grid RowDefinitions="*,140">
-		
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="*"></RowDefinition>
+			<RowDefinition Height="1"></RowDefinition>
+			<RowDefinition Height="140" MaxHeight="400" MinHeight="140"></RowDefinition>
+		</Grid.RowDefinitions>
 		<!--历史消息记录-->
-		<Border Grid.Row="0" Background="#F6F6F7">
+		<Border Grid.Row="0" Background="#F6F6F7" >
+	
 			<ListBox ItemsSource="{Binding CurrentSession.Messages}"
 			
 					 BorderThickness="0"
@@ -23,9 +28,6 @@
 					 Name="MessagesListBox"
 					 MaxHeight="1000"
 					 ScrollViewer.VerticalScrollBarVisibility="Auto">
-
-
-
 
 				<!-- 使用虚拟化面板提升性能 -->
 				<ListBox.ItemsPanel>
@@ -61,15 +63,16 @@
 
 			</ListBox>
 		</Border>
+		<GridSplitter Grid.Row="1" Background="#F6F6F7"  DragDelta="GridSplitter_DragDelta"  BorderThickness="0,0,0,0"   Margin="0,0,2,0"  ResizeDirection="Rows"/>
 		<!-- 输入区域 -->
-		<Border Grid.Row="1" Background="White" BorderBrush="#E6E6E6" BorderThickness="0,1,0,0" CornerRadius="0,0,10,0">
+		<Border Grid.Row="2" Background="White" BorderBrush="#E6E6E6"    BorderThickness="1,1,1,1" Margin="20,0,20,20"  CornerRadius="10,10,10,10">
 			<!-- 聊天输入框 -->
-			<controls:ChatInputBoxView DockPanel.Dock="Bottom"
-									   Height="180"
+
+			<controls:ChatInputBoxView DockPanel.Dock="Top"
+									
 									   MessageText="{Binding InputText, Mode=TwoWay}"
 									   MaxImageSize="5242880"
 									   MaxFileSize="104857600"
-
 									   AllowImages="True"
 									   AllowFiles="True"
 									   SendClicked="OnSendClicked"
@@ -94,7 +97,6 @@
 	</Grid>
 
 
-	<!--输入框-->
 
 
 
