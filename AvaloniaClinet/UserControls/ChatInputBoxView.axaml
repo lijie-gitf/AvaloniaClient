@@ -57,7 +57,7 @@
 				<Button x:Name="EmojiButton"
 						Classes="TransparentIconButton"
 						ToolTip.Tip="表情">
-					<Image Source="avares://AvaloniaClinet/Assets/Icons/emoji.png"
+					<Image Source="avares://AvaloniaClinet/Assets/Icons/emoji_ico.png"
 						   Width="20"
 						   Height="20"/>
 				</Button>
@@ -75,7 +75,7 @@
 						Classes="TransparentIconButton"
 						ToolTip.Tip="图片"
 						IsVisible="{Binding AllowImages, ElementName=ChatInputControl}">
-					<Image Source="avares://AvaloniaClinet/Assets/Icons/image.png"
+					<Image Source="avares://AvaloniaClinet/Assets/Icons/image_ico.png"
 						   Width="20"
 						   Height="20"/>
 				</Button>
@@ -85,7 +85,7 @@
 						Classes="TransparentIconButton"
 						ToolTip.Tip="文件"
 						IsVisible="{Binding AllowFiles, ElementName=ChatInputControl}">
-					<Image Source="avares://AvaloniaClinet/Assets/Icons/file.png"
+					<Image Source="avares://AvaloniaClinet/Assets/Icons/file_ico.png"
 						   Width="20"
 						   Height="20"/>
 				</Button>
