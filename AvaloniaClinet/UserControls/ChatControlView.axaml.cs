@@ -3,9 +3,16 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.Utilities;
 using Avalonia.VisualTree;
 using AvaloniaClinet.ViewModels;
+using DotNetty.Common.Concurrency;
+using IM.Application.Events;
+using IM.Core.Events;
 using Microsoft.Extensions.DependencyInjection;
+using NetTaste;
+using Prism.Events;
+using Prism.Ioc;
 using System;
 using System.Linq;
 using System.Reactive.Linq;
@@ -21,7 +28,7 @@ public partial class ChatControlView : UserControl
 
     private ScrollViewer _messageScrollViewer;
     private IDisposable _scrollSubscription;
-
+    IDisposable scrollToLatestToken = null;
     public ListBox listBox => MessagesListBox;
     public ChatControlView()
     {
@@ -29,9 +36,12 @@ public partial class ChatControlView : UserControl
         listBox.Opacity = 0;
         // 在控件加载完成后获取引用
 
-        this.AttachedToVisualTree += OnAttachedToVisualTree;
-        this.DetachedFromVisualTree += OnDetachedFromVisualTree;
+        var eventAggregator = App.Current.Container.Resolve<IEventAggregator>();
+       
+        scrollToLatestToken = eventAggregator.GetEvent<UiEvent<SendMessageAfterEventArgs>>().Subscribe(e => {
 
+            ScrollToLatestMessage();
+        });
     }
 
 
@@ -72,17 +82,11 @@ public partial class ChatControlView : UserControl
 
             if (!data.CurrentSession.IsRecord || data.CurrentSession.IsAtBottom)
             {
-                listBox.ScrollIntoView(listBox.ItemCount - 1);
+                ScrollToLatestMessage();
+                //listBox.ScrollIntoView(listBox.ItemCount - 1);
+
                 data.CurrentSession.IsRecord = true;
-                if (data.CurrentSession.MessageChange == null)
-                {
-                    data.CurrentSession.MessageChange = ScrollToLatestMessage;
-                }
-                else
-                {
-                    data.CurrentSession.MessageChange -= ScrollToLatestMessage;
-                    data.CurrentSession.MessageChange = ScrollToLatestMessage;
-                }
+               
             }
 
             else
@@ -167,15 +171,7 @@ public partial class ChatControlView : UserControl
 
         var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
 
-        if (chatViewModel.CurrentSession.MessageChange == null)
-        {
-            chatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
-        }
-        else
-        {
-            chatViewModel.CurrentSession.MessageChange -= ScrollToLatestMessage;
-            chatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
-        }
+      
         if (scrollViewer != null)
         {
             int targetIndex = Math.Clamp(chatViewModel.CurrentSession.FocusedIndex, 0, chatViewModel.CurrentSession.Messages.Count - 1);
@@ -264,6 +260,8 @@ public partial class ChatControlView : UserControl
         _scrollSubscription?.Dispose();
         _scrollSubscription = null;
         _messageScrollViewer = null;
+        scrollToLatestToken?.Dispose();
+        scrollToLatestToken = null;
     }
 
     protected override void OnUnloaded(RoutedEventArgs e)
@@ -271,6 +269,8 @@ public partial class ChatControlView : UserControl
         base.OnUnloaded(e);
         this.AttachedToVisualTree -= OnAttachedToVisualTree;
         this.DetachedFromVisualTree -= OnDetachedFromVisualTree;
+        scrollToLatestToken?.Dispose();
+        scrollToLatestToken = null;
     }
     private void OnSendClicked(object? sender, MessageSentEventArgs e)
     {

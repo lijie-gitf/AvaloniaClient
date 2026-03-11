@@ -151,7 +151,7 @@ namespace AvaloniaClinet.ViewModels
            var ack= await _friendService.ApplyFriendAsync(new IM.Application.Inputs.ApplyFriendInput {
             FromUserId= _userManager.UserInfo.UserId,
             ToUserId=this.UserId,
-            Note=this.Note,
+            Note=this.Note??string.Empty,
             Status=IMChat.FriendRequestStatus.Pending,
             Source=IMChat.FriendRequestSource.Search
 

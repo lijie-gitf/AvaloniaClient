@@ -13,11 +13,11 @@
 		<converters:UtcTimestampToDatetimeConverter x:Key="UtcTimestampToDatetimeConverter"/>
 		
 	</UserControl.Resources>
-	<DockPanel>
-		<Border DockPanel.Dock="Top" Height="15"
+	<DockPanel  Background="Transparent">
+		<Border DockPanel.Dock="Top" Height="15" Background="Transparent"
 				HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}, Mode=OneTime}"
 				Margin="10,2">
-			<StackPanel Orientation="Horizontal">
+			<StackPanel Orientation="Horizontal" Background="Transparent">
 				<!-- 对方消息显示发送者 -->
 				<TextBlock Text="{Binding SenderName}"
 						   FontSize="11" Foreground="Gray"
@@ -31,11 +31,11 @@
 
 		</Border>
 
-		<StackPanel   HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}, Mode=OneTime}">
+		<StackPanel Background="Transparent"   HorizontalAlignment="{Binding IsSelf, Converter={x:Static converters:SelfMessageAlignmentConverter.Instance}, Mode=OneTime}">
 
 
 
-			<Grid>
+			<Grid Background="Transparent">
 
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="{Binding IsSelf,Converter={StaticResource MessageColumnWidthConverter},ConverterParameter=1, Mode=OneTime}" />
@@ -53,7 +53,7 @@
 
 						Margin="10"
 						Name="MessageBorder">
-					<StackPanel Margin="10" Spacing="4">
+					<StackPanel Margin="10" Spacing="4" Background="Transparent">
 
 						<!-- 消息内容 -->
 						<TextBlock  Text="{Binding Text}"

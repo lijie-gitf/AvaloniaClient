@@ -18,8 +18,9 @@ namespace AvaloniaClinet
         /// <param name="listBox"></param>
         /// <returns></returns>
         public static List<T> GetVirtualItems<T>(this ListBox listBox)
-        {  
-     
+        {
+          
+
             var panel = listBox.ItemsPanelRoot as Panel;
 
             var items = panel.Children.OfType<T>().ToList();
@@ -28,6 +29,8 @@ namespace AvaloniaClinet
             return items;
 
         }
+
+
         /// <summary>
         /// 获取listbox虚拟列表可视区域
         /// </summary>

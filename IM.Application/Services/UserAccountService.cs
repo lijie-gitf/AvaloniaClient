@@ -31,6 +31,7 @@ namespace IM.Application.Services
         private readonly IContainerProvider _containerProvider;
         private readonly IEventAggregator _eventAggregator;
         private readonly IMessageHelper _messageHelper;
+        private readonly IUserManager _userManager;
         private readonly HttpClient _httpClient;
 
 
@@ -39,11 +40,13 @@ namespace IM.Application.Services
         private List<IMessageHandler>? handlers;
         public UserAccountService(IContainerProvider containerProvider,
             IEventAggregator eventAggregator, IMessageHelper messageHelper,
+             IUserManager userManager,
             IHttpClientFactory httpClientFactory)
         {
             _containerProvider = containerProvider;
             _eventAggregator = eventAggregator;
             _messageHelper = messageHelper;
+            _userManager = userManager;
         
             _httpClient = httpClientFactory.CreateClient("IM_ServerClient");
 
@@ -88,7 +91,7 @@ namespace IM.Application.Services
         /// <returns></returns>
         public async Task<List<UserInfoDto>> SeachUserInfoAsync(string keyword)
         {
-            var resp=await _httpClient.GetAsync($"UserAccount/Search/{keyword}");
+            var resp=await _httpClient.GetAsync($"UserAccount/Search/{_userManager.UserInfo.UserId}/{keyword}");
             if (resp.StatusCode != HttpStatusCode.OK)
             {
                 return null;

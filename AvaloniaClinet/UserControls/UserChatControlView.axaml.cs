@@ -220,99 +220,8 @@ public partial class UserChatControlView : UserControl
     #region 辅助方法
 
 
-    /// <summary>
-    /// 初始化测试数据
-    /// </summary>
-    //private void InitSessionsTestData()
-    //{
-    //    var names = new List<string> { "张三", "李四", "王五" };
-    //    Random random = new Random();
-    //    int j = 0;
-    //    foreach (var name in names)
-    //    {
+    
 
-    //        var currentSession = new ChatSession();
-    //        currentSession.SessionId = Guid.NewGuid().ToString();
-    //        currentSession.Title = name;
-    //        for (int i = 0; i < 10000; i++)
-    //        {
-    //            var textMessage = new TextMessageViewModel();
-
-    //            if (i % 2 > 0)//奇数为别人发的
-    //            {
-    //                var index = random.Next(0, 3);
-
-    //                var snedName = names[index];
-    //                textMessage.SenderName = snedName;
-    //                textMessage.IsSelf = false;
-    //                textMessage.Text = $"{name}你好啊，这是消息{i}1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111";
-    //            }
-    //            else
-    //            {
-    //                textMessage.SenderName = name;
-    //                textMessage.IsSelf = true;
-    //                textMessage.Text = $"我是{name},消息已收到，这是消息{i}";
-    //            }
-    //            currentSession.Messages.Add(textMessage);
-
-    //        }
-    //        keyValuePairs.Add(j, currentSession);
-    //        j++;
-    //    }
-
-    //}
-    private void ScrollToLatestMessage()
-    {
-        Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
-        {
-            var chatView = _containerProvider.Resolve<ChatControlView>();
-            var listBox = chatView.listBox;
-            if (listBox?.Items != null && listBox.Items.Count > 0)
-            {
-
-
-                if (listBox.IsAttachedToVisualTree())
-                {
-                    var scrollViewer = listBox.GetScrollViewer();
-
-
-                    double maxY = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;
-                    scrollViewer.Offset = new Vector(scrollViewer.Offset.X, maxY);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
-
-                    Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
-                    {
-
-
-                        var newMaxy = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;//第二次获取高度，如果比第一次高，再次进行修正
-                        if (newMaxy > maxY)
-                        {
-
-                            //var items = scrollViewer.GetVirtualItems();
-
-                            scrollViewer.Offset = new Vector(scrollViewer.Offset.X, newMaxy);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
-
-                            //listBox.ScrollIntoView(listBox.Items[^1]);
-
-
-                        }
-                        if (listBox.Opacity == 0)
-                        {
-                            listBox.Opacity = 1;
-                        }
-                        await Task.CompletedTask;
-
-
-                    }, DispatcherPriority.ContextIdle);
-
-                    await Task.CompletedTask;
-
-                }
-
-
-            }
-        });
-
-    }
     /// <summary>
     /// 保存历史会话状态
     /// </summary>
@@ -374,10 +283,6 @@ public partial class UserChatControlView : UserControl
 
         chatViewModel.CurrentSession = chatSession;
 
-        if (chatViewModel.CurrentSession.MessageChange == null)
-        {
-            chatViewModel.CurrentSession.MessageChange = ScrollToLatestMessage;
-        }
         var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
         if (chatViewModel.CurrentSession.IsAtBottom || !chatViewModel.CurrentSession.IsRecord)
         {
@@ -388,7 +293,7 @@ public partial class UserChatControlView : UserControl
             }
             //      listBox.Opacity = 0;
 
-            ScrollToLatestMessage();//跳转到最底部
+        
             return;
 
         }

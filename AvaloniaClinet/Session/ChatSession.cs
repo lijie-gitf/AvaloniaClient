@@ -1,6 +1,10 @@
 using Avalonia.Controls;
 using Avalonia.Threading;
 using AvaloniaClinet.ViewModels;
+using IM.Application.Events;
+using IM.Core.Events;
+using Prism.Events;
+using Prism.Ioc;
 using ReactiveUI;
 using System;
 using System.Collections.Generic;
@@ -42,8 +46,6 @@ namespace AvaloniaClinet
             set => this.RaiseAndSetIfChanged(ref _message, value);
         }
 
-
-        public Action MessageChange;
 
         public ChatSession()
         {
@@ -97,12 +99,12 @@ namespace AvaloniaClinet
             Dispatcher.UIThread.Post(() =>
             {
                 Messages.Add(viewModel);
-                if (MessageChange != null)
-                {
-                    MessageChange.Invoke();
-                }
 
-            
+                var eventAggregator = App.Current.Container.Resolve<IEventAggregator>();
+                eventAggregator.GetEvent<UiEvent<SendMessageAfterEventArgs>>().Publish(new SendMessageAfterEventArgs
+                {
+
+                });//触发滚动到底部事件
             });
        ;
         }
@@ -112,12 +114,12 @@ namespace AvaloniaClinet
             Dispatcher.UIThread.Post(() =>
             {
                 Messages.AddRange(viewModels);
-                if (MessageChange != null)
+
+                var eventAggregator = App.Current.Container.Resolve<IEventAggregator>();
+                eventAggregator.GetEvent<UiEvent<SendMessageAfterEventArgs>>().Publish(new SendMessageAfterEventArgs
                 {
-                    MessageChange.Invoke();
-                }
 
-
+                });//触发滚动到底部事件
             });
             ;
         }
