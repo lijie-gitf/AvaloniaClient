@@ -44,7 +44,7 @@
 			<Setter Property="Margin" Value="8,0,0,0"/>
 		</Style>
 	</UserControl.Styles>
-	<Grid RowDefinitions="Auto, Auto,45" Margin="15,0,0,0">
+	<Grid RowDefinitions="Auto, Auto,*" Margin="15,0,0,0">
 
 		<!-- 工具栏区域 -->
 		<Border Grid.Row="0"
@@ -169,6 +169,7 @@
 					Background="Transparent"
 					CornerRadius="4"
 					FontSize="13"
+					VerticalAlignment="Bottom"
 					HorizontalContentAlignment="Center"
 					VerticalContentAlignment="Center"
 					FontWeight="Medium"
