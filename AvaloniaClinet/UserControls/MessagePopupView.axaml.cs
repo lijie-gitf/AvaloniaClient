@@ -1,5 +1,7 @@
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using AvaloniaClinet.Common;
 using AvaloniaClinet.ViewModels;
 using AvaloniaClinet.Views;
@@ -8,6 +10,7 @@ using Prism.Ioc;
 using Prism.Navigation;
 using Prism.Navigation.Regions;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace AvaloniaClinet;
@@ -34,7 +37,35 @@ public partial class MessagePopupView : UserControl
                         switch (popupModel.MessageType)
                         {
                             case IMChat.MessageType.ChatMs:
-                                break;
+                            var messagePupupModel = (MessagePopupModel)popupModel;
+                            var userChatControlViewModel = App.Current.Container.Resolve<UserChatControlViewModel>();
+                            if (userChatControlViewModel.ConversationsMessages.Any(x => x.ConversationId == messagePupupModel.ConversationId))
+                            {
+                                var currentConverstion = userChatControlViewModel.ConversationsMessages.FirstOrDefault(x => x.ConversationId == messagePupupModel.ConversationId);
+                                var selectIndex = userChatControlViewModel.ConversationsMessages.IndexOf(currentConverstion);
+                                userChatControlViewModel.SelectIndex = selectIndex;
+                            }
+                            else { 
+                             //从本地数据库查询出来再加入会话列表
+                            }
+                            viewModel.Messages.Remove(popupModel);
+                            if (viewModel.Messages.Count <= 0)
+                            {
+                                var publisher = App.Current.Container.Resolve<IChatMessagePublisher>();
+                                await publisher.PushStopIconFlickerAsync();
+                         
+                            }
+                            
+                            if (App.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
+                            {
+                                var mainWindow = (Window)desktopLifetime.MainWindow!;
+                                mainWindow.WindowState = GlobalState.Instance.LastWindowStateBeforeMinimized;
+                                mainWindow?.Show();
+
+                                mainWindow.Topmost = true;
+                                mainWindow.Topmost = false;
+                            }
+                            break;
                             case IMChat.MessageType.Friend:
                                 var replyFriendModel = popupModel as MessagePopupFriendModel;
                                 var window = WindowHelper.GetOpeenActivate<ReplyFriendView>(App.Current.Container);
@@ -70,12 +101,14 @@ public partial class MessagePopupView : UserControl
                                 {
                                     var publisher = App.Current.Container.Resolve<IChatMessagePublisher>();
                                     await publisher.PushStopIconFlickerAsync();
+                                 
                                 }
 
                             }
 
                                 break;
                         }
+                  
                    
    
                  
