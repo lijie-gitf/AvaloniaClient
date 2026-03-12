@@ -283,15 +283,22 @@ public class MainViewModel : ViewModelBase
                         PhoneNumber=toUser.PhoneNumber,
                         Email=toUser.Email
                     });
-
-                    userChatViewModel.ConversationsMessages.Insert(0,new ConversationListViewModel {
-                        UserId = rectUserMember.UserId, UnreadCount = 0, Name = rectUserMember.Alias, 
-                        AvatarUrl= rectUserMember.ServerCustomAvatar,
-                        AvatarLocalPath = rectUserMember.CustomAvatar, LastTime = DateTime.Now, LastMessage = "", 
-                        ConversationId = conversations.ConversationId, ChatSession = new ChatSession { ConversationId = conversations.ConversationId, ReceiverId = rectUserMember.UserId } }
-                    );
+                    var addViewModel = new ConversationListViewModel
+                    {
+                        UserId = rectUserMember.UserId,
+                        UnreadCount = 0,
+                        Name = rectUserMember.Alias,
+                        AvatarUrl = rectUserMember.ServerCustomAvatar,
+                        AvatarLocalPath = rectUserMember.CustomAvatar,
+                        LastTime = DateTime.Now,
+                        LastMessage = "",
+                        ConversationId = conversations.ConversationId,
+                        ChatSession = new ChatSession { ConversationId = conversations.ConversationId, ReceiverId = rectUserMember.UserId }
+                    };
+                    userChatViewModel.ConversationsMessages.Add(addViewModel);
+                    var selectIndex = userChatViewModel.ConversationsMessages.IndexOf(addViewModel);
                     CurrentPage = _navigationService.NavigateTo<UserChatControlViewModel>();
-                    userChatViewModel.SelectIndex = 0;
+                    userChatViewModel.SelectIndex = selectIndex;
                 }
 
             }
