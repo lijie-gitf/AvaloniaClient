@@ -24,8 +24,14 @@ namespace AvaloniaClinet
 
         public long ReceiverId { get; set; }
 
+        // 用于保存恢复状态的字段
+        public object AnchorItem { get; set; }         // 锚点数据项
         public int FocusedIndex { get; set; }     // 用户正在看的那条消息索引（如最近可见的消息）
         public double RelativeOffset { get; set; } // 它距离可视区域顶部的比例（0 = 顶部，0.5 = 中间，1 = 底部）
+
+        public double? RelativePositionInCache { get; set; }
+
+        public double ViewportHeight { get; set; }
         public bool IsAtBottom { get; set; }      // 是否在底部（用于新消息自动滚动）
 
         public long RecordTimestamp { get; set; }
@@ -80,6 +86,9 @@ namespace AvaloniaClinet
             get => _scrollPosition;
             set => this.RaiseAndSetIfChanged(ref _scrollPosition, value);
         }
+
+
+            // 恢复标志，避免重复触发
         // 添加示例消息
         public void AddSampleMessages()
         {
