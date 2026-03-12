@@ -6,9 +6,16 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:AvaloniaClinet.ViewModels"
              xmlns:views="using:AvaloniaClinet"
+            xmlns:converters="using:AvaloniaClinet.Converters"
              mc:Ignorable="d" d:DesignWidth="220" d:DesignHeight="280"
              x:Class="AvaloniaClinet.MessagePopupView">
-            <Grid Width="220">
+
+   	<UserControl.Resources>
+		<converters:UnreadCountConverter x:Key="UnreadCountConverter">
+		</converters:UnreadCountConverter>
+
+	</UserControl.Resources>
+        <Grid Width="220">
         <!-- 和之前一样的 UI 内容 -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -25,23 +32,47 @@
             <ListBox.DataTemplates>
 				 <DataTemplate  DataType="vm:MessagePopupModel">
                     
-                    <Border Margin="0,2" PointerPressed="Item_PointerPressed" Background="Transparent" >
+                    <Border VerticalAlignment="Center" Margin="0,2" PointerPressed="Item_PointerPressed" Background="Transparent" >
                         <StackPanel>
+                            	
                             <TextBlock Text="{Binding Title}" 
                                        FontWeight="SemiBold"
                                        TextTrimming="CharacterEllipsis"/>
-                            <DockPanel>
-								 <TextBlock  Text="{Binding LatestMessage}" 
+                           
+                                <Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition Width="*">
+											
+                                        </ColumnDefinition>
+                                        <ColumnDefinition Width="25">
+											
+                                        </ColumnDefinition>
+                                               <ColumnDefinition Width="20">
+											
+                                        </ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    	 <TextBlock Grid.Column="0" Text="{Binding LatestMessage}" 
                                        Foreground="#666"
                                        TextWrapping="NoWrap"
-                                       MaxWidth="280"
-                                       TextTrimming="CharacterEllipsis"/>
-                            <TextBlock Text="{Binding Time, StringFormat='{}{0:HH:mm}'}"
+                                       TextTrimming="CharacterEllipsis" Margin="0,0,30,0"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Time, StringFormat='{}{0:HH:mm}'}"
                                        Foreground="#999"
                                        FontSize="11"
-                                       HorizontalAlignment="Right"
-                                       Margin="0,4,0,0"/>
-                            </DockPanel>
+                                       Margin="0,0,30,0"/>
+                                <Border Grid.Column="2" 
+						Background="#FA4B4B"
+						CornerRadius="10"
+						HorizontalAlignment="Right"
+						Height="15"
+						Width="15">
+					<TextBlock Foreground="#FFFFFF" FontWeight="400" FontSize="10" VerticalAlignment="Center" HorizontalAlignment="Center"
+				    Text="{Binding UnreadCount,Converter={StaticResource UnreadCountConverter}}" >
+					</TextBlock>
+				
+				</Border>
+            
+                                </Grid>
+							
                            
                         </StackPanel>
                     </Border>
