@@ -29,11 +29,11 @@ public partial class ChatControlView : UserControl
     private ScrollViewer _messageScrollViewer;
     private IDisposable _scrollSubscription;
     IDisposable scrollToLatestToken = null;
-    public ListBox listBox => MessagesListBox;
+
     public ChatControlView()
     {
         InitializeComponent();
-        listBox.Opacity = 0;
+        MessagesListBox.Opacity = 0;
         // 在控件加载完成后获取引用
 
         var eventAggregator = App.Current.Container.Resolve<IEventAggregator>();
@@ -42,6 +42,8 @@ public partial class ChatControlView : UserControl
 
             ScrollToLatestMessage();
         });
+        this.AttachedToVisualTree += OnAttachedToVisualTree;
+        this.DetachedFromVisualTree += OnDetachedFromVisualTree;
     }
 
 
@@ -91,35 +93,145 @@ public partial class ChatControlView : UserControl
 
             else
             {
-                await SwitchSessionState(data);
+                //await SwitchSessionState(data);
+                await RestorePositionAsync(MessagesListBox);
             }
 
-            if (listBox.Opacity == 0)
+            if (MessagesListBox.Opacity == 0)
             {
 
-                listBox.Opacity = 1;
+                MessagesListBox.Opacity = 1;
             }
         }, DispatcherPriority.Render);
-        //listBox.LayoutUpdated += (sender, e) =>
-        //{
-        //    if (!data.CurrentSession.IsRecord || data.CurrentSession.IsAtBottom)
-        //    {
-
-
-        //    }
-        //};
+    
     }
+
+    private void SaveViewportState(ListBox listBox)
+    {
+        var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
+        var virtualizingPanel = listBox.FindDescendantOfType<VirtualizingStackPanel>();
+        if (scrollViewer == null || virtualizingPanel == null) return;
+        // 获取真实可视的容器
+        var trueVisibleContainers =listBox.GetTrueVisibleContainers();
+        if (!trueVisibleContainers.Any()) return;
+
+        // 取中间位置的容器作为锚点
+        var anchorContainer = trueVisibleContainers[trueVisibleContainers.Count / 2];
+        var anchorItem = anchorContainer.DataContext;
+
+        // 获取该容器的索引（用于验证）
+        var anchorIndex = listBox.IndexFromContainer(anchorContainer);
+
+        // 获取面板的已实现范围
+        int firstRealized = virtualizingPanel.FirstRealizedIndex;
+        int lastRealized = virtualizingPanel.LastRealizedIndex;
+
+        // 记录锚点信息时，同时记录索引和它在已实现范围中的相对位置
+        double relativePositionInRealizedRange =
+            (double)(anchorIndex - firstRealized) / (lastRealized - firstRealized);
+
+        // 计算锚点距离视口顶部的精确偏移
+        var anchorBounds = anchorContainer.Bounds
+            .TransformToAABB(anchorContainer.TransformToVisual(listBox)!.Value);
+        var offsetFromViewportTop = scrollViewer.Offset.Y;
+        if (this.DataContext is ChatViewModel model)
+        {
+            model.CurrentSession.AnchorItem = anchorItem;
+            model.CurrentSession.FocusedIndex = anchorIndex;
+            model.CurrentSession.RelativeOffset = offsetFromViewportTop;
+            model.CurrentSession.RelativePositionInCache = relativePositionInRealizedRange;
+            model.CurrentSession.ViewportHeight = scrollViewer.Viewport.Height;
+            var isAtBottom = scrollViewer.Extent.Height - scrollViewer.Viewport.Height - scrollViewer.Offset.Y <= 50;
+            model.CurrentSession.IsAtBottom = isAtBottom;
+            Console.WriteLine($"索引位置:{anchorIndex}");
+        }
+    }
+    private async Task AdjustToExactPosition(ListBox listBox, Control container, double targetOffset)
+    {
+        var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
+        if (scrollViewer == null) return;
+
+        // 需要等待布局稳定
+        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Render);
+
+        var bounds = container.Bounds.TransformToAABB(
+            container.TransformToVisual(listBox)!.Value);
+
+        // 计算需要滚动到的目标位置
+        var targetVerticalOffset = targetOffset;
+
+        // 确保不超出边界
+        targetVerticalOffset = Math.Max(0, Math.Min(
+            targetVerticalOffset,
+            scrollViewer.Extent.Height - scrollViewer.Viewport.Height
+        ));
+
+        scrollViewer.Offset = new Vector(scrollViewer.Offset.X, targetVerticalOffset);
+    }
+    public async Task RestorePositionAsync(ListBox listBox)
+    {
+        if (this.DataContext is ChatViewModel model)
+        {
+            
+            // 策略1：先尝试直接通过数据项定位（最精确）
+            var anchorContainer = listBox.ContainerFromItem(model.CurrentSession.AnchorItem);
+
+            if (anchorContainer != null)
+            {
+                // 成功找到容器，直接微调位置
+                await AdjustToExactPosition(listBox, anchorContainer, model.CurrentSession.RelativeOffset);
+                return;
+            }
+
+            // 策略2：通过索引定位（需要数据支持索引）
+            if (model.CurrentSession.FocusedIndex >= 0)
+            {
+                // 先滚动到该索引附近
+                listBox.ScrollIntoView(model.CurrentSession.FocusedIndex);
+
+                // 等待一帧让UI更新
+                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Render);
+
+                // 再次尝试获取容器
+                anchorContainer = listBox.ContainerFromIndex(model.CurrentSession.FocusedIndex);
+
+                if (anchorContainer != null)
+                {
+                    // 如果面板的缓存范围包含了这个索引，应该能拿到容器
+                    await AdjustToExactPosition(listBox, anchorContainer, model.CurrentSession.RelativeOffset);
+                    return;
+                }
+            }
+
+            // 策略3：如果都没有成功，至少让列表滚动到大致位置
+            // 使用保存的相对位置估算目标偏移
+            var virtualizingPanel = listBox.FindDescendantOfType<VirtualizingStackPanel>();
+            if (virtualizingPanel != null && model.CurrentSession.RelativePositionInCache.HasValue)
+            {
+                int firstRealized = virtualizingPanel.FirstRealizedIndex;
+                int lastRealized = virtualizingPanel.LastRealizedIndex;
+                int estimatedIndex = firstRealized +
+                    (int)((lastRealized - firstRealized) * model.CurrentSession.RelativePositionInCache.Value);
+
+                listBox.ScrollIntoView(estimatedIndex);
+            }
+
+        }
+
+
+    }
+      
     private void ScrollToLatestMessage()
     {
 
 
-        if (listBox?.Items != null && listBox.Items.Count > 0)
+        if (MessagesListBox?.Items != null && MessagesListBox.Items.Count > 0)
         {
 
 
-            if (listBox.IsAttachedToVisualTree())
+            if (MessagesListBox.IsAttachedToVisualTree())
             {
-                var scrollViewer = listBox.GetScrollViewer();
+                var scrollViewer = MessagesListBox.GetScrollViewer();
 
                 scrollViewer.ScrollToEnd();
                 double maxY = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;
@@ -127,7 +239,7 @@ public partial class ChatControlView : UserControl
                 Console.WriteLine("滚动111111");
                 Avalonia.Threading.Dispatcher.UIThread.Invoke(() =>
                     {
-                        listBox.ScrollIntoView(listBox.Items[^1]);
+                        MessagesListBox.ScrollIntoView(MessagesListBox.Items[^1]);
 
                         var newMaxy = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;//第二次获取高度，如果比第一次高，再次进行修正
                         if (newMaxy > maxY)
@@ -141,9 +253,9 @@ public partial class ChatControlView : UserControl
 
 
                         }
-                        if (listBox.Opacity == 0)
+                        if (MessagesListBox.Opacity == 0)
                         {
-                            listBox.Opacity = 1;
+                            MessagesListBox.Opacity = 1;
                         }
 
 
@@ -169,7 +281,7 @@ public partial class ChatControlView : UserControl
 
 
 
-        var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
+        var scrollViewer = MessagesListBox.FindDescendantOfType<ScrollViewer>();
 
       
         if (scrollViewer != null)
@@ -180,15 +292,15 @@ public partial class ChatControlView : UserControl
             // === 关键：等待 UI 完全更新后再操作 ===
             await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Render);
             // 先滚动到目标项（这是最可靠的起点）
-            listBox.ScrollIntoView(targetIndex);
-            listBox.Opacity = 1;
+            MessagesListBox.ScrollIntoView(targetIndex);
+            MessagesListBox.Opacity = 1;
 
             // 等待滚动和布局真正稳定（Avalonia 缺少 ScrollCompleted，用小延迟+Render兜底）
             //    //await Task.Delay(10);
             await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Render);
 
             // 现在安全读取可视项
-            var visibleItems = listBox.GetVirtualItems<ListBoxItem>();
+            var visibleItems = MessagesListBox.GetTrueVisibleContainers();
             var recordTimestamp = chatViewModel.CurrentSession.RecordTimestamp;
             var targetItem = visibleItems
         .FirstOrDefault(x => ((MessageViewModel)x.DataContext).Timestamp == recordTimestamp);
@@ -235,23 +347,11 @@ public partial class ChatControlView : UserControl
 
 
 
-        //Avalonia.Threading.Dispatcher.UIThread.Invoke(() =>
-        //{
-
-        //    if (!data.CurrentSession.IsRecord || data.CurrentSession.IsAtBottom)
-        //    {
-        //        listBox.ScrollIntoView(listBox.ItemCount - 1);
-
-        //    }
-        //}, DispatcherPriority.Render);
-
-        // 初始滚动到底部
-        //ScrollToLatestMessage();
-
     }
 
     private void OnDetachedFromVisualTree(object sender, VisualTreeAttachmentEventArgs e)
     {
+        SaveViewportState(MessagesListBox);
         // 控件从视觉树分离
         Cleanup();
     }
@@ -317,11 +417,11 @@ public partial class ChatControlView : UserControl
     private void GridSplitter_DragDelta(object? sender, Avalonia.Input.VectorEventArgs e)
     {
         //判断是否在底部
-        var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
+        var scrollViewer = MessagesListBox.FindDescendantOfType<ScrollViewer>();
 
         if (scrollViewer.Extent.Height - scrollViewer.Viewport.Height - scrollViewer.Offset.Y < 20)
         {
-            listBox.ScrollIntoView(listBox.ItemCount - 1);
+            MessagesListBox.ScrollIntoView(MessagesListBox.ItemCount - 1);
         }
 
     }
