@@ -56,7 +56,9 @@ public partial class PopupHostWindow: Window
                 _blinkCts.Cancel();
                 _blinkCts.Dispose();
                 _isBlinking = false;
+                this.Hide();
             }
+            this.Topmost = false;
             return Task.CompletedTask;
         });
         this.Deactivated += (s, e) =>
@@ -64,6 +66,7 @@ public partial class PopupHostWindow: Window
             this.Topmost = false;
             this.Hide();
         };
+
 
     }
 
@@ -126,16 +129,25 @@ public partial class PopupHostWindow: Window
            var message = ((MessagePopupViewModel)this.DataContext).Messages;
             if (eventArgs.Data.MessageType == IMChat.MessageType.ChatMs)
             {
-             
-                message.Add(new MessagePopupModel
+                var msg=(MessagePopupModel)message.FirstOrDefault(x=>((MessagePopupModel)x)?.ConversationId==eventArgs.Data.ConversationId);
+                if (msg != null)
                 {
-                    ConversationId = eventArgs.Data.ConversationId,
-                    Title = eventArgs.Data.Title,
-                    Time = eventArgs.Data.Time,
-                    UnreadCount = 1,
-                    LatestMessage = eventArgs.Data.Message,
-                    MessageType = eventArgs.Data.MessageType
-                });
+                    msg.UnreadCount += 1;
+                    msg.LatestMessage = eventArgs.Data.Message;
+                    msg.Time = eventArgs.Data.Time;
+                }
+                else {
+                    message.Add(new MessagePopupModel
+                    {
+                        ConversationId = eventArgs.Data.ConversationId,
+                        Title = eventArgs.Data.Title,
+                        Time = eventArgs.Data.Time,
+                        UnreadCount = 1,
+                        LatestMessage = eventArgs.Data.Message,
+                        MessageType = eventArgs.Data.MessageType
+                    });
+                }
+         
             }
             else if (eventArgs.Data.MessageType == IMChat.MessageType.Friend)
             {
