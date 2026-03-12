@@ -5,6 +5,7 @@ using IM.Application.IManager;
 using IM.Application.IServices;
 using IM.Application.Publishers;
 using IM.Application.Services;
+using IM.Model.Entity;
 using IMChat;
 using Prism.Ioc;
 using ReactiveUI;
