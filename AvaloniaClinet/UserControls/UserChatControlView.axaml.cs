@@ -89,17 +89,8 @@ public partial class UserChatControlView : UserControl
                 _chatControlView = null;
             }
             _userChatControlViewModel.NavigateTo<ChatViewModel>();
+            _userChatControlViewModel.ChatViewModel.CurrentSession = selectedItem.ChatSession;
 
-            if (_userChatControlViewModel.ChatViewModel.CurrentSession == null)
-            {
-                _userChatControlViewModel.ChatViewModel.CurrentSession = selectedItem.ChatSession;
-            }
-            else
-            {
-
-                _userChatControlViewModel.ChatViewModel.CurrentSession = selectedItem.ChatSession;
-            }
-           
         }
     }
     //private async void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
