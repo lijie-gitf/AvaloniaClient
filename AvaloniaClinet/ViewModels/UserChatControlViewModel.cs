@@ -28,7 +28,7 @@ namespace AvaloniaClinet.ViewModels
         /// <summary>
         /// 当前导航的页面
         /// </summary>
-        private ViewModelBase _currentPgae;
+        private ViewModelBase _currentPgae=new DefaultViewModel();
         public ViewModelBase CurrentPage
         {
             get => _currentPgae;
@@ -111,26 +111,40 @@ namespace AvaloniaClinet.ViewModels
         private async Task InitDataAsync()
         {
             var conversations=await _localService.GetConversationsAsync(_userManager.UserInfo.UserId);
-            var conversationList = conversations?.Select(x => new ConversationListViewModel
+            var conversationList = new List<ConversationListViewModel>();
+            foreach (var item in conversations)
             {
-                UserId= x.UserId,
-                ConversationId= x.ConversationId,
-                UnreadCount=0,
-                Name= x.Name,
-                AvatarUrl=x.ServerCustomAvatar,
-                AvatarLocalPath=x.AvatarLocalPath,
-                ChatSession=new ChatSession { 
-                 ConversationId=x.ConversationId,
-                 ReceiverId=x.UserId
-                
-                }
-            }).ToList();
+                var model = new ConversationListViewModel
+                {
+                    UserId = item.UserId,
+                    ConversationId = item.ConversationId,
+                    UnreadCount = 0,
+                    Name = item.Name,
+                    AvatarUrl = item.ServerCustomAvatar,
+                    AvatarLocalPath = item.AvatarLocalPath,
+                    ChatSession = new ChatSession
+                    {
+                        ConversationId = item.ConversationId,
+                        ReceiverId = item.UserId
+                    }
+
+                };
+                var message = item.ChatSession.Messages?.Select(f => new TextMessageViewModel
+                {
+                    IsSelf = f.IsSelf,
+                    Text = (string)f.Content,
+                    Timestamp = f.Timestamp,
+                    Status = MessageStatus.Sent,
+                    SenderName = f.SenderName
+                }).ToList();
+                model.ChatSession.Messages.AddRange(message);
+                conversationList.Add(model);
+            }
+
             if (conversationList != null && conversationList.Count > 0)
             {
                 ConversationsMessages.AddRange(conversationList);
             }
-
-
         }
         public async Task<List<MessageViewModel>> GetChatMessagesAsync(string conversationId)
         {
