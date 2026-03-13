@@ -43,7 +43,7 @@ namespace AvaloniaClinet
         public string SessionId { get; set; }
         public string Title { get; set; }
 
-        private ObservableCollection<MessageViewModel> _message;
+        private ObservableCollection<MessageViewModel> _message=new ObservableCollection<MessageViewModel>();
        
 
         public ObservableCollection<MessageViewModel> Messages
