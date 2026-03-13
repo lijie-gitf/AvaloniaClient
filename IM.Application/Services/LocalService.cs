@@ -279,22 +279,39 @@ namespace IM.Application.Services
             var ids = conversations.Select(x => x.ConversationId).ToList();
             //获取成员
             var members =await _conversationMemberRepository.GetListAsync(x => ids.Contains(x.ConversationId) && x.Status == ConversationMemberStatus.Normal && x.UserId != notUserId);
+            //获取每条会话对应的消息
+            var messages = await _messageRepository.AsQueryable().OrderBy(x => x.SentTime).Where(x => ids.Contains(x.ConversationId)  && x.IsWithdrawn == false).Take(100).ToListAsync();
+
+            var contacts = await _userRepository.GetListAsync(x => x.IsContact == true);
             List<ConversationListDto> results=new List<ConversationListDto>();
             foreach (var item in conversations)
             {
-                results.Add(new ConversationListDto
+                var conversation = new ConversationListDto
                 {
                     UserId = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.UserId ?? 0,
                     Name = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.Alias ?? "",
                     ServerCustomAvatar = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.ServerCustomAvatar ?? "",
                     ConversationId = item.ConversationId,
                     AvatarLocalPath = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.CustomAvatar ?? "",
-                    ChatSession = new ChatSessionDto
-                    {
-                        ConversationId=item.ConversationId,
-                        ReceiverId = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.UserId ?? 0
-                    }
-                });
+
+                };
+                var chatSession = new ChatSessionDto
+                {
+                    ConversationId = item.ConversationId,
+                    ReceiverId = members.FirstOrDefault(x => x.ConversationId == item.ConversationId)?.UserId ?? 0
+                };
+                conversation.ChatSession = chatSession;
+                var sessionMesages = messages.Where(x => x.ConversationId == item.ConversationId).OrderBy(x => x.SentTime).Select(x=> new TextMessageDto
+                {
+                    IsSelf = _userManager.UserInfo.UserId == x.SenderId,
+                    SenderName = (_userManager.UserInfo.UserId == x.SenderId) ? _userManager.UserInfo.NickName : contacts.FirstOrDefault(f => f.UserId == x.SenderId)?.Nickname,
+                    SendUserId = x.SenderId,
+                    Type = MessageType.ChatMs,
+                    Content = x.Metadata?.Text
+                }).ToList();
+
+                chatSession.Messages.AddRange(sessionMesages);
+                results.Add(conversation);
             }
         
             return results;
