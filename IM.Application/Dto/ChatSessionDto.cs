@@ -15,6 +15,7 @@ namespace IM.Application.Dto
 
         public long ReceiverId { get; set; }
 
+        public List<MessageBaseDto> Messages { get; set; }= new List<MessageBaseDto>();
 
     }
 }
