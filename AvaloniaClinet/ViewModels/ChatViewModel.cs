@@ -69,7 +69,7 @@ namespace AvaloniaClinet.ViewModels
         public ChatViewModel(IChatService chatService, IUserManager userManager, ILocalService LocalService)
         {
 
-
+            
             _chatService = chatService;
             _userManager=userManager;
       
