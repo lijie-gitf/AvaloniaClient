@@ -110,6 +110,7 @@ public partial class App : PrismApplication
         MapViewModel.AddMapViewMode(typeof(MainViewModel), typeof(MainView));
         MapViewModel.AddMapViewMode(typeof(AccountStorageViewModel), typeof(AccountStorageView));
         MapViewModel.AddMapViewMode(typeof(AddressBookViewModel), typeof(AddressBookView));
+        MapViewModel.AddMapViewMode(typeof(DefaultViewModel), typeof(DefaultView));
     }
   
 
@@ -154,7 +155,6 @@ public partial class App : PrismApplication
         //页面注入
         containerRegistry.Register<Page1>();
         containerRegistry.Register<Page2>();
-
         containerRegistry.RegisterSingleton<UserChatControlView>();//用户会话视图用单例
 
         containerRegistry.RegisterSingleton<MainView>();
@@ -185,7 +185,6 @@ public partial class App : PrismApplication
         containerRegistry.Register<LoginWindowModel>();
 
         containerRegistry.Register<Page1Mode2>();
-
         containerRegistry.RegisterSingleton<UserChatControlViewModel>();//用户会话模型用单例
 
         containerRegistry.RegisterSingleton<ChatViewModel>();//聊天视图模型用单例
