@@ -99,13 +99,6 @@ public partial class UserChatControlView : UserControl
 
                 _userChatControlViewModel.ChatViewModel.CurrentSession = selectedItem.ChatSession;
             }
-            if (selectedItem.ChatSession.Messages == null)
-            {
-                var messages= await _userChatControlViewModel.GetChatMessagesAsync(selectedItem.ConversationId);
-                selectedItem.ChatSession.Messages =new System.Collections.ObjectModel.ObservableCollection<MessageViewModel> { messages };
-            }
-          
-
            
         }
     }
