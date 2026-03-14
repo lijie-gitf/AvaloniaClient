@@ -143,7 +143,12 @@ public partial class ChatControlView : UserControl
             model.CurrentSession.ViewportHeight = scrollViewer.Viewport.Height;
             var isAtBottom = scrollViewer.Extent.Height - scrollViewer.Viewport.Height - scrollViewer.Offset.Y <= 50;
             model.CurrentSession.IsAtBottom = isAtBottom;
-            Console.WriteLine($"索引位置:{anchorIndex}");
+            if (model.CurrentSession.ConversationId == "single_2032767019497164800_2032767051239657472")
+            {
+                Console.WriteLine($"保存索引位置:{anchorIndex}");
+                Console.WriteLine($"保存偏移:{model.CurrentSession.RelativeOffset}");
+            }
+           
         }
     }
     private async Task AdjustToExactPosition(ListBox listBox, Control container, double targetOffset)
@@ -165,14 +170,19 @@ public partial class ChatControlView : UserControl
             targetVerticalOffset,
             scrollViewer.Extent.Height - scrollViewer.Viewport.Height
         ));
-
+      
         scrollViewer.Offset = new Vector(scrollViewer.Offset.X, targetVerticalOffset);
     }
     public async Task RestorePositionAsync(ListBox listBox)
     {
         if (this.DataContext is ChatViewModel model)
         {
-            
+            if (model.CurrentSession.ConversationId == "single_2032767019497164800_2032767051239657472")
+            {
+                Console.WriteLine($"加载时索引位置:{model.CurrentSession.FocusedIndex}");
+                Console.WriteLine($"加载时偏移:{model.CurrentSession.RelativeOffset}");
+            }
+
             // 策略1：先尝试直接通过数据项定位（最精确）
             var anchorContainer = listBox.ContainerFromItem(model.CurrentSession.AnchorItem);
 
@@ -236,7 +246,7 @@ public partial class ChatControlView : UserControl
                 scrollViewer.ScrollToEnd();
                 double maxY = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height) + scrollViewer.Offset.Y;
                 scrollViewer.Offset = new Vector(scrollViewer.Offset.X, maxY);//第一次条转到底部，由于虚拟列表可能为完全渲染，导致高度不正确
-                Console.WriteLine("滚动111111");
+              
                 Avalonia.Threading.Dispatcher.UIThread.Invoke(() =>
                     {
                         MessagesListBox.ScrollIntoView(MessagesListBox.Items[^1]);
