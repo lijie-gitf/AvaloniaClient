@@ -5,7 +5,10 @@ using Avalonia.VisualTree;
 using AvaloniaClinet.Common;
 using AvaloniaClinet.ViewModels;
 using AvaloniaClinet.Views;
+using IM.Application.Events;
 using IM.Application.Publishers;
+using IM.Core.Events;
+using Prism.Events;
 using Prism.Ioc;
 using Prism.Navigation;
 using Prism.Navigation.Regions;
@@ -43,7 +46,20 @@ public partial class MessagePopupView : UserControl
                             {
                                 var currentConverstion = userChatControlViewModel.ConversationsMessages.FirstOrDefault(x => x.ConversationId == messagePupupModel.ConversationId);
                                 var selectIndex = userChatControlViewModel.ConversationsMessages.IndexOf(currentConverstion);
-                                userChatControlViewModel.SelectIndex = selectIndex;
+                                if (selectIndex == userChatControlViewModel.SelectIndex)
+                                {
+                                    var eventAggregator = App.Current.Container.Resolve<IEventAggregator>();
+                                    eventAggregator.GetEvent<UiEvent<SendMessageAfterEventArgs>>().Publish(new SendMessageAfterEventArgs
+                                    {
+
+                                    });//触发滚动到底部事件
+                                }
+                                else {
+                                    currentConverstion.ChatSession.IsRecord = false;
+                                    userChatControlViewModel.SelectIndex = selectIndex;
+                                }
+                               
+                       
                             }
                             else { 
                              //从本地数据库查询出来再加入会话列表
