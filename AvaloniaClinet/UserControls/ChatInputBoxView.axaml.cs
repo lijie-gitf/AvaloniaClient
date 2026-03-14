@@ -29,8 +29,8 @@ public partial class ChatInputBoxView : UserControl
             defaultValue: string.Empty,
                 defaultBindingMode: BindingMode.TwoWay);
 
-    public static readonly DirectProperty<ChatInputBoxView, ObservableCollection<AttachmentItem>> AttachmentsProperty =
-        AvaloniaProperty.RegisterDirect<ChatInputBoxView, ObservableCollection<AttachmentItem>>(
+    public static readonly DirectProperty<ChatInputBoxView, ObservableCollection<AttachmentItemBase>> AttachmentsProperty =
+        AvaloniaProperty.RegisterDirect<ChatInputBoxView, ObservableCollection<AttachmentItemBase>>(
             nameof(Attachments),
             o => o._attachments,
             (o, v) => o._attachments = v);
@@ -74,7 +74,7 @@ public partial class ChatInputBoxView : UserControl
 
     #region 私有字段
 
-    private ObservableCollection<AttachmentItem> _attachments = new ObservableCollection<AttachmentItem>();
+    private ObservableCollection<AttachmentItemBase> _attachments = new ObservableCollection<AttachmentItemBase>();
     private ItemsControl? _attachmentsControl;
     private TextBox? _messageTextBox;
     private bool _isProcessingPaste = false;
@@ -89,7 +89,7 @@ public partial class ChatInputBoxView : UserControl
         set => SetValue(MessageTextProperty, value);
     }
 
-    public ObservableCollection<AttachmentItem> Attachments
+    public ObservableCollection<AttachmentItemBase> Attachments
     {
         get => _attachments;
         private set => SetAndRaise(AttachmentsProperty, ref _attachments, value);
@@ -164,7 +164,7 @@ public partial class ChatInputBoxView : UserControl
     private void InitializeComponent()
     {
         AvaloniaXamlLoader.Load(this);
-  
+
     }
 
     private void SetupEventHandlers()
@@ -667,7 +667,7 @@ public partial class ChatInputBoxView : UserControl
 
     private async Task CreateImageAttachment(IStorageFile file, string filePath, string fileName, ulong fileSize)
     {
-        var attachment = new AttachmentItem
+        var attachment = new ImageAttachmentItem
         {
             Id = Guid.NewGuid().ToString(),
             FilePath = filePath,
@@ -678,12 +678,22 @@ public partial class ChatInputBoxView : UserControl
             IsTemporaryFile = false,
             CreatedTime = DateTime.Now
         };
-
+ 
         // 尝试创建缩略图
         try
         {
             await using var stream = await file.OpenReadAsync();
             attachment.Thumbnail = new Bitmap(stream);
+            if (attachment.Thumbnail.PixelSize.Width < attachment.Thumbnail.PixelSize.Height)
+            {
+                attachment.Width = 50;
+                attachment.Height = double.NaN;
+            }
+            else
+            {
+                attachment.Height = 50;
+                attachment.Width = double.NaN;
+            }
         }
         catch (Exception ex)
         {
@@ -696,7 +706,7 @@ public partial class ChatInputBoxView : UserControl
 
     private async Task CreateFileAttachment(string filePath, string fileName, ulong fileSize)
     {
-        var attachment = new AttachmentItem
+        var attachment = new FileAttachmentItem
         {
             Id = Guid.NewGuid().ToString(),
             FilePath = filePath,
@@ -735,7 +745,7 @@ public partial class ChatInputBoxView : UserControl
                     return;
                 }
 
-                var attachment = new AttachmentItem
+                var attachment = new ImageAttachmentItem
                 {
                     Id = Guid.NewGuid().ToString(),
                     FilePath = tempFilePath,
@@ -747,7 +757,16 @@ public partial class ChatInputBoxView : UserControl
                     IsTemporaryFile = true,
                     CreatedTime = DateTime.Now
                 };
-
+                if (attachment.Thumbnail.PixelSize.Width < attachment.Thumbnail.PixelSize.Height)
+                {
+                    attachment.Width = 50;
+                    attachment.Height = double.NaN;
+                }
+                else
+                {
+                    attachment.Height = 50;
+                    attachment.Width = double.NaN;
+                }
                 AddAttachment(attachment);
 
                 // 在文本框中添加提示
@@ -799,7 +818,7 @@ public partial class ChatInputBoxView : UserControl
                 // 如果无法创建缩略图，忽略
             }
 
-            var attachment = new AttachmentItem
+            var attachment = new ImageAttachmentItem
             {
                 Id = Guid.NewGuid().ToString(),
                 FilePath = tempFilePath,
@@ -830,7 +849,7 @@ public partial class ChatInputBoxView : UserControl
 
     #region 核心方法
 
-    public void AddAttachment(AttachmentItem attachment)
+    public void AddAttachment(AttachmentItemBase attachment)
     {
         Dispatcher.UIThread.Post(() =>
         {
@@ -907,7 +926,7 @@ public partial class ChatInputBoxView : UserControl
         var eventArgs = new MessageSentEventArgs
         {
             Message = MessageText,
-            Attachments = new List<AttachmentItem>(_attachments)
+            Attachments = new List<AttachmentItemBase>(_attachments)
         };
 
         SendClicked?.Invoke(this, eventArgs);
@@ -1191,6 +1210,7 @@ public partial class ChatInputBoxView : UserControl
     {
         _messageTextBox.Focus();
     }
+
 
     #endregion
 }
