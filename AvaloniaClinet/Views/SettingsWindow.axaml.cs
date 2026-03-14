@@ -8,18 +8,18 @@ using System;
 
 namespace AvaloniaClinet;
 
-public partial class SettingsWindow : Window
+public partial class SettingsWindow: Window
 {
 
 
-    readonly IContainerProvider _containerProvider;
+  //  readonly IContainerProvider _containerProvider;
     public SettingsWindow()
     {
-        _containerProvider = App.Current.Container;
+      //  _containerProvider = App.Current.Container;
         InitializeComponent();
-        var dataContext = _containerProvider.Resolve<SettingsWindowModel>();
-        dataContext.CurrentPage = _containerProvider.Resolve<AccountStorageViewModel>();
-        this.DataContext = dataContext;
+       // var dataContext = App.Current.Container.Resolve<SettingsWindowModel>();
+        //dataContext.CurrentPage = App.Current.Container.Resolve<AccountStorageViewModel>();
+        //this.DataContext = dataContext;
 
     }
 
