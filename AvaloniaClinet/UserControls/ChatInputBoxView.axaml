@@ -44,7 +44,9 @@
 			<Setter Property="Margin" Value="8,0,0,0"/>
 		</Style>
 	</UserControl.Styles>
-	<Grid RowDefinitions="Auto, *,Auto" Margin="15,0,0,0">
+	<Grid RowDefinitions="Auto, *,Auto" Margin="15,0,0,0"   PointerPressed="Border_PointerPressed"
+	  
+		  Background="Transparent">
 
 		<!-- 工具栏区域 -->
 		<Border Grid.Row="0"
@@ -99,33 +101,18 @@
 
 			</StackPanel>
 		</Border>
-
 		<!-- 文本输入框 -->
 		<Border Grid.Row="1" Classes="InputBorder"
+		
 				Margin="0,0,8,0">
-			<Grid>
-				<Grid.RowDefinitions>
-					<RowDefinition Height="Auto"/>
-					<RowDefinition Height="*"/>
-				</Grid.RowDefinitions>
-
-				<!-- 附件预览区域 -->
-				<Border Grid.Row="0"
-						Background="#F7F8FA"
-						BorderBrush="#E4E7ED"
-						BorderThickness="0,0,0,1"
-						CornerRadius="4,4,0,0"
-						Padding="8"
-						MinHeight="40"
-						MaxHeight="40"
-						IsVisible="{Binding HasAttachments, ElementName=ChatInputControl}">
-
-					<ScrollViewer HorizontalScrollBarVisibility="Auto"
-								  VerticalScrollBarVisibility="Disabled">
+			<DockPanel>
+				<Border IsVisible="{Binding HasAttachments, ElementName=ChatInputControl}">
+					<ScrollViewer 
+								  VerticalScrollBarVisibility="Auto">
 						<ItemsControl x:Name="AttachmentsControl">
 							<ItemsControl.ItemsPanel>
 								<ItemsPanelTemplate>
-									<StackPanel Orientation="Horizontal" Spacing="8"/>
+									<WrapPanel />
 								</ItemsPanelTemplate>
 							</ItemsControl.ItemsPanel>
 							<ItemsControl.ItemTemplate>
@@ -135,26 +122,31 @@
 							</ItemsControl.ItemTemplate>
 						</ItemsControl>
 					</ScrollViewer>
+				</Border>
+				<Border IsVisible="{Binding !HasAttachments, ElementName=ChatInputControl}">
 
+					<!-- 文本输入框 -->
+					<TextBox x:Name="MessageTextBox"
+							 Grid.Row="1"
+							 AcceptsReturn="True"
+							 TextWrapping="Wrap"
+							 Watermark="输入消息... (Ctrl+V 粘贴图片/文件, Ctrl+Enter 换行)"
+							 BorderThickness="0,0,0,0"
+							 Padding="12"
+							 FontSize="14"
+							 MinHeight="40"
+							 BorderBrush="Transparent"
+							 VerticalContentAlignment="Top"
+							 Text="{Binding MessageText, ElementName=ChatInputControl, Mode=TwoWay}">
+					</TextBox>
 				</Border>
 
-				<!-- 文本输入框 -->
-				<TextBox x:Name="MessageTextBox"
-						 Grid.Row="1"
-						 AcceptsReturn="True"
-						 TextWrapping="Wrap"
-						 Watermark="输入消息... (Ctrl+V 粘贴图片/文件, Ctrl+Enter 换行)"
-						 BorderThickness="0,0,0,0"
-						 Padding="12"
-						 FontSize="14"
-						 MinHeight="40"
-						 BorderBrush="Transparent"
-						 VerticalContentAlignment="Top"
-						 Text="{Binding MessageText, ElementName=ChatInputControl, Mode=TwoWay}">
-				</TextBox>
+			</DockPanel>
 
-			</Grid>
+
+
 		</Border>
+
 
 		<!-- 发送按钮区域 -->
 		<DockPanel Grid.Row="2"
@@ -162,7 +154,7 @@
 				   VerticalAlignment="Bottom">
 			<!-- 发送按钮 -->
 			<Button x:Name="SendButton"
-					Margin="0,0,20,20"
+					Margin="0,0,20,0"
 					Width="60"
 					Height="36"
 					Background="Transparent"
