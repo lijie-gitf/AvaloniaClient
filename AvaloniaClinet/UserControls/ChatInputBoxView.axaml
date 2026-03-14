@@ -1,10 +1,12 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:common="using:Prism.Common"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:local="using:AvaloniaClinet"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="180"
 			 x:Name="ChatInputControl"
+			 xmlns:vm="using:AvaloniaClinet"
 			 xmlns:converters="clr-namespace:AvaloniaClinet"
 			 x:Class="AvaloniaClinet.ChatInputBoxView">
 	<UserControl.Resources>
@@ -45,7 +47,7 @@
 		</Style>
 	</UserControl.Styles>
 	<Grid RowDefinitions="Auto, *,Auto" Margin="15,0,0,0"   PointerPressed="Border_PointerPressed"
-	  
+
 		  Background="Transparent">
 
 		<!-- 工具栏区域 -->
@@ -103,23 +105,28 @@
 		</Border>
 		<!-- 文本输入框 -->
 		<Border Grid.Row="1" Classes="InputBorder"
-		
+				KeyDown="OnMessageTextBoxKeyDown" TabIndex="0"
+				Focusable="True"
 				Margin="0,0,8,0">
 			<DockPanel>
-				<Border IsVisible="{Binding HasAttachments, ElementName=ChatInputControl}">
-					<ScrollViewer 
-								  VerticalScrollBarVisibility="Auto">
+				<Border IsVisible="{Binding HasAttachments, ElementName=ChatInputControl}"  >
+					<ScrollViewer
+
+					VerticalScrollBarVisibility="Hidden">
 						<ItemsControl x:Name="AttachmentsControl">
 							<ItemsControl.ItemsPanel>
 								<ItemsPanelTemplate>
 									<WrapPanel />
 								</ItemsPanelTemplate>
 							</ItemsControl.ItemsPanel>
-							<ItemsControl.ItemTemplate>
-								<DataTemplate>
+							<ItemsControl.DataTemplates>
+								<DataTemplate DataType="vm:ImageAttachmentItem">
+									<local:ImagePreView/>
+								</DataTemplate>
+								<DataTemplate DataType="vm:FileAttachmentItem">
 									<local:AttachmentPreView/>
 								</DataTemplate>
-							</ItemsControl.ItemTemplate>
+							</ItemsControl.DataTemplates>
 						</ItemsControl>
 					</ScrollViewer>
 				</Border>
