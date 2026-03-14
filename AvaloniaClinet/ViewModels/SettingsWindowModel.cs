@@ -1,6 +1,7 @@
 using Avalonia;
 using AvaloniaClinet.Model;
 using AvaloniaClinet.Service;
+using Prism.Ioc;
 using ReactiveUI;
 using System.Reactive;
 using System.Reactive.Linq;
@@ -39,6 +40,7 @@ namespace AvaloniaClinet.ViewModels
         public SettingsWindowModel(INavigationService navigationService)
         {
             _navigationService = navigationService;
+            CurrentPage = App.Current.Container.Resolve<AccountStorageViewModel>();
             NavigateTo = ReactiveCommand.Create<ViewModelBase>(x =>
             {
 
