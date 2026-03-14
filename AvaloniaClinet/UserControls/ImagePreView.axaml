@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:converters="using:AvaloniaClinet"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="200"
+             x:Class="AvaloniaClinet.ImagePreView">
+
+<UserControl.Styles>
+	 <Style Selector="Border.PreviewBorder">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E4E7ED"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        
+        <Style Selector="Button.RemoveButton">
+            <Setter Property="Background" Value="#FF4D4F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="16"/>
+            <Setter Property="Height" Value="16"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+</UserControl.Styles>
+   <Border Background="White"
+            BorderBrush="#E4E7ED"
+            BorderThickness="1"
+            CornerRadius="4">
+
+            <Grid Width="{Binding Width}" Height="{Binding Height}">
+		
+
+                <Image  Width="{Binding Width}" Height="{Binding Height}"
+                        
+                        Source="{Binding Thumbnail}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+             <Border PointerPressed="Border_PointerPressed"   HorizontalAlignment="Right"  VerticalAlignment="Top" >
+                 <TextBlock Foreground="White">X</TextBlock>
+                 <Border.Styles>
+                 <Style Selector="Border:pointerover">
+					 <Setter Property="Background" Value="Red"></Setter>
+                 </Style>
+                 </Border.Styles>
+             </Border>
+  
+            </Grid>
+       
+
+ 
+    </Border>
+</UserControl>
