@@ -12,6 +12,7 @@ using Avalonia.Threading;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -20,7 +21,7 @@ namespace AvaloniaClinet;
 
 public partial class ChatInputBoxView : UserControl
 {
-    #region ÒÀÀµÊôĞÔ
+    #region ä¾èµ–å±æ€§
 
     public static readonly StyledProperty<string> MessageTextProperty =
         AvaloniaProperty.Register<ChatInputBoxView, string>(
@@ -71,7 +72,7 @@ public partial class ChatInputBoxView : UserControl
 
     #endregion
 
-    #region Ë½ÓĞ×Ö¶Î
+    #region ç§æœ‰å­—æ®µ
 
     private ObservableCollection<AttachmentItem> _attachments = new ObservableCollection<AttachmentItem>();
     private ItemsControl? _attachmentsControl;
@@ -80,7 +81,7 @@ public partial class ChatInputBoxView : UserControl
 
     #endregion
 
-    #region ¹«¹²ÊôĞÔ
+    #region å…¬å…±å±æ€§
 
     public string MessageText
     {
@@ -134,7 +135,7 @@ public partial class ChatInputBoxView : UserControl
 
     #endregion
 
-    #region ÊÂ¼ş
+    #region äº‹ä»¶
 
     public event EventHandler<MessageSentEventArgs>? SendClicked;
     public event EventHandler<AttachmentAddedEventArgs>? AttachmentAdded;
@@ -144,7 +145,7 @@ public partial class ChatInputBoxView : UserControl
     #endregion
 
 
-    #region ¹¹Ôìº¯Êı
+    #region æ„é€ å‡½æ•°
     public ChatInputBoxView()
     {
         InitializeComponent();
@@ -152,14 +153,18 @@ public partial class ChatInputBoxView : UserControl
         InitializeAttachmentsControl();
         SetupKeyboardShortcuts();
         CleanupOldTemporaryFiles();
+
     }
     #endregion
 
-    #region ³õÊ¼»¯·½·¨
+    #region åˆå§‹åŒ–æ–¹æ³•
+
+
 
     private void InitializeComponent()
     {
         AvaloniaXamlLoader.Load(this);
+  
     }
 
     private void SetupEventHandlers()
@@ -187,17 +192,17 @@ public partial class ChatInputBoxView : UserControl
 
         if (_messageTextBox != null)
         {
-            // Ë«Ïò°ó¶¨MessageText
+            // åŒå‘ç»‘å®šMessageText
             _messageTextBox.GetObservable(TextBox.TextProperty)
                 .Subscribe(text => MessageText = text);
 
-            // ¼àÌıÎÄ±¾¿òµÄÕ³ÌùÊÂ¼ş
+            // ç›‘å¬æ–‡æœ¬æ¡†çš„ç²˜è´´äº‹ä»¶
             _messageTextBox.AddHandler(
                 InputElement.PointerReleasedEvent,
                 OnTextBoxPointerReleased,
                 RoutingStrategies.Tunnel);
 
-            // ¼àÌıÍÏ·ÅÊÂ¼ş
+            // ç›‘å¬æ‹–æ”¾äº‹ä»¶
             _messageTextBox.AddHandler(
                 DragDrop.DropEvent,
                 OnDrop);
@@ -207,7 +212,7 @@ public partial class ChatInputBoxView : UserControl
                 OnDragOver);
         }
 
-        // ÆäËû°´Å¥ÊÂ¼ş
+        // å…¶ä»–æŒ‰é’®äº‹ä»¶
         if (emojiButton != null)
             emojiButton.Click += OnEmojiButtonClick;
 
@@ -226,27 +231,27 @@ public partial class ChatInputBoxView : UserControl
             _attachmentsControl.ItemsSource = _attachments;
         }
 
-        // ¼àÌı¸½¼ş¼¯ºÏ±ä»¯
+        // ç›‘å¬é™„ä»¶é›†åˆå˜åŒ–
         _attachments.CollectionChanged += (s, e) =>
         {
             RaisePropertyChanged(HasAttachmentsProperty, !HasAttachments, HasAttachments);
             Dispatcher.UIThread.Post(() =>
             {
-                _attachmentsControl.ItemsSource = null; // ÏÈÇå¿Õ
-                _attachmentsControl.ItemsSource = _attachments; // ÖØĞÂ¸³Öµ
+                _attachmentsControl.ItemsSource = null; // å…ˆæ¸…ç©º
+                _attachmentsControl.ItemsSource = _attachments; // é‡æ–°èµ‹å€¼
             });
-            // ¸üĞÂItemsControlµÄItems
+            // æ›´æ–°ItemsControlçš„Items
             //if (_attachmentsControl != null)
             //{
-            //    _attachmentsControl.ItemsSource=null; // ÏÈÇå¿Õ
-            //    _attachmentsControl.ItemsSource = _attachments; // ÖØĞÂ¸³Öµ
+            //    _attachmentsControl.ItemsSource=null; // å…ˆæ¸…ç©º
+            //    _attachmentsControl.ItemsSource = _attachments; // é‡æ–°èµ‹å€¼
             //}
         };
     }
 
     private void SetupKeyboardShortcuts()
     {
-        // È«¾Ö¿ì½İ¼ü¼àÌı
+        // å…¨å±€å¿«æ·é”®ç›‘å¬
         this.AddHandler(InputElement.KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel);
 
         if (_messageTextBox != null)
@@ -257,14 +262,15 @@ public partial class ChatInputBoxView : UserControl
     }
 
     #endregion
-    #region ÊÂ¼ş´¦Àí·½·¨
+    #region äº‹ä»¶å¤„ç†æ–¹æ³•
 
     private async void OnTextBoxPointerReleased(object? sender, Avalonia.Input.PointerReleasedEventArgs e)
     {
-        // ¼ì²éÊÇ·ñÊÇÓÒ¼üµã»÷£¬È»ºó´¦ÀíÕ³Ìù
+        Console.WriteLine("é»è´´");
+        // æ£€æŸ¥æ˜¯å¦æ˜¯å³é”®ç‚¹å‡»ï¼Œç„¶åå¤„ç†ç²˜è´´
         if (e.InitialPressMouseButton == Avalonia.Input.MouseButton.Right && _messageTextBox != null)
         {
-            // ¿ÉÒÔÔÚÕâÀïÏÔÊ¾ÓÒ¼ü²Ëµ¥
+            // å¯ä»¥åœ¨è¿™é‡Œæ˜¾ç¤ºå³é”®èœå•
             await ShowContextMenu(e);
         }
     }
@@ -314,20 +320,20 @@ public partial class ChatInputBoxView : UserControl
     }
     private void OnTextBoxKeyUp(object sender, KeyEventArgs e)
     {
-        // ¼ì²éÊÇ·ñÊÍ·ÅÁËCtrl¼üºÍV¼ü£¬´ËÊ±Ö´ĞĞÕ³Ìù²Ù×÷¡£
+        // æ£€æŸ¥æ˜¯å¦é‡Šæ”¾äº†Ctrlé”®å’ŒVé”®ï¼Œæ­¤æ—¶æ‰§è¡Œç²˜è´´æ“ä½œã€‚
         if (e.Key == Key.V && e.KeyModifiers.HasFlag(KeyModifiers.Control))
         {
-            // Ö´ĞĞÕ³Ìù²Ù×÷£¬ÀıÈçµ÷ÓÃTextBoxµÄPaste·½·¨¡£
-            // µ«Í¨³£AvaloniaµÄTextBox¿Ø¼ş»á×Ô¶¯´¦ÀíCtrl+VµÄÕ³Ìù²Ù×÷£¬²»ĞèÒª¶îÍâµ÷ÓÃPaste·½·¨¡£
-            // Èç¹ûÄãĞèÒª×Ô¶¨ÒåÕ³ÌùĞĞÎª£¬¿ÉÒÔÔÚÕâÀïÊµÏÖ¡£
-            // ÀıÈç£ºÄã¿ÉÒÔÔÚÕâÀï×èÖ¹Ä¬ÈÏµÄÕ³ÌùĞĞÎª£¬È»ºóÖ´ĞĞÒ»Ğ©×Ô¶¨ÒåÂß¼­ºóÔÙÊÖ¶¯²åÈëÎÄ±¾¡£
-            e.Handled = true; // ×èÖ¹Ä¬ÈÏµÄÕ³ÌùĞĞÎª£¨Èç¹ûÄã²»Ï£ÍûÄ¬ÈÏÕ³Ìù·¢Éú£©
+            // æ‰§è¡Œç²˜è´´æ“ä½œï¼Œä¾‹å¦‚è°ƒç”¨TextBoxçš„Pasteæ–¹æ³•ã€‚
+            // ä½†é€šå¸¸Avaloniaçš„TextBoxæ§ä»¶ä¼šè‡ªåŠ¨å¤„ç†Ctrl+Vçš„ç²˜è´´æ“ä½œï¼Œä¸éœ€è¦é¢å¤–è°ƒç”¨Pasteæ–¹æ³•ã€‚
+            // å¦‚æœä½ éœ€è¦è‡ªå®šä¹‰ç²˜è´´è¡Œä¸ºï¼Œå¯ä»¥åœ¨è¿™é‡Œå®ç°ã€‚
+            // ä¾‹å¦‚ï¼šä½ å¯ä»¥åœ¨è¿™é‡Œé˜»æ­¢é»˜è®¤çš„ç²˜è´´è¡Œä¸ºï¼Œç„¶åæ‰§è¡Œä¸€äº›è‡ªå®šä¹‰é€»è¾‘åå†æ‰‹åŠ¨æ’å…¥æ–‡æœ¬ã€‚
+            e.Handled = true; // é˜»æ­¢é»˜è®¤çš„ç²˜è´´è¡Œä¸ºï¼ˆå¦‚æœä½ ä¸å¸Œæœ›é»˜è®¤ç²˜è´´å‘ç”Ÿï¼‰
         }
     }
     private void OnMessageTextBoxKeyDown(object? sender, KeyEventArgs e)
     {
 
-        // ´¦Àí Ctrl+V Õ³Ìù
+        // å¤„ç† Ctrl+V ç²˜è´´
         if (e.Key == Key.V && e.KeyModifiers.HasFlag(KeyModifiers.Control))
         {
             HandlePasteFromClipboard();
@@ -335,7 +341,7 @@ public partial class ChatInputBoxView : UserControl
             return;
         }
 
-        // ÆäËû°´¼ü´¦Àí
+        // å…¶ä»–æŒ‰é”®å¤„ç†
         if (e.Key == Key.Enter)
         {
             if (e.KeyModifiers == KeyModifiers.None)
@@ -353,7 +359,7 @@ public partial class ChatInputBoxView : UserControl
 
     private async void OnKeyDown(object? sender, KeyEventArgs e)
     {
-        // ´¦ÀíÈ«¾Ö¿ì½İ¼ü
+        // å¤„ç†å…¨å±€å¿«æ·é”®
         if (e.Key == Key.D && e.KeyModifiers == KeyModifiers.Control)
         {
             ClearAll();
@@ -383,7 +389,7 @@ public partial class ChatInputBoxView : UserControl
     }
 
     #endregion
-    #region Õ³Ìù´¦Àí·½·¨
+    #region ç²˜è´´å¤„ç†æ–¹æ³•
 
     private async void HandlePasteFromClipboard()
     {
@@ -402,14 +408,14 @@ public partial class ChatInputBoxView : UserControl
             if (clipboard == null)
                 return;
 
-            // »ñÈ¡¼ôÌù°åÖĞµÄ¸ñÊ½
+            // è·å–å‰ªè´´æ¿ä¸­çš„æ ¼å¼
             var formats = await clipboard.GetDataFormatsAsync();
             if (formats == null || !formats.Any())
                 return;
 
             bool handled = false;
 
-            // 1. ÓÅÏÈ¼ì²éÊÇ·ñÓĞÎÄ¼ş
+            // 1. ä¼˜å…ˆæ£€æŸ¥æ˜¯å¦æœ‰æ–‡ä»¶
             if (formats.Contains(DataFormat.File))
             {
                 var files = await clipboard.TryGetFilesAsync();
@@ -420,24 +426,24 @@ public partial class ChatInputBoxView : UserControl
                 }
             }
 
-            // 2. ¼ì²éÊÇ·ñÓĞÍ¼Æ¬Êı¾İ
+            // 2. æ£€æŸ¥æ˜¯å¦æœ‰å›¾ç‰‡æ•°æ®
             if (!handled)
             {
                 handled = await TryProcessClipboardImage(formats);
             }
 
-            // 3. Èç¹ûÊÇ´¿ÎÄ±¾£¬ÈÃÄ¬ÈÏÕ³ÌùĞĞÎª¼ÌĞø
+            // 3. å¦‚æœæ˜¯çº¯æ–‡æœ¬ï¼Œè®©é»˜è®¤ç²˜è´´è¡Œä¸ºç»§ç»­
             if (!handled && formats.Contains(DataFormat.Text))
             {
-                // ÈÃÎÄ±¾¿òÕı³£Õ³ÌùÎÄ±¾
+                // è®©æ–‡æœ¬æ¡†æ­£å¸¸ç²˜è´´æ–‡æœ¬
                 _messageTextBox.Paste();
                 handled = true;
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Õ³Ìù´¦ÀíÊ§°Ü: {ex.Message}");
-            OnAttachmentError("Õ³ÌùÊ§°Ü", ex);
+            Console.WriteLine($"ç²˜è´´å¤„ç†å¤±è´¥: {ex.Message}");
+            OnAttachmentError("ç²˜è´´å¤±è´¥", ex);
         }
         finally
         {
@@ -446,11 +452,11 @@ public partial class ChatInputBoxView : UserControl
     }
 
     #endregion
-    #region ÍÏ·Å´¦Àí·½·¨
+    #region æ‹–æ”¾å¤„ç†æ–¹æ³•
 
     private void OnDragOver(object? sender, DragEventArgs e)
     {
-        // ÔÊĞíÍÏ·ÅÎÄ¼ş
+        // å…è®¸æ‹–æ”¾æ–‡ä»¶
         if (e.DataTransfer.Contains(DataFormat.File))
         {
             e.DragEffects = DragDropEffects.Copy;
@@ -493,7 +499,7 @@ public partial class ChatInputBoxView : UserControl
 
     #endregion
 
-    #region ÎÄ¼şÑ¡Ôñ·½·¨
+    #region æ–‡ä»¶é€‰æ‹©æ–¹æ³•
 
     private async Task SelectAndAddImages()
     {
@@ -503,11 +509,11 @@ public partial class ChatInputBoxView : UserControl
 
         var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Ñ¡ÔñÍ¼Æ¬",
+            Title = "é€‰æ‹©å›¾ç‰‡",
             AllowMultiple = true,
             FileTypeFilter = new[]
             {
-                    new FilePickerFileType("Í¼Æ¬ÎÄ¼ş")
+                    new FilePickerFileType("å›¾ç‰‡æ–‡ä»¶")
                     {
                         Patterns = new[] { "*.jpg", "*.jpeg", "*.png", "*.gif", "*.bmp", "*.webp", "*.tiff" },
                         MimeTypes = new[] { "image/jpeg", "image/png", "image/gif", "image/bmp", "image/webp", "image/tiff" }
@@ -529,11 +535,11 @@ public partial class ChatInputBoxView : UserControl
 
         var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Ñ¡ÔñÎÄ¼ş",
+            Title = "é€‰æ‹©æ–‡ä»¶",
             AllowMultiple = true,
             FileTypeFilter = new[]
             {
-                    new FilePickerFileType("ËùÓĞÎÄ¼ş") { Patterns = new[] { "*" } }
+                    new FilePickerFileType("æ‰€æœ‰æ–‡ä»¶") { Patterns = new[] { "*" } }
                 }
         });
 
@@ -544,7 +550,7 @@ public partial class ChatInputBoxView : UserControl
     }
 
     #endregion
-    #region ¼ôÌù°å´¦Àí·½·¨
+    #region å‰ªè´´æ¿å¤„ç†æ–¹æ³•
 
     private async Task ProcessClipboardFiles(IReadOnlyList<IStorageItem> items)
     {
@@ -565,7 +571,7 @@ public partial class ChatInputBoxView : UserControl
             if (topLevel?.Clipboard == null)
                 return false;
 
-            // ³¢ÊÔ»ñÈ¡Í¼Æ¬
+            // å°è¯•è·å–å›¾ç‰‡
             var image = await topLevel.Clipboard.TryGetBitmapAsync();
             if (image != null)
             {
@@ -573,11 +579,11 @@ public partial class ChatInputBoxView : UserControl
                 return true;
             }
 
-            // ³¢ÊÔ»ñÈ¡ÎÄ¼ş
+            // å°è¯•è·å–æ–‡ä»¶
             var files = await topLevel.Clipboard.TryGetFilesAsync();
             if (files != null && files.Any())
             {
-                // ¼ì²éÊÇ·ñÊÇÍ¼Æ¬ÎÄ¼ş
+                // æ£€æŸ¥æ˜¯å¦æ˜¯å›¾ç‰‡æ–‡ä»¶
                 foreach (var file in files)
                 {
                     var extension = Path.GetExtension(file.Name).ToLowerInvariant();
@@ -595,8 +601,8 @@ public partial class ChatInputBoxView : UserControl
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"´¦Àí¼ôÌù°åÍ¼Æ¬Ê§°Ü: {ex.Message}");
-            OnAttachmentError("´¦Àí¼ôÌù°åÍ¼Æ¬Ê§°Ü", ex);
+            Console.WriteLine($"å¤„ç†å‰ªè´´æ¿å›¾ç‰‡å¤±è´¥: {ex.Message}");
+            OnAttachmentError("å¤„ç†å‰ªè´´æ¿å›¾ç‰‡å¤±è´¥", ex);
         }
 
         return false;
@@ -611,12 +617,12 @@ public partial class ChatInputBoxView : UserControl
             var filePath = file.Path.LocalPath;
             var extension = Path.GetExtension(fileName).ToLowerInvariant();
 
-            // ¼ì²éÎÄ¼ş´óĞ¡
+            // æ£€æŸ¥æ–‡ä»¶å¤§å°
             if (IsImageExtension(extension))
             {
                 if (fileInfo.Size > (ulong)MaxImageSize)
                 {
-                    await ShowErrorAsync($"Í¼Æ¬ÎÄ¼ş´óĞ¡³¬¹ıÏŞÖÆ ({MaxImageSize / 1024 / 1024}MB)");
+                    await ShowErrorAsync($"å›¾ç‰‡æ–‡ä»¶å¤§å°è¶…è¿‡é™åˆ¶ ({MaxImageSize / 1024 / 1024}MB)");
                     return;
                 }
 
@@ -626,7 +632,7 @@ public partial class ChatInputBoxView : UserControl
             {
                 if (fileInfo.Size > (ulong)MaxFileSize)
                 {
-                    await ShowErrorAsync($"ÎÄ¼ş´óĞ¡³¬¹ıÏŞÖÆ ({MaxFileSize / 1024 / 1024}MB)");
+                    await ShowErrorAsync($"æ–‡ä»¶å¤§å°è¶…è¿‡é™åˆ¶ ({MaxFileSize / 1024 / 1024}MB)");
                     return;
                 }
 
@@ -635,13 +641,13 @@ public partial class ChatInputBoxView : UserControl
         }
         catch (Exception ex)
         {
-            await ShowErrorAsync($"´¦ÀíÎÄ¼şÊ§°Ü: {ex.Message}");
-            OnAttachmentError($"´¦ÀíÎÄ¼şÊ§°Ü: {file.Name}", ex);
+            await ShowErrorAsync($"å¤„ç†æ–‡ä»¶å¤±è´¥: {ex.Message}");
+            OnAttachmentError($"å¤„ç†æ–‡ä»¶å¤±è´¥: {file.Name}", ex);
         }
     }
 
     #endregion
-    #region ¸½¼ş´´½¨·½·¨
+    #region é™„ä»¶åˆ›å»ºæ–¹æ³•
 
     private async Task ProcessImageFiles(IReadOnlyList<IStorageFile> files)
     {
@@ -673,7 +679,7 @@ public partial class ChatInputBoxView : UserControl
             CreatedTime = DateTime.Now
         };
 
-        // ³¢ÊÔ´´½¨ËõÂÔÍ¼
+        // å°è¯•åˆ›å»ºç¼©ç•¥å›¾
         try
         {
             await using var stream = await file.OpenReadAsync();
@@ -681,8 +687,8 @@ public partial class ChatInputBoxView : UserControl
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"´´½¨ËõÂÔÍ¼Ê§°Ü: {ex.Message}");
-            // ¼ÌĞøÌí¼Ó¸½¼ş£¬Ã»ÓĞËõÂÔÍ¼
+            Console.WriteLine($"åˆ›å»ºç¼©ç•¥å›¾å¤±è´¥: {ex.Message}");
+            // ç»§ç»­æ·»åŠ é™„ä»¶ï¼Œæ²¡æœ‰ç¼©ç•¥å›¾
         }
 
         AddAttachment(attachment);
@@ -709,7 +715,7 @@ public partial class ChatInputBoxView : UserControl
     {
         try
         {
-            // ½«Í¼Æ¬±£´æµ½ÁÙÊ±ÎÄ¼ş
+            // å°†å›¾ç‰‡ä¿å­˜åˆ°ä¸´æ—¶æ–‡ä»¶
             var tempDir = Path.Combine(Path.GetTempPath(), "ChatAttachments");
             Directory.CreateDirectory(tempDir);
 
@@ -717,14 +723,14 @@ public partial class ChatInputBoxView : UserControl
 
             if (image is Bitmap bitmap)
             {
-                // ±£´æÍ¼Æ¬
+                // ä¿å­˜å›¾ç‰‡
                 bitmap.Save(tempFilePath);
 
                 var fileInfo = new FileInfo(tempFilePath);
 
                 if (fileInfo.Length > MaxImageSize)
                 {
-                    await ShowErrorAsync($"Í¼Æ¬´óĞ¡³¬¹ıÏŞÖÆ ({MaxImageSize / 1024 / 1024}MB)");
+                    await ShowErrorAsync($"å›¾ç‰‡å¤§å°è¶…è¿‡é™åˆ¶ ({MaxImageSize / 1024 / 1024}MB)");
                     try { File.Delete(tempFilePath); } catch { }
                     return;
                 }
@@ -744,17 +750,17 @@ public partial class ChatInputBoxView : UserControl
 
                 AddAttachment(attachment);
 
-                // ÔÚÎÄ±¾¿òÖĞÌí¼ÓÌáÊ¾
+                // åœ¨æ–‡æœ¬æ¡†ä¸­æ·»åŠ æç¤º
                 if (_messageTextBox != null && string.IsNullOrWhiteSpace(_messageTextBox.Text))
                 {
-                    _messageTextBox.Text = "[Í¼Æ¬]";
+                    _messageTextBox.Text = "[å›¾ç‰‡]";
                 }
             }
         }
         catch (Exception ex)
         {
-            await ShowErrorAsync($"±£´æÍ¼Æ¬Ê§°Ü: {ex.Message}");
-            OnAttachmentError("±£´æ½ØÍ¼Ê§°Ü", ex);
+            await ShowErrorAsync($"ä¿å­˜å›¾ç‰‡å¤±è´¥: {ex.Message}");
+            OnAttachmentError("ä¿å­˜æˆªå›¾å¤±è´¥", ex);
         }
     }
 
@@ -776,12 +782,12 @@ public partial class ChatInputBoxView : UserControl
 
             if (fileInfo.Length > MaxImageSize)
             {
-                await ShowErrorAsync($"Í¼Æ¬´óĞ¡³¬¹ıÏŞÖÆ ({MaxImageSize / 1024 / 1024}MB)");
+                await ShowErrorAsync($"å›¾ç‰‡å¤§å°è¶…è¿‡é™åˆ¶ ({MaxImageSize / 1024 / 1024}MB)");
                 try { File.Delete(tempFilePath); } catch { }
                 return;
             }
 
-            // ´´½¨ËõÂÔÍ¼
+            // åˆ›å»ºç¼©ç•¥å›¾
             Bitmap? thumbnail = null;
             try
             {
@@ -790,7 +796,7 @@ public partial class ChatInputBoxView : UserControl
             }
             catch
             {
-                // Èç¹ûÎŞ·¨´´½¨ËõÂÔÍ¼£¬ºöÂÔ
+                // å¦‚æœæ— æ³•åˆ›å»ºç¼©ç•¥å›¾ï¼Œå¿½ç•¥
             }
 
             var attachment = new AttachmentItem
@@ -810,19 +816,19 @@ public partial class ChatInputBoxView : UserControl
 
             if (_messageTextBox != null && string.IsNullOrWhiteSpace(_messageTextBox.Text))
             {
-                _messageTextBox.Text = "[Í¼Æ¬]";
+                _messageTextBox.Text = "[å›¾ç‰‡]";
             }
         }
         catch (Exception ex)
         {
-            await ShowErrorAsync($"´¦ÀíÍ¼Æ¬Á÷Ê§°Ü: {ex.Message}");
-            OnAttachmentError("´¦ÀíÍ¼Æ¬Êı¾İÊ§°Ü", ex);
+            await ShowErrorAsync($"å¤„ç†å›¾ç‰‡æµå¤±è´¥: {ex.Message}");
+            OnAttachmentError("å¤„ç†å›¾ç‰‡æ•°æ®å¤±è´¥", ex);
         }
     }
 
     #endregion
 
-    #region ºËĞÄ·½·¨
+    #region æ ¸å¿ƒæ–¹æ³•
 
     public void AddAttachment(AttachmentItem attachment)
     {
@@ -838,7 +844,7 @@ public partial class ChatInputBoxView : UserControl
         var attachment = _attachments.FirstOrDefault(a => a.Id == attachmentId);
         if (attachment != null)
         {
-            // Èç¹ûÊÇÁÙÊ±ÎÄ¼ş£¬É¾³ıÎÄ¼ş
+            // å¦‚æœæ˜¯ä¸´æ—¶æ–‡ä»¶ï¼Œåˆ é™¤æ–‡ä»¶
             if (attachment.IsTemporaryFile && File.Exists(attachment.FilePath))
             {
                 try
@@ -847,7 +853,7 @@ public partial class ChatInputBoxView : UserControl
                 }
                 catch
                 {
-                    // ºöÂÔÉ¾³ıÊ§°Ü
+                    // å¿½ç•¥åˆ é™¤å¤±è´¥
                 }
             }
 
@@ -863,7 +869,7 @@ public partial class ChatInputBoxView : UserControl
         var attachmentsToRemove = _attachments.ToList();
         _attachments.Clear();
 
-        // É¾³ıËùÓĞÁÙÊ±ÎÄ¼ş
+        // åˆ é™¤æ‰€æœ‰ä¸´æ—¶æ–‡ä»¶
         foreach (var attachment in attachmentsToRemove)
         {
             if (attachment.IsTemporaryFile && File.Exists(attachment.FilePath))
@@ -874,7 +880,7 @@ public partial class ChatInputBoxView : UserControl
                 }
                 catch
                 {
-                    // ºöÂÔÉ¾³ıÊ§°Ü
+                    // å¿½ç•¥åˆ é™¤å¤±è´¥
                 }
             }
 
@@ -906,8 +912,8 @@ public partial class ChatInputBoxView : UserControl
 
         SendClicked?.Invoke(this, eventArgs);
 
-        // ·¢ËÍºóÇå¿Õ£¬µ«±£ÁôÁÙÊ±ÎÄ¼şÖ±µ½ÓÃ»§È·ÈÏ·¢ËÍ³É¹¦
-        // ClearAll(); // ²»ÔÚÕâÀïÇå¿Õ£¬ÓÉµ÷ÓÃÕß¾ö¶¨
+        // å‘é€åæ¸…ç©ºï¼Œä½†ä¿ç•™ä¸´æ—¶æ–‡ä»¶ç›´åˆ°ç”¨æˆ·ç¡®è®¤å‘é€æˆåŠŸ
+        // ClearAll(); // ä¸åœ¨è¿™é‡Œæ¸…ç©ºï¼Œç”±è°ƒç”¨è€…å†³å®š
     }
 
     private void InsertNewLine()
@@ -926,7 +932,7 @@ public partial class ChatInputBoxView : UserControl
     }
 
     #endregion
-    #region ¹¤¾ß·½·¨
+    #region å·¥å…·æ–¹æ³•
 
     private bool IsImageExtension(string extension)
     {
@@ -958,7 +964,7 @@ public partial class ChatInputBoxView : UserControl
 
     #endregion
 
-    #region UI½»»¥·½·¨
+    #region UIäº¤äº’æ–¹æ³•
 
     private async Task ShowContextMenu(Avalonia.Input.PointerReleasedEventArgs e)
     {
@@ -971,13 +977,13 @@ public partial class ChatInputBoxView : UserControl
                     {
                         new MenuItem
                         {
-                            Header = "Õ³Ìù",
+                            Header = "ç²˜è´´",
                             Command = new RelayCommand(async () => await HandlePasteFromClipboardAsync())
                         },
                         new Separator(),
                         new MenuItem
                         {
-                            Header = "Çå¿Õ",
+                            Header = "æ¸…ç©º",
                             Command = new RelayCommand(ClearAll)
                         }
                     }
@@ -992,7 +998,7 @@ public partial class ChatInputBoxView : UserControl
         if (_messageTextBox != null)
         {
             _messageTextBox.Focus();
-            await Task.Delay(50); // ¸ø½¹µãÒ»µãÊ±¼ä
+            await Task.Delay(50); // ç»™ç„¦ç‚¹ä¸€ç‚¹æ—¶é—´
             HandlePasteFromClipboard();
         }
     }
@@ -1005,7 +1011,7 @@ public partial class ChatInputBoxView : UserControl
             Window dialog = null!;
             var closeButton = new Button
             {
-                Content = "ÖªµÀÁË",
+                Content = "çŸ¥é“äº†",
                 HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
                 Margin = new Thickness(0, 20, 0, 0),
                 Width = 100
@@ -1013,7 +1019,7 @@ public partial class ChatInputBoxView : UserControl
             closeButton.Click += (s, e) => dialog.Close();
             dialog = new Window
             {
-                Title = "½ØÍ¼ÌáÊ¾",
+                Title = "æˆªå›¾æç¤º",
                 Width = 400,
                 Height = 200,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -1025,22 +1031,22 @@ public partial class ChatInputBoxView : UserControl
                         {
                             new TextBlock
                             {
-                                Text = "½ØÍ¼Ê¹ÓÃ·½·¨:",
+                                Text = "æˆªå›¾ä½¿ç”¨æ–¹æ³•:",
                                 FontSize = 16,
                                 FontWeight = FontWeight.Bold
                             },
                             new TextBlock
                             {
-                                Text = "1. Ê¹ÓÃÏµÍ³½ØÍ¼¹¤¾ß£¨ÈçWin+Shift+S£©½ØÈ¡ÆÁÄ»",
+                                Text = "1. ä½¿ç”¨ç³»ç»Ÿæˆªå›¾å·¥å…·ï¼ˆå¦‚Win+Shift+Sï¼‰æˆªå–å±å¹•",
                                 Margin = new Thickness(0, 10, 0, 0)
                             },
                             new TextBlock
                             {
-                                Text = "2. »Øµ½ÁÄÌì´°¿Ú£¬ÔÚÊäÈë¿ò°´ Ctrl+V Õ³Ìù½ØÍ¼"
+                                Text = "2. å›åˆ°èŠå¤©çª—å£ï¼Œåœ¨è¾“å…¥æ¡†æŒ‰ Ctrl+V ç²˜è´´æˆªå›¾"
                             },
                             new TextBlock
                             {
-                                Text = "3. »òÕßÖ±½Ó½«½ØÍ¼ÎÄ¼şÍÏ×§µ½ÊäÈë¿ò"
+                                Text = "3. æˆ–è€…ç›´æ¥å°†æˆªå›¾æ–‡ä»¶æ‹–æ‹½åˆ°è¾“å…¥æ¡†"
                             },
                            closeButton
                         }
@@ -1053,31 +1059,31 @@ public partial class ChatInputBoxView : UserControl
 
     private void ShowEmojiPicker()
     {
-        // TODO: ÊµÏÖ±íÇéÑ¡ÔñÆ÷
-        Console.WriteLine("´ò¿ª±íÇéÑ¡ÔñÆ÷");
+        // TODO: å®ç°è¡¨æƒ…é€‰æ‹©å™¨
+        Console.WriteLine("æ‰“å¼€è¡¨æƒ…é€‰æ‹©å™¨");
     }
 
     private void ShowMoreOptionsMenu()
     {
-        // TODO: ÊµÏÖ¸ü¶àÑ¡Ïî²Ëµ¥
-        Console.WriteLine("´ò¿ª¸ü¶àÑ¡Ïî²Ëµ¥");
+        // TODO: å®ç°æ›´å¤šé€‰é¡¹èœå•
+        Console.WriteLine("æ‰“å¼€æ›´å¤šé€‰é¡¹èœå•");
     }
 
     private void StartVoiceInput()
     {
-        // TODO: ÊµÏÖÓïÒôÊäÈë
-        Console.WriteLine("¿ªÊ¼ÓïÒôÊäÈë");
+        // TODO: å®ç°è¯­éŸ³è¾“å…¥
+        Console.WriteLine("å¼€å§‹è¯­éŸ³è¾“å…¥");
     }
 
     private async Task ShowErrorAsync(string message)
     {
         var topLevel = TopLevel.GetTopLevel(this);
         if (topLevel is Window window)
-        { // ÏÈÉùÃ÷ dialog ±äÁ¿
+        { // å…ˆå£°æ˜ dialog å˜é‡
             Window dialog = null!;
             var closeButton = new Button
             {
-                Content = "È·¶¨",
+                Content = "ç¡®å®š",
                 HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
                 Width = 80
             };
@@ -1085,7 +1091,7 @@ public partial class ChatInputBoxView : UserControl
             closeButton.Click += (s, e) => dialog.Close();
             dialog = new Window
             {
-                Title = "´íÎó",
+                Title = "é”™è¯¯",
                 Width = 300,
                 Height = 150,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -1115,7 +1121,7 @@ public partial class ChatInputBoxView : UserControl
     }
 
     #endregion
-    #region ÇåÀí·½·¨
+    #region æ¸…ç†æ–¹æ³•
 
     private void CleanupOldTemporaryFiles()
     {
@@ -1131,7 +1137,7 @@ public partial class ChatInputBoxView : UserControl
                 try
                 {
                     var fileInfo = new FileInfo(file);
-                    // É¾³ı³¬¹ı24Ğ¡Ê±µÄÁÙÊ±ÎÄ¼ş
+                    // åˆ é™¤è¶…è¿‡24å°æ—¶çš„ä¸´æ—¶æ–‡ä»¶
                     if (fileInfo.CreationTime < DateTime.Now.AddDays(-1))
                     {
                         File.Delete(file);
@@ -1139,13 +1145,13 @@ public partial class ChatInputBoxView : UserControl
                 }
                 catch
                 {
-                    // ºöÂÔÉ¾³ıÊ§°ÜµÄÎÄ¼ş
+                    // å¿½ç•¥åˆ é™¤å¤±è´¥çš„æ–‡ä»¶
                 }
             }
         }
         catch
         {
-            // ºöÂÔÇåÀí¹ı³ÌÖĞµÄ´íÎó
+            // å¿½ç•¥æ¸…ç†è¿‡ç¨‹ä¸­çš„é”™è¯¯
         }
     }
 
@@ -1168,17 +1174,22 @@ public partial class ChatInputBoxView : UserControl
                 }
                 catch
                 {
-                    // ºöÂÔÉ¾³ıÊ§°Ü
+                    // å¿½ç•¥åˆ é™¤å¤±è´¥
                 }
             }
 
-            // Í¬Ê±ÇåÀí¾ÉµÄÁÙÊ±ÎÄ¼şÄ¿Â¼
+            // åŒæ—¶æ¸…ç†æ—§çš„ä¸´æ—¶æ–‡ä»¶ç›®å½•
             CleanupOldTemporaryFiles();
         }
         catch
         {
-            // ºöÂÔ´íÎó
+            // å¿½ç•¥é”™è¯¯
         }
+    }
+
+    private void Border_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        _messageTextBox.Focus();
     }
 
     #endregion
