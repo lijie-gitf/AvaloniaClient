@@ -19,9 +19,9 @@ public partial class AttachmentPreView : UserControl
 
     private void OnRemoveButtonClick(object? sender, RoutedEventArgs e)
     {
-        if (DataContext is AttachmentItem attachment)
+        if (DataContext is AttachmentItemBase attachment)
         {
-            // ²éÕÒ¸¸¼¶ChatInputBox
+            // æŸ¥æ‰¾çˆ¶çº§ChatInputBox
             var parent = this.FindAncestorOfType<ChatInputBoxView>();
             if (parent != null)
             {
