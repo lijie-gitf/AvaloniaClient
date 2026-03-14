@@ -70,6 +70,8 @@ public partial class MainView : UserControl
         else
         {
             SettingsWindow window = _containerProvider.Resolve<SettingsWindow>();
+            var dataContext = App.Current.Container.Resolve<SettingsWindowModel>();
+            window.DataContext= dataContext;
             window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
             var parentWindow = this.VisualRoot as Window;
