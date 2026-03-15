@@ -83,10 +83,15 @@ namespace AvaloniaClinet
             return lastVisibleIndex;
         }
 
-        public static List<Control> GetTrueVisibleContainers(this ListBox listBox)
+        /// <summary>
+        /// 获取虚拟列表可视区最后一条数据以及它相对可视区的一个偏移量
+        /// </summary>
+        /// <param name="listBox"></param>
+        /// <returns></returns>
+        public static (double, Control)  GetTrueVisibleLastContainers(this ListBox listBox)
         {
             var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
-            if (scrollViewer == null) return new List<Control>();
+            if (scrollViewer == null) return (0, null);
             //var jeight = scrollViewer.Extent.Height;
             //// 获取当前视口区域
             
@@ -96,12 +101,7 @@ namespace AvaloniaClinet
                 scrollViewer.Viewport.Width,
                 scrollViewer.Viewport.Height
             );
-            var hh = listBox.DesiredSize.Height;
-            var allHeight = scrollViewer.Extent.Height - viewport.Y - viewport.Height;
-            viewport = new Rect
-            (
-                viewport.X, viewport.Y,viewport.Width,viewport.Height
-            );
+   
 
             // 获取所有已实现的容器
             var allContainers = listBox.GetRealizedContainers()
@@ -137,9 +137,12 @@ namespace AvaloniaClinet
             }
 
             // 按垂直位置排序
-            return visibleContainers
+            var lastContainer= visibleContainers
                 .OrderBy(c => c.Bounds.Top)
-                .ToList();
+                .LastOrDefault();
+
+            var offseY = viewport.Bottom - lastContainer.Bounds.Bottom;
+            return (offseY,lastContainer);
 
         }
         /// <summary>

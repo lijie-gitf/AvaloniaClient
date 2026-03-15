@@ -113,30 +113,29 @@ public partial class ChatControlView : UserControl
         var virtualizingPanel = listBox.FindDescendantOfType<VirtualizingStackPanel>();
         if (scrollViewer == null || virtualizingPanel == null) return;
         // 获取真实可视的容器
-        var trueVisibleContainers =listBox.GetTrueVisibleContainers();
-        if (!trueVisibleContainers.Any()) return;
+        var tup =listBox.GetTrueVisibleLastContainers();
+        if (tup.Item2==null) return;
 
         // 取中间位置的容器作为锚点
         //var anchorContainer = trueVisibleContainers[trueVisibleContainers.Count / 2];
-        var anchorContainer = trueVisibleContainers.LastOrDefault();
-        var anchorItem = anchorContainer.DataContext;
+
+        var anchorItem = tup.Item2.DataContext;
       
            
         // 获取该容器的索引（用于验证）
-        var anchorIndex = listBox.IndexFromContainer(anchorContainer);
+        var anchorIndex = listBox.IndexFromContainer(tup.Item2);
         
         // 获取面板的已实现范围
         int firstRealized = virtualizingPanel.FirstRealizedIndex;
         int lastRealized = virtualizingPanel.LastRealizedIndex;
 
+
         // 记录锚点信息时，同时记录索引和它在已实现范围中的相对位置
         double relativePositionInRealizedRange =
             (double)(anchorIndex - firstRealized) / (lastRealized - firstRealized);
 
-        // 计算锚点距离视口顶部的精确偏移
-        var anchorBounds = anchorContainer.Bounds
-            .TransformToAABB(anchorContainer.TransformToVisual(listBox)!.Value);
-        var offsetFromViewportTop = scrollViewer.Offset.Y;
+     //记录最后一行和整个滚动条区域的偏移量
+        var offsetFromViewportTop = tup.Item1;
         if (this.DataContext is ChatViewModel model)
         {
             if (model.CurrentSession.ConversationId == "single_2032767019497164800_2032767051239657472")
@@ -172,23 +171,9 @@ public partial class ChatControlView : UserControl
         // 计算需要滚动到的目标位置
 
 
-        // 计算需要滚动到的目标位置
-        //var targetVerticalOffset = bounds.Top - targetOffset;
-        var targetVerticalOffset = targetOffset;
-
-        // 确保不超出边界
-        targetVerticalOffset = Math.Max(0, Math.Min(
-            targetVerticalOffset,
-            scrollViewer.Extent.Height - scrollViewer.Viewport.Height
-        ));
-        var model = this.DataContext as ChatViewModel;
-        if (model.CurrentSession.ConversationId == "single_2032767019497164800_2032767051239657472")
-        {
-            Console.WriteLine($"缓存偏移量：{targetVerticalOffset},目前偏移量{scrollViewer.Offset.Y}");
-        }
 
 
-        //scrollViewer.Offset = new Vector(scrollViewer.Offset.X, newOffsetY);
+        scrollViewer.Offset = new Vector(scrollViewer.Offset.X, scrollViewer.Offset.Y+ targetOffset);
     }
 
  
@@ -202,17 +187,8 @@ public partial class ChatControlView : UserControl
                 Console.WriteLine($"加载时偏移:{model.CurrentSession.RelativeOffset}");
             }
 
-            // 策略1：先尝试直接通过数据项定位（最精确）
-            var anchorContainer = listBox.ContainerFromItem(model.CurrentSession.AnchorItem);
 
-            if (anchorContainer != null)
-            {
-                // 成功找到容器，直接微调位置
-                await AdjustToExactPosition(listBox, anchorContainer, model.CurrentSession.RelativeOffset);
-                return;
-            }
-
-            // 策略2：通过索引定位（需要数据支持索引）
+            // 策略1：通过索引定位（需要数据支持索引）
             if (model.CurrentSession.FocusedIndex >= 0)
             {
                 // 先滚动到该索引附近
@@ -222,15 +198,10 @@ public partial class ChatControlView : UserControl
                 await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Render);
 
                 // 再次尝试获取容器
-                anchorContainer = listBox.ContainerFromIndex(model.CurrentSession.FocusedIndex);
+               var anchorContainer = listBox.ContainerFromIndex(model.CurrentSession.FocusedIndex);
 
                 if (anchorContainer != null)
                 {
-                    
-
-                  
-
-
 
                     // 如果面板的缓存范围包含了这个索引，应该能拿到容器
                     await AdjustToExactPosition(listBox, anchorContainer, model.CurrentSession.RelativeOffset);
@@ -238,7 +209,7 @@ public partial class ChatControlView : UserControl
                 }
             }
 
-            // 策略3：如果都没有成功，至少让列表滚动到大致位置
+            // 策略2：如果都没有成功，至少让列表滚动到大致位置
             // 使用保存的相对位置估算目标偏移
             var virtualizingPanel = listBox.FindDescendantOfType<VirtualizingStackPanel>();
             if (virtualizingPanel != null && model.CurrentSession.RelativePositionInCache.HasValue)
@@ -307,75 +278,6 @@ public partial class ChatControlView : UserControl
         }
 
 
-    }
-    /// <summary>
-    /// 更新会话
-    /// </summary>
-    /// <param name="chatSession"></param>
-    /// <param name="listBox"></param>
-    private async Task SwitchSessionState(ChatViewModel chatViewModel)
-    {
-
-
-
-        var scrollViewer = MessagesListBox.FindDescendantOfType<ScrollViewer>();
-
-      
-        if (scrollViewer != null)
-        {
-            int targetIndex = Math.Clamp(chatViewModel.CurrentSession.FocusedIndex, 0, chatViewModel.CurrentSession.Messages.Count - 1);
-            var targetMessage = chatViewModel.CurrentSession.Messages[targetIndex];
-
-            // === 关键：等待 UI 完全更新后再操作 ===
-            await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Render);
-            // 先滚动到目标项（这是最可靠的起点）
-            MessagesListBox.ScrollIntoView(targetIndex);
-            MessagesListBox.Opacity = 1;
-
-            // 等待滚动和布局真正稳定（Avalonia 缺少 ScrollCompleted，用小延迟+Render兜底）
-            //    //await Task.Delay(10);
-            await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Render);
-
-            // 现在安全读取可视项
-            var visibleItems = MessagesListBox.GetTrueVisibleContainers();
-            var recordTimestamp = chatViewModel.CurrentSession.RecordTimestamp;
-            var targetItem = visibleItems
-        .FirstOrDefault(x => ((MessageViewModel)x.DataContext).Timestamp == recordTimestamp);
-
-            if (targetItem != null)
-            {
-                try
-                {
-                    var transform = targetItem.TransformToVisual(scrollViewer);
-                    double currentOffset = transform.Value.M32;
-                    double desiredOffset = chatViewModel.CurrentSession.RelativeOffset;
-                    //double delta = desiredOffset - currentOffset; // 注意：目标 - 当前
-                    double delta = currentOffset - desiredOffset;//改变的偏移量
-                    var newOffsetY = scrollViewer.Offset.Y + delta;
-
-                    // 边界检查：防止滚动出界
-                    double maxOffsetY = Math.Max(0, scrollViewer.Extent.Height - scrollViewer.Viewport.Height);
-                    newOffsetY = Math.Clamp(newOffsetY, 0, maxOffsetY);
-
-                    // 只设置一次！
-                    scrollViewer.Offset = new Vector(scrollViewer.Offset.X, newOffsetY);
-                    Console.WriteLine($"[ScrollRestore] 成功恢复到: {newOffsetY}");
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"[ScrollRestore] 错误: {ex.Message}");
-                    // 出错时保持 ScrollIntoView 的结果，不卡死
-                }
-            }
-            else
-            {
-                // 如果目标不在可视区，就信任 ScrollIntoView 的结果，不再重试！
-                Console.WriteLine("[ScrollRestore] 目标项不在可视区域，放弃微调");
-            }
-
-
-
-        }
     }
     private void OnAttachedToVisualTree(object sender, VisualTreeAttachmentEventArgs e)
     {
