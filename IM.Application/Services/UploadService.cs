@@ -35,7 +35,7 @@ namespace IM.Application.Services
             content.Add(fileContent, "file", fileName);
 
             // 自定义表单字段（正确添加名为 "IsThumbnail" 的字段，值为 "0"）
-            content.Add(new StringContent("0"), "IsThumbnail");
+            //content.Add(new StringContent("0"), "IsThumbnail");
 
             if (input.IsCompress)
             {
