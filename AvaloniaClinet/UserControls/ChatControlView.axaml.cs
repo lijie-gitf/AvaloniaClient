@@ -311,7 +311,7 @@ public partial class ChatControlView : UserControl
         scrollToLatestToken?.Dispose();
         scrollToLatestToken = null;
     }
-    private void OnSendClicked(object? sender, MessageSentEventArgs e)
+    private async void OnSendClicked(object? sender, MessageSentEventArgs e)
     {
         // 处理发送消息
         Console.WriteLine($"发送消息: {e.Message}");
@@ -328,7 +328,7 @@ public partial class ChatControlView : UserControl
             if (vm != null)
             {
 
-                vm.SendMessage();
+               await vm.SendMessage(e);
             }
         }
     }
