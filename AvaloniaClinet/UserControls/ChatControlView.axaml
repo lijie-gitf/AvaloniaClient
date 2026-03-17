@@ -71,7 +71,7 @@
 			<controls:ChatInputBoxView DockPanel.Dock="Top"
 									
 									   MessageText="{Binding InputText, Mode=TwoWay}"
-									   MaxImageSize="5242880"
+									   MaxImageSize="15242880"
 									   MaxFileSize="104857600"
 									   AllowImages="True"
 									   AllowFiles="True"
