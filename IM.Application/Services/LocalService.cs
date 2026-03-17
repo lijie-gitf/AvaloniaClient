@@ -307,6 +307,7 @@ namespace IM.Application.Services
                     SenderName = (_userManager.UserInfo.UserId == x.SenderId) ? _userManager.UserInfo.NickName : contacts.FirstOrDefault(f => f.UserId == x.SenderId)?.Nickname,
                     SendUserId = x.SenderId,
                     Type = MessageType.ChatMs,
+                    Timestamp=x.SentTime,
                     Content = x.Metadata?.Text
                 }).ToList();
 
