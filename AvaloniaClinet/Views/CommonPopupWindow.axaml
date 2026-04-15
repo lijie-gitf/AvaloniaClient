@@ -8,7 +8,7 @@
 		xmlns:views="using:AvaloniaClinet"
 		mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 		ExtendClientAreaTitleBarHeightHint="-1"
-		ExtendClientAreaChromeHints="NoChrome"
+		 WindowDecorations="None"
 		ExtendClientAreaToDecorationsHint="False"
 		SystemDecorations="None"
 		Background="Transparent"
@@ -35,10 +35,10 @@
 		<Style Selector="Border.full-width">
 			<Setter Property="HorizontalAlignment" Value="Stretch"></Setter>
 			<Setter Property="IsHitTestVisible" Value="True"/>
-			<!-- 必须设置背景才能捕获鼠标事件 -->
+			<!-- 蹇呴』璁剧疆鑳屾櫙鎵嶈兘鎹曡幏榧犳爣浜嬩欢 -->
 			<Setter Property="Background" Value="Transparent"/>
 		</Style>
-		<!-- 悬停效果样式 -->
+		<!-- 鎮仠鏁堟灉鏍峰紡 -->
 		<Style Selector="Border.full-width:pointerover">
 			<Setter Property="Background" Value="#E4E4E4"/>
 		</Style>
@@ -59,7 +59,7 @@
 
 					<Button x:Name="CloseButton"
 							Click="CloseWindow"
-							ToolTip.Tip="关闭"
+							ToolTip.Tip="鍏抽棴"
 							>
 						<Path Data="M4,4 L12,12 M12,4 L4,12"
 							  Stroke="Gray"

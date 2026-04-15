@@ -55,8 +55,9 @@ public partial class TopBorderControlView : UserControl
     }
     private void ToggleMaximizeWindow(object sender, RoutedEventArgs e)
     {
-        var window = this.VisualRoot as Window;
-        if (window != null)
+
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel is Window window)
         {
 
             window.WindowState = window.WindowState == WindowState.Maximized
@@ -152,8 +153,8 @@ public partial class TopBorderControlView : UserControl
     }
     private void ToggleMinWindow(object sender, RoutedEventArgs e)
     {
-        var window = this.VisualRoot as Window;
-        if (window != null)
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel is Window window)
         {
             window.WindowState = WindowState.Minimized;
 
@@ -161,13 +162,18 @@ public partial class TopBorderControlView : UserControl
     }
     private void CloseWindow(object sender, RoutedEventArgs e)
     {
-        var window = this.VisualRoot as Window;
-        if (window is MainWindow mainWindow)
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel is Window window)
         {
-            mainWindow.Hide();
-            return;
+            if (window is MainWindow mainWindow)
+            {
+                mainWindow.Hide();
+                return;
+            }
+            window?.Close();
         }
-        window?.Close();
+    
+      
     }
 
 

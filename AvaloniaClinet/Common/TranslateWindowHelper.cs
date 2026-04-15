@@ -1,5 +1,7 @@
 ﻿using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Input;
 using Avalonia.Threading;
 using AvaloniaClinet.ViewModels;
 using AvaloniaClinet.Views;
@@ -70,7 +72,8 @@ namespace AvaloniaClinet.Common
             if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
                 desktop.MainWindow?.Activate();
-                desktop.MainWindow?.FocusManager.ClearFocus();
+                TopLevel.GetTopLevel(desktop.MainWindow)?.Focus();
+
             }
         }
 

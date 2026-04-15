@@ -115,6 +115,7 @@ public partial class MainWindow : Window
             if (border.Name == "manViewBorder" || border.Name == "leftBorder" || border.Name== "topBorder")
             {
                 this.BeginMoveDrag(e);
+                BeginResizeDrag(WindowEdge.West, e);
             }
          
         }

@@ -11,6 +11,15 @@
 		x:Class="AvaloniaClinet.Views.MainWindow"
 		Icon="/Assets/avalonia-logo.ico"
 		x:DataType="vm:MainWindowModel"
+	ExtendClientAreaToDecorationsHint="False"
+		
+		
+		
+		
+			TransparencyLevelHint="Transparent"
+
+
+		 WindowDecorations="None"
 		x:Name="manWindow"
 		Width="1010"
 		Height="690"
@@ -22,6 +31,6 @@
 	</Window.Resources>
 
 
-	<ContentControl prism:RegionManager.RegionName="{x:Static common:RegionNames.MainRegion}" Name="navigateContent" />
+	<ContentControl Background="Transparent" prism:RegionManager.RegionName="{x:Static common:RegionNames.MainRegion}" Name="navigateContent" />
 	<!--<views:MainView Name="MainView"/>-->
 </Window>

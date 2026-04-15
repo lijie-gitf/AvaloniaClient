@@ -3,13 +3,12 @@
 			 xmlns:converters="using:AvaloniaClinet.Converters"
 			 xmlns:custcontrols="using:AvaloniaClinet.CustControls"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
 			 xmlns:local="using:AvaloniaClinet"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:model="using:AvaloniaClinet.Model"
 			 xmlns:vm="clr-namespace:AvaloniaClinet.ViewModels"
 			 mc:Ignorable="d" d:DesignWidth="985" d:DesignHeight="665"
-
 			 x:Class="AvaloniaClinet.Views.MainView"
 			 xmlns:views="clr-namespace:AvaloniaClinet"
 			 >

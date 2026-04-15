@@ -29,7 +29,7 @@ public partial class MainView : UserControl
     protected override void OnLoaded(RoutedEventArgs e)
     {
         base.OnLoaded(e);
-        var window = this.GetVisualRoot() as Window;
+        var window = this.VisualRoot as Window;
         //if (window.WindowState == WindowState.Maximized)
         //{
         //    var dataContext = this.DataContext as MainViewModel;

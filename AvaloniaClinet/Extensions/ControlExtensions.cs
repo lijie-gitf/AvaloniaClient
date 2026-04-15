@@ -32,56 +32,56 @@ namespace AvaloniaClinet
 
         }
 
-        public static int GetLastFullyVisibleIndex(this ListBox listBox)
-        {
-            var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
-            if (scrollViewer == null) return -1;
+        //public static int GetLastFullyVisibleIndex(this ListBox listBox)
+        //{
+        //    var scrollViewer = listBox.FindDescendantOfType<ScrollViewer>();
+        //    if (scrollViewer == null) return -1;
 
-            var itemsPresenter = listBox.FindDescendantOfType<ItemsPresenter>();
-            if (itemsPresenter == null) return -1;
+        //    var itemsPresenter = listBox.FindDescendantOfType<ItemsPresenter>();
+        //    if (itemsPresenter == null) return -1;
 
-            var virtualizingPanel = itemsPresenter.FindDescendantOfType<VirtualizingStackPanel>();
-            if (virtualizingPanel == null) return -1;
+        //    var virtualizingPanel = itemsPresenter.FindDescendantOfType<VirtualizingStackPanel>();
+        //    if (virtualizingPanel == null) return -1;
 
-            // 获取滚动位置和可视区域
-            double scrollOffset = scrollViewer.Offset.Y;
-            double viewportHeight = scrollViewer.Viewport.Height;
-            double viewportBottom = scrollOffset + viewportHeight;
+        //    // 获取滚动位置和可视区域
+        //    double scrollOffset = scrollViewer.Offset.Y;
+        //    double viewportHeight = scrollViewer.Viewport.Height;
+        //    double viewportBottom = scrollOffset + viewportHeight;
 
-            int lastVisibleIndex = -1;
+        //    int lastVisibleIndex = -1;
 
-            foreach (var child in virtualizingPanel.Children)
-            {
-                if (child is ListBoxItem listBoxItem)
-                {
-                    // 获取容器相对于ScrollViewer的位置
-                    var transform = listBoxItem.TransformToVisual(scrollViewer);
-                    if (transform.HasValue)
-                    {
-                        var bounds = listBoxItem.Bounds;
-                        var topLeft = transform.Value.Transform(new Point(0, 0));
-                        var bottomRight = transform.Value.Transform(new Point(bounds.Width, bounds.Height));
+        //    foreach (var child in virtualizingPanel.Children)
+        //    {
+        //        if (child is ListBoxItem listBoxItem)
+        //        {
+        //            // 获取容器相对于ScrollViewer的位置
+        //            var transform = listBoxItem.TransformToVisual(scrollViewer);
+        //            if (transform.HasValue)
+        //            {
+        //                var bounds = listBoxItem.Bounds;
+        //                var topLeft = transform.Value.Transform(new Point(0, 0));
+        //                var bottomRight = transform.Value.Transform(new Point(bounds.Width, bounds.Height));
 
-                        double itemTop = topLeft.Y;
-                        double itemBottom = bottomRight.Y;
+        //                double itemTop = topLeft.Y;
+        //                double itemBottom = bottomRight.Y;
 
-                        // 检查项是否完全在可视区域内
-                        // 可以调整判断条件：完全可见、部分可见、中心点可见等
-                        if (itemTop >= scrollOffset && itemBottom <= viewportBottom)
-                        {
-                            // 完全可见
-                            var index = listBox.ItemContainerGenerator.IndexFromContainer(listBoxItem);
-                            if (index > lastVisibleIndex)
-                            {
-                                lastVisibleIndex = index;
-                            }
-                        }
-                    }
-                }
-            }
+        //                // 检查项是否完全在可视区域内
+        //                // 可以调整判断条件：完全可见、部分可见、中心点可见等
+        //                if (itemTop >= scrollOffset && itemBottom <= viewportBottom)
+        //                {
+        //                    // 完全可见
+        //                    var index = listBox.ItemContainerGenerator.IndexFromContainer(listBoxItem);
+        //                    if (index > lastVisibleIndex)
+        //                    {
+        //                        lastVisibleIndex = index;
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
 
-            return lastVisibleIndex;
-        }
+        //    return lastVisibleIndex;
+        //}
 
         /// <summary>
         /// 获取虚拟列表可视区最后一条数据以及它相对可视区的一个偏移量
@@ -116,7 +116,7 @@ namespace AvaloniaClinet
             foreach (var container in allContainers)
             {
                 // 条件1：必须在可视树中（排除池中游离的容器）
-                if (container.GetVisualRoot == null) continue;
+                if (container.GetPresentationSource == null) continue;
 
                 // 条件2：必须有效可见（排除折叠或隐藏的）
                 if (!container.IsEffectivelyVisible) continue;

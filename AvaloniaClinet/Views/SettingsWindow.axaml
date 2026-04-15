@@ -12,7 +12,7 @@
 		Background="Transparent"
 		SystemDecorations="None"
 		ExtendClientAreaToDecorationsHint="True"
-		ExtendClientAreaChromeHints="NoChrome"
+
 		Title="SettingsWindow">
 	<Window.Styles>
 		<Style Selector="StackPanel.nav-item">
