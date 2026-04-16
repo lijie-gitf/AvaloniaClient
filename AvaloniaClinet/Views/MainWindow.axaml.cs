@@ -19,10 +19,11 @@ public partial class MainWindow : Window
     private WindowEdge _currentResizeEdge;
     protected bool _resizeDrag;
 
-    private const int EdgeTolerance = 1;
+    
 
     private IntPtr _hwnd;
-
+    private const int ResizeBorderThickness = 8; // 边缘热区厚度（像素）
+    private WindowEdge? _currentEdge = null; // 当前鼠标所在的边缘
 
 
     public MainWindow()
@@ -109,14 +110,21 @@ public partial class MainWindow : Window
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         var _mainWindowModel = this.DataContext as MainWindowModel;
-        if (e.Source is Border)
+        var point = e.GetCurrentPoint(this);
+        if (_currentEdge.HasValue && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        {
+            Console.WriteLine("改版大小");
+            BeginResizeDrag(_currentEdge.Value, e);
+        }
+        else if (e.Source is Border)
         {
             var border = (Border)e.Source;
-            if (border.Name == "manViewBorder" || border.Name == "leftBorder" || border.Name== "topBorder")
+            Console.WriteLine(_resizeDrag);
+            if (border.Name == "manViewBorder" || border.Name == "leftBorder" || border.Name == "topBorder")
             {
                 this.BeginMoveDrag(e);
-                BeginResizeDrag(WindowEdge.West, e);
             }
+            
          
         }
         //if (_mainWindowModel != null && _mainWindowModel.CurrentPage is LoginViewModel)
@@ -174,12 +182,26 @@ public partial class MainWindow : Window
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
-        _resizeDrag = false;
+        // 只有当左键松开时才重置状态
+        if (e.InitialPressMouseButton == MouseButton.Left)
+        {
+            _currentEdge = null;           // 清除当前边缘状态
+           
+        }
+        Cursor = new Cursor(StandardCursorType.Arrow); // 恢复默认光标
     }
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        UpdateCursor(e.GetPosition(this));
+        var position = e.GetPosition(this);
+        var edge = GetWindowEdge(position);
+
+        if (edge != _currentEdge)
+        {
+            _currentEdge = edge;
+            UpdateCursor(e.GetPosition(this));
+        }
+       
     }
 
    
@@ -195,21 +217,44 @@ public partial class MainWindow : Window
 
 
     // 获取页面内的控件
+    private WindowEdge? GetWindowEdge(Point position)
+    {
+        double width = Bounds.Width;
+        double height = Bounds.Height;
 
+        bool isTop = position.Y <= ResizeBorderThickness;
+        bool isBottom = position.Y >= height - ResizeBorderThickness;
+        bool isLeft = position.X <= ResizeBorderThickness;
+        bool isRight = position.X >= width - ResizeBorderThickness;
+
+        // 优先判断角落（因为角落同时满足两个条件）
+        if (isTop && isLeft) return WindowEdge.NorthWest;
+        if (isTop && isRight) return WindowEdge.NorthEast;
+        if (isBottom && isLeft) return WindowEdge.SouthWest;
+        if (isBottom && isRight) return WindowEdge.SouthEast;
+
+        // 判断边缘
+        if (isTop) return WindowEdge.North;
+        if (isBottom) return WindowEdge.South;
+        if (isLeft) return WindowEdge.West;
+        if (isRight) return WindowEdge.East;
+
+        return null; // 不在边缘
+    }
     private void UpdateCursor(Point position)
     {
         var width = this.Bounds.Width;
         var height = this.Bounds.Height;
 
         // 判断鼠标是否在左边缘
-        if (position.X <= EdgeTolerance)
+        if (position.X <= ResizeBorderThickness)
         {
             _resizeDrag = true;
-            if (position.Y <= EdgeTolerance)
+            if (position.Y <= ResizeBorderThickness)
             {
                 SetCursor(StandardCursorType.TopLeftCorner, WindowEdge.NorthWest);
             }
-            else if (position.Y >= height - EdgeTolerance)
+            else if (position.Y >= height - ResizeBorderThickness)
             {
                 SetCursor(StandardCursorType.BottomLeftCorner, WindowEdge.SouthWest);
             }
@@ -219,14 +264,14 @@ public partial class MainWindow : Window
             }
         }
         // 判断右边缘
-        else if (position.X >= width - EdgeTolerance)
+        else if (position.X >= width - ResizeBorderThickness)
         {
             _resizeDrag = true;
-            if (position.Y <= EdgeTolerance)
+            if (position.Y <= ResizeBorderThickness)
             {
                 SetCursor(StandardCursorType.TopRightCorner, WindowEdge.NorthEast);
             }
-            else if (position.Y >= height - EdgeTolerance)
+            else if (position.Y >= height - ResizeBorderThickness)
             {
                 SetCursor(StandardCursorType.BottomRightCorner, WindowEdge.SouthEast);
             }
@@ -236,13 +281,13 @@ public partial class MainWindow : Window
             }
         }
         // 判断上边缘
-        else if (position.Y <= EdgeTolerance)
+        else if (position.Y <= ResizeBorderThickness)
         {
             _resizeDrag = true;
             SetCursor(StandardCursorType.TopSide, WindowEdge.North);
         }
         // 判断下边缘
-        else if (position.Y >= height - EdgeTolerance)
+        else if (position.Y >= height - ResizeBorderThickness)
         {
             _resizeDrag = true;
             SetCursor(StandardCursorType.BottomSide, WindowEdge.South);

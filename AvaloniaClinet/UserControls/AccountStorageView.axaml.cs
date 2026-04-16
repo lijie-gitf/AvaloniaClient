@@ -27,22 +27,28 @@ public partial class AccountStorageView : UserControl
         {
             window.Width = 280;
             window.Height = 335;
-            var root = this.VisualRoot as Window;
-            window.Loaded += (s, e) =>
+       
+            var topLevel = TopLevel.GetTopLevel(this);
+            if (topLevel is Window root)
             {
+                window.Loaded += (s, e) =>
+                {
 
-                RegionManager.UpdateRegions();
-                var region = RegionManager.GetRegionManager(window);
-                window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-                var vm = this.DataContext as AccountStorageViewModel;
-                region.RequestNavigate(RegionNames.PopupRegion, nameof(AvatarEditingView), new NavigationParameters { { "AvatarUrl", vm.AvatarLocalPath } });
-            };
-            var result = await window.ShowDialog<string>(root);
-            if (!string.IsNullOrEmpty(result))
-            {
-                var viewModel = this.DataContext as AccountStorageViewModel;
-                viewModel.AvatarLocalPath = result;
+                    RegionManager.UpdateRegions();
+                    var region = RegionManager.GetRegionManager(window);
+                    window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                    var vm = this.DataContext as AccountStorageViewModel;
+                    region.RequestNavigate(RegionNames.PopupRegion, nameof(AvatarEditingView), new NavigationParameters { { "AvatarUrl", vm.AvatarLocalPath } });
+                };
+                var result = await window.ShowDialog<string>(root);
+                if (!string.IsNullOrEmpty(result))
+                {
+                    var viewModel = this.DataContext as AccountStorageViewModel;
+                    viewModel.AvatarLocalPath = result;
+                }
             }
+
+          
 
         }
 
@@ -50,8 +56,14 @@ public partial class AccountStorageView : UserControl
 
     private void Cancel_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        var window=this.VisualRoot as Window;
-        window?.Close();
+       
+
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel is Window window)
+        {
+            window?.Close();
+        }
+     
     }
 
     private async void Save_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -61,7 +73,13 @@ public partial class AccountStorageView : UserControl
           var bl=  await viewModel.UpdateUserInfoAsync();
          
         }
-        var window=this.VisualRoot as Window;
-        window.Close();
+
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel is Window window)
+        {
+            window.Close();
+        }
+
+     
     }
 }

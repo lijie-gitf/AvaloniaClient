@@ -43,8 +43,15 @@ public partial class CommonPopupWindow : Window
     }
     private void CloseWindow(object sender, RoutedEventArgs e)
     {
-        var window = this.VisualRoot as Window;
-        window?.Close();
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel is Window window)
+        {
+            window?.Close();
+        }
+
+
+
+       
     }
 
 }

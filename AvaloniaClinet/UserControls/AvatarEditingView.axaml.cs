@@ -131,9 +131,15 @@ public partial class AvatarEditingView : UserControl
             {
                await vm.UploadAvatarAsync(fulePath);
             }
-            var root = this.VisualRoot as Window;
 
-            root.Close(fulePath);
+            var topLevel = TopLevel.GetTopLevel(this);
+            if (topLevel is Window root)
+            {
+                root.Close(fulePath);
+            }
+
+
+          
         }
 
     }

@@ -29,7 +29,9 @@ public partial class MainView : UserControl
     protected override void OnLoaded(RoutedEventArgs e)
     {
         base.OnLoaded(e);
-        var window = this.VisualRoot as Window;
+
+
+     
         //if (window.WindowState == WindowState.Maximized)
         //{
         //    var dataContext = this.DataContext as MainViewModel;
@@ -73,9 +75,14 @@ public partial class MainView : UserControl
             var dataContext = App.Current.Container.Resolve<SettingsWindowModel>();
             window.DataContext= dataContext;
             window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+           
+            var topLevel = TopLevel.GetTopLevel(this);
+            if (topLevel is Window parentWindow)
+            {
+                window.ShowDialog(parentWindow);
+            }
 
-            var parentWindow = this.VisualRoot as Window;
-            window.ShowDialog(parentWindow);
+          
         }
 
 

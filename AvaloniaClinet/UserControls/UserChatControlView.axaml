@@ -125,7 +125,7 @@
 			</StackPanel>
 
 		</Border>
-		<GridSplitter Grid.Column="1" Background="#F5F7FA" BorderBrush="#CBCBCD"  BorderThickness="0,0,1,0" DragCompleted="GridSplitter_DragCompleted" DragStarted="GridSplitter_DragStarted" DragDelta="GridSplitter_DragDelta"  Grid.RowSpan="2" Margin="0,0,2,0"  ResizeDirection="Columns"/>
+		<GridSplitter Grid.Column="1" Background="#F5F7FA" BorderBrush="#CBCBCD"  BorderThickness="1,0,0,0" DragCompleted="GridSplitter_DragCompleted" DragStarted="GridSplitter_DragStarted" DragDelta="GridSplitter_DragDelta"  Grid.RowSpan="2" Margin="0,0,2,0"  ResizeDirection="Columns"/>
 		<!--聊天以及输入窗口-->
 		<Border Grid.Column="2" Grid.Row="1">
 			<Grid>
