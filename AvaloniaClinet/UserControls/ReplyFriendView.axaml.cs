@@ -15,7 +15,18 @@ public partial class ReplyFriendView: UserControl
         {
             if (DataContext is ReplyFriendViewModel viewModel)
             {
-                viewModel.CloseRequested += (sender, args) => ((Window)this.VisualRoot)?.Close();
+            
+                //if (this.VisualRoot is Window window)
+                //{
+                //    window?.Close();
+                //}
+               viewModel.CloseRequested += (sender, args) => {
+                   var topLevel = TopLevel.GetTopLevel(this);
+                   if (topLevel is Window window)
+                   {
+                       window?.Close();
+                   }
+               };
             }
         };
     }
